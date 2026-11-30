@@ -1,0 +1,22 @@
+R01 SIN^3COS+X 0..1                  quad 0.625341991416402  form 0.625341991416405  diff 3.1e-15  ok
+R02 X+SIN^3COS 0..1                  quad 0.625341991416402  form 0.625341991416405  diff 3.1e-15  ok
+R03 X-SIN^3COS 0..1                  quad 0.374658008583592  form 0.374658008583595  diff 2.7e-15  ok
+R04 -(SIN^3COS+X) 0..1               quad -0.625341991416402  form -0.625341991416405  diff 3.1e-15  ok
+R05 SIN^3COS+X -1..2                 quad 1.54556658513501  form 1.54556658513503  diff 1.9e-14  ok
+R06 SIN^3COS+X 2..-1                 quad -1.54556658513507  form -1.54556658513503  diff 4.4e-14  ok
+R07 DEG SIN^3COS+X 0..90             quad 4064.32394487822  form 4064.32394487827  diff 5.5e-11  ok
+R08 GRAD SIN^3COS+X 0..100           quad 5015.91549430919  form 5015.91549430919  diff 3.6e-12  ok
+R09 SIN^3COS+X 0..0.5                quad 0.138207623124384  form 0.138207623124384  diff 3.1e-16  ok
+R10 COS^2+X^2 0..1                   quad 1.06065769003975  form 1.06065769003975  diff 4.7e-15  ok
+R11 SIN^8+COS^8+X 0..1               quad 0.966032067401122  form 0.966032067401132  diff 9.4e-15  ok
+R12 SIN^3COS+EXP(X) 0..1             quad 1.84362381987546  form 1.84362381987545  diff 1.4e-14  ok
+R13 SIN^3COS+1/X 1..2                quad 0.738713765694983  form 0.738713765694973  diff 9.9e-15  ok
+R14 LN(EXP(SIN(X)))+X^2 0..1         quad 0.793031027465202  form 0.793031027465193  diff 8.5e-15  ok
+R15 SIN^3COS+X-SIN^3COS 0..1         quad 0.5  form 0.5  diff 5.6e-17  ok
+R16 SIN^3COS+X+COS^4 0..1            quad 1.20401627014445  form 1.20401627014445  diff 3.6e-15  ok
+L01 SIN^3COS+K*X 0..1                quad 0.810341991416399  form 0.810341991416405  diff 6.1e-15  ok
+L02 A*SIN^3COS+X 0..1                quad 0.423541385235989  form 0.423541385235993  diff 3.9e-15  ok
+L03 SQRT(K)^2*X+SQRT(K)*SIN^2 0..1   quad 1.00415865777138  form 1.00415865777138  diff 2.2e-15  ok
+K06 SIN^3COS+COS^4 0..1 (unchanged)  quad 0.704016270144455  form 0.704016270144453  diff 2.6e-15  ok
+K07 SIN(X)+X 0..1 (unchanged)        quad 0.959697694131844  form 0.95969769413186  diff 1.6e-14  ok
+mismatches 0

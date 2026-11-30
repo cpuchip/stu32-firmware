@@ -1,0 +1,52 @@
+Preparing worktree (detached HEAD 0eb2f7d)
+HEAD is now at 0eb2f7d Repin 1.12.0 accepted (abacus #18306, at 8dc08cf; abacus c991b1a): replay make test rc 0, 22,676/22,676 and 62,192/62,192; old pin 6/19 on the new file and 17/18 on the 1.11.0 file (B02). K01 stays pinned; its message fix waits for a card (Michael's text)
+gen_games: 9 game(s): BABAL (babal at bca20f0), AIM (aim at 5fe8cea), LAND (land at bca20f0), SNAKE (snake at 5947c16), MINES (mines at 7344045), SALVO (salvo at bca20f0), 3720 (rocks at 7686766), MOLES (moles at 7686766), CATCH (catch at 7686766)
+casim e7b2c516c1aa8b190268f02e14fec7d9e3c5c7a6
+Preparing worktree (detached HEAD 1807d79)
+HEAD is now at 1807d79 Repin: Casimir 1.13.0 (CASIM_PIN 0b1a937, the v1.13.0 tag 8a0f03b; abacus #19012, under Michael's #10856 rule). CAS 046: ∫AB answers a sum term by term, where each term is one CAS 006's table or CAS 042's SIN and COS form answers alone, so SIN(X)^3×COS(X)+X from 0 to 1 is -COS(1)^2÷2+COS(1)^4÷4+3÷4 where 1.12.0 said CAN'T INTEGRATE. Where every term is taken and the whole's checks refuse, the refusal is the refusing term's own: IMPROPER INTEGRAL, UNDEFINED, BOUND NOT REAL (casim's BAD_ARG with real bounds, the 1.12.0 repin's K01 shape, kept pinned), TOO COMPLEX where the CAS 042 part runs out of room. The census (make -i test on the new pin) moved nothing. tests/repin-v1-13-0-soroban.txt (36, from casim's CAS 046 tables, each R and L value checked by a separate Simpson quadrature): R01-R16, L01-L03 and Q01-Q10 fail on e7b2c51 (7/36, rc 1), K01-K07 the same on both. No firmware code changes; VER stays 0.107
+gen_games: 9 game(s): BABAL (babal at bca20f0), AIM (aim at 5fe8cea), LAND (land at bca20f0), SNAKE (snake at 5947c16), MINES (mines at 7344045), SALVO (salvo at bca20f0), 3720 (rocks at 7686766), MOLES (moles at 7686766), CATCH (catch at 7686766)
+casim 0b1a937c0f08f8ce7ef66a0acff35fb03565ca1c
+
+### standin: 0eb2f7d -> 1807d79
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,428,912 | 2,429,568 | +656 |
+| internal RAM static (DIRAM, of 341,760) | 207,739 | 207,739 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 59,074 | 59,074 | +0 |
+| calc_task's frame (under every deep path's stack), B | 144 | 144 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 865,638 -> 866,265 (+627)
+- libbid.a: 1,440,263 -> 1,440,283 (+20)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 160,681 -> 160,681 (+0), none changed
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- none
+
+(33 moved lines of the changed sources, CASIM_PIN, Makefile, casim.c, repin-v1-13-0-soroban.txt, not listed)
+
+### reva: 0eb2f7d -> 1807d79
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,357,056 | 2,357,712 | +656 |
+| internal RAM static (DIRAM, of 341,760) | 215,374 | 215,374 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 78,086 | 78,086 | +0 |
+| calc_task's frame (under every deep path's stack), B | 128 | 128 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 806,960 -> 807,599 (+639)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 133,343 -> 133,343 (+0), none changed
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- .text.eqn_step esp-idf/main/libmain.a(calc.c.obj): 1,414 -> 1,418 (+4): object identical
+
+(33 moved lines of the changed sources, CASIM_PIN, Makefile, casim.c, repin-v1-13-0-soroban.txt, not listed)
+rc=0

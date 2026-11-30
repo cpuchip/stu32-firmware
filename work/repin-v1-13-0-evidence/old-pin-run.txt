@@ -1,0 +1,55 @@
+FAIL R01: 1 operation(s) returned an error
+FAIL R01: expected %EQ=-COS(1)^2÷2+COS(1)^4÷4+3÷4, got SIN(X)^3×COS(X)+X
+FAIL R01: expected %EQN=2, got 1
+FAIL R01: expected %ERRMSG=none, got CAN'T_INTEGRATE
+FAIL R02: 1 operation(s) returned an error
+FAIL R02: expected %EQ=-COS(1)^2÷2+COS(1)^4÷4+3÷4, got X+SIN(X)^3×COS(X)
+FAIL R03: 1 operation(s) returned an error
+FAIL R03: expected %EQ=COS(1)^2÷2-COS(1)^4÷4+1÷4, got X-SIN(X)^3×COS(X)
+FAIL R04: 1 operation(s) returned an error
+FAIL R04: expected %EQ=COS(1)^2÷2-COS(1)^4÷4-3÷4, got -(SIN(X)^3×COS(X)+X)
+FAIL R05: 1 operation(s) returned an error
+FAIL R05: expected %EQ=COS(-1)^2÷2-COS(-1)^4÷4-COS(2)^2÷2+COS(2)^4÷4+3÷2, got SIN(X)^3×COS(X)+X
+FAIL R06: 1 operation(s) returned an error
+FAIL R06: expected %EQ=-COS(-1)^2÷2+COS(-1)^4÷4+COS(2)^2÷2-COS(2)^4÷4-3÷2, got SIN(X)^3×COS(X)+X
+FAIL R07: 1 operation(s) returned an error
+FAIL R07: expected %EQ=45÷π+4050, got SIN(X)^3×COS(X)+X
+FAIL R08: 1 operation(s) returned an error
+FAIL R08: expected %EQ=50÷π+5000, got SIN(X)^3×COS(X)+X
+FAIL R09: 1 operation(s) returned an error
+FAIL R09: expected %EQ=-COS(0.5)^2÷2+COS(0.5)^4÷4+0.375, got SIN(X)^3×COS(X)+X
+FAIL R10: 1 operation(s) returned an error
+FAIL R10: expected %EQ=SIN(2)÷4+5÷6, got COS(X)^2+X^2
+FAIL R11: 1 operation(s) returned an error
+FAIL R11: expected %EQ=7×SIN(4)÷64+SIN(8)÷512+67÷64, got SIN(X)^8+COS(X)^8+X
+FAIL R12: 1 operation(s) returned an error
+FAIL R12: expected %EQ=EXP(1)-COS(1)^2÷2+COS(1)^4÷4-3÷4, got SIN(X)^3×COS(X)+EXP(X)
+FAIL R13: 1 operation(s) returned an error
+FAIL R13: expected %EQ=LN(2)+COS(1)^2÷2-COS(1)^4÷4-COS(2)^2÷2+COS(2)^4÷4, got SIN(X)^3×COS(X)+1÷X
+FAIL R14: 1 operation(s) returned an error
+FAIL R14: expected %EQ=-COS(1)+4÷3, got LN(EXP(SIN(X)))+X^2
+FAIL R15: 1 operation(s) returned an error
+FAIL R15: expected %EQ=1÷2, got SIN(X)^3×COS(X)+X-SIN(X)^3×COS(X)
+FAIL R16: 1 operation(s) returned an error
+FAIL R16: expected %EQ=SIN(2)÷4+SIN(4)÷32-COS(2)÷8+COS(4)÷32+31÷32, got SIN(X)^3×COS(X)+X+COS(X)^4
+FAIL L01: 1 operation(s) returned an error
+FAIL L01: expected %EQ=K÷2-COS(1)^2÷2+COS(1)^4÷4+1÷4, got SIN(X)^3×COS(X)+K×X
+FAIL L01: expected %EQN=2, got 1
+FAIL L01: expected %ERRMSG=none, got CAN'T_INTEGRATE
+FAIL L02: 1 operation(s) returned an error
+FAIL L02: expected %EQ=A÷4-A×COS(1)^2÷2+A×COS(1)^4÷4+1÷2, got A×SIN(X)^3×COS(X)+X
+FAIL L03: 1 operation(s) returned an error
+FAIL L03: expected %EQ=K÷2+SQRT(K)÷2-SQRT(K)×SIN(2)÷4, got SQRT(K)^2×X+SQRT(K)×SIN(X)^2
+FAIL Q01: expected %ERRMSG=IMPROPER_INTEGRAL, got CAN'T_INTEGRATE
+FAIL Q02: expected %ERRMSG=IMPROPER_INTEGRAL, got CAN'T_INTEGRATE
+FAIL Q03: expected %ERRMSG=IMPROPER_INTEGRAL, got CAN'T_INTEGRATE
+FAIL Q04: expected %ERRMSG=UNDEFINED, got CAN'T_INTEGRATE
+FAIL Q05: expected %ERRMSG=BOUND_NOT_REAL, got CAN'T_INTEGRATE
+FAIL Q06: expected %ERRMSG=BOUND_NOT_REAL, got CAN'T_INTEGRATE
+FAIL Q07: expected %ERRMSG=BOUND_NOT_REAL, got CAN'T_INTEGRATE
+FAIL Q08: expected %ERRMSG=BOUND_NOT_REAL, got CAN'T_INTEGRATE
+FAIL Q09: expected %ERRMSG=BOUND_NOT_NUMERIC, got CAN'T_INTEGRATE
+FAIL Q10: expected %ERR=CAS_NO_ROOM, got CAS_NOT_INTEGRABLE
+FAIL Q10: expected %ERRMSG=TOO_COMPLEX, got CAN'T_INTEGRATE
+/home/claude/code/stuffleberry/workspace/projects-internal/stu32-firmware/tests/repin-v1-13-0-soroban.txt: 7/36 vectors, 11/45 expectations
+old rc=1

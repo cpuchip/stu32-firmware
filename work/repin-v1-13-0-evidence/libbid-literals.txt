@@ -1,0 +1,26 @@
+# the stand-in's libbid.a +20 in D68 (idf_size, all memory types): which sections, and whether the library differs
+## sha256 of libbid.a in the two builds (build/res/<sha>/build/intel-esp32s3/libbid.a)
+98f6baea824b2f2c6b2a49f58c9706d7e7d282d0185da6d672a4c1c742f95f1b  build/res/0eb2f7d/build/intel-esp32s3/libbid.a
+98f6baea824b2f2c6b2a49f58c9706d7e7d282d0185da6d672a4c1c742f95f1b  build/res/1807d79/build/intel-esp32s3/libbid.a
+## every libbid section (loaded or not, none skipped) whose size differs between the two stand-in maps
+0eb2f7d: 29386: .literal.__bid128_add
+0eb2f7d: 29387-                0x4207cca8       0x54 /project/build/intel-esp32s3/libbid.a(bid128_add.o)
+0eb2f7d: --
+0eb2f7d: 29398: .literal.__bid128_quiet_less
+0eb2f7d: 29399-                0x4207ccfc        0x0 /project/build/intel-esp32s3/libbid.a(bid128_compare.o)
+1807d79: 29392: .literal.__bid128_add
+1807d79: 29393-                0x4207cca8       0x58 /project/build/intel-esp32s3/libbid.a(bid128_add.o)
+1807d79: --
+1807d79: 29404: .literal.__bid128_quiet_less
+1807d79: 29405-                0x4207cd00       0x10 /project/build/intel-esp32s3/libbid.a(bid128_compare.o)
+## Rev A, the same two sections
+0eb2f7d:  .literal.__bid128_add
+0eb2f7d:                 0x4207eea0       0x64 /project/build/intel-esp32s3/libbid.a(bid128_add.o)
+0eb2f7d: --
+0eb2f7d:  .literal.__bid128_quiet_less
+0eb2f7d:                 0x4207ef04        0x0 /project/build/intel-esp32s3/libbid.a(bid128_compare.o)
+1807d79:  .literal.__bid128_add
+1807d79:                 0x4207f120       0x64 /project/build/intel-esp32s3/libbid.a(bid128_add.o)
+1807d79: --
+1807d79:  .literal.__bid128_quiet_less
+1807d79:                 0x4207f184        0x0 /project/build/intel-esp32s3/libbid.a(bid128_compare.o)
