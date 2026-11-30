@@ -95,3 +95,5 @@ read and 409 to Rev A's.
   - the real builds give the same rows: libbid's two pools on the stand-in, each "object identical", and eqn_step +4
     on Rev A;
   - the planted byte still reads "object changed", and a toolchain path "not in the build tree".
+
+**Accepted** (abacus #19029, on b2840c5 and d8a60ce, with the ceiling to close first; the ceiling at cdc1739 acked in #19031).
