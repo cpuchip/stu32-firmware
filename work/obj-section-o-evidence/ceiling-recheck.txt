@@ -1,0 +1,15 @@
+== the fixed script on the real builds, 0eb2f7d -> 1807d79
+-- standin
+.literal.__bid128_add /project/build/intel-esp32s3/libbid.a(bid128_add.o): 84 -> 88 (+4): object identical
+.literal.__bid128_quiet_less /project/build/intel-esp32s3/libbid.a(bid128_compare.o): 0 -> 16 (+16): object identical
+(33 moved lines of the targets not listed)
+-- reva
+.text.eqn_step esp-idf/main/libmain.a(calc.c.obj): 1414 -> 1418 (+4): object identical
+(33 moved lines of the targets not listed)
+== the planted-byte controls again, on the fixed script
+ar t: 246 members, 246 unique; read back as ELF: 246; duplicates (None by design): 0
+long names (>15 chars): 68
+.literal.__bid128_add in the object: 236 B
+planted: object changed
+untouched section, same member: object identical
+a toolchain path: object not in the build tree

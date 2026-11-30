@@ -73,3 +73,25 @@ read and 409 to Rev A's.
 - **The commit:** b2840c5. The three D68 outputs are in work/obj-section-o-evidence/.
 - **The second half (the archive read)** wasn't in #19025's one-line scope. It's what the offered oracle's "object
   identical" needed, and it's named above.
+
+## After review: the walk's ceiling (abacus #19029)
+
+- **Accepted with one hole to close first:** from_project() walked up from the build directory with no ceiling.
+  - A worktree under build/res/<sha>/ sits inside the repo, so a worktree with no libbid.a sent the walk on to the
+    repo root's own build/intel-esp32s3/libbid.a.
+  - Both sides could then read one file, and "object identical" would compare nothing.
+- **The fix:** the walk stops at the worktree's root, the first directory holding `.git` (a file in a worktree).
+- **The control** (ceiling-control.py, ceiling-control.txt): a copy holds a repo root (`.git`, its libbid.a) with two
+  worktrees inside it (each `.git` file copied). 0eb2f7d's libbid.a is kept and 1807d79's deleted.
+
+  | | b2840c5 | the fix |
+  |---|---|---|
+  | 1807d79 (deleted) against itself | object identical | object not in the build tree |
+  | 0eb2f7d against 1807d79 | object identical | object not in the build tree |
+  | 0eb2f7d (present) against itself | object identical | object identical |
+
+  b2840c5 read the root's copy for the deleted side. The fix reads nothing past the worktree.
+- **Rechecked on the fix** (ceiling-recheck.txt):
+  - the real builds give the same rows: libbid's two pools on the stand-in, each "object identical", and eqn_step +4
+    on Rev A;
+  - the planted byte still reads "object changed", and a toolchain path "not in the build tree".

@@ -1,0 +1,7 @@
+the copy: the repo root (.git, build/intel-esp32s3/libbid.a present); worktrees build/res/0eb2f7d (.git file, libbid.a present) and build/res/1807d79 (.git file, libbid.a deleted)
+b2840c5: 1807d79 alone vs itself: object identical
+b2840c5: 0eb2f7d vs 1807d79: object identical
+b2840c5: 0eb2f7d vs itself (archive present): object identical
+fixed: 1807d79 alone vs itself: object not in the build tree
+fixed: 0eb2f7d vs 1807d79: object not in the build tree
+fixed: 0eb2f7d vs itself (archive present): object identical

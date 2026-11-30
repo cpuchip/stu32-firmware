@@ -99,7 +99,10 @@ def ar_member(path, name):
 
 def from_project(build, obj):
     """a member of an archive the container built under /project (the worktree resources.py mounts there, libbid's
-    build/intel-esp32s3/libbid.a): the nearest directory above the build that holds the archive is /project"""
+    build/intel-esp32s3/libbid.a): the nearest directory above the build that holds the archive, no higher than the
+    worktree's root (the first directory holding .git, a file in a worktree). Past that root the walk would reach the
+    repo's own build/ (build/res/<sha>/ sits inside it), and both sides would read one file: "identical" for nothing
+    compared (abacus #19029)"""
     m = re.match(r'^/project/(.+\.a)\(([^)]+)\)$', obj)
     if not m:
         return None                             # a toolchain object or library: not in the build tree
@@ -109,7 +112,7 @@ def from_project(build, obj):
         if os.path.isfile(p):
             return ar_member(p, m.group(2))
         up = os.path.dirname(d)
-        if up == d:
+        if os.path.exists(os.path.join(d, '.git')) or up == d:
             return None
         d = up
 
