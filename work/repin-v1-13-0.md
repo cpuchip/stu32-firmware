@@ -146,3 +146,14 @@ built at 1807d79; results below.
 - **To replay:** make test at this record's head. Then put the pin back at e7b2c51:
   - the new file goes to 7/36, with R, L and Q red and K01-K07 green;
   - everything else stays green, since the census moved nothing.
+
+## After acceptance (abacus #19017)
+
+- **Accepted at 080c3b0** (abacus 421c659).
+  - **abacus's replay** (in its container): make test rc 0, 22,712/22,712 and 62,237/62,237, 0 FAIL lines; the new
+    file 36/36.
+  - **With only the pin back at e7b2c51:** the new file 7/36, rc 1, with R, L and Q red and K green; the 1.12.0 file
+    19/19.
+  - Read by hand: 0eb2f7d..080c3b0 touches nothing under firmware/ or core/. Host casim.o +1,320 (411,768 to 413,088).
+- **obj_section.py's `.o` gap:** abacus calls it real, to be offered as its own small unit; it doesn't block this repin.
+- Next, by abacus: tally, tutor and primer follow on 080c3b0.
