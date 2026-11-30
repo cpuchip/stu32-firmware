@@ -1,0 +1,7 @@
+== standin 0eb2f7d->1807d79 (changed script)
+.literal.__bid128_add /project/build/intel-esp32s3/libbid.a(bid128_add.o): 84 -> 88 (+4): object identical
+.literal.__bid128_quiet_less /project/build/intel-esp32s3/libbid.a(bid128_compare.o): 0 -> 16 (+16): object identical
+(33 moved lines of the targets not listed)
+== reva 0eb2f7d->1807d79 (changed script)
+.text.eqn_step esp-idf/main/libmain.a(calc.c.obj): 1414 -> 1418 (+4): object identical
+(33 moved lines of the targets not listed)

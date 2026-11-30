@@ -1,0 +1,5 @@
+== standin 0eb2f7d->1807d79 (HEAD script)
+(33 moved lines of the targets not listed)
+== reva 0eb2f7d->1807d79 (HEAD script)
+.text.eqn_step esp-idf/main/libmain.a(calc.c.obj): 1414 -> 1418 (+4): object identical
+(33 moved lines of the targets not listed)

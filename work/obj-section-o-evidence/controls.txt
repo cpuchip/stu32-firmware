@@ -1,0 +1,8 @@
+ar t: 246 members, 246 unique; read back as ELF: 246; duplicates (None by design): 0
+long names (>15 chars): 68
+.literal.__bid128_add in the object: 236 B
+planted: object changed
+untouched section, same member: object identical
+a toolchain path: object not in the build tree
+standin keys old 6366 new 6796 added 430 of them /project 418 toolchain 12 old keys changed 0
+reva keys old 6354 new 6763 added 409 of them /project 397 toolchain 12 old keys changed 0

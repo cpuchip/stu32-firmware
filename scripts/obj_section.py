@@ -24,7 +24,11 @@ SKIP = ('.debug', '.comment', '.xtensa.info', '.xt.')
 
 def sections(path):
     """a relocatable ELF32 object's sections: {name: bytes} (NOBITS sections as b'', their size as a decimal tag)"""
-    d = open(path, 'rb').read()
+    return sections_of(open(path, 'rb').read())
+
+
+def sections_of(d):
+    """sections() of an object's bytes (a file's, or an archive member's)"""
     shoff, = struct.unpack_from('<I', d, 0x20)
     shentsize, shnum, shstrndx = struct.unpack_from('<HHH', d, 0x2E)
     sh = [struct.unpack_from('<IIIIIIIIII', d, shoff + i * shentsize) for i in range(shnum)]
@@ -50,7 +54,9 @@ def loaded(map_path):
             if m1:
                 name = m1.group(1)
                 continue
-            m2 = re.match(r'^\s+0x([0-9a-f]+)\s+0x([0-9a-f]+)\s+(\S+\.obj\)?)$', l)
+            # .obj (ESP-IDF's components) or .o (a library built apart, libbid's members; toolchain objects too): the
+            # map wraps a long name onto this continuation line, and `.obj` alone missed libbid (the 1.13.0 repin)
+            m2 = re.match(r'^\s+0x([0-9a-f]+)\s+0x([0-9a-f]+)\s+(\S+\.o(?:bj)?\)?)$', l)
             if not (m2 and name):
                 continue
             addr, sz, obj = int(m2.group(1), 16), int(m2.group(2), 16), m2.group(3)
@@ -68,20 +74,61 @@ def member(obj):
     return os.path.dirname(obj), os.path.basename(obj)
 
 
+def ar_member(path, name):
+    """an ar archive's member by name, its bytes, or None when absent or not unique (GNU long names read)"""
+    d = open(path, 'rb').read()
+    if d[:8] != b'!<arch>\n':
+        return None
+    i, longnames, hits = 8, b'', []
+    while i + 60 <= len(d):
+        h = d[i:i + 60]
+        n, size = h[:16].decode(errors='replace').rstrip(), int(h[48:58])
+        body = d[i + 60:i + 60 + size]
+        if n == '//':
+            longnames = body
+        elif n[:1] == '/' and n[1:].isdigit():
+            off = int(n[1:])
+            n = longnames[off:longnames.index(b'/\n', off)].decode(errors='replace')
+        elif n.endswith('/'):
+            n = n[:-1]
+        if n == name:
+            hits.append(body)
+        i += 60 + size + (size & 1)
+    return hits[0] if len(hits) == 1 else None
+
+
+def from_project(build, obj):
+    """a member of an archive the container built under /project (the worktree resources.py mounts there, libbid's
+    build/intel-esp32s3/libbid.a): the nearest directory above the build that holds the archive is /project"""
+    m = re.match(r'^/project/(.+\.a)\(([^)]+)\)$', obj)
+    if not m:
+        return None                             # a toolchain object or library: not in the build tree
+    d = os.path.abspath(build)
+    while True:
+        p = os.path.join(d, m.group(1))
+        if os.path.isfile(p):
+            return ar_member(p, m.group(2))
+        up = os.path.dirname(d)
+        if up == d:
+            return None
+        d = up
+
+
 def find(build, obj):
-    """the object's file under the build directory, or None when it isn't there (a toolchain library) or isn't one"""
+    """the object's bytes from the build directory (or, for an archive built under /project, from that archive), or
+    None when it isn't there (a toolchain library) or isn't one"""
     where, base = member(obj)
     if where.startswith('/'):
-        return None
+        return from_project(build, obj)
     hits = glob.glob(os.path.join(build, where, '**', base), recursive=True)
-    return hits[0] if len(hits) == 1 else None
+    return open(hits[0], 'rb').read() if len(hits) == 1 else None
 
 
 def verdict(build_a, build_b, section, obj):
     fa, fb = find(build_a, obj), find(build_b, obj)
     if not fa or not fb:
         return 'object not in the build tree'
-    sa, sb = sections(fa), sections(fb)
+    sa, sb = sections_of(fa), sections_of(fb)
     keys = (section, '.rela' + section)
     return 'object identical' if all(sa.get(k) == sb.get(k) for k in keys) and section in sa else 'object changed'
 
