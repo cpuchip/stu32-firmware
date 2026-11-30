@@ -1,0 +1,8 @@
+standin as-kept: casim.c.obj loaded: 260,855 -> 261,482 (+627); 33 moved lines
+standin widened: casim.c.obj loaded: 260,855 -> 261,482 (+627); 35 moved lines
+standin: lines only in the widened read:
+> .literal.__bid128_add /project/build/intel-esp32s3/libbid.a(bid128_add.o): 84 -> 88 (+4)
+> .literal.__bid128_quiet_less /project/build/intel-esp32s3/libbid.a(bid128_compare.o): 0 -> 16 (+16)
+reva as-kept: casim.c.obj loaded: 260,615 -> 261,250 (+635); 34 moved lines
+reva widened: casim.c.obj loaded: 260,615 -> 261,250 (+635); 34 moved lines
+reva: lines only in the widened read:

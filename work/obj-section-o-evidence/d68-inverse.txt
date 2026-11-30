@@ -1,0 +1,46 @@
+gen_games: 9 game(s): BABAL (babal at bca20f0), AIM (aim at 5fe8cea), LAND (land at bca20f0), SNAKE (snake at 5947c16), MINES (mines at 7344045), SALVO (salvo at bca20f0), 3720 (rocks at 7686766), MOLES (moles at 7686766), CATCH (catch at 7686766)
+gen_games: 9 game(s): BABAL (babal at bca20f0), AIM (aim at 5fe8cea), LAND (land at bca20f0), SNAKE (snake at 5947c16), MINES (mines at 7344045), SALVO (salvo at bca20f0), 3720 (rocks at 7686766), MOLES (moles at 7686766), CATCH (catch at 7686766)
+
+### standin: 0eb2f7d -> 1807d79
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,428,912 | 2,429,568 | +656 |
+| internal RAM static (DIRAM, of 341,760) | 207,739 | 207,739 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 59,074 | 59,074 | +0 |
+| calc_task's frame (under every deep path's stack), B | 144 | 144 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 865,638 -> 866,265 (+627)
+- libbid.a: 1,440,263 -> 1,440,283 (+20)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 160,681 -> 160,681 (+0), none changed
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- none
+
+(33 moved lines of the changed sources, CASIM_PIN, Makefile, casim.c, repin-v1-13-0-soroban.txt, not listed)
+
+### reva: 0eb2f7d -> 1807d79
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,357,056 | 2,357,712 | +656 |
+| internal RAM static (DIRAM, of 341,760) | 215,374 | 215,374 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 78,086 | 78,086 | +0 |
+| calc_task's frame (under every deep path's stack), B | 128 | 128 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 806,960 -> 807,599 (+639)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 133,343 -> 133,343 (+0), none changed
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- .text.eqn_step esp-idf/main/libmain.a(calc.c.obj): 1,414 -> 1,418 (+4): object identical
+
+(33 moved lines of the changed sources, CASIM_PIN, Makefile, casim.c, repin-v1-13-0-soroban.txt, not listed)
+rc=0

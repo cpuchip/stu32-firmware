@@ -1,0 +1,49 @@
+gen_games: 9 game(s): BABAL (babal at bca20f0), AIM (aim at 5fe8cea), LAND (land at bca20f0), SNAKE (snake at 5947c16), MINES (mines at 7344045), SALVO (salvo at bca20f0), 3720 (rocks at 7686766), MOLES (moles at 7686766), CATCH (catch at 7686766)
+Preparing worktree (detached HEAD 8dc08cf)
+HEAD is now at 8dc08cf Repin 1.12.0's record (work/repin-v1-12-0.md): make test rc 0, 22,676/22,676 vectors, 62,192/62,192 expectations; clang-check 76 files, 0 failing; D68 1b7b706 -> dfa2733 flash +112 on both boards, DIRAM, IRAM and calc_task +0, libmain +129; casim.c.obj loaded +129 on both (td_droppos +124), Rev A 260,615, under decision 105's 331,776 line, which casim's own S3 measure (299,032, 32,744 under) judges; containers peaked at 937.4 MiB. For abacus: the census moved only the 1.11.0 repin's B02, amended to the answer; K01 pins BOUND NOT REAL on SQRT(K)^2×SIN(X) with real bounds, unit 056's mapping of every defint BAD_ARG to a bound's message (asked)
+gen_games: 9 game(s): BABAL (babal at bca20f0), AIM (aim at 5fe8cea), LAND (land at bca20f0), SNAKE (snake at 5947c16), MINES (mines at 7344045), SALVO (salvo at bca20f0), 3720 (rocks at 7686766), MOLES (moles at 7686766), CATCH (catch at 7686766)
+casim e7b2c516c1aa8b190268f02e14fec7d9e3c5c7a6
+
+### standin: 1b7b706 -> 8dc08cf
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,428,800 | 2,428,912 | +112 |
+| internal RAM static (DIRAM, of 341,760) | 207,739 | 207,739 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 59,074 | 59,074 | +0 |
+| calc_task's frame (under every deep path's stack), B | 144 | 144 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 865,509 -> 865,638 (+129)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 160,681 -> 160,681 (+0), none changed
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- .literal.ab_state_load esp-idf/main/libmain.a(state.c.obj): 76 -> 68 (-8): object identical
+- .literal.parse esp-idf/main/libmain.a(state.c.obj): 284 -> 292 (+8): object identical
+
+(85 moved lines of the changed sources, CASIM_PIN, Makefile, casim-size.txt, casim.c, census.txt, clang-check.txt, container-peak.txt, d68.txt, make-test.txt, old-pin-run.txt, quad.py, quad.txt, repin-v1-11-0-soroban.txt, repin-v1-12-0-soroban.txt, repin-v1-12-0.md, not listed)
+
+### reva: 1b7b706 -> 8dc08cf
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,356,944 | 2,357,056 | +112 |
+| internal RAM static (DIRAM, of 341,760) | 215,374 | 215,374 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 78,086 | 78,086 | +0 |
+| calc_task's frame (under every deep path's stack), B | 128 | 128 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 806,831 -> 806,960 (+129)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 133,343 -> 133,343 (+0), none changed
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- none
+
+(85 moved lines of the changed sources, CASIM_PIN, Makefile, casim-size.txt, casim.c, census.txt, clang-check.txt, container-peak.txt, d68.txt, make-test.txt, old-pin-run.txt, quad.py, quad.txt, repin-v1-11-0-soroban.txt, repin-v1-12-0-soroban.txt, repin-v1-12-0.md, not listed)
+rc=0

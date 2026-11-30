@@ -1,0 +1,15 @@
+1
+diff --git a/scripts/obj_section.py b/scripts/obj_section.py
+index 7f2a068..eb42685 100644
+--- a/scripts/obj_section.py
++++ b/scripts/obj_section.py
+@@ -56,7 +56,7 @@ def loaded(map_path):
+                 continue
+             # .obj (ESP-IDF's components) or .o (a library built apart, libbid's members; toolchain objects too): the
+             # map wraps a long name onto this continuation line, and `.obj` alone missed libbid (the 1.13.0 repin)
+-            m2 = re.match(r'^\s+0x([0-9a-f]+)\s+0x([0-9a-f]+)\s+(\S+\.o(?:bj)?\)?)$', l)
++            m2 = re.match(r'^\s+0x([0-9a-f]+)\s+0x([0-9a-f]+)\s+(\S+\.obj\)?)$', l)
+             if not (m2 and name):
+                 continue
+             addr, sz, obj = int(m2.group(1), 16), int(m2.group(2), 16), m2.group(3)
+restored
