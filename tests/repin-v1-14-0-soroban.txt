@@ -1,0 +1,55 @@
+# The Casimir 1.14.0 repin (CASIM_PIN 1b4d146, the v1.14.0 tag 61ecb242; abacus #19289, under Michael's #10856 rule): what
+# moves through the firmware. CAS 047: CAS 017's rule 2 (an answer never has a value where the typed integrand has none)
+# read LN(EXP(u)) as a domain limit to be held whole in the canonical integrand, so under a factor, where u's factors or
+# terms merge with the factor, it refused. EXP and ALOG are above 0 wherever their argument has a value, so LN or LOG of
+# a typed EXP or ALOG now limits nothing, and everything inside u is still checked. integrate (CASINT) and ∫AB (CASDEF)
+# share the check, so both move. 1.13.0 refused each such line CAN'T INTEGRATE (casim's NOT_INTEGRABLE). The census
+# (make -i test on the new pin, before this file) moved one line: the 1.13.0 file's K05, casim's sum pinned to move on
+# purpose, amended in place. The expected texts of R01-R08, L01, I01-I05 and the K lines are casim's CAS 047 tables
+# (work/047-ln-exp-rule2.md) and its 1.14.0 release notes; R09-R14, L02 and I06 are this file's own. Every R and L value
+# was checked apart by a composite Simpson quadrature over the integrand as typed (200,000 panels, floats, K at 1.37, A
+# at -0.61), within 1E-10 of the printed form, and every I answer by its central difference against the typed integrand
+# at 41 points (work/repin-v1-14-0-evidence/quad.txt). Every line was read on both pins before this file was written:
+# R, L and I fail on 1.13.0 (0b1a937), each CAN'T_INTEGRATE there; K01-K16 read the same on both.
+# ∫AB's answers
+R01 | 2×LN(EXP(u)) with u a product (1.13.0: CAN'T INTEGRATE) | STU RAD EQ:2×LN(EXP(SIN(X)^2×COS(X))) CASDEF:X 0 ENTER 1 ENTER | %EQ=2×SIN(1)^3÷3 %EQN=2 %ERRMSG=none
+R02 | the same in a sum: CAS 046's pin, the 1.13.0 file's K05 | STU RAD EQ:2×LN(EXP(SIN(X)^2×COS(X)))+X CASDEF:X 0 ENTER 1 ENTER | %EQ=2×SIN(1)^3÷3+1÷2
+R03 | under a minus, another angle | STU RAD EQ:-LN(EXP(SIN(X+1)×COS(X+1)^2)) CASDEF:X 0 ENTER 1 ENTER | %EQ=-COS(1)^3÷3+COS(2)^3÷3
+R04 | a factor that merges with u's COS(X) | STU RAD EQ:COS(X)×LN(EXP(SIN(X)^2×COS(X))) CASDEF:X 0 ENTER 1 ENTER | %EQ=-SIN(4)÷32+1÷8
+R05 | u a sum, whose terms take the factor | STU RAD EQ:2×LN(EXP(SIN(X)+COS(X))) CASDEF:X 0 ENTER 1 ENTER | %EQ=2×SIN(1)-2×COS(1)+2
+R06 | LOG of ALOG | STU RAD EQ:2×LOG(ALOG(SIN(X)^2×COS(X))) CASDEF:X 0 ENTER 1 ENTER | %EQ=2×SIN(1)^3÷3
+R07 | doubled parentheses around EXP | STU RAD EQ:2×LN((EXP(SIN(X)^2×COS(X)))) CASDEF:X 0 ENTER 1 ENTER | %EQ=2×SIN(1)^3÷3
+R08 | DEG: from 0 to 90 | STU DEG EQ:2×LN(EXP(SIN(X)^2×COS(X))) CASDEF:X 0 ENTER 90 ENTER | %EQ=120÷π
+R09 | GRAD: from 0 to 100 | STU GRAD EQ:2×LN(EXP(SIN(X)^2×COS(X))) CASDEF:X 0 ENTER 100 ENTER | %EQ=400÷3÷π
+R10 | the factor after | STU RAD EQ:LN(EXP(SIN(X)^2×COS(X)))×2 CASDEF:X 0 ENTER 1 ENTER | %EQ=2×SIN(1)^3÷3
+R11 | the bounds in the order typed: from 1 to 0 | STU RAD EQ:2×LN(EXP(SIN(X)^2×COS(X))) CASDEF:X 1 ENTER 0 ENTER | %EQ=-2×SIN(1)^3÷3
+R12 | from -1 to 2 | STU RAD EQ:2×LN(EXP(SIN(X)^2×COS(X))) CASDEF:X 1 CHS ENTER 2 ENTER | %EQ=-2×SIN(-1)^3÷3+2×SIN(2)^3÷3
+R13 | a divisor | STU RAD EQ:2×LN(EXP(SIN(X)^2×COS(X)))÷3 CASDEF:X 0 ENTER 1 ENTER | %EQ=2×SIN(1)^3÷9
+R14 | LOG of ALOG as a sum's second term | STU RAD EQ:X^2+2×LOG(ALOG(SIN(X)^2×COS(X))) CASDEF:X 0 ENTER 1 ENTER | %EQ=2×SIN(1)^3÷3+1÷3
+# Letters as the factor
+L01 | K×LOG(ALOG(u)) from 1 to 3: casim's NO_ROOM at 2,048 B, an answer at the calculator's 16,384 B | STU RAD EQ:K×LOG(ALOG(SIN(X)×COS(X))) CASDEF:X 1 ENTER 3 ENTER | %EQ=K×COS(1)^2÷2-K×COS(3)^2÷2 %EQN=2 %ERRMSG=none
+L02 | A×LN(EXP(u)) | STU RAD EQ:A×LN(EXP(SIN(X)^2×COS(X))) CASDEF:X 0 ENTER 1 ENTER | %EQ=A×SIN(1)^3÷3
+# integrate's answers (rule 2 is shared)
+I01 | 2×LN(EXP(u)) | STU RAD EQ:2×LN(EXP(SIN(X)^2×COS(X))) CASINT:X | %EQ=2×SIN(X)^3÷3 %EQN=2 %ERRMSG=none
+I02 | under a minus, another angle | STU RAD EQ:-LN(EXP(SIN(X+1)×COS(X+1)^2)) CASINT:X | %EQ=COS(X+1)^3÷3
+I03 | a factor that merges with u's COS(X) | STU RAD EQ:COS(X)×LN(EXP(SIN(X)^2×COS(X))) CASINT:X | %EQ=X÷8-SIN(4×X)÷32
+I04 | u a sum | STU RAD EQ:2×LN(EXP(SIN(X)+COS(X))) CASINT:X | %EQ=2×SIN(X)-2×COS(X)
+I05 | LOG of ALOG, u = X×SIN(X) | STU RAD EQ:2×LOG(ALOG(X×SIN(X))) CASINT:X | %EQ=2×SIN(X)-2×X×COS(X)
+I06 | A as the factor | STU RAD EQ:A×LN(EXP(SIN(X)^2×COS(X))) CASINT:X | %EQ=A×SIN(X)^3÷3
+# Controls, the same on both pins
+K01 | u lost a domain limit when simplified (LN(X)-LN(X)): ∫AB still refuses | STU RAD EQ:2×LN(EXP(LN(X)-LN(X)+X)) CASDEF:X 0.5 ENTER 1 ENTER | ERR %ERRMSG=CAN'T_INTEGRATE %EQN=1
+K02 | u lost its divisor X: ∫AB still refuses | STU RAD EQ:2×LN(EXP(X÷X×X)) CASDEF:X 0.5 ENTER 1 ENTER | ERR %ERRMSG=CAN'T_INTEGRATE
+K03 | K01's integrand in integrate | STU RAD EQ:2×LN(EXP(LN(X)-LN(X)+X)) CASINT:X | ERR %ERRMSG=CAN'T_INTEGRATE
+K04 | K02's integrand in integrate | STU RAD EQ:2×LN(EXP(X÷X×X)) CASINT:X | ERR %ERRMSG=CAN'T_INTEGRATE
+K05 | LN of anything else is still a limit to hold (casim's cas047-ln-any row) | STU RAD EQ:LN(X)-LN(X)+SIN(X)^2 CASDEF:X 1 CHS ENTER 1 ENTER | ERR %ERRMSG=CAN'T_INTEGRATE
+K06 | LN(EXP(X)) alone: rule 2 passes it, but neither ∫AB path takes it (casim's Not yet) | STU RAD EQ:LN(EXP(X)) CASDEF:X 1 CHS ENTER 1 ENTER | ERR %ERRMSG=CAN'T_INTEGRATE
+K07 | SQRT of EXP isn't read as positive (casim's Not yet) | STU RAD EQ:SQRT(EXP(X))^2 CASDEF:X 0 ENTER 1 ENTER | ERR %ERRMSG=CAN'T_INTEGRATE
+K08 | the same SQRT under LN and COS (casim's Not yet) | STU RAD EQ:COS(LN(SQRT(EXP(X))^2)) CASDEF:X 0 ENTER 1 ENTER | ERR %ERRMSG=CAN'T_INTEGRATE
+K09 | K07's integrand in integrate | STU RAD EQ:SQRT(EXP(X))^2 CASINT:X | ERR %ERRMSG=CAN'T_INTEGRATE
+K10 | ASIN of EXP is still a limit: no value for X above 0 | STU RAD EQ:ASIN(EXP(X))-ASIN(EXP(X))+X CASINT:X | ERR %ERRMSG=CAN'T_INTEGRATE
+K11 | LN of ALOG stays refused, alone too (casim's Not yet) | STU RAD EQ:LN(ALOG(SIN(X)^2×COS(X))) CASDEF:X 0 ENTER 1 ENTER | ERR %ERRMSG=CAN'T_INTEGRATE
+K12 | u's TAN isn't held, and its pole at π÷2 is inside | STU RAD EQ:LN(EXP(TAN(X)))×COS(X) CASDEF:X 1 ENTER 2 ENTER | ERR %ERRMSG=CAN'T_INTEGRATE
+K13 | LN(EXP(u)) with no factor answered at 1.13.0, unchanged | STU RAD EQ:LN(EXP(SIN(X)^2×COS(X))) CASDEF:X 0 ENTER 1 ENTER | %EQ=SIN(1)^3÷3 %EQN=2 %ERRMSG=none
+K14 | an argument that isn't a typed EXP (a product): as at 1.13.0, where integrate held the LN whole | STU RAD EQ:2×LN(2×EXP(X)) CASINT:X | %EQ=LN(2×EXP(X))^2
+K15 | LN(EXP(LN(X))): rule 2 passed it at 1.13.0, and ∫AB has no way to integrate LN(X) | STU RAD EQ:2×LN(EXP(LN(X))) CASDEF:X 0.5 ENTER 1 ENTER | ERR %ERRMSG=CAN'T_INTEGRATE
+K16 | casim's NO_ROOM at 8,800 B and NOT_INTEGRABLE at 65,536 B; at the calculator's 16,384 B CAN'T INTEGRATE on both pins | STU RAD EQ:(X+1)×LN(EXP(LN(X)×X)) CASINT:X | ERR %ERRMSG=CAN'T_INTEGRATE

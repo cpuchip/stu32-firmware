@@ -47,6 +47,6 @@ K01 | a term neither path takes: LN(X) alone is CAN'T INTEGRATE in ∫AB | STU R
 K02 | X^K: CAN'T INTEGRATE | STU RAD EQ:SIN(X)^3×COS(X)+X^K CASDEF:X 0 ENTER 1 ENTER | ERR %ERRMSG=CAN'T_INTEGRATE
 K03 | a group inside a sum is one term (casim's Not yet) | STU RAD EQ:X-(SIN(X)^3×COS(X)+X^2) CASDEF:X 0 ENTER 1 ENTER | ERR %ERRMSG=CAN'T_INTEGRATE
 K04 | SIN and COS of two angles in one sum (casim's Not yet) | STU RAD EQ:SIN(X)^3×COS(X)+X+SIN(X+1)^2 CASDEF:X 0 ENTER 1 ENTER | ERR %ERRMSG=CAN'T_INTEGRATE
-K05 | CAS 017's rule 2 fails on the term itself (casim's Not yet) | STU RAD EQ:2×LN(EXP(SIN(X)^2×COS(X)))+X CASDEF:X 0 ENTER 1 ENTER | ERR %ERRMSG=CAN'T_INTEGRATE
+K05 | CAS 017's rule 2 fails on the term itself (casim's Not yet). Amended by the Casimir 1.14.0 repin (CAS 047, work/repin-v1-14-0.md): casim pinned this sum refused to move on purpose (ds046's pin), and rule 2 now reads LN of a typed EXP as no domain limit, so the term answers and the sum with it | STU RAD EQ:2×LN(EXP(SIN(X)^2×COS(X)))+X CASDEF:X 0 ENTER 1 ENTER | %EQ=2×SIN(1)^3÷3+1÷2 %EQN=2 %ERRMSG=none
 K06 | CAS 042's form took the whole at 1.12.0, unchanged | STU RAD EQ:SIN(X)^3×COS(X)+COS(X)^4 CASDEF:X 0 ENTER 1 ENTER | %EQ=SIN(2)÷4+SIN(4)÷32-COS(2)÷8+COS(4)÷32+15÷32 %EQN=2
 K07 | the table took the whole at 1.12.0, unchanged | STU RAD EQ:SIN(X)+X CASDEF:X 0 ENTER 1 ENTER | %EQ=-COS(1)+3÷2
