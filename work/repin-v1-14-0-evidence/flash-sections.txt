@@ -1,0 +1,9 @@
+# Why the .bin is +0 though casim.c.obj grew: the output sections in D68's two maps (67a5e7b, c5fef3f), and the bins compared
+== reva
+67a5e7b: .iram0.text 0x40378404 size 0x12d03; .dram0.data 0x3fc9b200 size 0xadb0; .flash.text 0x42000020 size 0xe5a34; .flash.appdesc 0x3c0f0020 size 0x100; .flash.rodata 0x3c0f0120 size 0x13bf0c; .bin 2357712 B
+c5fef3f: .iram0.text 0x40378404 size 0x12d03; .dram0.data 0x3fc9b200 size 0xadb0; .flash.text 0x42000020 size 0xe5a3c; .flash.appdesc 0x3c0f0020 size 0x100; .flash.rodata 0x3c0f0120 size 0x13bf0c; .bin 2357712 B
+bins: same length, contents differ (cmp)
+== standin
+67a5e7b: .iram0.text 0x40374404 size 0xe2bf; .dram0.data 0x3fc92700 size 0xb090; .flash.text 0x42000020 size 0xf8574; .flash.appdesc 0x3c100020 size 0x100; .flash.rodata 0x3c100120 size 0x13f424; .bin 2429568 B
+c5fef3f: .iram0.text 0x40374404 size 0xe2bf; .dram0.data 0x3fc92700 size 0xb090; .flash.text 0x42000020 size 0xf8580; .flash.appdesc 0x3c100020 size 0x100; .flash.rodata 0x3c100120 size 0x13f424; .bin 2429568 B
+bins: same length, contents differ (cmp)

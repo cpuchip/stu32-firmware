@@ -1,0 +1,4 @@
+build/res/67a5e7b/device/reva/build-res/abacus_reva.map raw 261250 text+literal raw 258314 rounded to 4 258996
+build/res/c5fef3f/device/reva/build-res/abacus_reva.map raw 261271 text+literal raw 258335 rounded to 4 259004
+build/res/67a5e7b/device/standin/build-res/abacus_standin.map raw 261482 text+literal raw 258546 rounded to 4 259228
+build/res/c5fef3f/device/standin/build-res/abacus_standin.map raw 261507 text+literal raw 258571 rounded to 4 259240

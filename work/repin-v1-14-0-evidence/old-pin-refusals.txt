@@ -1,0 +1,3 @@
+# the same file with every R, L and I line's expectation replaced by ERR %ERRMSG=CAN'T_INTEGRATE, on 0b1a937's build
+oldpin1201-errs.txt (scratch): 38/38 vectors, 41/41 expectations
+rc=0

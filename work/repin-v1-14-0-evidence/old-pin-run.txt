@@ -1,0 +1,52 @@
+FAIL R01: 1 operation(s) returned an error
+FAIL R01: expected %EQ=2×SIN(1)^3÷3, got 2×LN(EXP(SIN(X)^2×COS(X)))
+FAIL R01: expected %EQN=2, got 1
+FAIL R01: expected %ERRMSG=none, got CAN'T_INTEGRATE
+FAIL R02: 1 operation(s) returned an error
+FAIL R02: expected %EQ=2×SIN(1)^3÷3+1÷2, got 2×LN(EXP(SIN(X)^2×COS(X)))+X
+FAIL R03: 1 operation(s) returned an error
+FAIL R03: expected %EQ=-COS(1)^3÷3+COS(2)^3÷3, got -LN(EXP(SIN(X+1)×COS(X+1)^2))
+FAIL R04: 1 operation(s) returned an error
+FAIL R04: expected %EQ=-SIN(4)÷32+1÷8, got COS(X)×LN(EXP(SIN(X)^2×COS(X)))
+FAIL R05: 1 operation(s) returned an error
+FAIL R05: expected %EQ=2×SIN(1)-2×COS(1)+2, got 2×LN(EXP(SIN(X)+COS(X)))
+FAIL R06: 1 operation(s) returned an error
+FAIL R06: expected %EQ=2×SIN(1)^3÷3, got 2×LOG(ALOG(SIN(X)^2×COS(X)))
+FAIL R07: 1 operation(s) returned an error
+FAIL R07: expected %EQ=2×SIN(1)^3÷3, got 2×LN((EXP(SIN(X)^2×COS(X))))
+FAIL R08: 1 operation(s) returned an error
+FAIL R08: expected %EQ=120÷π, got 2×LN(EXP(SIN(X)^2×COS(X)))
+FAIL R09: 1 operation(s) returned an error
+FAIL R09: expected %EQ=400÷3÷π, got 2×LN(EXP(SIN(X)^2×COS(X)))
+FAIL R10: 1 operation(s) returned an error
+FAIL R10: expected %EQ=2×SIN(1)^3÷3, got LN(EXP(SIN(X)^2×COS(X)))×2
+FAIL R11: 1 operation(s) returned an error
+FAIL R11: expected %EQ=-2×SIN(1)^3÷3, got 2×LN(EXP(SIN(X)^2×COS(X)))
+FAIL R12: 1 operation(s) returned an error
+FAIL R12: expected %EQ=-2×SIN(-1)^3÷3+2×SIN(2)^3÷3, got 2×LN(EXP(SIN(X)^2×COS(X)))
+FAIL R13: 1 operation(s) returned an error
+FAIL R13: expected %EQ=2×SIN(1)^3÷9, got 2×LN(EXP(SIN(X)^2×COS(X)))÷3
+FAIL R14: 1 operation(s) returned an error
+FAIL R14: expected %EQ=2×SIN(1)^3÷3+1÷3, got X^2+2×LOG(ALOG(SIN(X)^2×COS(X)))
+FAIL L01: 1 operation(s) returned an error
+FAIL L01: expected %EQ=K×COS(1)^2÷2-K×COS(3)^2÷2, got K×LOG(ALOG(SIN(X)×COS(X)))
+FAIL L01: expected %EQN=2, got 1
+FAIL L01: expected %ERRMSG=none, got CAN'T_INTEGRATE
+FAIL L02: 1 operation(s) returned an error
+FAIL L02: expected %EQ=A×SIN(1)^3÷3, got A×LN(EXP(SIN(X)^2×COS(X)))
+FAIL I01: 1 operation(s) returned an error
+FAIL I01: expected %EQ=2×SIN(X)^3÷3, got 2×LN(EXP(SIN(X)^2×COS(X)))
+FAIL I01: expected %EQN=2, got 1
+FAIL I01: expected %ERRMSG=none, got CAN'T_INTEGRATE
+FAIL I02: 1 operation(s) returned an error
+FAIL I02: expected %EQ=COS(X+1)^3÷3, got -LN(EXP(SIN(X+1)×COS(X+1)^2))
+FAIL I03: 1 operation(s) returned an error
+FAIL I03: expected %EQ=X÷8-SIN(4×X)÷32, got COS(X)×LN(EXP(SIN(X)^2×COS(X)))
+FAIL I04: 1 operation(s) returned an error
+FAIL I04: expected %EQ=2×SIN(X)-2×COS(X), got 2×LN(EXP(SIN(X)+COS(X)))
+FAIL I05: 1 operation(s) returned an error
+FAIL I05: expected %EQ=2×SIN(X)-2×X×COS(X), got 2×LOG(ALOG(X×SIN(X)))
+FAIL I06: 1 operation(s) returned an error
+FAIL I06: expected %EQ=A×SIN(X)^3÷3, got A×LN(EXP(SIN(X)^2×COS(X)))
+tests/repin-v1-14-0-soroban.txt: 16/38 vectors, 19/47 expectations
+rc=1

@@ -1,0 +1,25 @@
+R01 2*LN(EXP(SIN^2COS)) 0..1             quad 0.397215491060641  form 0.397215491060637  diff 4.2e-15  ok
+R02 2*LN(EXP(SIN^2COS))+X 0..1           quad 0.897215491060641  form 0.897215491060637  diff 3.6e-15  ok
+R03 -LN(EXP(SIN(X+1)COS(X+1)^2)) 0..1    quad -0.0765987203329212  form -0.0765987203329196  diff 1.6e-15  ok
+R04 COS*LN(EXP(SIN^2COS)) 0..1           quad 0.148650077978373  form 0.148650077978373  diff 5.6e-17  ok
+R05 2*LN(EXP(SIN+COS)) 0..1              quad 2.60233735787958  form 2.60233735787951  diff 6.2e-14  ok
+R06 2*LOG(ALOG(SIN^2COS)) 0..1           quad 0.397215491060641  form 0.397215491060637  diff 4.2e-15  ok
+R07 2*LN((EXP(SIN^2COS))) 0..1           quad 0.397215491060641  form 0.397215491060637  diff 4.2e-15  ok
+R08 DEG 2*LN(EXP(SIN^2COS)) 0..90        quad 38.1971863420547  form 38.1971863420549  diff 1.4e-13  ok
+R09 GRAD 2*LN(EXP(SIN^2COS)) 0..100      quad 42.4413181578386  form 42.4413181578388  diff 1.7e-13  ok
+R10 LN(EXP(SIN^2COS))*2 0..1             quad 0.397215491060641  form 0.397215491060637  diff 4.2e-15  ok
+R11 2*LN(EXP(SIN^2COS)) 1..0             quad -0.397215491060647  form -0.397215491060637  diff 1.0e-14  ok
+R12 2*LN(EXP(SIN^2COS)) -1..2            quad 0.898433454173305  form 0.898433454173299  diff 5.9e-15  ok
+R13 2*LN(EXP(SIN^2COS))/3 0..1           quad 0.13240516368688  form 0.132405163686879  diff 1.2e-15  ok
+R14 X^2+2*LOG(ALOG(SIN^2COS)) 0..1       quad 0.730548824393971  form 0.73054882439397  diff 2.2e-16  ok
+L01 K*LOG(ALOG(SIN*COS)) 1..3            quad -0.471388614695147  form -0.471388614695147  diff 2.8e-16  ok
+L02 A*LN(EXP(SIN^2COS)) 0..1             quad -0.121150724773493  form -0.121150724773494  diff 1.6e-15  ok
+K13 LN(EXP(SIN^2COS)) 0..1 (unchanged)   quad 0.198607745530321  form 0.198607745530319  diff 2.1e-15  ok
+I01 2*LN(EXP(SIN^2COS))                  41 points, worst relative 8.2e-11  ok
+I02 -LN(EXP(SIN(X+1)COS(X+1)^2))         41 points, worst relative 3.9e-11  ok
+I03 COS*LN(EXP(SIN^2COS))                41 points, worst relative 3.4e-11  ok
+I04 2*LN(EXP(SIN+COS))                   41 points, worst relative 3.1e-11  ok
+I05 2*LOG(ALOG(X*SIN))                   41 points, worst relative 6.7e-11  ok
+I06 A*LN(EXP(SIN^2COS))                  41 points, worst relative 2.5e-11  ok
+K14 2*LN(2*EXP(X)) (unchanged)           41 points, worst relative 1.9e-11  ok
+mismatches 0
