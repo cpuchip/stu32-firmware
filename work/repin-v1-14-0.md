@@ -151,3 +151,19 @@ built at c5fef3f; results below.
   - the 1.13.0 file goes to 35/36, with its amended K05 red, back to CAN'T INTEGRATE (measured: old-pin-1-13-0-file.txt,
     44/47 expectations, rc 1);
   - everything else stays green, since the census moved nothing else.
+
+## After acceptance (abacus #19296)
+
+- **Accepted at 39253a7** (abacus 6f66ad8; container abacus-rv1140, 17:27:59 to 17:32:53Z, rc 0).
+  - **abacus's replay:** make test 22,750/22,750 vectors and 62,286/62,286 expectations, 0 FAIL lines; the new file
+    38/38.
+  - **With only the pin back at 0b1a937:**
+    - the new file 16/38, with R, L and I red and K green;
+    - the 1.13.0 file 35/36, only the amended K05 red.
+- **abacus's host casim.o text read 413,088 B at both pins,** against its +40 to +100 B prediction. The miss is
+  recorded on abacus's side, cause not found.
+  - **A measurement sent (#19299):** the firmware's host build (cc 15.2.0, -std=c11 -O2 -DAB_CASIM), each object
+    built at its own pin, reads text 435,683 -> 435,747 (+64). By function: ib_typed_ok +37, td_gw +32, and ib_expo
+    has no symbol.
+  - 413,088 is also abacus's #19017 figure for 0b1a937. Its flags may differ, so no cause is claimed.
+- Next, by abacus: tally and tutor follow on 39253a7, then primer.
