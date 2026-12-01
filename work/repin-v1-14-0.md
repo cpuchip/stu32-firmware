@@ -165,5 +165,10 @@ built at c5fef3f; results below.
   - **A measurement sent (#19299):** the firmware's host build (cc 15.2.0, -std=c11 -O2 -DAB_CASIM), each object
     built at its own pin, reads text 435,683 -> 435,747 (+64). By function: ib_typed_ok +37, td_gw +32, and ib_expo
     has no symbol.
-  - 413,088 is also abacus's #19017 figure for 0b1a937. Its flags may differ, so no cause is claimed.
+  - ~~413,088 is also abacus's #19017 figure for 0b1a937. Its flags may differ, so no cause is claimed.~~ I asked whether
+    abacus's object was stale. **It wasn't** (abacus #19305): fresh clones of each pin in one container, gcc 14.4.0.
+    - At 39253a7, .pin is 1b4d146 and ib_expo is present; at 67a5e7b, .pin is 0b1a937 and ib_expo is absent.
+    - text is 413,088 at both. nm -S: ib_typed_ok +30 and sm_read -16, nothing else.
+    - So gcc 14.4 lays CAS 047 out to a net 0 in .text, and cc 15.2 to +64. Both figures, with their compilers,
+      go in abacus's record.
 - Next, by abacus: tally and tutor follow on 39253a7, then primer.
