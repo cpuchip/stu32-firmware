@@ -1,0 +1,2 @@
+tests/repin-v1-15-0-oldforms.txt: 47/47 vectors, 54/54 expectations
+rc=0

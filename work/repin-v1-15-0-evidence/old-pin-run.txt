@@ -1,0 +1,36 @@
+FAIL R01: expected %EQ=2×SQRT(2), got SQRT(8)
+FAIL R02: expected %EQ=2×SQRT(3)÷5, got SQRT(12÷25)
+FAIL R03: expected %EQ=SQRT(2)÷2, got 1÷SQRT(2)
+FAIL R04: expected %EQ=SQRT(3), got 3÷SQRT(3)
+FAIL R05: expected %EQ=2×SQRT(6)÷3, got SQRT(8÷3)
+FAIL R06: expected %EQ=0.5×SQRT(2), got SQRT(0.5)
+FAIL R07: expected %EQ=3×2^(1÷3), got 54^(1÷3)
+FAIL R08: expected %EQ=2^(1÷3)÷2, got (1÷4)^(1÷3)
+FAIL R09: expected %EQ=2×2^(1÷4), got 32^(1÷4)
+FAIL R10: expected %EQ=2×SQRT(2), got 2^(3÷2)
+FAIL R11: expected %EQ=16×SQRT(2), got 8^1.5
+FAIL R12: expected %EQ=196×14^(2÷3), got 14^(8÷3)
+FAIL R13: expected %EQ=2^(2÷3)÷8, got 1÷2^(7÷3)
+FAIL R14: expected %EQ=5×SQRT(2), got SQRT(8)+SQRT(18)
+FAIL R15: expected %EQ=SQRT(3)÷1000, got SQRT(3÷1000000)
+FAIL R16: expected %EQ=SQRT(1001)÷1001, got 1÷SQRT(1001)
+FAIL R17: expected %EQ=2×2^(1÷12), got 8192^(1÷12)
+FAIL R18: expected %EQ=100^(3÷4)÷100, got 1÷100^(1÷4)
+FAIL R19: expected %EQ=2×SQRT(X)×SQRT(2), got SQRT(X)×SQRT(8)
+FAIL C01: expected %EQ=2×ATAN(2×(X+1÷2)×SQRT(3)÷3)×SQRT(3)÷3, got 2×ATAN(2×(X+1÷2)÷SQRT(3))÷SQRT(3)
+FAIL C02: expected %EQ=-3×SQRT(3)÷8+2÷3, got -SQRT(3)÷2+3^(3÷2)÷24+2÷3
+FAIL C03: expected %EQ=-165÷2÷π+135×SQRT(3)÷2÷π, got -165÷2÷π+90×SQRT(3)÷π-15×3^(3÷2)÷2÷π
+FAIL C04: expected %CASREP=SOLVED:_X=-B÷4-SQRT(B^2-24)÷4;_X=-B÷4+SQRT(B^2-24)÷4;_ABS(B)≥2×SQRT(6), got SOLVED:_X=-B÷4-SQRT(B^2-24)÷4;_X=-B÷4+SQRT(B^2-24)÷4;_ABS(B)≥SQRT(24)
+FAIL C05: expected %CASREP=SOLVED,_2_CPLX:_X=2^(2÷3)÷2, got SOLVED,_2_CPLX:_X=1÷2^(1÷3)
+FAIL C06: expected %CASREP=SOLVED:_X=2^(2÷3)÷2;_X=2^(2÷3)÷2×(-1-SQRT(3)×0i1)÷2;_X=2^(2÷3)÷2×(-1+SQRT(3)×0i1)÷2, got SOLVED:_X=1÷2^(1÷3);_X=1÷2^(1÷3)×(-1-SQRT(3)×0i1)÷2;_X=1÷2^(1÷3)×(-1+SQRT(3)×0i1)÷2
+FAIL C07: expected %EQ=SQRT(2)÷2, got 1÷SQRT(2)
+FAIL C08: expected %EQ=ABS(X)>SQRT(2)÷2, got ABS(X)>SQRT(1÷2)
+FAIL D01: 1 operation(s) returned an error
+FAIL D01: expected %EQ=-21×π+91×π^2÷4+149×π^3÷2+647×π^4÷8+431×π^5÷10+137×π^6÷12+131×π^7÷14+153×π^8÷16+85×π^9÷18-3×π^10÷20+13×π^11÷22+5×π^12÷12-1627586×SQRT(2)÷3465-635.2, got 0.5×(2×X^2+3×X+2)×(X^4+X^3-X^2+7×X+7)×(X^4-X^3+X^2+X+3)×(5×X-1)
+FAIL D01: expected %EQN=2, got 1
+FAIL D01: expected %ERRMSG=none, got RESULT_TOO_LONG
+FAIL G01: expected %ERR=CAS_NO_ROOM, got CAS_BOUND_REAL
+FAIL G01: expected %ERRMSG=TOO_COMPLEX, got BOUND_NOT_REAL
+FAIL G02: expected %ERRMSG=TOO_COMPLEX, got BOUND_NOT_REAL
+tests/repin-v1-15-0-soroban.txt: 17/47 vectors, 29/62 expectations
+rc=1

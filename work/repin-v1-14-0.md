@@ -117,11 +117,20 @@ built at c5fef3f; results below.
 - **Why the .bin is +0** (flash-sections.txt, align.py, align.txt):
   - **`.flash.text` grew 8 B on Rev A and 12 B on the stand-in.** That is casim's text and literal sections each
     rounded up to 4 B: 258,996 -> 259,004 and 259,228 -> 259,240. The raw sums are +21 and +25.
-  - **The image's length is set by `.flash.rodata`,** which starts on its own 64 KB page:
-    - 0x3c0f0120 on Rev A and 0x3c100120 on the stand-in;
-    - same address and same size in both builds.
-  - `.flash.text` ends at 0x420e5a5c and 0x420f85a0, so it grew into that padding. The bins are the same length with
+  - ~~**The image's length is set by `.flash.rodata`,** which starts on its own 64 KB page:~~
+    - ~~0x3c0f0120 on Rev A and 0x3c100120 on the stand-in;~~
+    - ~~same address and same size in both builds.~~
+  - ~~`.flash.text` ends at 0x420e5a5c and 0x420f85a0, so it grew into that padding.~~ The bins are the same length with
     different contents (cmp).
+  - **Corrected by the Casimir 1.15.0 repin** (work/repin-v1-15-0.md, "How the .bin grows"; that arc's segments.py and
+    segments.txt parse these four bins as well):
+    - The image's segments run .flash.rodata, a DRAM piece, .flash.text, the rest of DRAM, IRAM and RTC. So
+      .flash.text's growth moves every segment after it.
+    - The file ends at the last segment's end, rounded up to a 16 B block that ends with the checksum, plus the 32 B
+      SHA-256.
+    - The +8 and +12 B went into that block's slack before the checksum: 15 to 7 B on Rev A, and 15 to 3 B on the
+      stand-in.
+    - The +0 stands; the mechanism above was wrong.
   - **The apps fit their partitions with room:** Rev A 2,357,712 of 7,340,032 B, the stand-in 2,429,568 of 5,242,880.
 - **The containers peaked at 851.2 MiB** (40 samples, clang-check then D68, soroban-repin-* through my shim, 4 GiB
   cap, --rm; container-peak.txt). None was left.

@@ -1,0 +1,5 @@
+exact: rational 120883/40  SQRT(3) 1054233/385  SQRT(2) -3255172/3465
+1.15.0's answer -3255172×SQRT(2)÷3465+1054233×SQRT(3)÷385+120883÷40: EQUAL {}
+1.14.0's decimal form, read exactly: EQUAL {}
+value 6436.3196409479615
+control (1054233 -> 1054234): DIFFERENT
