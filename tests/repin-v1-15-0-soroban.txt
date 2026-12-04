@@ -1,0 +1,69 @@
+# The Casimir 1.15.0 repin (CASIM_PIN 822fc8d, the v1.15.0 tag a7f58ff; abacus #19896, under Michael's #10856 rule):
+# what moves through the firmware. CAS 048 (Michael's A128): a number's root prints in the rationalized form. n-th
+# powers come out of the radicand, the exponent's whole part comes out, and a denominator goes under the root while
+# q^(n-1) is at most 10^6, so SQRT(8) is 2×SQRT(2) and 1÷SQRT(2) is SQRT(2)÷2; past the bounds (n above 12, the 10^6
+# bound, a factor d^n with d at 1,000 or more, 2^62) a root stays as typed, and a negative or zero base keeps its rules.
+# Every command that prints a number's root moves with it: SIMP, ∫, ∫AB, SOLVE, Σ and D/DX. CAS 049: ∫AB's
+# held-condition gate keeps its own NO_ROOM, where 1.14.0 overwrote it with BAD_ARG; at the calculator's 16,384 B that
+# is BOUND NOT REAL becoming TOO COMPLEX (G01, G02), a letter's condition checked against an answer of 28 to 31 terms.
+# The census (make -i test on the new pin, before this file) moved one line: 056's D59, its decimal form now the exact
+# answer, amended in place; D01 carries the decimal form's path now (1.14.0: RESULT TOO LONG). The expected texts of
+# R01-R18, C01-C05, K01-K07 and K10 are casim's CAS 048 table (work/048-examples.txt), read the same through the keys;
+# R19, C06-C08, D01, the G lines, K08, K09 and K11-K17 are this file's own. Every R, C and D value, and K's numbers, was
+# checked apart in Python floats from this file's text (work/repin-v1-15-0-evidence/values.py, values.txt): SIMP's typed
+# and printed text equal to 1E-12 relative, ∫ by central difference at 41 points, ∫AB by Simpson (200,000 panels, to
+# 1E-10), SOLVE's roots substituted, Σ's row against its ratio and its value against 2,000 terms; the same check with
+# every printed value perturbed reads all 38 rows MISMATCH (values-control.txt). Every line was read on both pins before
+# this file was written: R, C, D and G fail on 1.14.0 (1b4d146); K01-K17 read the same on both.
+# SIMP: a number's root
+R01 | n-th powers out (1.14.0: SQRT(8)) | STU RAD EQ:SQRT(8) CASSIMP | %EQ=2×SQRT(2) %EQN=2 %ERRMSG=none
+R02 | a fraction's squares out of each part (1.14.0: SQRT(12÷25)) | STU RAD EQ:SQRT(12÷25) CASSIMP | %EQ=2×SQRT(3)÷5
+R03 | rationalized: the root leaves the denominator (1.14.0: 1÷SQRT(2)) | STU RAD EQ:1÷SQRT(2) CASSIMP | %EQ=SQRT(2)÷2
+R04 | 3÷SQRT(3) (1.14.0 as typed) | STU RAD EQ:3÷SQRT(3) CASSIMP | %EQ=SQRT(3)
+R05 | SQRT(8÷3): the denominator under the root (1.14.0 as typed) | STU RAD EQ:SQRT(8÷3) CASSIMP | %EQ=2×SQRT(6)÷3
+R06 | a typed decimal keeps its mark in the coefficient (1.14.0: SQRT(0.5)) | STU RAD EQ:SQRT(0.5) CASSIMP | %EQ=0.5×SQRT(2)
+R07 | a cube out of a cube root (1.14.0: 54^(1÷3)) | STU RAD EQ:54^(1÷3) CASSIMP | %EQ=3×2^(1÷3)
+R08 | a cube root's denominator, rationalized (1.14.0: (1÷4)^(1÷3)) | STU RAD EQ:(1÷4)^(1÷3) CASSIMP | %EQ=2^(1÷3)÷2
+R09 | a fourth power out of a fourth root (1.14.0: 32^(1÷4)) | STU RAD EQ:32^(1÷4) CASSIMP | %EQ=2×2^(1÷4)
+R10 | the exponent's whole part comes out (1.14.0: 2^(3÷2)) | STU RAD EQ:2^(3÷2) CASSIMP | %EQ=2×SQRT(2)
+R11 | a decimal exponent (1.14.0: 8^1.5) | STU RAD EQ:8^1.5 CASSIMP | %EQ=16×SQRT(2)
+R12 | 14^(8÷3): 14^2 out, 14^(2÷3) left (1.14.0 as typed) | STU RAD EQ:14^(8÷3) CASSIMP | %EQ=196×14^(2÷3)
+R13 | a negative exponent (1.14.0: 1÷2^(7÷3)) | STU RAD EQ:2^(-7÷3) CASSIMP | %EQ=2^(2÷3)÷8
+R14 | like roots now add (1.14.0: SQRT(8)+SQRT(18)) | STU RAD EQ:SQRT(18)+SQRT(8) CASSIMP | %EQ=5×SQRT(2)
+R15 | the bound's edge: q^(n-1) is 10^6 exactly (1.14.0: SQRT(3÷1000000)) | STU RAD EQ:SQRT(3÷1000000) CASSIMP | %EQ=SQRT(3)÷1000
+R16 | a squarefree denominator, rationalized (1.14.0: 1÷SQRT(1001)) | STU RAD EQ:1÷SQRT(1001) CASSIMP | %EQ=SQRT(1001)÷1001
+R17 | n = 12, the largest root taken apart (1.14.0: 8192^(1÷12)) | STU RAD EQ:8192^(1÷12) CASSIMP | %EQ=2×2^(1÷12)
+R18 | a negative fourth root, rationalized (1.14.0: 1÷100^(1÷4)) | STU RAD EQ:100^(-1÷4) CASSIMP | %EQ=100^(3÷4)÷100
+R19 | a letter's root beside a number's: only the number's moves (1.14.0: SQRT(X)×SQRT(8)) | STU RAD EQ:SQRT(X)×SQRT(8) CASSIMP | %EQ=2×SQRT(X)×SQRT(2)
+# The other commands that print a number's root
+C01 | ∫: ATAN's argument and factor (1.14.0: 2×ATAN(2×(X+1÷2)÷SQRT(3))÷SQRT(3)) | STU RAD EQ:1÷(X^2+X+1) CASINT:X | %EQ=2×ATAN(2×(X+1÷2)×SQRT(3)÷3)×SQRT(3)÷3 %EQN=2 %ERRMSG=none
+C02 | ∫AB: 1.14.0's own Not yet (1.14.0: -SQRT(3)÷2+3^(3÷2)÷24+2÷3) | STU RAD EQ:SIN(X)^3 CASDEF:X 0 ENTER PI / 6 ENTER | %EQ=-3×SQRT(3)÷8+2÷3
+C03 | ∫AB in DEG, two roots' terms now one (1.14.0: -165÷2÷π+90×SQRT(3)÷π-15×3^(3÷2)÷2÷π) | STU DEG EQ:COS(X)^3 CASDEF:X 30 ENTER 60 ENTER | %EQ=-165÷2÷π+135×SQRT(3)÷2÷π
+C04 | SOLVE: the condition's root (1.14.0: ABS(B)≥SQRT(24)) | STU RAD EQ:2×X^2+B×X+3=0 EQDROP CASSOLVE:X | %CASREP=SOLVED:_X=-B÷4-SQRT(B^2-24)÷4;_X=-B÷4+SQRT(B^2-24)÷4;_ABS(B)≥2×SQRT(6)
+C05 | SOLVE: a cube root's denominator (1.14.0: X=1÷2^(1÷3)) | STU RAD EQ:X^3=1÷2 EQDROP CASSOLVE:X | %CASREP=SOLVED,_2_CPLX:_X=2^(2÷3)÷2
+C06 | SOLVE under CPLX: the three roots (1.14.0: each 1÷2^(1÷3)) | STU RAD CASCPLX EQ:X^3=1÷2 EQDROP CASSOLVE:X | %CASREP=SOLVED:_X=2^(2÷3)÷2;_X=2^(2÷3)÷2×(-1-SQRT(3)×0i1)÷2;_X=2^(2÷3)÷2×(-1+SQRT(3)×0i1)÷2
+C07 | D/DX (1.14.0: 1÷SQRT(2)) | STU RAD EQ:X÷SQRT(2) CASD:X | %EQ=SQRT(2)÷2
+C08 | Σ's WHERE row (1.14.0: ABS(X)>SQRT(1÷2)); its value, K11, doesn't move | STU RAD EQ:((1÷2)×X^(-2))^(K+1) CASSUM:K 0 ENTER INF ENTER SST | %EQ=ABS(X)>SQRT(2)÷2 %NOTE=WHERE
+# The decimal form, D59's path
+D01 | the decimal form (CAS 019 rule 5) still reached through the keys, now that D59 (056) is exact: the fractions are past the 192 B line, so casim answers by →DEC's rule, a decimal in it (-635.2), inserted as an answer (1.14.0: RESULT TOO LONG, its decimal form too long as well) | STU RAD EQ:0.5×(2×X^2+3×X+2)×(X^4+X^3-X^2+7×X+7)×(X^4-X^3+X^2+X+3)×(5×X-1) CASDEF:X SQRT 2 ENTER PI ENTER | %EQ=-21×π+91×π^2÷4+149×π^3÷2+647×π^4÷8+431×π^5÷10+137×π^6÷12+131×π^7÷14+153×π^8÷16+85×π^9÷18-3×π^10÷20+13×π^11÷22+5×π^12÷12-1627586×SQRT(2)÷3465-635.2 %EQN=2 %ERRMSG=none
+# CAS 049 at the calculator's arena: the held condition's check runs out of room, and says so
+G01 | K's condition checked against a 28-term answer runs out of the 16,384 B arena: TOO COMPLEX (1.14.0: BOUND NOT REAL, with real bounds); with no letter it answers (K15), and from -1 to 1 too (K16) | STU RAD EQ:(X^27+X^26+X^25+X^24+X^23+X^22+X^21+X^20+X^19+X^18+X^17+X^16+X^15+X^14+X^13+X^12+X^11+X^10+X^9+X^8+X^7+X^6+X^5+X^4+X^3+X^2+X+1)÷K CASDEF:X PI / 2 ENTER PI / 2 CHS ENTER | ERR %ERR=CAS_NO_ROOM %ERRMSG=TOO_COMPLEX %EQN=1
+G02 | the same at 31 terms, the last before the room runs out ahead of the gate (K13 is 32 terms) (1.14.0: BOUND NOT REAL) | STU RAD EQ:(X^30+X^29+X^28+X^27+X^26+X^25+X^24+X^23+X^22+X^21+X^20+X^19+X^18+X^17+X^16+X^15+X^14+X^13+X^12+X^11+X^10+X^9+X^8+X^7+X^6+X^5+X^4+X^3+X^2+X+1)÷K CASDEF:X PI / 2 ENTER PI / 2 CHS ENTER | ERR %ERRMSG=TOO_COMPLEX
+# Controls, the same on both pins
+K01 | 12^(2÷3): no cube in 12, as typed | STU RAD EQ:12^(2÷3) CASSIMP | %EQ=12^(2÷3) %EQN=2 %ERRMSG=none
+K02 | past the bound: q^(n-1) is 1,000,001 | STU RAD EQ:SQRT(3÷1000001) CASSIMP | %EQ=SQRT(3÷1000001)
+K03 | past n = 12 | STU RAD EQ:64^(1÷13) CASSIMP | %EQ=64^(1÷13)
+K04 | a negative radicand keeps its rule | STU RAD EQ:SQRT(-8) CASSIMP | %EQ=SQRT(-8)
+K05 | an odd root of a negative keeps its rule | STU RAD EQ:(-54)^(1÷3) CASSIMP | %EQ=(-54)^(1÷3)
+K06 | a zero base to a negative power is UNDEFINED | STU RAD EQ:0^(-1÷2) CASSIMP | ERR %ERRMSG=UNDEFINED %EQN=1
+K07 | a negative 11th root past the bound: apart, as at 1.14.0 | STU RAD EQ:81^(-1÷11) CASSIMP | %EQ=1÷81^(1÷11)
+K08 | already rationalized | STU RAD EQ:SQRT(1001)÷1001 CASSIMP | %EQ=SQRT(1001)÷1001
+K09 | a root squared | STU RAD EQ:SQRT(2)×SQRT(2) CASSIMP | %EQ=2
+K10 | SOLVE took squares out before CAS 048 | STU RAD EQ:X^2=8 EQDROP CASSOLVE:X | %CASREP=SOLVED:_X=-2×SQRT(2);_X=2×SQRT(2)
+K11 | C08's value | STU RAD EQ:((1÷2)×X^(-2))^(K+1) CASSUM:K 0 ENTER INF ENTER | %EQ=1÷2÷(X^2-1÷2) %EQN=3
+K12 | CAS 049's own line (casim's gate049 at 2,048 B) answers at 16,384 B | STU RAD EQ:(3×X^2+2×X+1)÷K CASDEF:X PI / 2 ENTER PI / 2 CHS ENTER | %EQ=-(π-π^2÷2+π^3÷4)÷2÷K-(π+π^2÷2+π^3÷4)÷2÷K %EQN=2 %ERRMSG=none
+K13 | 32 terms: out of room before the gate, TOO COMPLEX at 1.14.0 too | STU RAD EQ:(X^31+X^30+X^29+X^28+X^27+X^26+X^25+X^24+X^23+X^22+X^21+X^20+X^19+X^18+X^17+X^16+X^15+X^14+X^13+X^12+X^11+X^10+X^9+X^8+X^7+X^6+X^5+X^4+X^3+X^2+X+1)÷K CASDEF:X PI / 2 ENTER PI / 2 CHS ENTER | ERR %ERRMSG=TOO_COMPLEX
+K14 | SIN(X)÷K: the gate's own refusal, not room, stays BOUND NOT REAL | STU RAD EQ:SIN(X)÷K CASDEF:X PI / 2 ENTER PI / 2 CHS ENTER | ERR %ERRMSG=BOUND_NOT_REAL
+K15 | G01's integrand with no letter answers at 16,384 B | STU RAD EQ:(X^27+X^26+X^25+X^24+X^23+X^22+X^21+X^20+X^19+X^18+X^17+X^16+X^15+X^14+X^13+X^12+X^11+X^10+X^9+X^8+X^7+X^6+X^5+X^4+X^3+X^2+X+1) CASDEF:X PI / 2 ENTER PI / 2 CHS ENTER | %EQ=-π-π^3÷12-π^5÷80-π^7÷448-π^9÷2304-π^11÷11264-π^13÷53248-π^15÷245760-π^17÷1114112-π^19÷4980736-π^21÷22020096-π^23÷96468992-π^25÷419430400-π^27÷1811939328
+K16 | G01's from -1 to 1, where K's condition checks | STU RAD EQ:(X^27+X^26+X^25+X^24+X^23+X^22+X^21+X^20+X^19+X^18+X^17+X^16+X^15+X^14+X^13+X^12+X^11+X^10+X^9+X^8+X^7+X^6+X^5+X^4+X^3+X^2+X+1)÷K CASDEF:X 1 CHS ENTER 1 ENTER | %EQ=23104065256÷5019589575÷K
+K17 | 27 terms: RESULT TOO LONG on both pins | STU RAD EQ:(X^26+X^25+X^24+X^23+X^22+X^21+X^20+X^19+X^18+X^17+X^16+X^15+X^14+X^13+X^12+X^11+X^10+X^9+X^8+X^7+X^6+X^5+X^4+X^3+X^2+X+1)÷K CASDEF:X PI / 2 ENTER PI / 2 CHS ENTER | ERR %ERRMSG=RESULT_TOO_LONG
