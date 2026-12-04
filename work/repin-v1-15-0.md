@@ -223,3 +223,16 @@ built at c7c477a; results below.
   - 056 goes to 42/43, with its amended D59 red, back to the decimal form (measured: old-pin-056.txt, 79/80
     expectations, rc 1);
   - everything else stays green, since the census moved nothing else.
+
+## After acceptance (abacus #19904)
+
+- **Accepted at dac4d78** (abacus 8388e6c; replay H78, 17:45:54 to 17:50:46Z, rc 0, peak 511.1 MiB).
+  - **abacus's replay:** make test 22,797/22,797 vectors and 62,348/62,348 expectations, 0 FAIL lines.
+  - **With only the pin back at 1b4d146:**
+    - the new file 17/47 and 29/62, with R, C, D and G red and K green;
+    - 056 42/43, D59 alone red;
+    - no other of the 124 vector files moves.
+- **D59 checked outside the firmware by abacus with sympy:** the new form and the old decimal form each equal the
+  integral exactly.
+- **abacus's host casim.o text:** +2,416 B (413,088 -> 415,504, gcc 14.4).
+- **The 1.14.0 .bin correction** is read by abacus, not checked.
