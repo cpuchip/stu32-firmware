@@ -1,0 +1,22 @@
+# The Casimir 1.16.0 repin (CASIM_PIN aaab7a1, the v1.16.0 tag 603be034; abacus #21484, under Michael's #10856 rule).
+# CAS 050: solve reads one relation (<, >, ≤, ≥) where it read =, and answers with the set, Michael's form (A206 on
+# T99): "SOLVED: X≤1; X≥2", one relation per row; NO SOLUTION and EVERY X for the empty set and every real. Nothing
+# else moves: the census (make -i test on the new pin, before this file) moved no line, 22,797/22,797 vectors and
+# 62,348/62,348 expectations, as abacus's golden 0/10,822 and older sets 0/40,663 say for casim. The calculator can't
+# type a relation: the test keys (x?y, x?0) are refused while an equation is typed (K01), and the one relation the list
+# holds, a Σ's WHERE row, refuses every CAS key (K02). So the S lines type the relation as harness text (EQ:), which
+# no key can do; they check abacus's one point, that the firmware's split of solve's line at "; " (unit 048,
+# ab_cas_row) reads the set's rows as it reads roots. They are what casim printed through the firmware on the new pin,
+# not a ruling on the form a later keys unit shows. S fails on 1.15.0 (822fc8d: SYNTAX ERROR); K reads the same on both.
+# Typed as harness text: a relation's report, its rows by SST
+S01 | the set's line (1.15.0: SYNTAX ERROR) | STU RAD EQ:(X-1)×(X-2)≥0 CASSOLVE:X | %CASREP=SOLVED:_X≤1;_X≥2 %CASROW=SOLVED %ERRMSG=none
+S02 | its first piece, a row | STU RAD EQ:(X-1)×(X-2)≥0 CASSOLVE:X SST | %CASROW=X≤1
+S03 | its second piece, a row | STU RAD EQ:(X-1)×(X-2)≥0 CASSOLVE:X SST SST | %CASROW=X≥2
+S04 | past the last row the cursor wraps to the status, as for roots | STU RAD EQ:(X-1)×(X-2)≥0 CASSOLVE:X SST SST SST | %CASROW=SOLVED
+S05 | one piece between two roots, one row | STU RAD EQ:X^2-3×X+2<0 CASSOLVE:X SST | %CASREP=SOLVED:_1<X<2 %CASROW=1<X<2
+S06 | the empty set | STU RAD EQ:X^2+1<0 CASSOLVE:X | %CASREP=NO_SOLUTION
+S07 | every real | STU RAD EQ:X^2+1>0 CASSOLVE:X | %CASREP=EVERY_X
+S08 | an endpoint as solve prints a root | STU RAD EQ:X^2>1÷2 CASSOLVE:X | %CASREP=SOLVED:_X<-SQRT(2)÷2;_X>SQRT(2)÷2
+# From the keys: no relation reaches solve
+K01 | the test key while an equation is typed: refused, nothing typed | STU EQN RCL:X X<Y? EQN | ERR %ERR=NOT_IN_EQN %EQ=X %EQN=1
+K02 | a Σ's WHERE row, the list's one relation: solve refuses it | STU RAD EQ:((1÷2)×X^(-2))^(K+1) CASSUM:K 0 ENTER INF ENTER SST CASSOLVE:X | ERR %ERR=CAS_WHERE %ERRMSG=A_CONDITION %EQN=3
