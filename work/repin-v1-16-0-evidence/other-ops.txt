@@ -1,0 +1,4 @@
+new pin (f83016c, casim aaab7a1):
+work/repin-v1-16-0-evidence/other-ops-vectors.txt: 7/7 vectors, 14/14 expectations
+old pin (65abe1e, casim 822fc8d):
+/home/claude/code/stuffleberry/workspace/projects-internal/stu32-firmware/work/repin-v1-16-0-evidence/other-ops-vectors.txt: 7/7 vectors, 14/14 expectations

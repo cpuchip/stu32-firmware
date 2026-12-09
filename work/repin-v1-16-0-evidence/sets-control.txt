@@ -1,0 +1,7 @@
+S01 MISMATCH  (X-1)×(X-2)≥0 : SOLVED: X≤1; X≥2  (4007 points, 4 differ)
+S05 MISMATCH  X^2-3×X+2<0 : SOLVED: 1<X<2  (4007 points, 4 differ)
+S06 MISMATCH  X^2+1<0 : EVERY X  (4001 points, 4001 differ)
+S07 MISMATCH  X^2+1>0 : NO SOLUTION  (4001 points, 4001 differ)
+S08 MISMATCH  X^2>1÷2 : SOLVED: X<-SQRT(2)÷2; X>SQRT(2)÷2  (4007 points, 2 differ)
+rows 5, mismatches 5
+control: rows not MISMATCH: none

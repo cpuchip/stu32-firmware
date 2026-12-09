@@ -1,0 +1,14 @@
+tests/repin-v1-16-0-soroban.txt on the old pin (65abe1e, casim 822fc8d), from a scratch worktree:
+FAIL S01: expected %CASREP=SOLVED:_X≤1;_X≥2, got none
+FAIL S01: expected %CASROW=SOLVED, got none
+FAIL S01: expected %ERRMSG=none, got SYNTAX_ERROR
+FAIL S02: expected %CASROW=X≤1, got none
+FAIL S03: expected %CASROW=X≥2, got none
+FAIL S04: expected %CASROW=SOLVED, got none
+FAIL S05: expected %CASREP=SOLVED:_1<X<2, got none
+FAIL S05: expected %CASROW=1<X<2, got none
+FAIL S06: expected %CASREP=NO_SOLUTION, got none
+FAIL S07: expected %CASREP=EVERY_X, got none
+FAIL S08: expected %CASREP=SOLVED:_X<-SQRT(2)÷2;_X>SQRT(2)÷2, got none
+tests/repin-v1-16-0-soroban.txt: 2/10 vectors, 6/17 expectations
+rc 1

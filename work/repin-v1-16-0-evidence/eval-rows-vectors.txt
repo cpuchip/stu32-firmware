@@ -1,0 +1,9 @@
+# Not in make test (a finding for the keys unit, not a pinned behavior): EVAL on a CAS 050 set's point row, typed as
+# harness text. X^2×(X+1)≤0 is X≤-1 or X=0. EVAL on the row X=0 reads the other piece, X≤-1, as a condition (the
+# CAS 038 repin's check, core/calc.c cas_cond_holds: every row without = is a condition), so with X stored 5 it shows
+# CONDITION FAILS on X≤-1, though 0 is in the set; with X stored -3 it places 0. Each line's expectation is what the
+# new pin gives (f83016c), so the file reads 4/4 there; E02 is the wrong one.
+E01 | the set | STU RAD EQ:X^2×(X+1)≤0 CASSOLVE:X | %CASREP=SOLVED:_X≤-1;_X=0
+E02 | EVAL on X=0 with X stored 5: CONDITION FAILS on the other piece | 5 STO:X CLX STU RAD EQ:X^2×(X+1)≤0 CASSOLVE:X SST SST CASEVAL | ERR %ERRMSG=CONDITION_FAILS %CASROW=X≤-1
+E03 | the same with X stored -3: 0 placed | 3 CHS STO:X CLX STU RAD EQ:X^2×(X+1)≤0 CASSOLVE:X SST SST CASEVAL | X=0 %ERRMSG=none %CASREP=none
+E04 | ENTER on X=0 copies 0, no check | 5 STO:X CLX STU RAD EQ:X^2×(X+1)≤0 CASSOLVE:X SST SST ENTER | X=0 %ERRMSG=none %CASREP=none

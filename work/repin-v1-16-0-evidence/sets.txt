@@ -1,0 +1,6 @@
+S01 ok  (X-1)×(X-2)≥0 : SOLVED: X≤1; X≥2  (4007 points, 0 differ)
+S05 ok  X^2-3×X+2<0 : SOLVED: 1<X<2  (4007 points, 0 differ)
+S06 ok  X^2+1<0 : NO SOLUTION  (4001 points, 0 differ)
+S07 ok  X^2+1>0 : EVERY X  (4001 points, 0 differ)
+S08 ok  X^2>1÷2 : SOLVED: X<-SQRT(2)÷2; X>SQRT(2)÷2  (4007 points, 0 differ)
+rows 5, mismatches 0
