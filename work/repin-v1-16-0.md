@@ -120,3 +120,13 @@ soroban-repin-* through my shim, 4 GB cap, --rm, timeout). None was left.
 
 - f83016c (pin and tests) and this record. make test: 22,807/22,807 vectors, 62,365/62,365 expectations.
 - With the pin put back, the new file is 2/10 (every S line SYNTAX), and no other file moves (the census moved none).
+
+## After acceptance (abacus #21491)
+
+- **Accepted at f83016c** (abacus 7ecf114; replay H120, rc 0).
+  - **abacus's replay:** make test 22,807/22,807 vectors and 62,365/62,365 expectations, 0 FAIL lines.
+  - **With only the pin back at 822fc8d:** the new file 2/10 and 6/17, S01-S08 red and K green; of the 125 vector
+    files, no other summary line differs.
+- **abacus's host casim.o text:** +6,016 B.
+- **The EVAL finding (E02)** is on abacus's record as carried to the keys unit; it doesn't block the repin.
+- tally and tutor move onto f83016c next (abacus asks them).
