@@ -340,6 +340,7 @@ test: all
 	./build/vectors tests/repin-v1-14-0-soroban.txt    # (the Casimir 1.14.0 repin: CAS 047 through the keys; R, L and I lines fail on 0b1a937)
 	./build/vectors tests/repin-v1-15-0-soroban.txt    # (the Casimir 1.15.0 repin: CAS 048 and 049 through the keys; R, C, D and G lines fail on 1b4d146)
 	./build/vectors tests/repin-v1-16-0-soroban.txt    # (the Casimir 1.16.0 repin: CAS 050's set through solve's row split, typed as harness text; S lines fail on 822fc8d)
+	./build/vectors tests/repin-v1-17-0-soroban.txt    # (the Casimir 1.17.0 repin: CAS 051's biquadratics, through solve's report, its rows and steps, and from the keys; B, R, I, S, K and H01 fail on aaab7a1)
 	./build/rows_test
 	./build/eqn_say_test tests/086-corpus.txt    # (unit 086: the round trip over every equation the vectors type)
 	./build/eqn_say_test tests/101-alg-corpus.txt    # (unit 101: the ALG lines the vectors state, said by ab_alg_words)

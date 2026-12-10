@@ -1,0 +1,48 @@
+# The Casimir 1.17.0 repin (CASIM_PIN deeeab7, the v1.17.0 tag f393d00d; abacus #21926, under Michael's #10856 rule).
+# CAS 051: where factoring leaves a×X^4+b×X^2+c whole, solve answers it from X^2=Y, each root ±SQRT(Y) as solve writes a
+# quadratic's root (nested, or two roots added where a×c is a square). A negative Y's roots are counted without CPLX
+# and printed with it; a complex Y's four print with CPLX where a×c is a square, else that line stays PARTIAL. Only
+# lines that were PARTIAL, DEGREE 4 LEFT with such a factor move: the census (make -i test on the new pin, before this
+# file) moved no line. Unlike 1.16.0's sets, a biquadratic is typed from the keys (K01); the relation in I01 is harness
+# text, as at 1.16.0. The answers here are what casim printed through the firmware on the new pin, every root read back
+# apart (work/repin-v1-17-0-evidence/roots.py: Durand-Kerner on the typed text, no casim code). B, R, I, S, K and H01
+# fail on 1.16.0 (aaab7a1: PARTIAL, DEGREE 4 LEFT); H02 and U read the same on both.
+# The report's line, CPLX off and on
+B01 | two roots added, a×c a square (1.16.0: PARTIAL) | STU RAD EQ:X^4-10×X^2+1 CASSOLVE:X | %CASREP=SOLVED:_X=-SQRT(2)-SQRT(3);_X=SQRT(2)-SQRT(3);_X=-SQRT(2)+SQRT(3);_X=SQRT(2)+SQRT(3) %CASROW=SOLVED %ERRMSG=none
+B02 | nested roots | STU RAD EQ:X^4-4×X^2+2 CASSOLVE:X | %CASREP=SOLVED:_X=-SQRT(2+SQRT(2));_X=-SQRT(2-SQRT(2));_X=SQRT(2-SQRT(2));_X=SQRT(2+SQRT(2))
+B03 | nested, with a denominator | STU RAD EQ:29×X^4-77×X^2+43 CASSOLVE:X | %CASREP=SOLVED:_X=-SQRT((77+SQRT(941))÷58);_X=-SQRT((77-SQRT(941))÷58);_X=SQRT((77-SQRT(941))÷58);_X=SQRT((77+SQRT(941))÷58)
+B04 | two roots added, over 2 | STU RAD EQ:X^4-4×X^2+1 CASSOLVE:X | %CASREP=SOLVED:_X=(-SQRT(2)-SQRT(6))÷2;_X=(SQRT(2)-SQRT(6))÷2;_X=(-SQRT(2)+SQRT(6))÷2;_X=(SQRT(2)+SQRT(6))÷2
+B05 | a negative Y, CPLX off: two counted | STU RAD EQ:X^4-2×X^2-1 CASSOLVE:X | %CASREP=SOLVED,_2_CPLX:_X=-SQRT(1+SQRT(2));_X=SQRT(1+SQRT(2))
+B06 | a negative Y, CPLX on: all four | STU RAD CASCPLX EQ:X^4-2×X^2-1 CASSOLVE:X | %CASREP=SOLVED:_X=-SQRT(1+SQRT(2));_X=SQRT(1+SQRT(2));_X=-SQRT(-1+SQRT(2))×0i1;_X=SQRT(-1+SQRT(2))×0i1
+B07 | both Y negative, CPLX off: unit 076's hint | STU RAD EQ:X^4+10×X^2+1 CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON
+B08 | both Y negative, CPLX on | STU RAD CASCPLX EQ:X^4+10×X^2+1 CASSOLVE:X | %CASREP=SOLVED:_X=(SQRT(2)-SQRT(3))×0i1;_X=(-SQRT(2)+SQRT(3))×0i1;_X=(-SQRT(2)-SQRT(3))×0i1;_X=(SQRT(2)+SQRT(3))×0i1
+B09 | a complex Y, a×c a square, CPLX on | STU RAD CASCPLX EQ:X^4-X^2+1 CASSOLVE:X | %CASREP=SOLVED:_X=(-SQRT(3)-0i1)÷2;_X=(-SQRT(3)+0i1)÷2;_X=(SQRT(3)-0i1)÷2;_X=(SQRT(3)+0i1)÷2
+B10 | beside another factor's root, in order (1.16.0: PARTIAL with X=1) | STU RAD EQ:(X-1)×(X^4-10×X^2+1) CASSOLVE:X | %CASREP=SOLVED:_X=-SQRT(2)-SQRT(3);_X=SQRT(2)-SQRT(3);_X=-SQRT(2)+SQRT(3);_X=1;_X=SQRT(2)+SQRT(3)
+B11 | X^8+X^2 read whole, CPLX on (1.16.0: PARTIAL with three) | STU RAD CASCPLX EQ:X^8+X^2 CASSOLVE:X | %CASREP=SOLVED:_X=0_(MULT_2);_X=(-SQRT(3)-0i1)÷2;_X=(-SQRT(3)+0i1)÷2;_X=-0i1;_X=0i1;_X=(SQRT(3)-0i1)÷2;_X=(SQRT(3)+0i1)÷2
+B12 | an equation's two sides | STU RAD EQ:X^4=10×X^2-1 CASSOLVE:X | %CASREP=SOLVED:_X=-SQRT(2)-SQRT(3);_X=SQRT(2)-SQRT(3);_X=-SQRT(2)+SQRT(3);_X=SQRT(2)+SQRT(3)
+B13 | large coefficients: four nested roots past the 191 B line (1.16.0: PARTIAL) | STU RAD EQ:9999991×X^4-9999973×X^2+1 CASSOLVE:X | ERR %ERRMSG=RESULT_TOO_LONG %EQN=1
+# The rows (unit 048's split at "; "): SST, the wrap, ENTER's exact copy and EVAL's value
+R01 | the first root's row | STU RAD EQ:X^4-10×X^2+1 CASSOLVE:X SST | %CASROW=X=-SQRT(2)-SQRT(3)
+R02 | the fourth | STU RAD EQ:X^4-10×X^2+1 CASSOLVE:X SST SST SST SST | %CASROW=X=SQRT(2)+SQRT(3)
+R03 | past the last, the status | STU RAD EQ:X^4-10×X^2+1 CASSOLVE:X SST SST SST SST SST | %CASROW=SOLVED
+R04 | ENTER copies the root as written | STU RAD EQ:X^4-10×X^2+1 CASSOLVE:X SST ENTER | %XLINE='-SQRT(2)-SQRT(3)' %ERRMSG=none %CASREP=none
+R05 | EVAL gives its value, -(√2+√3) | STU RAD EQ:X^4-10×X^2+1 CASSOLVE:X SST CASEVAL | %XLINE=-3.1463 %ERRMSG=none
+R06 | EVAL of a nested root with a denominator | STU RAD EQ:29×X^4-77×X^2+43 CASSOLVE:X SST SST SST CASEVAL | %XLINE=0.8937 %ERRMSG=none
+R07 | EVAL of a complex root, (-√3-i)÷2 | STU RAD CASCPLX EQ:X^4-X^2+1 CASSOLVE:X SST CASEVAL | %XLINE=-0.8660i-0.5000 %ERRMSG=none
+# An inequality reads the roots too (harness text: no key types a relation, as at 1.16.0)
+I01 | two pieces between the four roots | STU RAD EQ:X^4-10×X^2+1<0 CASSOLVE:X | %CASREP=SOLVED:_-SQRT(2)-SQRT(3)<X<SQRT(2)-SQRT(3);_-SQRT(2)+SQRT(3)<X<SQRT(2)+SQRT(3)
+# Show steps: the BIQUADRATIC page, before ANSWER
+S01 | X^2's two values, smaller first | STU RAD EQ:X^4-10×X^2+1 CASSOLVE:X CASSTEPS SST | %STEPN=3 %STEPK=2 %STEP=BIQUADRATIC:_X^4-10×X^2+1=0:_X^2=5-2×SQRT(6);_X^2=5+2×SQRT(6) %STEPRULE=BIQUADRATIC
+S02 | no real root | STU RAD EQ:X^4+X^2+2 CASSOLVE:X CASSTEPS SST | %STEPN=3 %STEPK=2 %STEP=BIQUADRATIC:_X^4+X^2+2=0:_NO_REAL_ROOTS %STEPRULE=BIQUADRATIC
+# From the keys: a biquadratic typed and solved
+K01 | typed with RCL:X, POW and * | STU EQN RCL:X POW 4 - 1 0 * RCL:X POW 2 + 1 ENTER CASSOLVE:X | %EQ=X^4-10×X^2+1 %CASREP=SOLVED:_X=-SQRT(2)-SQRT(3);_X=SQRT(2)-SQRT(3);_X=-SQRT(2)+SQRT(3);_X=SQRT(2)+SQRT(3)
+# A complex Y with a×c not a square: CPLX off says NO REAL ROOTS and points at CPLX; CPLX on is PARTIAL (casim's ruling
+# 2: its roots need a complex fourth root). The record's "Found, not fixed".
+H01 | CPLX off: the hint (1.16.0: PARTIAL) | STU RAD EQ:X^4+X^2+2 CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON
+H02 | CPLX on: PARTIAL, as at 1.16.0 | STU RAD CASCPLX EQ:X^4+X^2+2 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_4_LEFT
+# Unchanged: what CAS 051 doesn't read, on both pins
+U01 | a cubic | STU RAD EQ:X^3-2×X-5 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_3_LEFT
+U02 | a quadratic in X^3 | STU RAD EQ:X^6-4×X^3+1 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_6_LEFT
+U03 | a quartic with an odd term | STU RAD EQ:X^4+X^3+X^2+X+1 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_4_LEFT
+U04 | a pure power keeps its answer | STU RAD EQ:X^4-2 CASSOLVE:X | %CASREP=SOLVED,_2_CPLX:_X=-2^(1÷4);_X=2^(1÷4)
+U05 | two biquadratics multiplied stay whole | STU RAD EQ:(X^4-10×X^2+1)×(X^4-4×X^2+2) CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_8_LEFT
