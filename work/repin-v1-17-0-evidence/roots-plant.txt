@@ -1,0 +1,7 @@
+# The control for roots.py's NO REAL ROOTS lines: each report is planted wrong, and each must read MISMATCH.
+N01 | real roots reported none | STU RAD EQ:X^4-10×X^2+1 CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON
+N02 | two real roots reported none | STU RAD EQ:X^4-2×X^2-1 CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON
+N03 | a complex root's sign dropped | STU RAD CASCPLX EQ:X^4-X^2+1 CASSOLVE:X | %CASREP=SOLVED:_X=(-SQRT(3)-0i1)÷2;_X=(-SQRT(3)+0i1)÷2;_X=(SQRT(3)-0i1)÷2;_X=(SQRT(3)-0i1)÷2
+N04 | a root's ÷58 dropped | STU RAD EQ:29×X^4-77×X^2+43 CASSOLVE:X | %CASREP=SOLVED:_X=-SQRT((77+SQRT(941))÷58);_X=-SQRT((77-SQRT(941))÷58);_X=SQRT(77-SQRT(941));_X=SQRT((77+SQRT(941))÷58)
+N05 | the real count wrong | STU RAD EQ:X^4-2×X^2-1 CASSOLVE:X | %CASREP=SOLVED,_1_CPLX:_X=-SQRT(1+SQRT(2));_X=SQRT(1+SQRT(2))
+N06 | the order turned | STU RAD EQ:X^4-4×X^2+2 CASSOLVE:X | %CASREP=SOLVED:_X=-SQRT(2-SQRT(2));_X=-SQRT(2+SQRT(2));_X=SQRT(2-SQRT(2));_X=SQRT(2+SQRT(2))

@@ -1,0 +1,78 @@
+gen_games: 9 game(s): BABAL (babal at bca20f0), AIM (aim at 5fe8cea), LAND (land at bca20f0), SNAKE (snake at 5947c16), MINES (mines at 7344045), SALVO (salvo at bca20f0), 3720 (rocks at 7686766), MOLES (moles at 7686766), CATCH (catch at 7686766)
+Preparing worktree (detached HEAD dc3d107)
+HEAD is now at dc3d107 Casimir 1.17.0 repin: CASIM_PIN aaab7a1 -> deeeab7 (v1.17.0 tag f393d00d; abacus #21926)
+gen_games: 9 game(s): BABAL (babal at bca20f0), AIM (aim at 5fe8cea), LAND (land at bca20f0), SNAKE (snake at 5947c16), MINES (mines at 7344045), SALVO (salvo at bca20f0), 3720 (rocks at 7686766), MOLES (moles at 7686766), CATCH (catch at 7686766)
+casim deeeab7da1201c172f901ffeb6a2ebf016f3e274
+
+### standin: f83016c -> dc3d107
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,436,048 | 2,443,680 | +7,632 |
+| internal RAM static (DIRAM, of 341,760) | 207,739 | 207,739 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 59,074 | 59,074 | +0 |
+| calc_task's frame (under every deep path's stack), B | 144 | 144 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 872,743 -> 880,328 (+7,585)
+- libesp_app_format.a: 76,718 -> 76,734 (+16)
+- libbid.a: 1,440,219 -> 1,440,223 (+4)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 160,681 -> 160,681 (+0), none changed
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- .literal.__bid128_tan /project/build/intel-esp32s3/libbid.a(bid128_tan.o): 12 -> 16 (+4): object identical
+- .literal.ab_state_load esp-idf/main/libmain.a(state.c.obj): 76 -> 68 (-8): object identical
+- .literal.op_text$constprop$0 esp-idf/main/libmain.a(list.c.obj): 64 -> 68 (+4): object identical
+- .literal.parse esp-idf/main/libmain.a(state.c.obj): 284 -> 292 (+8): object identical
+- .rodata.__esp_system_init_fn_init_show_app_info.str1.4 esp-idf/esp_app_format/libesp_app_format.a(esp_app_desc.c.obj): 76,086 -> 76,102 (+16): object identical
+- .text.op_text$constprop$0 esp-idf/main/libmain.a(list.c.obj): 580 -> 584 (+4): object identical
+
+(177 moved lines of the changed sources, CASIM_PIN, Makefile, casim-size.txt, casim.c, census.txt, clang-check.txt, container-peak.txt, d68.txt, eval-rows-vectors.txt, eval-rows.txt, make-test.txt, old-pin-run.txt, other-ops-vectors.txt, other-ops.txt, repin-v1-16-0.md, repin-v1-17-0-soroban.txt, segments.txt, sets-control.txt, sets.py, sets.txt, not listed)
+
+### reva: f83016c -> dc3d107
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,364,592 | 2,372,336 | +7,744 |
+| internal RAM static (DIRAM, of 341,760) | 215,374 | 215,374 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 78,086 | 78,086 | +0 |
+| calc_task's frame (under every deep path's stack), B | 128 | 128 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 814,433 -> 822,118 (+7,685)
+- libbid.a: 1,393,457 -> 1,393,485 (+28)
+- libesp_app_format.a: 74,802 -> 74,818 (+16)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 133,343 -> 133,343 (+0), none changed
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- .literal.__bid128_fmod /project/build/intel-esp32s3/libbid.a(bid128_fmod.o): 0 -> 24 (+24): object identical
+- .literal.__bid128_from_string /project/build/intel-esp32s3/libbid.a(bid128_string.o): 92 -> 56 (-36): object identical
+- .literal.__bid128_isSubnormal /project/build/intel-esp32s3/libbid.a(bid128_noncomp.o): 0 -> 8 (+8): object identical
+- .literal.__bid128_mul /project/build/intel-esp32s3/libbid.a(bid128_mul.o): 4 -> 20 (+16): object identical
+- .literal.__bid128_round_integral_negative /project/build/intel-esp32s3/libbid.a(bid128_round_integral.o): 4 -> 8 (+4): object identical
+- .literal.__bid128_scalbn /project/build/intel-esp32s3/libbid.a(bid128_scalb.o): 44 -> 120 (+76): object identical
+- .literal.__bid128_to_binary128 /project/build/intel-esp32s3/libbid.a(bid_binarydecimal.o): 124 -> 120 (-4): object identical
+- .literal.__bid128_to_int32_rnint /project/build/intel-esp32s3/libbid.a(bid128_to_int32.o): 44 -> 40 (-4): object identical
+- .literal.__bid128_to_string /project/build/intel-esp32s3/libbid.a(bid128_string.o): 112 -> 88 (-24): object identical
+- .literal.__binary128_to_bid128 /project/build/intel-esp32s3/libbid.a(bid_binarydecimal.o): 132 -> 128 (-4): object identical
+- .literal.__dpml_bid_divide__ /project/build/intel-esp32s3/libbid.a(dpml_ux_ops_64.o): 36 -> 32 (-4): object identical
+- .literal.__dpml_bid_ux_atan2__ /project/build/intel-esp32s3/libbid.a(dpml_ux_inv_trig.o): 16 -> 12 (-4): object identical
+- .literal.__dpml_bid_ux_sqrt_evaluation__ /project/build/intel-esp32s3/libbid.a(dpml_ux_sqrt.o): 76 -> 64 (-12): object identical
+- .literal.bid_long_sqrt128$constprop$0 /project/build/intel-esp32s3/libbid.a(bid128_sqrt.o): 12 -> 4 (-8): object identical
+- .literal.handle_UF_128$isra$0 /project/build/intel-esp32s3/libbid.a(bid128_string.o): 20 -> 0 (-20): object identical
+- .literal.op_text$constprop$0 esp-idf/main/libmain.a(list.c.obj): 64 -> 68 (+4): object identical
+- .literal.salvo_step$part$0 esp-idf/main/libmain.a(salvo_logic.c.obj): 12 -> 8 (-4): object identical
+- .literal.short_sqrt128 /project/build/intel-esp32s3/libbid.a(bid128_sqrt.o): 8 -> 28 (+20): object identical
+- .rodata.__esp_system_init_fn_init_show_app_info.str1.4 esp-idf/esp_app_format/libesp_app_format.a(esp_app_desc.c.obj): 74,170 -> 74,186 (+16): object identical
+- .text.ab_do_arg esp-idf/main/libmain.a(calc.c.obj): 12,548 -> 12,552 (+4): object identical
+- .text.graph_key$constprop$0 esp-idf/main/libmain.a(calc.c.obj): 6,474 -> 6,558 (+84): object identical
+- .text.op_text$constprop$0 esp-idf/main/libmain.a(list.c.obj): 580 -> 584 (+4): object identical
+
+(171 moved lines of the changed sources, CASIM_PIN, Makefile, casim-size.txt, casim.c, census.txt, clang-check.txt, container-peak.txt, d68.txt, eval-rows-vectors.txt, eval-rows.txt, make-test.txt, old-pin-run.txt, other-ops-vectors.txt, other-ops.txt, repin-v1-16-0.md, repin-v1-17-0-soroban.txt, segments.txt, sets-control.txt, sets.py, sets.txt, not listed)
+rc 0

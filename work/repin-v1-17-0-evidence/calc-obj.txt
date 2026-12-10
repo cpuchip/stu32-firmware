@@ -1,0 +1,19 @@
+# calc.c.obj, Rev A, f83016c -> dc3d107 (python3 elfsec.py OLD NEW)
+778 / 778 section names; 3 differ
+.debug_info [(159565, 0, '8e1b8fde59')] -> [(159565, 0, '5fa2905c16')]
+.debug_loc [(108105, 0, '7f164ea241')] -> [(108091, 0, 'e8104652ab')]
+.rela.debug_loc [(148428, 0, 'f103bd315a')] -> [(148428, 0, '0c857e7896')]
+
+# the control: casim.c.obj, the same two builds
+2157 / 2210 section names; 1346 differ
+(.text sections among them: 240)
+
+# graph_key in the two maps
+f83016c:
+ .text.graph_key$constprop$0
+                0x4201ce24     0x194a esp-idf/main/libmain.a(calc.c.obj)
+                               0x1a56 (size before relaxing)
+dc3d107:
+ .text.graph_key$constprop$0
+                0x4201ce24     0x199e esp-idf/main/libmain.a(calc.c.obj)
+                               0x1a56 (size before relaxing)

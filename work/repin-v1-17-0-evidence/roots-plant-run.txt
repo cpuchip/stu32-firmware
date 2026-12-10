@@ -1,0 +1,7 @@
+N01 MISMATCH: X^4-10×X^2+1 -> 4 roots, 4 real
+N02 MISMATCH: X^4-2×X^2-1 -> 4 roots, 2 real
+N03 MISMATCH: X^4-X^2+1 CPLX -> 4 printed, 4 roots (0 real)
+N04 MISMATCH: 29×X^4-77×X^2+43 -> 4 printed, 4 roots (4 real)
+N05 MISMATCH: X^4-2×X^2-1 -> 2 printed, 4 roots (2 real)
+N06 MISMATCH: X^4-4×X^2+2 -> 4 printed, 4 roots (4 real)
+MISMATCH 6

@@ -1,0 +1,21 @@
+B01 OK: X^4-10×X^2+1 -> 4 printed, 4 roots (4 real)
+B02 OK: X^4-4×X^2+2 -> 4 printed, 4 roots (4 real)
+B03 OK: 29×X^4-77×X^2+43 -> 4 printed, 4 roots (4 real)
+B04 OK: X^4-4×X^2+1 -> 4 printed, 4 roots (4 real)
+B05 OK: X^4-2×X^2-1 -> 2 printed, 4 roots (2 real)
+B06 OK: X^4-2×X^2-1 CPLX -> 4 printed, 4 roots (2 real)
+B07 OK: X^4+10×X^2+1 -> 4 roots, 0 real
+B08 OK: X^4+10×X^2+1 CPLX -> 4 printed, 4 roots (0 real)
+B09 OK: X^4-X^2+1 CPLX -> 4 printed, 4 roots (0 real)
+B10 OK: (X-1)×(X^4-10×X^2+1) -> 5 printed, 5 roots (5 real)
+B11 OK: X^8+X^2 CPLX -> 8 printed, 8 roots (2 real)
+B12 OK: X^4=10×X^2-1 -> 4 printed, 4 roots (4 real)
+I01 OK: X^4-10×X^2+1<0 -> 4009 points, 4 ends, 0 disagree
+H01 OK: X^4+X^2+2 -> 4 roots, 0 real
+H02 SKIP: X^4+X^2+2 CPLX -> PARTIAL,_DEGREE_4_LEFT
+U01 SKIP: X^3-2×X-5 -> PARTIAL,_DEGREE_3_LEFT
+U02 SKIP: X^6-4×X^3+1 -> PARTIAL,_DEGREE_6_LEFT
+U03 SKIP: X^4+X^3+X^2+X+1 -> PARTIAL,_DEGREE_4_LEFT
+U04 OK: X^4-2 -> 2 printed, 4 roots (2 real)
+U05 SKIP: (X^4-10×X^2+1)×(X^4-4×X^2+2) -> PARTIAL,_DEGREE_8_LEFT
+OK 15, SKIP 5

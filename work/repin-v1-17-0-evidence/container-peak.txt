@@ -1,0 +1,23 @@
+# soroban-repin-* containers' memory, docker stats every 4 s while clang-check and D68 ran (sh peak1110.sh)
+22:53:21 soroban-repin-2023975-1796943201 124.7MiB / 4GiB
+22:53:27 soroban-repin-2023975-1796943201 109.3MiB / 4GiB
+22:53:33 soroban-repin-2023975-1796943201 114.6MiB / 4GiB
+22:53:39 soroban-repin-2023975-1796943201 144.4MiB / 4GiB
+22:53:45 soroban-repin-2023975-1796943201 161.7MiB / 4GiB
+22:53:51 soroban-repin-2025097-1796943228 560.6MiB / 4GiB
+22:53:57 soroban-repin-2025097-1796943228 413.5MiB / 4GiB
+22:54:04 soroban-repin-2025097-1796943228 892.1MiB / 4GiB
+22:54:10 soroban-repin-2025097-1796943228 950.4MiB / 4GiB
+22:54:16 soroban-repin-2025097-1796943228 853.5MiB / 4GiB
+22:54:22 soroban-repin-2025097-1796943228 1.201GiB / 4GiB
+22:54:28 soroban-repin-2025097-1796943228 786.4MiB / 4GiB
+22:54:34 soroban-repin-2033208-1796943275 49.23MiB / 4GiB
+22:54:40 soroban-repin-2033208-1796943275 88.01MiB / 4GiB
+22:54:47 soroban-repin-2033208-1796943275 266MiB / 4GiB
+22:54:53 soroban-repin-2033208-1796943275 297.1MiB / 4GiB
+22:54:59 soroban-repin-2033208-1796943275 455.2MiB / 4GiB
+22:55:05 soroban-repin-2033208-1796943275 190MiB / 4GiB
+22:55:11 soroban-repin-2033208-1796943275 149.5MiB / 4GiB
+
+samples 19, peak 950.4 MiB of the 4 GiB cap
+containers named: 3; left afterwards: 0
