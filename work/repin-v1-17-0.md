@@ -127,3 +127,13 @@ Not a fault, and no value is wrong.
 - dc3d107 (pin and tests) and this record. make test: 22,838/22,838 vectors, 62,411/62,411 expectations.
 - With the pin put back, the new file is 6/31 (every B, R, I, S and K line and H01 red; H02 and U green), and no other
   file moves (the census moved none).
+
+## After acceptance (abacus #21940)
+
+- **Accepted at dc3d107** (abacus 289d681, docs/evidence/2026-12-10-repin-v1-17-0; replay H139, rc 0).
+  - **abacus's replay:** make test 22,838/22,838 vectors and 62,411/62,411 expectations, 0 FAIL lines.
+  - **With only the pin back at aaab7a1:** the new file 6/31 and 15/46, the red set above; of the 126 vector files,
+    no other differs.
+- **abacus's host casim.o text:** +9,112 B.
+- **The H01/H02 tension:** the hint stays as it is, as at 1.8.0; abacus takes it to Michael as his call.
+- tally and tutor move onto dc3d107 next (abacus passes the pin).
