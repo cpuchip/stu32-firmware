@@ -1,0 +1,96 @@
+Preparing worktree (detached HEAD 47746ec)
+HEAD is now at 47746ec Casimir 1.17.0 repin accepted (abacus #21940, at dc3d107; replay 22,838/22,838, old pin 6/31)
+gen_games: 9 game(s): BABAL (babal at bca20f0), AIM (aim at 5fe8cea), LAND (land at bca20f0), SNAKE (snake at 5947c16), MINES (mines at 7344045), SALVO (salvo at bca20f0), 3720 (rocks at 7686766), MOLES (moles at 7686766), CATCH (catch at 7686766)
+casim deeeab7da1201c172f901ffeb6a2ebf016f3e274
+Preparing worktree (detached HEAD e7df416)
+HEAD is now at e7df416 Casimir 1.18.0 repin: CASIM_PIN deeeab7 -> 40d4841 (v1.18.0 tag d2700a93; abacus #22485)
+gen_games: 9 game(s): BABAL (babal at bca20f0), AIM (aim at 5fe8cea), LAND (land at bca20f0), SNAKE (snake at 5947c16), MINES (mines at 7344045), SALVO (salvo at bca20f0), 3720 (rocks at 7686766), MOLES (moles at 7686766), CATCH (catch at 7686766)
+casim 40d4841c680bcffc2c5d5bfe811650777795d86d
+
+### standin: 47746ec -> e7df416
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,443,680 | 2,453,280 | +9,600 |
+| internal RAM static (DIRAM, of 341,760) | 207,739 | 207,739 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 59,074 | 59,074 | +0 |
+| calc_task's frame (under every deep path's stack), B | 144 | 144 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 880,328 -> 889,857 (+9,529)
+- libesp_app_format.a: 76,734 -> 76,758 (+24)
+- libbid.a: 1,440,223 -> 1,440,243 (+20)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 160,681 -> 160,681 (+0), none changed
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- .literal.__bid128_pow /project/build/intel-esp32s3/libbid.a(bid128_pow.o): 164 -> 168 (+4): object identical
+- .literal.__bid128_sin /project/build/intel-esp32s3/libbid.a(bid128_sin.o): 12 -> 28 (+16): object identical
+- .literal.catch_step esp-idf/main/libmain.a(catch_logic.c.obj): 24 -> 20 (-4): object identical
+- .literal.draw_text_width esp-idf/main/libmain.a(draw.c.obj): 4 -> 0 (-4): object identical
+- .rodata.__esp_system_init_fn_init_show_app_info.str1.4 esp-idf/esp_app_format/libesp_app_format.a(esp_app_desc.c.obj): 76,102 -> 76,126 (+24): object identical
+
+(120 moved lines of the changed sources, CASIM_PIN, Makefile, casim.c, repin-v1-18-0-soroban.txt, not listed)
+
+### reva: 47746ec -> e7df416
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,372,336 | 2,382,176 | +9,840 |
+| internal RAM static (DIRAM, of 341,760) | 215,374 | 215,374 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 78,086 | 78,086 | +0 |
+| calc_task's frame (under every deep path's stack), B | 128 | 128 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 822,118 -> 831,958 (+9,840)
+- libbid.a: 1,393,485 -> 1,393,417 (-68)
+- libesp_app_format.a: 74,818 -> 74,842 (+24)
+- libc.a: 83,805 -> 83,801 (-4)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 133,343 -> 133,343 (+0), none changed
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- .literal /opt/esp/tools/xtensa-esp-elf/esp-14.2.0_20241119/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/14.2.0/../../../../xtensa-esp-elf/lib/esp32s3/no-rtti/libc.a(libc_a-svfprintf.o): 100 -> 96 (-4): object not in the build tree
+- .literal.__bid128_fmod /project/build/intel-esp32s3/libbid.a(bid128_fmod.o): 24 -> 44 (+20): object identical
+- .literal.__bid128_from_int32 /project/build/intel-esp32s3/libbid.a(bid_from_int.o): 4 -> 0 (-4): object identical
+- .literal.__bid128_from_string /project/build/intel-esp32s3/libbid.a(bid128_string.o): 56 -> 48 (-8): object identical
+- .literal.__bid128_isSubnormal /project/build/intel-esp32s3/libbid.a(bid128_noncomp.o): 8 -> 12 (+4): object identical
+- .literal.__bid128_mul /project/build/intel-esp32s3/libbid.a(bid128_mul.o): 20 -> 32 (+12): object identical
+- .literal.__bid128_round_integral_negative /project/build/intel-esp32s3/libbid.a(bid128_round_integral.o): 8 -> 44 (+36): object identical
+- .literal.__bid128_scalbn /project/build/intel-esp32s3/libbid.a(bid128_scalb.o): 120 -> 64 (-56): object identical
+- .literal.__bid128_sqrt /project/build/intel-esp32s3/libbid.a(bid128_sqrt.o): 32 -> 12 (-20): object identical
+- .literal.__bid128_to_int32_rnint /project/build/intel-esp32s3/libbid.a(bid128_to_int32.o): 40 -> 20 (-20): object identical
+- .literal.__bid128_to_string /project/build/intel-esp32s3/libbid.a(bid128_string.o): 88 -> 76 (-12): object identical
+- .literal.__dpml_bid_divide__ /project/build/intel-esp32s3/libbid.a(dpml_ux_ops_64.o): 32 -> 28 (-4): object identical
+- .literal.ab_do_arg esp-idf/main/libmain.a(calc.c.obj): 80 -> 88 (+8): object identical
+- .literal.bid128_ext_fma /project/build/intel-esp32s3/libbid.a(bid128_fma.o): 48 -> 32 (-16): object identical
+- .literal.bid___div_128_by_128 /project/build/intel-esp32s3/libbid.a(bid128_fmod.o): 16 -> 36 (+20): object identical
+- .literal.cx_exp esp-idf/main/libmain.a(cplx.c.obj): 0 -> 4 (+4): object identical
+- .literal.parts4_lib esp-idf/main/libmain.a(cplx.c.obj): 0 -> 16 (+16): object identical
+- .literal.short_sqrt128 /project/build/intel-esp32s3/libbid.a(bid128_sqrt.o): 28 -> 8 (-20): object identical
+- .rodata.__esp_system_init_fn_init_show_app_info.str1.4 esp-idf/esp_app_format/libesp_app_format.a(esp_app_desc.c.obj): 74,186 -> 74,210 (+24): object identical
+- .text.ab_do_arg esp-idf/main/libmain.a(calc.c.obj): 12,552 -> 12,576 (+24): object identical
+- .text.ab_graph_axes esp-idf/main/libmain.a(calc.c.obj): 154 -> 174 (+20): object identical
+- .text.cx_abs esp-idf/main/libmain.a(cplx.c.obj): 30 -> 38 (+8): object identical
+- .text.cx_add esp-idf/main/libmain.a(cplx.c.obj): 51 -> 55 (+4): object identical
+- .text.cx_div esp-idf/main/libmain.a(cplx.c.obj): 28 -> 32 (+4): object identical
+- .text.cx_exp esp-idf/main/libmain.a(cplx.c.obj): 242 -> 258 (+16): object identical
+- .text.cx_inv esp-idf/main/libmain.a(cplx.c.obj): 50 -> 62 (+12): object identical
+- .text.cx_mul esp-idf/main/libmain.a(cplx.c.obj): 170 -> 178 (+8): object identical
+- .text.cx_neg esp-idf/main/libmain.a(cplx.c.obj): 34 -> 42 (+8): object identical
+- .text.cx_pow esp-idf/main/libmain.a(cplx.c.obj): 970 -> 978 (+8): object identical
+- .text.cx_sub esp-idf/main/libmain.a(cplx.c.obj): 51 -> 55 (+4): object identical
+- .text.cx_tan esp-idf/main/libmain.a(cplx.c.obj): 462 -> 490 (+28): object identical
+- .text.div_ esp-idf/main/libmain.a(cplx.c.obj): 178 -> 186 (+8): object identical
+- .text.dot2 esp-idf/main/libmain.a(cplx.c.obj): 78 -> 86 (+8): object identical
+- .text.mulp esp-idf/main/libmain.a(cplx.c.obj): 99 -> 114 (+15): object identical
+- .text.parts4_lib esp-idf/main/libmain.a(cplx.c.obj): 52 -> 64 (+12): object identical
+- .text.round_parts esp-idf/main/libmain.a(cplx.c.obj): 122 -> 130 (+8): object identical
+- .text.sin_or_cos esp-idf/main/libmain.a(cplx.c.obj): 268 -> 272 (+4): object identical
+
+(111 moved lines of the changed sources, CASIM_PIN, Makefile, casim.c, repin-v1-18-0-soroban.txt, not listed)
+rc 0

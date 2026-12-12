@@ -1,0 +1,24 @@
+.text.ab_do_arg (calc.c.obj): relaxed 12552 -> 12576, before relaxing 12776 -> 12776: relaxation
+.text.ab_graph_axes (calc.c.obj): relaxed 154 -> 174, before relaxing 182 -> 182: relaxation
+.text.cx_abs (cplx.c.obj): relaxed 30 -> 38, before relaxing 38 -> 38: relaxation
+.text.cx_add (cplx.c.obj): relaxed 51 -> 55, before relaxing 55 -> 55: relaxation
+.text.cx_div (cplx.c.obj): relaxed 28 -> 32, before relaxing 36 -> 36: relaxation
+.text.cx_exp (cplx.c.obj): relaxed 242 -> 258, before relaxing 282 -> 282: relaxation
+.text.cx_inv (cplx.c.obj): relaxed 50 -> 62, before relaxing 66 -> 66: relaxation
+.text.cx_mul (cplx.c.obj): relaxed 170 -> 178, before relaxing 190 -> 190: relaxation
+.text.cx_neg (cplx.c.obj): relaxed 34 -> 42, before relaxing 42 -> 42: relaxation
+.text.cx_pow (cplx.c.obj): relaxed 970 -> 978, before relaxing 1118 -> 1118: relaxation
+.text.cx_sub (cplx.c.obj): relaxed 51 -> 55, before relaxing 55 -> 55: relaxation
+.text.cx_tan (cplx.c.obj): relaxed 462 -> 490, before relaxing 534 -> 534: relaxation
+.text.div_ (cplx.c.obj): relaxed 178 -> 186, before relaxing 202 -> 202: relaxation
+.text.dot2 (cplx.c.obj): relaxed 78 -> 86, before relaxing 94 -> 94: relaxation
+.text.mulp (cplx.c.obj): relaxed 99 -> 114, before relaxing 114 -> 114: relaxation
+.text.parts4_lib (cplx.c.obj): relaxed 52 -> 64, before relaxing 64 -> 64: relaxation
+.text.round_parts (cplx.c.obj): relaxed 122 -> 130, before relaxing 138 -> 138: relaxation
+.text.sin_or_cos (cplx.c.obj): relaxed 268 -> 272, before relaxing 300 -> 300: relaxation
+reva: 18 .text sections, 18 relaxation only, 0 not
+standin: 0 .text sections, 0 relaxation only, 0 not
+
+## the control: Rev A's new map with cx_tan's size before relaxing planted 0x216 -> 0x218
+.text.cx_tan (cplx.c.obj): relaxed 462 -> 490, before relaxing 534 -> 536: NOT relaxation
+reva: 18 .text sections, 17 relaxation only, 1 not

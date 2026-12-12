@@ -1,0 +1,17 @@
+# The Casimir 1.18.0 repin (CASIM_PIN 40d4841, the v1.18.0 tag d2700a93; abacus #22485, under Michael's #10856 rule).
+# CAS 052 adds casim_matrix (CASIM_MATRIX through casim_run), and CASIM_SIZE_MISMATCH = 15 after the existing statuses,
+# so no number moves. The firmware calls neither: matrices on the calculator are a later unit (abacus #22485), and
+# this file has no matrix screen. What 1.18.0 does touch on the firmware's path is the parser every CAS key uses:
+# "[" (refused unless the matrix call parses), a row's fourth entry (a syntax error unless the matrix call parses), and
+# DET( and TRANSPOSE( (names only in the matrix call). Each line below types one of those through a CAS key and pins
+# what the firmware shows; every line passes on deeeab7 too (the census, make -i test on the new pin before this file,
+# moved no line).
+U01 | a 35s vector through SIMPLIFY is refused at "[" | MODE35 EQ:[1,2]+[3,4] C STU EQN CASSIMP | %ERRMSG=UNSUPPORTED_[ %EQN=1
+U02 | three entries are still refused at "[" | MODE35 EQ:[1,2,3]+[4,5,6] C STU EQN CASSIMP | ERR %ERRMSG=UNSUPPORTED_[ %EQN=1
+U03 | a fourth entry is still a syntax error | MODE35 EQ:[1,2,3,4] C STU EQN CASSIMP | ERR %ERRMSG=UNSUPPORTED_[ %EQN=1
+U04 | a vector through d/dX is refused at "[" | MODE35 EQ:[1,2]+X C STU EQN CASD:X | ERR %ERRMSG=UNSUPPORTED_[ %EQN=1
+U05 | a vector through SOLVE is refused at "[" | MODE35 EQ:[1,2]×[3,4] C STU EQN CASSOLVE:X | ERR %ERRMSG=UNSUPPORTED_[ %EQN=1
+U06 | a matrix's text is refused at "[" | MODE35 EQ:[[1,2],[3,4]] C STU EQN CASSIMP | ERR %ERRMSG=UNSUPPORTED_[ %EQN=1
+U07 | DET of a row is refused at "[" | STU EQ:DET([1,2]) CASSIMP | ERR %ERRMSG=UNSUPPORTED_[ %EQN=1
+U08 | DET( outside the matrix call is three letters times a group | STU EQ:DET(X)+1 CASSIMP | %XLINE=DET(X)+1 %ERRMSG=none %EQN=2
+U09 | so is TRANSPOSE(, through d/dX | STU EQ:TRANSPOSE(X) CASD:X | %XLINE=A×E×N×O×P×R×S×T %ERRMSG=none %EQN=2

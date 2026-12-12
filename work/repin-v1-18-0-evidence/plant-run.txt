@@ -1,0 +1,8 @@
+FAIL U01: 1 operation(s) returned an error
+FAIL U03: expected %ERRMSG=UNSUPPORTED_[, got SYNTAX_ERROR
+FAIL U08: expected %XLINE=DET(X)+1, got D×E×T×X+1
+  the page, 0 row(s), newest last (dropped 0):
+FAIL U09: expected %XLINE=A×E×N×O×P×R×S×T, got A×E×N×O×P×R×S^2×T
+  the page, 0 row(s), newest last (dropped 0):
+work/repin-v1-18-0-evidence/plant.txt: 5/9 vectors, 17/20 expectations
+rc 1
