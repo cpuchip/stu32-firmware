@@ -1,0 +1,19 @@
+# The Casimir 1.19.0 repin (CASIM_PIN e2ba73f, the v1.19.0 tag 9a52e3fb; abacus #22690, under Michael's #10856 rule).
+# CAS 053 adds INVERSE(, RANK(, RREF( and LINSOLVE( to the matrix call (casim_matrix, CASIM_MATRIX), and three statuses
+# after the existing ones: CASIM_SINGULAR, CASIM_INCONSISTENT and CASIM_MANY_SOLUTIONS (16-18), so no number moves.
+# The firmware calls neither, and has no matrix screen (a later unit). What 1.19.0 touches on the firmware's path is
+# the parser every CAS key uses: the four names (names only when the matrix call parses), and the closer of a function
+# with two arguments (LINSOLVE keeps its second; any other still reads as before). Each line below types one of those
+# through a CAS key and pins what the firmware shows; every line passes on 40d4841 too (the census, make -i test on the
+# new pin before this file, moved no line). repin-v1-18-0-soroban.txt still runs beside it.
+V01 | INVERSE( outside the matrix call is letters times a group | STU EQ:INVERSE(X) CASSIMP | %XLINE=E^2×I×N×R×S×V×X %ERRMSG=none %EQN=2
+V02 | so is RANK(, through d/dX | STU EQ:RANK(X)+1 CASD:X | %XLINE=A×K×N×R %ERRMSG=none %EQN=2
+V03 | and RREF( | STU EQ:RREF(X) CASSIMP | %XLINE=E×F×R^2×X %ERRMSG=none %EQN=2
+V04 | and LINSOLVE( with one argument | STU EQ:LINSOLVE(X) CASSIMP | %XLINE=E×I×L^2×N×O×S×V×X %ERRMSG=none %EQN=2
+V05 | LINSOLVE( with two is a syntax error outside the matrix call | STU EQ:LINSOLVE(X,2) CASSIMP | ERR %ERRMSG=SYNTAX_ERROR %EQN=1
+V06 | and with two matrices | STU EQ:LINSOLVE([[1,2],[3,4]],[[5],[6]]) CASSIMP | ERR %ERRMSG=SYNTAX_ERROR %EQN=1
+V07 | INVERSE( of a matrix is refused at "[" | STU EQ:INVERSE([[1,2],[3,4]]) CASSIMP | ERR %ERRMSG=UNSUPPORTED_[ %EQN=1
+V08 | in a 35s equation INVERSE(X) is a syntax error | MODE35 EQ:INVERSE(X) C STU EQN CASSIMP | ERR %ERRMSG=SYNTAX_ERROR %EQN=1
+V09 | a 35s function of two arguments, through SIMPLIFY, is kept | MODE35 EQ:IDIV(X,2) C STU EQN CASSIMP | %XLINE=IDIV(X,2) %ERRMSG=none %EQN=2
+V10 | and another | MODE35 EQ:%CHG(X,2) C STU EQN CASSIMP | %XLINE=%CHG(X,2) %ERRMSG=none %EQN=2
+V11 | and one through d/dX is refused by name | MODE35 EQ:RMDR(X,2)+1 C STU EQN CASD:X | ERR %ERRMSG=UNSUPPORTED_RMDR %EQN=1
