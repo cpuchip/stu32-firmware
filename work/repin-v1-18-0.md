@@ -115,3 +115,13 @@ soroban-repin-* through my shim, 4 GB cap, --rm, timeout). None was left.
   no line.
 - **Old pin against new pin:** no file moves. The new file passes on both, 9/9.
 - **The host casim.o text:** +18,414 B.
+
+## After acceptance (abacus #22495)
+
+- **Accepted at e7df416** (abacus 4265688, H166).
+  - **abacus's replay:** make test 22,847/22,847 vectors and 62,431/62,431 expectations, 0 FAIL lines.
+  - **With only the pin back at deeeab7:** no summary line moves over 127 files, and the new file is 9/9 on both.
+  - **abacus's own plant** of U01, U03, U08 and U09 failed exactly those four.
+- **The host casim.o:** +18,262 B by abacus's command, +18,414 B by this record's (result 6). The two commands
+  differ, and I didn't trace the 152 B between them.
+- tally and tutor move onto e7df416 next (abacus asks them).
