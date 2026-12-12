@@ -1,0 +1,34 @@
+build/res/81cb162/device/reva/build-res/abacus_reva.bin
+  file 0x0000018  load 0x3c0f0020  len  1294444  ends 0x013c08c
+  file 0x013c08c  load 0x3fc9b200  len    16260  ends 0x0140018
+  file 0x0140018  load 0x42000020  len   964964  ends 0x022b984
+  file 0x022b984  load 0x3fc9f184  len    28204  ends 0x02327b8
+  file 0x02327b8  load 0x40378000  len    78088  ends 0x02458c8
+  file 0x02458c8  load 0x50001000  len        4  ends 0x02458d4
+  file 0x02458d4  load 0x600fe000  len       84  ends 0x0245930
+  last segment ends at 2382128; checksum block ends 2382144; with the SHA-256: 2382176; file 2382176; slack before the checksum 15
+build/res/aac292c/device/reva/build-res/abacus_reva.bin
+  file 0x0000018  load 0x3c0f0020  len  1294508  ends 0x013c0cc
+  file 0x013c0cc  load 0x3fc9b200  len    16196  ends 0x0140018
+  file 0x0140018  load 0x42000020  len   967748  ends 0x022c464
+  file 0x022c464  load 0x3fc9f144  len    28268  ends 0x02332d8
+  file 0x02332d8  load 0x40378000  len    78088  ends 0x02463e8
+  file 0x02463e8  load 0x50001000  len        4  ends 0x02463f4
+  file 0x02463f4  load 0x600fe000  len       84  ends 0x0246450
+  last segment ends at 2384976; checksum block ends 2384992; with the SHA-256: 2385024; file 2385024; slack before the checksum 15
+build/res/81cb162/device/standin/build-res/abacus_standin.bin
+  file 0x0000018  load 0x3c100020  len  1308036  ends 0x013f5a4
+  file 0x013f5a4  load 0x3fc92700  len     2668  ends 0x0140018
+  file 0x0140018  load 0x42000020  len  1040832  ends 0x023e1e0
+  file 0x023e1e0  load 0x3fc9316c  len    42532  ends 0x024880c
+  file 0x024880c  load 0x40374000  len    59076  ends 0x0256ed8
+  file 0x0256ed8  load 0x600fe000  len       28  ends 0x0256efc
+  last segment ends at 2453244; checksum block ends 2453248; with the SHA-256: 2453280; file 2453280; slack before the checksum 3
+build/res/aac292c/device/standin/build-res/abacus_standin.bin
+  file 0x0000018  load 0x3c100020  len  1308100  ends 0x013f5e4
+  file 0x013f5e4  load 0x3fc92700  len     2604  ends 0x0140018
+  file 0x0140018  load 0x42000020  len  1043620  ends 0x023ecc4
+  file 0x023ecc4  load 0x3fc9312c  len    42596  ends 0x0249330
+  file 0x0249330  load 0x40374000  len    59076  ends 0x02579fc
+  file 0x02579fc  load 0x600fe000  len       28  ends 0x0257a20
+  last segment ends at 2456096; checksum block ends 2456112; with the SHA-256: 2456144; file 2456144; slack before the checksum 15

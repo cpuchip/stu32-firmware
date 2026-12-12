@@ -1,0 +1,8 @@
+FAIL V01: expected %XLINE=I×N×V×E×R×S×E×X, got E^2×I×N×R×S×V×X
+  the page, 0 row(s), newest last (dropped 0):
+FAIL V05: expected %ERRMSG=UNSUPPORTED_[, got SYNTAX_ERROR
+FAIL V09: expected %XLINE=IDIV(X,3), got IDIV(X,2)
+  the page, 0 row(s), newest last (dropped 0):
+FAIL V11: 1 operation(s) returned an error
+work/repin-v1-19-0-evidence/plant.txt: 7/11 vectors, 25/28 expectations
+rc 1

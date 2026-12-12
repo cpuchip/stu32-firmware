@@ -1,0 +1,16 @@
+.text.ab_prog_line (list.c.obj): relaxed 590 -> 594, before relaxing 598 -> 598: relaxation
+.text.cx_exp (cplx.c.obj): relaxed 258 -> 262, before relaxing 282 -> 282: relaxation
+.text.cx_ln (cplx.c.obj): relaxed 129 -> 133, before relaxing 149 -> 149: relaxation
+.text.cx_pow (cplx.c.obj): relaxed 978 -> 1006, before relaxing 1118 -> 1118: relaxation
+.text.cx_tan (cplx.c.obj): relaxed 490 -> 502, before relaxing 534 -> 534: relaxation
+.text.decimal_value (eqn.c.obj): relaxed 215 -> 219, before relaxing 219 -> 219: relaxation
+.text.kop$part$0 (eqn.c.obj): relaxed 102 -> 106, before relaxing 106 -> 106: relaxation
+.text.parse_ind (eqn.c.obj): relaxed 207 -> 210, before relaxing 210 -> 210: relaxation
+.text.take_val (eqn.c.obj): relaxed 91 -> 94, before relaxing 94 -> 94: relaxation
+reva: 9 .text sections, 9 relaxation only, 0 not
+.text.ab_prog_line (list.c.obj): relaxed 590 -> 594, before relaxing 598 -> 598: relaxation
+standin: 1 .text sections, 1 relaxation only, 0 not
+
+## the control: Rev A's new map with cx_pow's size before relaxing planted 0x45e -> 0x460
+.text.cx_pow (cplx.c.obj): relaxed 978 -> 1006, before relaxing 1118 -> 1120: NOT relaxation
+reva: 9 .text sections, 8 relaxation only, 1 not
