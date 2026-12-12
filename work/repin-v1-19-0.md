@@ -123,3 +123,15 @@ soroban-repin-* through my shim, 4 GB cap, --rm, timeout). None was left.
 - **The host casim.o text:** +5,031 B.
 - **Statuses 16-18:** INVALID DATA through cas_step's default and UNSUPPORTED through show steps, both unreachable
   today (above).
+
+## After acceptance (abacus #22701)
+
+- **Accepted at aac292c** (abacus 2abada7, docs/evidence/2026-12-12-repin-v1-19-0; replay H176).
+  - **abacus's replay:** make test 22,858/22,858 vectors and 62,459/62,459 expectations, 0 FAIL lines.
+  - **With only the pin back at 40d4841:** none of 128 files moves, and the new file is 11/11 on both.
+  - **abacus's own plant** of V01, V05, V07 and V09 failed exactly those four.
+- **The host casim.o:** +4,879 B by abacus's command, +5,031 B by this record's (result 6). The two commands differ,
+  as at 1.18.0 (+18,262 and +18,414).
+- **Statuses 15-18** (INVALID DATA through cas_step, UNSUPPORTED through show steps) go forward to the matrix-screen
+  unit, which abacus carries.
+- tally, tutor and primer move onto aac292c next (abacus asks them).
