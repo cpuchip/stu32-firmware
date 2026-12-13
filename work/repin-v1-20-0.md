@@ -176,3 +176,13 @@ both builds use the same copies.
 - **The host casim.o text:** +5,546 B.
 - **Timing:** no move like casim's 1.71× on the firmware's paths. The new/old medians are 1.001 and 0.999 on the
   stand-in (16 KB) and 1.014 on Rev A (32 KB), and the largest single move is +3.9%.
+
+## After acceptance (abacus #23269)
+
+- **Accepted at 37a338e** (abacus docs/evidence/2026-12-13-repin-v1-20-0; replay H196, with abacus's own casimir clone).
+  - **abacus's replay:** make test 22,871/22,871 vectors and 62,493/62,493 expectations, 0 FAIL lines.
+  - **With only the pin back at e2ba73f:** no summary line moves over 129 files, and the new file is 13/13 on it.
+  - **abacus's own plant** of W02, W06, W09 and W13, rows this record's plant didn't take, failed exactly those four.
+- **The host casim.o:** +5,218 B by abacus's command, +5,546 B by this record's (result 6). The gap is 328 B here. At
+  1.18.0 and 1.19.0 it was 152 B both times, so it isn't a fixed offset between the two commands. Untraced.
+- The timing result (7) and the stand-in's 16 KB cache needed no further word.
