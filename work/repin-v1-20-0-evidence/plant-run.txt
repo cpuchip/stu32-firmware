@@ -1,0 +1,7 @@
+FAIL W01: expected %XLINE=D×O×T, got D×O×T×X
+  the page, 0 row(s), newest last (dropped 0):
+FAIL W05: expected %ERRMSG=UNSUPPORTED_[, got SYNTAX_ERROR
+FAIL W08: expected %EQN=2, got 1
+FAIL W11: expected %XLINE=SQRT(3), got SQRT(2)
+  the page, 0 row(s), newest last (dropped 0):
+$SCRATCH/plant120.txt: 9/13 vectors, 30/34 expectations

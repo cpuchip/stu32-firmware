@@ -1,0 +1,496 @@
+gen_games: 9 game(s): BABAL (babal at bca20f0), AIM (aim at 5fe8cea), LAND (land at bca20f0), SNAKE (snake at 5947c16), MINES (mines at 7344045), SALVO (salvo at bca20f0), 3720 (rocks at 7686766), MOLES (moles at 7686766), CATCH (catch at 7686766)
+Checking "python3" ...
+Python 3.12.3
+"python3" has been detected
+Activating ESP-IDF 5.4
+Setting IDF_PATH to '/opt/esp/idf'.
+* Checking python version ... 3.12.3
+* Checking python dependencies ... OK
+* Deactivating the current ESP-IDF environment (if any) ... OK
+* Establishing a new ESP-IDF environment ... OK
+* Identifying shell ... bash
+* Detecting outdated tools in system ... OK - no outdated tools found
+warning:  Failed to get username with error: 'getpwuid(): uid not found: 1001'. Using default temporary directory /tmp/esp_idf_activate.
+* Shell completion ... Autocompletion code generated
+
+Done! You can now compile ESP-IDF projects.
+Go to the project directory and run:
+
+  idf.py build
+Activating ESP-IDF 5.4
+Setting IDF_PATH to '/opt/esp/idf'.
+* Checking python version ... 3.12.3
+* Checking python dependencies ... OK
+* Deactivating the current ESP-IDF environment (if any) ... OK
+* Establishing a new ESP-IDF environment ... OK
+* Identifying shell ... bash
+* Detecting outdated tools in system ... OK - no outdated tools found
+warning:  Failed to get username with error: 'getpwuid(): uid not found: 1001'. Using default temporary directory /tmp/esp_idf_activate.
+* Shell completion ... Autocompletion code generated
+fetch-intel-dfp: verified 85dafd70f0fe2a8da218ade4233fca9d3228b0b04cd6d8527f7499926be01037, built build/intel-esp32s3/libbid.a
+Executing action: all (aliases: build)
+Running ninja in directory /project/device/standin/build
+Executing "ninja all"...
+[0/2] Re-checking globbed directories...
+[1/2] Re-running CMake...
+-- ccache will be used for faster recompilation
+-- git rev-parse returned 'fatal: not a git repository: ../stu32-firmware/.git/worktrees/oldpin120'
+-- Could not use 'git describe' to determine PROJECT_VER.
+-- Building ESP-IDF components for target esp32s3
+-- Project sdkconfig file /project/device/standin/build/sdkconfig
+Loading defaults file /project/device/standin/sdkconfig.defaults...
+-- Compiler supported targets: xtensa-esp-elf
+-- USING O3
+-- App "abacus_standin" version: 1
+-- Adding linker script /project/device/standin/build/esp-idf/esp_system/ld/memory.ld
+-- Adding linker script /project/device/standin/build/esp-idf/esp_system/ld/sections.ld.in
+-- Adding linker script /opt/esp/idf/components/esp_rom/esp32s3/ld/esp32s3.rom.ld
+-- Adding linker script /opt/esp/idf/components/esp_rom/esp32s3/ld/esp32s3.rom.api.ld
+-- Adding linker script /opt/esp/idf/components/esp_rom/esp32s3/ld/esp32s3.rom.bt_funcs.ld
+-- Adding linker script /opt/esp/idf/components/esp_rom/esp32s3/ld/esp32s3.rom.libgcc.ld
+-- Adding linker script /opt/esp/idf/components/esp_rom/esp32s3/ld/esp32s3.rom.wdt.ld
+-- Adding linker script /opt/esp/idf/components/esp_rom/esp32s3/ld/esp32s3.rom.version.ld
+-- Adding linker script /opt/esp/idf/components/esp_rom/esp32s3/ld/esp32s3.rom.ble_master.ld
+-- Adding linker script /opt/esp/idf/components/esp_rom/esp32s3/ld/esp32s3.rom.ble_50.ld
+-- Adding linker script /opt/esp/idf/components/esp_rom/esp32s3/ld/esp32s3.rom.ble_smp.ld
+-- Adding linker script /opt/esp/idf/components/esp_rom/esp32s3/ld/esp32s3.rom.ble_dtm.ld
+-- Adding linker script /opt/esp/idf/components/esp_rom/esp32s3/ld/esp32s3.rom.ble_test.ld
+-- Adding linker script /opt/esp/idf/components/esp_rom/esp32s3/ld/esp32s3.rom.ble_scan.ld
+-- Adding linker script /opt/esp/idf/components/esp_rom/esp32s3/ld/esp32s3.rom.newlib.ld
+-- Adding linker script /opt/esp/idf/components/soc/esp32s3/ld/esp32s3.peripherals.ld
+-- Components: app_update bootloader bootloader_support cxx driver efuse esp_app_format esp_bootloader_format esp_common esp_driver_ana_cmpr esp_driver_dac esp_driver_gpio esp_driver_gptimer esp_driver_i2c esp_driver_i2s esp_driver_ledc esp_driver_mcpwm esp_driver_parlio esp_driver_pcnt esp_driver_rmt esp_driver_sdio esp_driver_sdm esp_driver_sdmmc esp_driver_sdspi esp_driver_spi esp_driver_tsens esp_driver_uart esp_driver_usb_serial_jtag esp_hw_support esp_lcd esp_mm esp_partition esp_pm esp_psram esp_ringbuf esp_rom esp_security esp_system esp_timer esp_vfs_console esptool_py freertos hal heap log main mbedtls newlib partition_table pthread sdmmc soc spi_flash vfs xtensa
+-- Component paths: /opt/esp/idf/components/app_update /opt/esp/idf/components/bootloader /opt/esp/idf/components/bootloader_support /opt/esp/idf/components/cxx /opt/esp/idf/components/driver /opt/esp/idf/components/efuse /opt/esp/idf/components/esp_app_format /opt/esp/idf/components/esp_bootloader_format /opt/esp/idf/components/esp_common /opt/esp/idf/components/esp_driver_ana_cmpr /opt/esp/idf/components/esp_driver_dac /opt/esp/idf/components/esp_driver_gpio /opt/esp/idf/components/esp_driver_gptimer /opt/esp/idf/components/esp_driver_i2c /opt/esp/idf/components/esp_driver_i2s /opt/esp/idf/components/esp_driver_ledc /opt/esp/idf/components/esp_driver_mcpwm /opt/esp/idf/components/esp_driver_parlio /opt/esp/idf/components/esp_driver_pcnt /opt/esp/idf/components/esp_driver_rmt /opt/esp/idf/components/esp_driver_sdio /opt/esp/idf/components/esp_driver_sdm /opt/esp/idf/components/esp_driver_sdmmc /opt/esp/idf/components/esp_driver_sdspi /opt/esp/idf/components/esp_driver_spi /opt/esp/idf/components/esp_driver_tsens /opt/esp/idf/components/esp_driver_uart /opt/esp/idf/components/esp_driver_usb_serial_jtag /opt/esp/idf/components/esp_hw_support /opt/esp/idf/components/esp_lcd /opt/esp/idf/components/esp_mm /opt/esp/idf/components/esp_partition /opt/esp/idf/components/esp_pm /opt/esp/idf/components/esp_psram /opt/esp/idf/components/esp_ringbuf /opt/esp/idf/components/esp_rom /opt/esp/idf/components/esp_security /opt/esp/idf/components/esp_system /opt/esp/idf/components/esp_timer /opt/esp/idf/components/esp_vfs_console /opt/esp/idf/components/esptool_py /opt/esp/idf/components/freertos /opt/esp/idf/components/hal /opt/esp/idf/components/heap /opt/esp/idf/components/log /project/device/standin/main /opt/esp/idf/components/mbedtls /opt/esp/idf/components/newlib /opt/esp/idf/components/partition_table /opt/esp/idf/components/pthread /opt/esp/idf/components/sdmmc /opt/esp/idf/components/soc /opt/esp/idf/components/spi_flash /opt/esp/idf/components/vfs /opt/esp/idf/components/xtensa
+-- Configuring done (4.7s)
+-- Generating done (0.3s)
+-- Build files have been written to: /project/device/standin/build
+[0/2] Re-checking globbed directories...
+[1/45] cd /project/device/standin/build/esp-idf/main && /opt/esp/tools/cmake/3.30.2/bin/cmake -DREPO=/project -DOUT=/project/device/standin/build/esp-idf/main/ab_commit.h -P /project/scripts/gen_commit.cmake
+[2/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/project/build/games/babal/games/babal/core/fake_input.c.obj
+[3/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/project/build/games/babal/games/babal/core/row.c.obj
+[4/45] Performing build step for 'bootloader'
+[1/1] cd /project/device/standin/build/bootloader/esp-idf/esptool_py && /opt/esp/python_env/idf5.4_py3.12_env/bin/python /opt/esp/idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 /project/device/standin/build/bootloader/bootloader.bin
+Bootloader binary size 0x5760 bytes. 0x28a0 bytes (32%) free.
+[5/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/project/build/games/babal/games/babal/core/input_jump.c.obj
+[6/45] No install step for 'bootloader'
+[7/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/project/build/games/babal/games/babal/core/vec3.c.obj
+[8/45] Completed 'bootloader'
+[9/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/project/build/games/babal/games/babal/core/row_generator.c.obj
+[10/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/project/build/games/babal/games/babal/core/time_tracker.c.obj
+[11/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/project/build/games/babal/games/babal/core/slab.c.obj
+[12/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/project/build/games/babal/games/babal/core/player_event.c.obj
+[13/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/project/build/games/babal/games/babal/core/skill.c.obj
+[14/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/project/firmware/apps.c.obj
+[15/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/project/build/games/babal/games/babal/core/input_steer.c.obj
+[16/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/project/build/games/babal/games/babal/core/level.c.obj
+[17/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/project/build/games/babal/games/babal/core/chacha20.c.obj
+[18/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/project/build/games/babal/games/babal/core/timeval.c.obj
+[19/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/project/build/games/babal/games/babal/core/maths.c.obj
+[20/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/project/build/games/moles/games/moles/moles_logic.c.obj
+[21/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/project/build/games/snake/games/snake/snake_app.c.obj
+[22/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/project/build/games/snake/games/snake/snake_logic.c.obj
+[23/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/project/build/games/salvo/games/salvo/salvo_app.c.obj
+[24/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/project/build/games/babal/games/babal/core/points_counter.c.obj
+[25/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/project/build/games/land/games/land/land_app.c.obj
+[26/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/project/build/games/catch/games/catch/catch_logic.c.obj
+[27/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/project/build/games/aim/games/aim/aim_app.c.obj
+[28/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/project/build/games/babal/games/babal/app/render.c.obj
+[29/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/project/build/games/land/games/land/land_logic.c.obj
+[30/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/project/build/games/mines/games/mines/mines_app.c.obj
+[31/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/project/build/games/babal/games/babal/app/babal_app.c.obj
+[32/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/project/build/games/salvo/games/salvo/salvo_logic.c.obj
+[33/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/project/build/games/babal/games/babal/core/player.c.obj
+[34/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/project/build/games/aim/games/aim/aim_logic.c.obj
+[35/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/project/build/games/mines/games/mines/mines_logic.c.obj
+[36/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/project/build/games/catch/games/catch/catch_app.c.obj
+[37/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/project/build/games/moles/games/moles/moles_app.c.obj
+[38/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/project/build/games/rocks/games/3720/rocks_app.c.obj
+[39/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/project/build/games/rocks/games/3720/rocks_logic.c.obj
+[40/45] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/standin_main.c.obj
+[41/45] Linking C static library esp-idf/main/libmain.a
+[42/45] Generating ld/sections.ld
+[43/45] Linking CXX executable abacus_standin.elf
+[44/45] Generating binary image from built executable
+esptool.py v4.9.0
+Creating esp32s3 image...
+Merged 2 ELF sections
+Successfully created esp32s3 image.
+Generated /project/device/standin/build/abacus_standin.bin
+[45/45] cd /project/device/standin/build/esp-idf/esptool_py && /opt/esp/python_env/idf5.4_py3.12_env/bin/python /opt/esp/idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /project/device/standin/build/partition_table/partition-table.bin /project/device/standin/build/abacus_standin.bin
+abacus_standin.bin binary size 0x257a50 bytes. Smallest app partition is 0x500000 bytes. 0x2a85b0 bytes (53%) free.
+
+Project build complete. To flash, run:
+ idf.py flash
+or
+ idf.py -p PORT flash
+or
+ python -m esptool --chip esp32s3 -b 460800 --before default_reset --after hard_reset write_flash --flash_mode dio --flash_size 8MB --flash_freq 80m 0x0 build/bootloader/bootloader.bin 0x8000 build/partition_table/partition-table.bin 0x10000 build/abacus_standin.bin
+or from the "/project/device/standin/build" directory
+ python -m esptool --chip esp32s3 -b 460800 --before default_reset --after hard_reset write_flash "@flash_args"
+Executing action: flash
+Running ninja in directory /project/device/standin/build
+Executing "ninja flash"...
+[0/2] Re-checking globbed directories...
+[1/12] cd /project/device/standin/build/esp-idf/main && /opt/esp/tools/cmake/3.30.2/bin/cmake -DREPO=/project -DOUT=/project/device/standin/build/esp-idf/main/ab_commit.h -P /project/scripts/gen_commit.cmake
+[2/6] cd /project/device/standin/build/esp-idf/esptool_py && /opt/esp/python_env/idf5.4_py3.12_env/bin/python /opt/esp/idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /project/device/standin/build/partition_table/partition-table.bin /project/device/standin/build/abacus_standin.bin
+abacus_standin.bin binary size 0x257a50 bytes. Smallest app partition is 0x500000 bytes. 0x2a85b0 bytes (53%) free.
+[3/6] Performing build step for 'bootloader'
+[1/1] cd /project/device/standin/build/bootloader/esp-idf/esptool_py && /opt/esp/python_env/idf5.4_py3.12_env/bin/python /opt/esp/idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 /project/device/standin/build/bootloader/bootloader.bin
+Bootloader binary size 0x5760 bytes. 0x28a0 bytes (32%) free.
+[4/6] No install step for 'bootloader'
+[5/6] Completed 'bootloader'
+[5/6] cd /opt/esp/idf/components/esptool_py && /opt/esp/tools/cmake/3.30.2/bin/cmake -D IDF_PATH=/opt/esp/idf -D "SERIAL_TOOL=/opt/esp/python_env/idf5.4_py3.12_env/bin/python;;/opt/esp/idf/components/esptool_py/esptool/esptool.py;--chip;esp32s3" -D "SERIAL_TOOL_ARGS=--before=default_reset;--after=hard_reset;write_flash;@flash_args" -D WORKING_DIRECTORY=/project/device/standin/build -P /opt/esp/idf/components/esptool_py/run_serial_tool.cmake
+esptool.py --chip esp32s3 -p /dev/ttyACM1 -b 460800 --before=default_reset --after=hard_reset write_flash --flash_mode dio --flash_freq 80m --flash_size 8MB 0x0 bootloader/bootloader.bin 0x10000 abacus_standin.bin 0x8000 partition_table/partition-table.bin
+esptool.py v4.9.0
+Serial port /dev/ttyACM1
+Connecting...
+Chip is ESP32-S3 (QFN56) (revision v0.1)
+Features: WiFi, BLE, Embedded PSRAM 8MB (AP_3v3)
+Crystal is 40MHz
+MAC: 34:85:18:76:ce:8c
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 460800
+Changed.
+Configuring flash size...
+Flash will be erased from 0x00000000 to 0x00005fff...
+Flash will be erased from 0x00010000 to 0x00267fff...
+Flash will be erased from 0x00008000 to 0x00008fff...
+SHA digest in image updated
+Compressed 22368 bytes to 14200...
+Writing at 0x00000000... (100 %)
+Wrote 22368 bytes (14200 compressed) at 0x00000000 in 0.6 seconds (effective 294.5 kbit/s)...
+Hash of data verified.
+Compressed 2456144 bytes to 2012326...
+Writing at 0x00010000... (0 %)
+Writing at 0x00019e57... (1 %)
+Writing at 0x00024ec8... (2 %)
+Writing at 0x0002e859... (3 %)
+Writing at 0x00032b20... (4 %)
+Writing at 0x00036b1b... (4 %)
+Writing at 0x0003ab16... (5 %)
+Writing at 0x0003eb11... (6 %)
+Writing at 0x00042b0c... (7 %)
+Writing at 0x00046b07... (8 %)
+Writing at 0x0004ab02... (8 %)
+Writing at 0x0004eafd... (9 %)
+Writing at 0x00052af8... (10 %)
+Writing at 0x00056af3... (11 %)
+Writing at 0x0005aaee... (12 %)
+Writing at 0x0005eae9... (13 %)
+Writing at 0x00062ae4... (13 %)
+Writing at 0x00066adf... (14 %)
+Writing at 0x0006aada... (15 %)
+Writing at 0x0006ead5... (16 %)
+Writing at 0x00072ad0... (17 %)
+Writing at 0x00076a63... (17 %)
+Writing at 0x0007c2be... (18 %)
+Writing at 0x00080478... (19 %)
+Writing at 0x00084473... (20 %)
+Writing at 0x0008846e... (21 %)
+Writing at 0x0008c469... (21 %)
+Writing at 0x00090464... (22 %)
+Writing at 0x0009445f... (23 %)
+Writing at 0x0009845a... (24 %)
+Writing at 0x0009c455... (25 %)
+Writing at 0x000a0450... (26 %)
+Writing at 0x000a4a22... (26 %)
+Writing at 0x000a8a1b... (27 %)
+Writing at 0x000aca16... (28 %)
+Writing at 0x000b0a11... (29 %)
+Writing at 0x000b4a0c... (30 %)
+Writing at 0x000b8a07... (30 %)
+Writing at 0x000bca02... (31 %)
+Writing at 0x000c09fd... (32 %)
+Writing at 0x000c49f8... (33 %)
+Writing at 0x000c89f3... (34 %)
+Writing at 0x000cc9ee... (34 %)
+Writing at 0x000d09e9... (35 %)
+Writing at 0x000d49e4... (36 %)
+Writing at 0x000d89df... (37 %)
+Writing at 0x000dc9da... (38 %)
+Writing at 0x000e09d5... (39 %)
+Writing at 0x000e49d0... (39 %)
+Writing at 0x000e89cb... (40 %)
+Writing at 0x000ec9c6... (41 %)
+Writing at 0x000f09c1... (42 %)
+Writing at 0x000f4f91... (43 %)
+Writing at 0x000f8f89... (43 %)
+Writing at 0x000fcf84... (44 %)
+Writing at 0x00100f7f... (45 %)
+Writing at 0x00104f7a... (46 %)
+Writing at 0x00108f75... (47 %)
+Writing at 0x0010cf70... (47 %)
+Writing at 0x00110f6b... (48 %)
+Writing at 0x00114f66... (49 %)
+Writing at 0x0011ae34... (50 %)
+Writing at 0x00123015... (51 %)
+Writing at 0x00127242... (52 %)
+Writing at 0x0012b479... (52 %)
+Writing at 0x0012f696... (53 %)
+Writing at 0x00133902... (54 %)
+Writing at 0x00137c1b... (55 %)
+Writing at 0x0013be3a... (56 %)
+Writing at 0x0014005e... (56 %)
+Writing at 0x0014427d... (57 %)
+Writing at 0x00148524... (58 %)
+Writing at 0x0014e8c4... (59 %)
+Writing at 0x00155170... (60 %)
+Writing at 0x0015b14a... (60 %)
+Writing at 0x0016058f... (61 %)
+Writing at 0x00165b8c... (62 %)
+Writing at 0x0016b0c8... (63 %)
+Writing at 0x001707ce... (64 %)
+Writing at 0x00175e29... (65 %)
+Writing at 0x0017b38e... (65 %)
+Writing at 0x00180539... (66 %)
+Writing at 0x00185a9d... (67 %)
+Writing at 0x0018ab41... (68 %)
+Writing at 0x001905a0... (69 %)
+Writing at 0x0019569d... (69 %)
+Writing at 0x0019a675... (70 %)
+Writing at 0x0019f5f1... (71 %)
+Writing at 0x001a47c6... (72 %)
+Writing at 0x001a9c16... (73 %)
+Writing at 0x001aef17... (73 %)
+Writing at 0x001b41c5... (74 %)
+Writing at 0x001b8f8b... (75 %)
+Writing at 0x001bdf25... (76 %)
+Writing at 0x001c3077... (77 %)
+Writing at 0x001c80ed... (78 %)
+Writing at 0x001cd467... (78 %)
+Writing at 0x001d24de... (79 %)
+Writing at 0x001d7347... (80 %)
+Writing at 0x001dc4bf... (81 %)
+Writing at 0x001e1742... (82 %)
+Writing at 0x001e6bee... (82 %)
+Writing at 0x001ebda6... (83 %)
+Writing at 0x001f143f... (84 %)
+Writing at 0x001f62bf... (85 %)
+Writing at 0x001fbb46... (86 %)
+Writing at 0x0020118b... (86 %)
+Writing at 0x00206b5f... (87 %)
+Writing at 0x0020cadb... (88 %)
+Writing at 0x00212174... (89 %)
+Writing at 0x00216f99... (90 %)
+Writing at 0x0021c572... (91 %)
+Writing at 0x002217b2... (91 %)
+Writing at 0x0022655c... (92 %)
+Writing at 0x0022b227... (93 %)
+Writing at 0x00230360... (94 %)
+Writing at 0x002353d9... (95 %)
+Writing at 0x0023df7a... (95 %)
+Writing at 0x0024641b... (96 %)
+Writing at 0x0024b97c... (97 %)
+Writing at 0x00254500... (98 %)
+Writing at 0x0025cc3a... (99 %)
+Writing at 0x0026291f... (100 %)
+Wrote 2456144 bytes (2012326 compressed) at 0x00010000 in 44.6 seconds (effective 440.3 kbit/s)...
+Hash of data verified.
+Compressed 3072 bytes to 137...
+Writing at 0x00008000... (100 %)
+Wrote 3072 bytes (137 compressed) at 0x00008000 in 0.0 seconds (effective 517.0 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...
+Done
+Checking "python3" ...
+Python 3.12.3
+"python3" has been detected
+Activating ESP-IDF 5.4
+Setting IDF_PATH to '/opt/esp/idf'.
+* Checking python version ... 3.12.3
+* Checking python dependencies ... OK
+* Deactivating the current ESP-IDF environment (if any) ... OK
+* Establishing a new ESP-IDF environment ... OK
+* Identifying shell ... bash
+* Detecting outdated tools in system ... OK - no outdated tools found
+warning:  Failed to get username with error: 'getpwuid(): uid not found: 1001'. Using default temporary directory /tmp/esp_idf_activate.
+* Shell completion ... Autocompletion code generated
+
+Done! You can now compile ESP-IDF projects.
+Go to the project directory and run:
+
+  idf.py build
+Activating ESP-IDF 5.4
+Setting IDF_PATH to '/opt/esp/idf'.
+* Checking python version ... 3.12.3
+* Checking python dependencies ... OK
+* Deactivating the current ESP-IDF environment (if any) ... OK
+* Establishing a new ESP-IDF environment ... OK
+* Identifying shell ... bash
+* Detecting outdated tools in system ... OK - no outdated tools found
+warning:  Failed to get username with error: 'getpwuid(): uid not found: 1001'. Using default temporary directory /tmp/esp_idf_activate.
+* Shell completion ... Autocompletion code generated
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x16d0
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xec8
+load:0x403cb700,len:0x3160
+entry 0x403c8950
+I (27) boot: ESP-IDF v5.4.2 2nd stage bootloader
+I (27) boot: compile time Dec 13 2026 14:58:06
+I (27) boot: Multicore bootloader
+I (27) boot: chip revision: v0.1
+I (30) boot: efuse block revision: v1.2
+I (33) qio_mode: Enabling default flash chip QIO
+I (38) boot.esp32s3: Boot SPI Speed : 80MHz
+I (42) boot.esp32s3: SPI Mode       : QIO
+I (45) boot.esp32s3: SPI Flash Size : 8MB
+I (49) boot: Enabling RNG early entropy source...
+I (54) boot: Partition Table:
+I (56) boot: ## Label            Usage          Type ST Offset   Length
+I (63) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (69) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (76) boot:  2 factory          factory app      00 00 00010000 00500000
+I (82) boot:  3 abstate          Unknown data     01 40 00510000 00080000
+I (89) boot:  4 abapps           Unknown data     01 41 00590000 00012000
+I (95) boot: End of partition table
+I (98) esp_image: segment 0: paddr=00010020 vaddr=3c100020 size=13f5c4h (1308100) map
+I (300) esp_image: segment 1: paddr=0014f5ec vaddr=3fc92700 size=00a2ch (  2604) load
+I (301) esp_image: segment 2: paddr=00150020 vaddr=42000020 size=feca4h (1043620) map
+I (459) esp_image: segment 3: paddr=0024eccc vaddr=3fc9312c size=0a664h ( 42596) load
+I (467) esp_image: segment 4: paddr=00259338 vaddr=40374000 size=0e6c4h ( 59076) load
+I (478) esp_image: segment 5: paddr=00267a04 vaddr=600fe000 size=0001ch (    28) load
+I (486) boot: Loaded app from partition at offset 0x10000
+I (486) boot: Disabling RNG early entropy source...
+I (496) octal_psram: vendor id    : 0x0d (AP)
+I (496) octal_psram: dev id       : 0x02 (generation 3)
+I (496) octal_psram: density      : 0x03 (64 Mbit)
+I (498) octal_psram: good-die     : 0x01 (Pass)
+I (503) octal_psram: Latency      : 0x01 (Fixed)
+I (507) octal_psram: VCC          : 0x01 (3V)
+I (511) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (516) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (521) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (525) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (531) octal_psram: DriveStrength: 0x00 (1/1)
+I (536) MSPI Timing: PSRAM timing tuning index: 4
+I (539) esp_psram: Found 8MB PSRAM device
+I (543) esp_psram: Speed: 80MHz
+I (546) cpu_start: Multicore app
+I (955) esp_psram: SPI SRAM memory test OK
+I (966) cpu_start: Pro cpu start user code
+I (966) cpu_start: cpu freq: 240000000 Hz
+I (967) app_init: Application information:
+I (967) app_init: Project name:     abacus_standin
+I (971) app_init: App version:      1
+I (974) app_init: Compile time:     Dec 13 2026 14:57:56
+I (979) app_init: ELF file SHA256:  2ff79d81f...
+I (984) app_init: ESP-IDF:          v5.4.2
+I (988) efuse_init: Min chip rev:     v0.0
+I (991) efuse_init: Max chip rev:     v0.99 
+I (995) efuse_init: Chip rev:         v0.1
+I (999) heap_init: Initializing. RAM available for dynamic allocation:
+I (1006) heap_init: At 3FCBABB8 len 0002EB58 (186 KiB): RAM
+I (1011) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (1016) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (1021) heap_init: At 600FE01C len 00001FCC (7 KiB): RTCRAM
+I (1027) esp_psram: Adding pool of 8100K of PSRAM memory to heap allocator
+I (1034) spi_flash: detected chip: gd
+I (1037) spi_flash: flash io: qio
+I (1040) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (1046) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (1053) main_task: Started on CPU0
+I (1083) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (1083) main_task: Calling app_main()
+standin: largest internal block 139264; calc stack 32768, then 110592; keyboard image 96000, then 31744
+touch: GT911 id '911' (ESP_OK)
+load: 792 bytes ok
+apps: saves loaded
+standin: heap internal 71451 (largest block 31744), PSRAM 6972472
+I (1343) main_task: Returned from app_main()
+boot: boots=1 reason=POWERON new=1 wake=none pins=0x0 ver=0.107 core=a4e1f7a id=3033a000
+STANDIN READY
+tone: use 16 level 4
+state: X=0 stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=66907 stack-free=27460
+boot: boots=1 reason=POWERON new=1 wake=none pins=0x0 ver=0.107 core=a4e1f7a id=3033a000
+flash: io=QIO chip=8MB header=DIO/8MB
+pins: casim=e2ba73fee89f58faca7bacb0c2b4ef51218d3d16 games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=▲ off=0
+app: -
+rows: 0 top=0 next=0 dropped=0 x=0 y=0
+eqn: ⒤ | note=- | rep=- | row=- | drawn=(i)
+ui: show=0 -
+pixels: gold key 4208, blue key 4208 (gold FD20, blue 4D9F, key 4208)
+casbench: D/DX nest              100 us st 26 added 0 len 0 stack-free 15092
+casbench: D/DX product           5207 us st 28 added 0 len 0 stack-free 15092
+casbench: D/DX product 6         3274 us st 28 added 0 len 0 stack-free 15092
+casbench: D/DX quotient          5406 us st 28 added 0 len 0 stack-free 15092
+casbench: SIMP sum               3581 us st 0 added 1 len 65 stack-free 15092
+casbench: EXPND (X+Y+1)^5        4805 us st 0 added 1 len 177 stack-free 15092
+casbench: EXPND (X+1)^9(Y+1)^3   9978 us st 28 added 0 len 0 stack-free 15092
+casbench: COLCT (X+Y+Z)^4        2761 us st 0 added 1 len 58 stack-free 15092
+casbench: SUBST poly             2444 us st 0 added 1 len 42 stack-free 15092
+casbench: guard X^X^..60         1841 us st 29 added 0 len 0 stack-free 15092
+casbench: done heap 66907
+talk.py: PASS line 8: expect 'casbench: done'
+casbench: D/DX nest              100 us st 26 added 0 len 0 stack-free 15092
+casbench: D/DX product           5176 us st 28 added 0 len 0 stack-free 15092
+casbench: D/DX product 6         3277 us st 28 added 0 len 0 stack-free 15092
+casbench: D/DX quotient          5376 us st 28 added 0 len 0 stack-free 15092
+casbench: SIMP sum               3587 us st 0 added 1 len 65 stack-free 15092
+casbench: EXPND (X+Y+1)^5        4809 us st 0 added 1 len 177 stack-free 15092
+casbench: EXPND (X+1)^9(Y+1)^3   9969 us st 28 added 0 len 0 stack-free 15092
+casbench: COLCT (X+Y+Z)^4        2755 us st 0 added 1 len 58 stack-free 15092
+casbench: SUBST poly             2445 us st 0 added 1 len 42 stack-free 15092
+casbench: guard X^X^..60         1843 us st 29 added 0 len 0 stack-free 15092
+casbench: done heap 66907
+talk.py: PASS line 10: expect 'casbench: done'
+casbench: D/DX nest              100 us st 26 added 0 len 0 stack-free 15092
+casbench: D/DX product           5140 us st 28 added 0 len 0 stack-free 15092
+casbench: D/DX product 6         3283 us st 28 added 0 len 0 stack-free 15092
+casbench: D/DX quotient          5347 us st 28 added 0 len 0 stack-free 15092
+casbench: SIMP sum               3573 us st 0 added 1 len 65 stack-free 15092
+casbench: EXPND (X+Y+1)^5        4806 us st 0 added 1 len 177 stack-free 15092
+casbench: EXPND (X+1)^9(Y+1)^3   9960 us st 28 added 0 len 0 stack-free 15092
+casbench: COLCT (X+Y+Z)^4        2756 us st 0 added 1 len 58 stack-free 15092
+casbench: SUBST poly             2447 us st 0 added 1 len 42 stack-free 15092
+casbench: guard X^X^..60         1844 us st 29 added 0 len 0 stack-free 15092
+casbench: done heap 66907
+talk.py: PASS line 12: expect 'casbench: done'
+stepbench: solve quadratic      op 0 steps 0 4 open 2154 us page max 2332 us all 8763 us stack-free 15092
+stepbench: solve V=IxR          op 0 steps 0 3 open 3448 us page max 3739 us all 10743 us stack-free 15092
+stepbench: solve sextic         op 0 steps 0 13 open 61780 us page max 61857 us all 802679 us stack-free 15092
+stepbench: derive product       op 0 steps 0 5 open 1537 us page max 1639 us all 7040 us stack-free 15092
+stepbench: derive quotient      op 0 steps 0 13 open 1610 us page max 2232 us all 22028 us stack-free 15092
+stepbench: integrate X^2        op 0 steps 0 2 open 2031 us page max 2031 us all 4021 us stack-free 15092
+stepbench: integrate e^x sin    op 0 steps 0 7 open 11159 us page max 13827 us all 80072 us stack-free 15092
+stepbench: integrate ATAN       op 0 steps 0 7 open 33522 us page max 53382 us all 290762 us stack-free 15092
+stepbench: integrate XATAN      op 0 steps 0 13 open 45740 us page max 75678 us all 814538 us stack-free 15092
+stepbench: integrate XATAN+pf   op 0 steps 0 28 open 139014 us page max 185455 us all 4295030 us stack-free 15092
+stepbench: integrate pf4        op 0 steps 0 22 open 321185 us page max 385425 us all 6424097 us stack-free 15092
+stepbench: done
+talk.py: PASS line 14: expect 'stepbench: done'
+stepbench: solve quadratic      op 0 steps 0 4 open 2152 us page max 2255 us all 8715 us stack-free 15092
+stepbench: solve V=IxR          op 0 steps 0 3 open 3448 us page max 3742 us all 10741 us stack-free 15092
+stepbench: solve sextic         op 0 steps 0 13 open 61768 us page max 61843 us all 802722 us stack-free 15092
+stepbench: derive product       op 0 steps 0 5 open 1548 us page max 1683 us all 7060 us stack-free 15092
+stepbench: derive quotient      op 0 steps 0 13 open 1604 us page max 2225 us all 22053 us stack-free 15092
+stepbench: integrate X^2        op 0 steps 0 2 open 2038 us page max 2038 us all 4029 us stack-free 15092
+stepbench: integrate e^x sin    op 0 steps 0 7 open 11173 us page max 13910 us all 80186 us stack-free 15092
+stepbench: integrate ATAN       op 0 steps 0 7 open 33344 us page max 53439 us all 290548 us stack-free 15092
+stepbench: integrate XATAN      op 0 steps 0 13 open 45485 us page max 75477 us all 814262 us stack-free 15092
+stepbench: integrate XATAN+pf   op 0 steps 0 28 open 139103 us page max 186031 us all 4296474 us stack-free 15092
+stepbench: integrate pf4        op 0 steps 0 22 open 321154 us page max 385230 us all 6423048 us stack-free 15092
+stepbench: done
+talk.py: PASS line 16: expect 'stepbench: done'
+stepbench: solve quadratic      op 0 steps 0 4 open 2154 us page max 2326 us all 8707 us stack-free 15092
+stepbench: solve V=IxR          op 0 steps 0 3 open 3451 us page max 3795 us all 10807 us stack-free 15092
+stepbench: solve sextic         op 0 steps 0 13 open 61769 us page max 61842 us all 802729 us stack-free 15092
+stepbench: derive product       op 0 steps 0 5 open 1545 us page max 1678 us all 7050 us stack-free 15092
+stepbench: derive quotient      op 0 steps 0 13 open 1605 us page max 2087 us all 21976 us stack-free 15092
+stepbench: integrate X^2        op 0 steps 0 2 open 2038 us page max 2038 us all 4026 us stack-free 15092
+stepbench: integrate e^x sin    op 0 steps 0 7 open 11152 us page max 13938 us all 80174 us stack-free 15092
+stepbench: integrate ATAN       op 0 steps 0 7 open 33279 us page max 53564 us all 290808 us stack-free 15092
+stepbench: integrate XATAN      op 0 steps 0 13 open 45450 us page max 75739 us all 814417 us stack-free 15092
+stepbench: integrate XATAN+pf   op 0 steps 0 28 open 138734 us page max 185126 us all 4295586 us stack-free 15092
+stepbench: integrate pf4        op 0 steps 0 22 open 321296 us page max 385216 us all 6423054 us stack-free 15092
+stepbench: done
+talk.py: PASS line 18: expect 'stepbench: done'
+talk.py: ALL MET

@@ -1,0 +1,3 @@
+# relax.py's control: the new stand-in map with .literal.__bid128_tan's size before relaxing planted 0x8c -> 0x90; the lines not reading 'relaxation':
+.literal.__bid128_tan (bid128_tan.o): relaxed 36 -> 28, before relaxing 140 -> 144: NOT relaxation
+standin: 19 .text and .literal sections, 18 relaxation only, 1 not

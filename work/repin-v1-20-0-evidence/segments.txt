@@ -1,0 +1,38 @@
+build/res/aac292c/device/standin/build-res/abacus_standin.bin
+build/res/aac292c/device/standin/build-res/abacus_standin.bin
+  file 0x0000018  load 0x3c100020  len  1308100  ends 0x013f5e4
+  file 0x013f5e4  load 0x3fc92700  len     2604  ends 0x0140018
+  file 0x0140018  load 0x42000020  len  1043620  ends 0x023ecc4
+  file 0x023ecc4  load 0x3fc9312c  len    42596  ends 0x0249330
+  file 0x0249330  load 0x40374000  len    59076  ends 0x02579fc
+  file 0x02579fc  load 0x600fe000  len       28  ends 0x0257a20
+  last segment ends at 2456096; checksum block ends 2456112; with the SHA-256: 2456144; file 2456144; slack before the checksum 15
+build/res/37a338e/device/standin/build-res/abacus_standin.bin
+build/res/37a338e/device/standin/build-res/abacus_standin.bin
+  file 0x0000018  load 0x3c100020  len  1308148  ends 0x013f614
+  file 0x013f614  load 0x3fc92700  len     2556  ends 0x0140018
+  file 0x0140018  load 0x42000020  len  1047588  ends 0x023fc44
+  file 0x023fc44  load 0x3fc930fc  len    42644  ends 0x024a2e0
+  file 0x024a2e0  load 0x40374000  len    59076  ends 0x02589ac
+  file 0x02589ac  load 0x600fe000  len       28  ends 0x02589d0
+  last segment ends at 2460112; checksum block ends 2460128; with the SHA-256: 2460160; file 2460160; slack before the checksum 15
+build/res/aac292c/device/reva/build-res/abacus_reva.bin
+build/res/aac292c/device/reva/build-res/abacus_reva.bin
+  file 0x0000018  load 0x3c0f0020  len  1294508  ends 0x013c0cc
+  file 0x013c0cc  load 0x3fc9b200  len    16196  ends 0x0140018
+  file 0x0140018  load 0x42000020  len   967748  ends 0x022c464
+  file 0x022c464  load 0x3fc9f144  len    28268  ends 0x02332d8
+  file 0x02332d8  load 0x40378000  len    78088  ends 0x02463e8
+  file 0x02463e8  load 0x50001000  len        4  ends 0x02463f4
+  file 0x02463f4  load 0x600fe000  len       84  ends 0x0246450
+  last segment ends at 2384976; checksum block ends 2384992; with the SHA-256: 2385024; file 2385024; slack before the checksum 15
+build/res/37a338e/device/reva/build-res/abacus_reva.bin
+build/res/37a338e/device/reva/build-res/abacus_reva.bin
+  file 0x0000018  load 0x3c0f0020  len  1294556  ends 0x013c0fc
+  file 0x013c0fc  load 0x3fc9b200  len    16148  ends 0x0140018
+  file 0x0140018  load 0x42000020  len   971648  ends 0x022d3a0
+  file 0x022d3a0  load 0x3fc9f114  len    28316  ends 0x0234244
+  file 0x0234244  load 0x40378000  len    78088  ends 0x0247354
+  file 0x0247354  load 0x50001000  len        4  ends 0x0247360
+  file 0x0247360  load 0x600fe000  len       84  ends 0x02473bc
+  last segment ends at 2388924; checksum block ends 2388928; with the SHA-256: 2388960; file 2388960; slack before the checksum 3

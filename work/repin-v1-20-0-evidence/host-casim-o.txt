@@ -1,0 +1,5 @@
+# The host casim.o (cc -std=c11 -O2 ... -Wframe-larger-than=1024 -c build/casim/casim.c), size(1)
+# old: the worktree at a4e1f7a (e2ba73f); new: 37a338e (9515b3a)
+   text	   data	    bss	    dec	    hex	filename
+ 478744	   1800	      0	 480544	  75520	$SCRATCH/oldpin120/build/casim.o
+ 484290	   1800	      0	 486090	  76aca	build/casim.o

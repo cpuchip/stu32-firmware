@@ -1,0 +1,5 @@
+# Every vector file's count line, old pin (a4e1f7a, e2ba73f) against new (37a338e, 9515b3a): diff of the sorted lines
+# old: 278 lines, new: 279 lines
+136a137
+> tests/repin-v1-20-0-soroban.txt: 13/13 vectors, 34/34 expectations
+rc 1

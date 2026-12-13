@@ -1,0 +1,28 @@
+.literal.__bid128_add (bid128_add.o): relaxed 40 -> 168, before relaxing 236 -> 236: relaxation
+.literal.__bid128_div (bid128_div.o): relaxed 140 -> 116, before relaxing 208 -> 208: relaxation
+.literal.__bid128_pow (bid128_pow.o): relaxed 172 -> 176, before relaxing 384 -> 384: relaxation
+.literal.__bid128_quiet_equal (bid128_compare.o): relaxed 36 -> 0, before relaxing 36 -> 36: relaxation
+.literal.__bid128_round_integral_nearest_even (bid128_round_integral.o): relaxed 16 -> 4, before relaxing 100 -> 100: relaxation
+.literal.__bid128_sinh (bid128_sinh.o): relaxed 56 -> 84, before relaxing 240 -> 240: relaxation
+.literal.__bid128_tan (bid128_tan.o): relaxed 36 -> 28, before relaxing 140 -> 140: relaxation
+.literal.__bid128_tanh (bid128_tanh.o): relaxed 36 -> 12, before relaxing 68 -> 68: relaxation
+.literal.__bid128_to_binary128 (bid_binarydecimal.o): relaxed 120 -> 116, before relaxing 160 -> 160: relaxation
+.literal.__bid128_to_int32_rnint (bid128_to_int32.o): relaxed 4 -> 0, before relaxing 80 -> 80: relaxation
+.literal.__bid128_to_int32_xrnint (bid128_to_int32.o): relaxed 4 -> 0, before relaxing 84 -> 84: relaxation
+.literal.ab_format_display (fmt.c.obj): relaxed 4 -> 8, before relaxing 24 -> 24: relaxation
+.literal.ab_state_load (state.c.obj): relaxed 68 -> 76, before relaxing 192 -> 192: relaxation
+.literal.bid128_ext_fma (bid128_fma.o): relaxed 60 -> 40, before relaxing 460 -> 460: relaxation
+.literal.bid___div_128_by_128 (bid128_div.o): relaxed 36 -> 32, before relaxing 116 -> 116: relaxation
+.literal.bid_add_and_round$constprop$0 (bid128_fma.o): relaxed 36 -> 28, before relaxing 92 -> 92: relaxation
+.literal.bid_rounding_correction (bid128_fma.o): relaxed 24 -> 20, before relaxing 72 -> 72: relaxation
+.literal.handle_UF_128$isra$0 (bid128_div.o): relaxed 20 -> 12, before relaxing 20 -> 20: relaxation
+.literal.parse (state.c.obj): relaxed 292 -> 284, before relaxing 832 -> 832: relaxation
+standin: 19 .text and .literal sections, 19 relaxation only, 0 not
+.literal.ab_format_display (fmt.c.obj): relaxed 4 -> 8, before relaxing 24 -> 24: relaxation
+.literal.ab_prog_line (list.c.obj): relaxed 56 -> 60, before relaxing 104 -> 104: relaxation
+.literal.bid128_ext_fma (bid128_fma.o): relaxed 36 -> 40, before relaxing 460 -> 460: relaxation
+.literal.bid_add_and_round$constprop$0 (bid128_fma.o): relaxed 20 -> 24, before relaxing 92 -> 92: relaxation
+.literal.ensure_partitions_loaded$part$0 (partition.c.obj): relaxed 96 -> 92, before relaxing 128 -> 128: relaxation
+.text.parse_post (eqn.c.obj): relaxed 1512 -> 1520, before relaxing 1544 -> 1544: relaxation
+.text.parse_rnd2 (eqn.c.obj): relaxed 372 -> 376, before relaxing 380 -> 380: relaxation
+reva: 7 .text and .literal sections, 7 relaxation only, 0 not

@@ -1,0 +1,6 @@
+# bench.py's positive control: Rev A's new log with integrate ATAN's 'all' times 1.5 and derive product's page count 5 -> 6 (planted), against the old log; the rows with a changed answer shape, and the planted ATAN row:
+| case | old us (median of 3) | new us (median of 3) | new/old | spread old, new | same answer shape |
+|---|---:|---:|---:|---:|:---:|
+| derive product | 3,624 | 3,705 | 1.022 | 0.2%, 0.5% | NO |
+| integrate ATAN | 212,563 | 323,445 | 1.522 | 0.0%, 0.1% | yes |
+stepbench: new/old median 1.019, min 0.992, max 1.522 over 11 cases
