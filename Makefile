@@ -343,6 +343,7 @@ test: all
 	./build/vectors tests/repin-v1-17-0-soroban.txt    # (the Casimir 1.17.0 repin: CAS 051's biquadratics, through solve's report, its rows and steps, and from the keys; B, R, I, S, K and H01 fail on aaab7a1)
 	./build/vectors tests/repin-v1-18-0-soroban.txt    # (the Casimir 1.18.0 repin: CAS 052's matrix call is not reached; the parser paths it touched, "[", a fourth entry, DET( and TRANSPOSE(, through the CAS keys; every line passes on deeeab7 too)
 	./build/vectors tests/repin-v1-19-0-soroban.txt    # (the Casimir 1.19.0 repin: CAS 053's names are not reached; INVERSE(, RANK(, RREF(, LINSOLVE( and a two-argument function's closer, through the CAS keys; every line passes on 40d4841 too)
+	./build/vectors tests/repin-v1-20-0-soroban.txt    # (the Casimir 1.20.0 repin: CAS 054's names are not reached; DOT(, CROSS(, NORM(, PROJ(, a two-argument closer and unlike roots, through the CAS keys; every line passes on e2ba73f too)
 	./build/rows_test
 	./build/eqn_say_test tests/086-corpus.txt    # (unit 086: the round trip over every equation the vectors type)
 	./build/eqn_say_test tests/101-alg-corpus.txt    # (unit 101: the ALG lines the vectors state, said by ab_alg_words)

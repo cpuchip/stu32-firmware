@@ -1,0 +1,22 @@
+# The Casimir 1.20.0 repin (CASIM_PIN 9515b3a, the v1.20.0 tag 74b1fb09; abacus #23202, under Michael's #10856 rule).
+# CAS 054 adds DOT(, CROSS(, NORM( and PROJ( to the matrix call (casim_matrix, CASIM_MATRIX), square roots in its
+# values, and one status after the existing ones: CASIM_UNLIKE_RADICALS (19), so no number moves. The firmware calls
+# neither, and has no matrix screen (a later unit). What 1.20.0 touches on the firmware's path is the parser every CAS
+# key uses: the four names (names only when the matrix call parses), and the closer of a function with two arguments
+# (now any matrix name from LINSOLVE on keeps its second; a name outside the matrix call is F_REFUSED, 21, or opaque, 128
+# and up, which returns before that test, so it reads as before). Each line below types one of those through a CAS key
+# and pins what the firmware shows; every line passes on e2ba73f too (the census, make -i test on the new pin before
+# this file, moved no line). repin-v1-18-0-soroban.txt and repin-v1-19-0-soroban.txt still run beside it.
+W01 | DOT( outside the matrix call is letters times a group | STU EQ:DOT(X) CASSIMP | %XLINE=D×O×T×X %ERRMSG=none %EQN=2
+W02 | so is CROSS( | STU EQ:CROSS(X) CASSIMP | %XLINE=C×O×R×S^2×X %ERRMSG=none %EQN=2
+W03 | and NORM(, through d/dX | STU EQ:NORM(X)+1 CASD:X | %XLINE=M×N×O×R %ERRMSG=none %EQN=2
+W04 | and PROJ( | STU EQ:PROJ(X) CASSIMP | %XLINE=J×O×P×R×X %ERRMSG=none %EQN=2
+W05 | DOT( with two arguments is a syntax error outside the matrix call | STU EQ:DOT(X,2) CASSIMP | ERR %ERRMSG=SYNTAX_ERROR %EQN=1
+W06 | and CROSS( with two, through d/dX | STU EQ:CROSS(X,Y) CASD:X | ERR %ERRMSG=SYNTAX_ERROR %EQN=1
+W07 | and PROJ( of two vectors | STU EQ:PROJ([[1,2]],[[3,4]]) CASSIMP | ERR %ERRMSG=SYNTAX_ERROR %EQN=1
+W08 | NORM( of a vector is refused at "[" | STU EQ:NORM([[1,1]]) CASSIMP | ERR %ERRMSG=UNSUPPORTED_[ %EQN=1
+W09 | a sum of unlike roots (the matrix call's UNLIKE_RADICALS) is simplify's, kept | STU EQ:SQRT(2)+1 CASSIMP | %XLINE=SQRT(2)+1 %ERRMSG=none %EQN=2
+W10 | and two unlike roots | STU EQ:SQRT(2)+SQRT(3) CASSIMP | %XLINE=SQRT(2)+SQRT(3) %ERRMSG=none %EQN=2
+W11 | and through d/dX | STU EQ:SQRT(2)×X+SQRT(3) CASD:X | %XLINE=SQRT(2) %ERRMSG=none %EQN=2
+W12 | in a 35s equation NORM(X) is a syntax error | MODE35 EQ:NORM(X) C STU EQN CASSIMP | ERR %ERRMSG=SYNTAX_ERROR %EQN=1
+W13 | a 35s function of two arguments, through SIMPLIFY, is kept | MODE35 EQ:XROOT(X,2) C STU EQN CASSIMP | %XLINE=XROOT(X,2) %ERRMSG=none %EQN=2
