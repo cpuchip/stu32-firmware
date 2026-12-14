@@ -159,3 +159,26 @@ and +1,380 on Rev A (971,648 -> 973,028). The checksum block's slack is 15 -> 7 
   - STEPBENCH median 1.019. derive product +11.5% and derive quotient +9.9%, with the same answers.
   - The host's instructions in casim_step moved +0.03% to +0.12%, so this is the chip, not the work.
   - The floor (the same image, flashed a day apart) is 0.2%.
+
+## After acceptance (abacus #23759)
+
+- **Accepted at c8ec2e9** (abacus docs/evidence/2026-12-14-repin-v1-21-0; replay H213, in abacus's own clone under a
+  basecamp claim).
+  - **abacus's replay:** make test 22,880/22,880 vectors and 62,517/62,517 expectations, 0 FAIL lines.
+  - **With only the pin back at 9515b3a:** 0 of 130 files differ.
+  - **abacus's own plant** of X02, X04, X06 and X08, the rows this record's plant didn't take, failed exactly those
+    four.
+- **The host casim.o:** +2,241 B by abacus's container, +2,505 B by this record's host `cc` (result 6). abacus reports
+  different absolute sizes too, so the two are different builds or measures. Not a gate.
+
+  | release | abacus | this record | gap |
+  |---|---:|---:|---:|
+  | 1.18.0 | +18,262 | +18,414 | 152 |
+  | 1.19.0 | +4,879 | +5,031 | 152 |
+  | 1.20.0 | +5,218 | +5,546 | 328 |
+  | 1.21.0 | +2,241 | +2,505 | 264 |
+
+  Untraced.
+- **The bench slowdown** (result 7, derive product +11.5% at 32 KB with the host's work unchanged) stays a
+  hypothesis (code placement) on this record.
+- Tally moves next (abacus).
