@@ -1,0 +1,10 @@
+# The host casim.o (cc -std=c11 -O2 ... -Wframe-larger-than=1024 -c build/casim/casim.c), size(1), and its version text
+# old: the worktree at c65abb0 (9515b3a); new: c8ec2e9 (929f272)
+   text	   data	    bss	    dec	    hex	filename
+ 484290	   1800	      0	 486090	  76aca	$SCRATCH/oldpin121/build/casim.o
+ 486795	   1800	      0	 488595	  77493	build/casim.o
+# strings(1), the lines that are a version:
+$SCRATCH/oldpin121/build/casim.o: 1.20.0
+build/casim.o: 1.21.0
+# build/casim/casim_pin.h:
+#define AB_CASIM_PIN "929f272494d0cc520529656a4468334d02b1762b"

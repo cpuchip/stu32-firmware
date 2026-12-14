@@ -1,0 +1,6 @@
+FAIL X01: expected %XLINE=A×E^3×G×I×L×N×S×U×V, got A×E^3×G×I×L×N×S×U×V×X
+  the page, 0 row(s), newest last (dropped 0):
+FAIL X03: expected %ERRMSG=UNSUPPORTED_[, got SYNTAX_ERROR
+FAIL X07: expected %ERRMSG=none, got CAN'T_COPY_RAND
+FAIL X09: expected %EQ=Y+Y+RAND, got 2×Y+RAND
+$SCRATCH/plant121.txt: 5/9 vectors, 20/24 expectations

@@ -1,0 +1,3 @@
+# relax.py's control: the new Rev A map with .text.round12's size before relaxing planted 0xf4 -> 0xf8; the lines not reading 'relaxation':
+.text.round12 (fmt.c.obj): relaxed 236 -> 240, before relaxing 244 -> 248: NOT relaxation
+reva: 5 .text and .literal sections, 4 relaxation only, 1 not

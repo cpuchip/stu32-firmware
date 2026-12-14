@@ -1,0 +1,19 @@
+.literal.__bid128_add (bid128_add.o): relaxed 168 -> 124, before relaxing 236 -> 236: relaxation
+.literal.__bid128_sin (bid128_sin.o): relaxed 32 -> 12, before relaxing 156 -> 156: relaxation
+.literal.__bid128_sinh (bid128_sinh.o): relaxed 84 -> 56, before relaxing 240 -> 240: relaxation
+.literal.__bid128_tan (bid128_tan.o): relaxed 28 -> 108, before relaxing 140 -> 140: relaxation
+.literal.__bid128_to_binary128 (bid_binarydecimal.o): relaxed 116 -> 84, before relaxing 160 -> 160: relaxation
+.literal.ab_state_load (state.c.obj): relaxed 76 -> 68, before relaxing 192 -> 192: relaxation
+.literal.affine_exact_ (fn.c.obj): relaxed 8 -> 24, before relaxing 64 -> 64: relaxation
+.literal.bid_add_and_round$constprop$0 (bid128_fma.o): relaxed 28 -> 24, before relaxing 92 -> 92: relaxation
+.literal.parse (state.c.obj): relaxed 284 -> 292, before relaxing 832 -> 832: relaxation
+.literal.prob_args (fn.c.obj): relaxed 0 -> 4, before relaxing 24 -> 24: relaxation
+.text.affine_exact_ (fn.c.obj): relaxed 269 -> 285, before relaxing 297 -> 297: relaxation
+.text.prob_args (fn.c.obj): relaxed 72 -> 80, before relaxing 92 -> 92: relaxation
+standin: 12 .text and .literal sections, 12 relaxation only, 0 not
+.literal.affine_exact_ (fn.c.obj): relaxed 8 -> 28, before relaxing 64 -> 64: relaxation
+.literal.prob_args (fn.c.obj): relaxed 0 -> 4, before relaxing 24 -> 24: relaxation
+.text.affine_exact_ (fn.c.obj): relaxed 269 -> 289, before relaxing 297 -> 297: relaxation
+.text.prob_args (fn.c.obj): relaxed 72 -> 80, before relaxing 92 -> 92: relaxation
+.text.round12 (fmt.c.obj): relaxed 236 -> 240, before relaxing 244 -> 244: relaxation
+reva: 5 .text and .literal sections, 5 relaxation only, 0 not

@@ -1,0 +1,17 @@
+# The host's instructions inside casim_step (valgrind --tool=callgrind --toggle-collect=casim_step ./build/vectors FILE), for STEPBENCH's cases
+# typed as vectors through the keys (STEPS and every page); old: the worktree at c65abb0 (9515b3a), new: c8ec2e9 (929f272)
+Q01 | derive product, STEPS and every page (STEPBENCH's case) | RAD STU EQ:X^3×SIN(X)×EXP(X)×LN(X) CASD:X CASSTEPS SST SST SST SST | %STEPN=5 %STEPK=5
+Q02 | derive quotient, STEPS and every page | RAD STU EQ:(X^2+1)^5×(X-3)^4÷(X+2)^3 CASD:X CASSTEPS SST SST SST SST SST SST SST SST SST SST SST SST | %STEPN=13 %STEPK=13
+Q03 | solve V=IxR, STEPS and every page | RAD STU EQ:V=I×R CASSOLVE:R CASSTEPS SST SST | %STEPN=3 %STEPK=3
+Q04 | integrate pf4 (no move), STEPS open only | RAD STU EQ:1÷((X-1)×(X-2)×(X-3)×(X-4)) CASINT:X CASSTEPS | %STEPN=22 %STEPK=1
+# counts (Q01c: Q01 with one page fewer, the instrument's positive control; Q01 new rerun: its repeatability):
+Q01 old 232792
+Q01 new 232987
+Q02 old 899410
+Q02 new 900229
+Q03 old 270993
+Q03 new 271308
+Q04 old 3181813
+Q04 new 3182830
+Q01c new 168912
+Q01 new rerun 232987

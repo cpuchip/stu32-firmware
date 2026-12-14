@@ -1,0 +1,18 @@
+# The Casimir 1.21.0 repin (CASIM_PIN 929f272, the v1.21.0 tag 85b3b71; abacus #23748, under Michael's #10856 rule).
+# CAS 055 adds EIGENVALUES( to the matrix call (casim_matrix, CASIM_MATRIX); no status is added. The firmware calls
+# neither, and has no matrix screen (a later unit). What 1.21.0 touches on the firmware's path:
+# - the parser every CAS key uses: the name (a name only when the matrix call parses), and the ids after it (F_MEIG
+#   takes 106 and F_MLSOLVE moves to 107; the closer's "fn < F_MLSOLVE" still reads 21 and the opaque ids as before);
+# - SUBST's count of replacements (ctx's sub_count, now in a union with the matrix call's angle): above one, a
+#   replacement holding RAND or SEED is refused (CAN'T COPY RAND).
+# Each line below types one of those through a CAS key and pins what the firmware shows; every line passes on 9515b3a
+# too (the census, make -i test on the new pin before this file, moved no line). 1.18.0's to 1.20.0's files still run.
+X01 | EIGENVALUES( outside the matrix call is letters times a group | STU EQ:EIGENVALUES(X) CASSIMP | %XLINE=A×E^3×G×I×L×N×S×U×V %ERRMSG=none %EQN=2
+X02 | and through d/dX | STU EQ:EIGENVALUES(X)+1 CASD:X | %XLINE=A×E^3×G×I×L×N×S×U×V %ERRMSG=none %EQN=2
+X03 | with two arguments it is a syntax error outside the matrix call | STU EQ:EIGENVALUES(X,2) CASSIMP | ERR %ERRMSG=UNSUPPORTED_[ %EQN=1
+X04 | EIGENVALUES( of a matrix is refused at "[" | STU EQ:EIGENVALUES([[1,2],[3,4]]) CASSIMP | ERR %ERRMSG=UNSUPPORTED_[ %EQN=1
+X05 | in a 35s equation EIGENVALUES(X) is a syntax error | MODE35 EQ:EIGENVALUES(X) C STU EQN CASSIMP | ERR %ERRMSG=SYNTAX_ERROR %EQN=1
+X06 | SUBST of a draw for one X is kept (the count is 1) | STU EQ:X+1 CASSUB:X RAND ENTER | %EQ=1+RAND %ERRMSG=none %EQN=2
+X07 | for three X it is refused (the count is 3; K13 in work/cas004-vectors.txt has 2) | STU EQ:X+X^2+X^3 CASSUB:X RAND ENTER | ERR %EQ=X+X^2+X^3 %ERRMSG=none %EQN=1
+X08 | the same three, with a replacement that is not a draw | STU EQ:X+X^2+X^3 CASSUB:X RCL:Y + 1 ENTER | %EQ=Y+(Y+1)^2+(Y+1)^3+1 %ERRMSG=none %EQN=2
+X09 | only the replaced variable counts: two Y and one X take a draw | STU EQ:Y+Y+X CASSUB:X RAND ENTER | %EQ=Y+Y+RAND %ERRMSG=none %EQN=2
