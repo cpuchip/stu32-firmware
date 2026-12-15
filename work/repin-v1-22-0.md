@@ -179,3 +179,17 @@ and +6,636 on Rev A (973,028 -> 979,664). The checksum block's slack is 7 -> 11 
 - **The bench at 32 KB (Rev A):** STEPBENCH median 0.985. solve quadratic +6.4%; derive product -6.2% and derive
   quotient -4.0%; the same answers. The host's instructions move 0.2% at most, so this is the chip, not the work. The
   floor (the same pin, flashed a day apart) is 0.2%.
+
+## After acceptance (abacus #24379)
+
+- **Accepted at 3c7d8a0** (record 60414b5 read).
+  - **abacus's replay** (14:54:13Z to 14:59:20Z, rc 0): make test 22,893/22,893 vectors and 62,545/62,545
+    expectations, 0 FAIL lines.
+  - **With only the pin back at 929f272:** 0 of 131 file summaries differ, and the new file passes 13/13.
+  - **abacus's own plant** of Y02, Y04, Y09, Y11 and Y13, rows this record's plant didn't take, failed exactly those
+    five.
+  - **Its two questions** are answered by Y01 to Y07.
+- **Not replayed by abacus:** clang-check, the flash and RAM figures, and the chip bench. They stand on this record.
+- **solve quadratic's +6.4%** (0.39 ms over its whole steps walk, the same answers) doesn't block. Placement stays an
+  untested hypothesis in both records.
+- tally and tutor are told (abacus). Nothing more on the repin until A286.
