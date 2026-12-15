@@ -1,0 +1,4 @@
+# the 120 random 4x4 EIGENVALUES calls of stress.py again, at the calculator's 16,384 B arena (casim --arena 16384)
+('entries -9..9', 'PARTIAL') 60
+('entries -99..99', 'NO_ROOM') 47
+('entries -99..99', 'PARTIAL') 13

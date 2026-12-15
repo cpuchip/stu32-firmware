@@ -1,0 +1,8 @@
+# ./build/vectors work/matrix-screen-evidence/probe-draw.txt at 92ad9f6 (expectations 'probe' on purpose)
+FAIL Q01: expected %LINES=probe, got 0
+FAIL Q01: expected %XDRAW=probe, got 4:'[[1,2],[3,4]]'
+FAIL Q01: expected %SOFT-1=probe, got _
+  the page, 1 row(s), newest last (dropped 0):
+    1:EQDROP:-:E:[[1,2],[3,4]]
+FAIL Q02: expected %LINES=probe, got 0
+work/matrix-screen-evidence/probe-draw.txt: 0/2 vectors, 0/4 expectations

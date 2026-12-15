@@ -1,0 +1,2 @@
+Q01 | a matrix on X: what the screen draws | STU EQ:[[1,2],[3,4]] EQDROP | %LINES=probe %XDRAW=probe %SOFT-1=probe
+Q02 | a matrix on Y | STU EQ:[[1,2],[3,4]] EQDROP 5 | %LINES=probe

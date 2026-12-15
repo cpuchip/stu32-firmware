@@ -1,0 +1,8 @@
+P01 | drop | STU EQ:[[1,2],[3,4]] EQDROP | %XEXPR=probe %ERRMSG=probe
+P02 | square on stack | STU EQ:[[1,2],[3,4]] EQDROP ENTER * | %XEXPR=probe %ERRMSG=probe
+P03 | then SIMP | STU EQ:[[1,2],[3,4]] EQDROP ENTER * CASSIMP | %XEXPR=probe %ERRMSG=probe
+P04 | number times | STU 2 EQ:[[1,2],[3,4]] EQDROP * | %XEXPR=probe %ERRMSG=probe
+P05 | DET simp on X | STU EQ:DET([[1,2],[3,4]]) EQDROP CASSIMP | %XEXPR=probe %XLINE=probe %ERRMSG=probe
+P06 | inverse simp in eqn | STU EQ:INVERSE([[1,2],[3,4]]) CASSIMP | %EQ=probe %ERRMSG=probe
+P07 | 1/x on matrix | STU EQ:[[1,2],[3,4]] EQDROP INV | %XEXPR=probe %ERRMSG=probe
+P08 | store and recall | STU EQ:[[1,2],[3,4]] EQDROP STO:A CLX RCL:A | %XEXPR=probe %ERRMSG=probe

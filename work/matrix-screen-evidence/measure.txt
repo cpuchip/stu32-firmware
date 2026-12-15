@@ -1,0 +1,28 @@
+# python3 measure.py stress.json: casim 929f272's CLI (built from git archive in a scratch dir), arena 8,800 (the CLI's default); 2,520 calls, seed 371
+('EIGENVALUES', 'NO REAL ROOTS') 47
+('EIGENVALUES', 'NO_ROOM') 47
+('EIGENVALUES', 'PARTIAL') 186
+('EIGENVALUES', 'SOLVED') 80
+('INVERSE', 'SINGULAR') 1
+('INVERSE', 'matrix') 359
+('LINSOLVE', 'MANY_SOLUTIONS') 1
+('LINSOLVE', 'matrix') 359
+('RREF', 'matrix') 360
+('×', 'matrix') 360
+('÷7', 'matrix') 360
+matrix answers 1798 longest text 147
+('INVERSE', 2) n 120 <=31: 120 <=62: 120 max 16 median 12
+('INVERSE', 3) n 119 <=31: 119 <=62: 119 max 30 median 24
+('INVERSE', 4) n 120 <=31: 60 <=62: 120 max 49 median 39
+('LINSOLVE', 2) n 120 <=31: 120 <=62: 120 max 13 median 9
+('LINSOLVE', 3) n 119 <=31: 119 <=62: 119 max 17 median 10
+('LINSOLVE', 4) n 120 <=31: 120 <=62: 120 max 21 median 14
+('RREF', 2) n 120 <=31: 120 <=62: 120 max 6 median 6
+('RREF', 3) n 120 <=31: 120 <=62: 120 max 10 median 9
+('RREF', 4) n 120 <=31: 120 <=62: 120 max 12 median 12
+('×', 2) n 120 <=31: 120 <=62: 120 max 15 median 11
+('×', 3) n 120 <=31: 120 <=62: 120 max 24 median 19
+('×', 4) n 120 <=31: 120 <=62: 120 max 31 median 27
+('÷7', 2) n 120 <=31: 120 <=62: 120 max 10 median 8
+('÷7', 3) n 120 <=31: 120 <=62: 120 max 15 median 13
+('÷7', 4) n 120 <=31: 120 <=62: 120 max 20 median 18

@@ -1,0 +1,24 @@
+# ./build/vectors work/matrix-screen-evidence/probe.txt at 92ad9f6 (every expectation 'probe' on purpose: the FAIL lines carry what the head does)
+FAIL P01: expected %XEXPR=probe, got [[1,2],[3,4]]
+FAIL P01: expected %ERRMSG=probe, got none
+FAIL P02: expected %XEXPR=probe, got [[1,2],[3,4]]×[[1,2],[3,4]]
+FAIL P02: expected %ERRMSG=probe, got none
+FAIL P03: 1 operation(s) returned an error
+FAIL P03: expected %XEXPR=probe, got [[1,2],[3,4]]×[[1,2],[3,4]]
+FAIL P03: expected %ERRMSG=probe, got UNSUPPORTED_[
+FAIL P04: expected %XEXPR=probe, got 2×[[1,2],[3,4]]
+FAIL P04: expected %ERRMSG=probe, got none
+FAIL P05: 1 operation(s) returned an error
+FAIL P05: expected %XEXPR=probe, got D×E×T×([[1,2],[3,4]])
+FAIL P05: expected %XLINE=probe, got UNSUPPORTED_[
+FAIL P05: expected %ERRMSG=probe, got UNSUPPORTED_[
+  the page, 1 row(s), newest last (dropped 0):
+    1:EQDROP:-:E:D×E×T×([[1,2],[3,4]])
+FAIL P06: 1 operation(s) returned an error
+FAIL P06: expected %EQ=probe, got I×N×V×E×R×S×E×([[1,2],[3,4]])
+FAIL P06: expected %ERRMSG=probe, got UNSUPPORTED_[
+FAIL P07: expected %XEXPR=probe, got 1÷[[1,2],[3,4]]
+FAIL P07: expected %ERRMSG=probe, got none
+FAIL P08: expected %XEXPR=probe, got [[1,2],[3,4]]
+FAIL P08: expected %ERRMSG=probe, got none
+work/matrix-screen-evidence/probe.txt: 0/8 vectors, 0/17 expectations
