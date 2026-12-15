@@ -1,0 +1,4 @@
+# at d67f441: ./root 380 '(5-SQRT(33))÷2' 90 '(5-SQRT(33))÷2' 90 '(3-SQRT(33))÷4' > a.raw; python3 root-png.py a.raw root-firmware.png
+(5-SQRT(33))÷2: scale 3, 99x57
+(5-SQRT(33))÷2: scale 2, 66x38
+(3-SQRT(33))÷4: scale 2, 66x38

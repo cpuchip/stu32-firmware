@@ -50,6 +50,13 @@ class Screen:
     def vline(self, x, y0, y1, t=1):
         for y in range(y0, y1):
             for xx in range(x, x+t): self.px[y][xx] = 1
+    def stroke(self, x0, y0, x1, y1, s):   # tbook.c's stroke(): s x s dots along the line, rounded the same way
+        dx, dy = x1 - x0, y1 - y0; n = max(abs(dx), abs(dy))
+        rnd = lambda a: -((-a) // n) if a < 0 else a // n   # C's truncating division
+        for i in range(n + 1):
+            x = x0 + rnd(dx*i + (n//2 if dx >= 0 else -(n//2))) if n else x0
+            y = y0 + rnd(dy*i + (n//2 if dy >= 0 else -(n//2))) if n else y0
+            self.dot(x, y, s)
     def invert(self, x0, y0, x1, y1):
         for y in range(y0, y1):
             for x in range(x0, x1): self.px[y][x] ^= 1
@@ -80,11 +87,15 @@ class Screen:
 # an entry: an int text, or (num, den) stacked, num possibly with a root: ('3-√33', '4')
 def ent_w(e, s): return (max(len(e[0]), len(e[1])) if isinstance(e, tuple) else len(e)) * 6 * s
 def ent_h(e, s): return (17 + (2 if '√' in str(e) else 0)) * s if isinstance(e, tuple) else 7 * s
-def draw_num(sc, x, y, s, t, w):   # t centred in w; a root's overbar over what follows √
+def draw_num(sc, x, y, s, t, w):   # t centred in w; a root drawn as tbook.c:643-650 draws SQRT, in the √'s own cell
     x0 = x + (w - len(t)*6*s) // 2
-    sc.text(x0, y, s, t)
-    if '√' in t:
-        k = t.index('√'); sc.hline(x0 + (k+1)*6*s - s, x0 + len(t)*6*s - s, y - 2*s, max(1, s//2))
+    sc.text(x0, y, s, t.replace('√', ' '))
+    if '√' in t:   # the tick, down, up to the bar, and the bar over what follows (one stroke, as on the device)
+        rx = x0 + t.index('√')*6*s; top = y - 2*s; h = 9*s; end = x0 + len(t)*6*s
+        sc.stroke(rx, top + h - 4*s, rx + s, top + h - 4*s, s)
+        sc.stroke(rx + s, top + h - 4*s, rx + 2*s, top + h - s, s)
+        sc.stroke(rx + 2*s, top + h - s, rx + 4*s, top, s)
+        sc.hline(rx + 4*s, end, top, s)
 def draw_ent(sc, x, y, s, e, w, h):   # in a cell w x h, centred on its row's axis
     if isinstance(e, tuple):
         top = y + (h - ent_h(e, s)) // 2 + (2*s if '√' in str(e) else 0)
