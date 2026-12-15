@@ -1,0 +1,1 @@
+# vector pages: 3399 | all at scale 2: 3199 | eigenvalue at 2, vectors at 1: 200 | all at 1: 0 | neither: 0

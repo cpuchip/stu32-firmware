@@ -1,0 +1,21 @@
+# (op, rows): answers; on X (378 x 92 px, tb_fit tries 3 then 2): at scale 3; else 2; else 1; else neither; and of those not on X at 2, how many fit a full view (380 x 182 px) at scale 2
+('INVERSE', 2) 120 120 0 0 0 0
+('INVERSE', 3) 119 0 119 0 0 0
+('INVERSE', 4) 120 0 60 60 0 0
+('LINSOLVE', 2) 120 120 0 0 0 0
+('LINSOLVE', 3) 119 0 119 0 0 0
+('LINSOLVE', 4) 120 0 120 0 0 0
+('RREF', 2) 120 120 0 0 0 0
+('RREF', 3) 120 0 120 0 0 0
+('RREF', 4) 120 0 120 0 0 0
+('×', 2) 120 120 0 0 0 0
+('×', 3) 120 0 120 0 0 0
+('×', 4) 120 0 120 0 0 0
+('÷7', 2) 120 0 120 0 0 0
+('÷7', 3) 120 0 0 120 0 120
+('÷7', 4) 120 0 0 120 0 120
+3 480
+2 1018
+1 300
+neither 0
+full2 240

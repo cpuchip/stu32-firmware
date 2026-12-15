@@ -5,6 +5,8 @@ those features in". It is the firmware unit his 11-24 roadmap ruling put after t
 code.** How it looks and which keys it uses are Michael's calls: §13 lists them as asks, to go to him through abacus
 before any build. It unblocks tutor's mat-01 to mat-04 (T364).
 
+**Status:** read by abacus at 63d3d7f (#24219). Its rulings are in §15. §4 and §10 were corrected after that read, with the struck text left in place. §13 is the note and the one ask for Michael, to post on T371.
+
 **What it answers:**
 - how a matrix is typed and shown, up to 4×4 (§3, §4);
 - the keys and menus (§5);
@@ -18,7 +20,7 @@ before any build. It unblocks tutor's mat-01 to mat-04 (T364).
 - **Casimir's answers:** casim's CLI, built from `git archive 929f272` (the pinned v1.21.0) in a scratch directory, over 2,520 random matrix calls.
 - **Reading the code:** code read and not run is marked "by reading".
 - **Evidence:** in work/matrix-screen-evidence/.
-- **Tickets:** T363 and T364 weren't readable from this seat (the board wants a seat token). Where this blueprint needs them, it says so.
+- **Tickets:** T363 and T364 weren't readable from this seat (the board wants a seat token). Where this blueprint needs them, it says so. After abacus's read, T363's design was read where it is public, casim's work/056-eigenvectors.md at b9c15bb (§10).
 
 ## 1. What is there today (measured at 92ad9f6)
 
@@ -106,16 +108,20 @@ Asking the size first costs two keys. In return, the cursor's path through a 4×
 - a fraction stacked, a root with its bar, a minus as tbook draws it now;
 - the ÷d of INVERSE's and LINSOLVE's answers as a prefactor in front of the brackets (`½[…]`, the d in a stacked 1/d).
 
-That is the look Michael approves (A3).
+That is the look Michael approves (A3). Mockups, drawn in Python with the firmware's face on a real frame's band and soft keys (mockup.py; not the firmware): work/matrix-screen-evidence/mockups/, today's look (mock-0) and the proposals (mock-1 to mock-5).
 
-**The sizes it must fit (measured, measure.txt, by measure.py's width rule):**
-- **The box:** tbook's area is 380 px wide and 182 tall (screen.c's TB_X, TB_W, TB_TOP, TB_BOT). That is 31 cells at scale 2 and 62 at scale 1.
-- **The height:** a stacked fraction at scale s is 17s high (tbook.c's TB_DIV: 7s + 3s + 7s). Four rows of fractions at scale 2 with tbook's 3s gaps take about 158 px of the 182.
+**The sizes it must fit (measured, measure.txt by measure.py's width rule, and fit-x.txt by fit-x.py):**
+- ~~**The box:** tbook's area is 380 px wide and 182 tall (screen.c's TB_X, TB_W, TB_TOP, TB_BOT). That is 31 cells at scale 2 and 62 at scale 1.~~ **Corrected after abacus's read:** that is the box of a full-screen view (the step pager's and the list's). **On X, on STU's stack, an expression gets 378 × 92 px** (xexpr_fit, screen.c:1700-1709: NUM_X to NUM_R wide, XE_TOP 112 to TB_BOT 204 tall), and `tb_fit` tries scale 3, then 2, never 1 (tbook.c:491-497).
+- **The height:** a stacked fraction at scale s is 17s high (tbook.c's TB_DIV: 7s + 3s + 7s). ~~Four rows of fractions at scale 2 with tbook's 3s gaps take about 158 px of the 182.~~ Four rows of fractions at scale 2 take about 158 px. That fits a full view, but not X's 92.
+- **The height and width together, on X (fit-x.txt, the same 1,798 answers):**
+  - 480 fit at scale 3, and 1,018 more at scale 2;
+  - 300 fit only at scale 1, which tbook doesn't draw today. They are the 240 ÷7 answers of 3×3 and 4×4, each entry a fraction, so three or four rows of 34 px at scale 2, and the 60 wide 4×4 inverses;
+  - all 240 of the first kind fit a full view at scale 2; the 60 inverses don't (too wide).
 - **The width:** over casim's answers to 1,798 random matrix calls (2×2 to 4×4, entries −9 to 9 and −99 to 99; INVERSE, ×, RREF, LINSOLVE, ÷7), the longest text is 147 B:
   - every answer fits 62 cells (scale 1);
   - every answer but 60 fits 31 cells (scale 2);
   - the 60 are half of the 4×4 inverses with two-digit entries: widest 49 cells, median 39.
-- **The fallback:** an answer that fits neither is drawn as the editor's grid (below), read-only, with the cursor's cell shown whole. By my count, not measured, a 4×4 within 191 bytes can reach about 76 cells: four columns each holding one entry of a 19-digit numerator over a 19-digit denominator.
+- **The fallback:** past scale 2 on X, the choice is A3's: scale 1 on X (new to tbook; mock-3 shows how small it is), or X showing §4's one-line form while SHOW opens the full view at scale 2. An answer that fits neither is drawn as the editor's grid (below), read-only, with the cursor's cell shown whole. By my count, not measured, a 4×4 within 191 bytes can reach about 76 cells: four columns each holding one entry of a 19-digit numerator over a 19-digit denominator.
 
 **On Y, Z and T:** ask A4. Recommended: one line, `[2×2]` and as much of the first row as fits, so the levels stay one line each. The alternative is the text cut with an ellipsis.
 
@@ -141,10 +147,10 @@ Labels are at most 5 cells, as the CAS pages' are. The names in the text are cas
 |---|---|---|---|---|---|---|
 | MATRIX | NEW | EDIT | DET | TRN | INV | ▸ |
 | MATRIX2 | RANK | RREF | LSOLV | DOT | CROSS | ▸ |
-| MATRIX3 | NORM | PROJ | EIGEN | CPLX | | ▸ |
+| MATRIX3 | NORM | PROJ | EIGEN | EIGVC | CPLX | ▸ |
 
 What each key sends to casim:
-- **One argument:** DET, TRN (TRANSPOSE), INV (INVERSE), RANK, RREF, NORM, EIGEN (EIGENVALUES) each send `NAME(X)`.
+- **One argument:** DET, TRN (TRANSPOSE), INV (INVERSE), RANK, RREF, NORM, EIGEN (EIGENVALUES) each send `NAME(X)`. EIGVC (EIGENVECTORS) sends `EIGENVECTORS(X)` to casim_step and opens its pages (§10).
 - **Two arguments:** LSOLV (LINSOLVE), DOT, CROSS, PROJ each send `NAME(Y,X)`, and the stack drops as for a two-argument op. LINSOLVE(Y,X) is the X with Y×X = X's old value. For an RPN user that reads "A ENTER b LSOLV": the coefficients first, then the right side.
 - **CPLX** is CAS3's CPLX: one setting, shown on both pages (§8).
 
@@ -160,9 +166,9 @@ When X holds a matrix and no menu is open, the soft keys show MATRIX's first pag
 - **`+/−`** is −X.
 - **ENTER, x↔y, R↓, STO, RCL and LASTx** move the value as for any expression (P08).
 
-**The names in STU's parser.** STU learns DET, TRANSPOSE, INVERSE, RANK, RREF, LINSOLVE, DOT, CROSS, NORM, PROJ and EIGENVALUES as names. These are STU's only, as unit 097's ERF and NCDF are, and refused as SYNTAX in 33s and 35s equations.
+**The names in STU's parser.** STU learns DET, TRANSPOSE, INVERSE, RANK, RREF, LINSOLVE, DOT, CROSS, NORM, PROJ, EIGENVALUES and EIGENVECTORS as names (EIGENVECTORS added at abacus's read, #24219). These are STU's only, as unit 097's ERF and NCDF are, and refused as SYNTAX in 33s and 35s equations.
 
-**The tension, for abacus.** This changes what typing `DOT(X)` means in STU. Today, and in casim outside the matrix call, it is D×O×T×X. The repin files for 1.18.0 to 1.21.0 pin that reading on purpose ("no matrix screen (a later unit)"): 25 of their lines type a matrix name, in tests/repin-v1-18-0 (3), 19-0 (8), 20-0 (9) and 21-0 (5). Those lines move with this unit and are amended in it, each with the reason.
+**The tension, for abacus (ruled, #24219: the 25 lines may be amended in the unit, each listed with its reason, and the census must show only those and lines the unit names move).** This changes what typing `DOT(X)` means in STU. Today, and in casim outside the matrix call, it is D×O×T×X. The repin files for 1.18.0 to 1.21.0 pin that reading on purpose ("no matrix screen (a later unit)"): 25 of their lines type a matrix name, in tests/repin-v1-18-0 (3), 19-0 (8), 20-0 (9) and 21-0 (5). Those lines move with this unit and are amended in it, each with the reason.
 
 A name applied to anything but a matrix text is refused, by the firmware with NOT A NUMBER (082's refusal of an expression read as a number) and by casim with SIZE_MISMATCH. The other way would leave the names unknown and keep the soft keys' text away from the parser. That is a second path for the same text, which 082's single text was built to avoid.
 
@@ -181,7 +187,7 @@ This happens wherever it would go to simplify (SIMP, and the stack keys of §5.4
 - **CASIM_DECIMAL_FORM:** an answer, as today (calc.c:4033);
 - **a status:** §7's message, with nothing changed. A refusal leaves the stack as it was, as every CAS key's does.
 
-**No steps.** `casim_step` doesn't take CASIM_MATRIX (BAD_ARG), so STEPS is not offered for a matrix answer.
+**No steps, except EIGENVECTORS'.** At 1.21.0 `casim_step` doesn't take CASIM_MATRIX (BAD_ARG), so STEPS is not offered for a matrix answer. CAS 056 (casim work/056-eigenvectors.md §8, at b9c15bb) gives casim_step's CASIM_MATRIX for EIGENVECTORS( only: k < 0 counts the pages, page 0 is EIGENVALUES' line, then one page per eigenvalue. The firmware shows them through unit 095's step pager (§10). Every other matrix text stays BAD_ARG there.
 
 ## 7. The statuses as texts (ask A6)
 
@@ -235,24 +241,47 @@ One more for A6: **NOT_NUMERIC reads COEF NOT NUMERIC today** (unit 048's text f
 
 So beyond 2×2 the polynomial row is the common answer, and tutor's lessons that ask for a 4×4's eigenvalues want one-digit entries. That's a fact for T364, not a fault.
 
-## 10. Room for T363's eigenvectors
+## 10. T363's eigenvectors: one eigenvalue per page
 
-I couldn't read T363. This reserves the screen for "one eigenvalue per page", whatever form casim's answer takes.
+**This section follows T363** (abacus #24219). It follows casim's public design, work/056-eigenvectors.md at b9c15bb, §1, §8 and §13. The first version of this section, written before I could read it, proposed a line joined by `; ` for the report's row reader:
+- ~~"a line that splits like solve's, one eigenvalue and its vectors per `; `, so the report's row reader pages it."~~
+- casim measured that a joined line fits 191 B in only 9,147 of 10,400 texts (056 §7), so the answer is pages.
 
-**A page:**
-- **Line 1:** `λ = (5−√33)/2`, by tbook at scale 2, about 34 px with a stacked fraction. Then the multiplicity, `(MULT 2)`, and the page, `1/2`, on the right.
-- **Below it:** the eigenvector, or for a repeated eigenvalue the basis vectors side by side. Each is a column drawn as §4's grid. Four rows of stacked fractions take about 158 px at scale 2, so line 1 and one column fit the 182 px area at scale 2 when the entries are plain fractions.
-- **Wider entries:** a+b√k entries, which casim says eigenvectors may need, go to scale 1 when the column passes the width.
+**What casim gives (056 §1 and §8; Michael's A285 on T363 decides the forms):**
+- **The call:** `casim_step` with op CASIM_MATRIX, for a text whose top is `EIGENVECTORS(`. k < 0 counts the pages.
+- **Page 0** is EIGENVALUES(A)'s own line.
+- **Then one page per eigenvalue,** `X=λ (MULT k), g VECTORS: v1, v2`. The vectors are columns, `[[1],[-1]]`, which the matrix call reads back.
+- An example from casim's prototype: `X=(5-SQRT(33))÷2 (MULT 2), 2 VECTORS: [[1],[(3-SQRT(33))÷4],[0],[0]], [[0],[0],[1],[(3-SQRT(33))÷4]]`.
+- **Fewer vectors than the multiplicity** is a matrix that can't be diagonalized, read off the page.
+- **A page past 191 B** is TOO_LONG for that page alone.
+- **Arena:** 6,072 B at most at 4×4 (056 §6), inside 16,384.
 
-**Keys:**
+**The firmware: unit 095's step pager, with two keys added.** EIGVC opens it on page 0, the line as the pager shows a long step (frame 66-steps-long-page). The keys:
 - **▲ ▼:** pages.
-- **ENTER:** copies the page's vector into X, as a matrix (a column).
-- **EVAL:** copies λ.
+- **ENTER on a vector page:** copies the chosen vector into X, as a matrix (a column).
+- **◀ ▶:** pick among a page's g vectors, the chosen one boxed. With one vector they do nothing.
+- **EVAL:** copies λ into X (an expression where it has a root).
 - **C:** leaves.
 
-These are the CAS STEPS bar's ▲ and ▼ with the report's ENTER and EVAL.
+ENTER and EVAL are the report's (094); ▲ and ▼ are CAS STEPS'.
 
-**What it needs from casim (a proposal for abacus and casim, not a demand):** a line that splits like solve's, one eigenvalue and its vectors per `; `, so the report's row reader pages it. If T363 says otherwise, this section follows T363.
+**A page's look (mock-5):**
+- **Line 1:** `λ=` and the eigenvalue by tbook at scale 2, with `1/2` (the page) on the right.
+- **Line 2:** `(MULT 2)  2 VECTORS`, as text at scale 2.
+- **Below:** the vectors side by side, each a column drawn as §4's grid.
+
+**Measured, fit-pages.txt (fit-pages.py over casim's own prototype):** I built 056-proto.diff, off 929f272, in a scratch copy. It ran over casim's work/056-classes.py, 40 matrices of each class and size, real and `--complex`, at 16,384 B, giving 3,399 vector pages laid out as above in the pager's 380 × 182 px:
+- 3,199 fit with everything at scale 2;
+- the other 200 fit with the eigenvalue at 2 and the vectors at scale 1;
+- none fits neither.
+
+That is by tbook's box rules as fit-pages.py states them, not tbook itself, which has no matrix node yet.
+
+**Time:** each page works the whole answer again (056 §8). The board run times a 4×4's pages one by one.
+
+**Waiting on Michael's A285 (T363, items 2, 3, 6, 7):**
+- If a page's form changes, the pager's parse of `X=…, g VECTORS: …` follows it.
+- If item 6 gives a page `NO VECTOR: DEGREE 3`, that page has no vector to pick, and ENTER does nothing on it.
 
 ## 11. The bytes
 
@@ -260,7 +289,7 @@ These are the CAS STEPS bar's ▲ and ▼ with the report's ENTER and EVAL.
 - stand-in: 2,781,376 B;
 - Rev A: 4,949,632 B.
 
-**The 26,939 B is Casimir's room, not the screen's.** It is decision 106's line on casim's own S3 code (362,496 B, scripts/size-s3.sh in casim; 335,557 B used at 1.21.0). The screen's code is the firmware's, outside casim.o, and doesn't count against it. T363's eigenvectors, which are casim's code, do spend it.
+**The 26,939 B is Casimir's room, not the screen's** (abacus agreed, #24219, and corrected its clause on A285). It is decision 106's line on casim's own S3 code (362,496 B, scripts/size-s3.sh in casim; 335,557 B used at 1.21.0). The screen's code is the firmware's, outside casim.o, and doesn't count against it. T363's eigenvectors, which are casim's code, do spend it.
 
 **An estimate for the screen, before any code, from units of the same kinds (each record's D68):**
 - unit 080's textbook display: +12,928;
@@ -272,13 +301,14 @@ These are the CAS STEPS bar's ▲ and ▼ with the report's ENTER and EVAL.
 | the editor (grid, cursor, size prompt, its two bars) | 4 to 7 KB |
 | tbook's matrix node (parse, layout, brackets, the ÷d prefactor) | 1.5 to 3 KB |
 | the call, the names, the menus, the bar, the report fix, help text | 2 to 4 KB |
-| **total** | **8 to 14 KB of flash** |
+| EIGVC's pages in the step pager (◀ ▶, ENTER, EVAL, the page's layout) | 1 to 2 KB |
+| **total** | **9 to 16 KB of flash** |
 
 D68 measures the build, as for every unit.
 
 **Internal RAM: +0.** The editor's state is at most 16 cells of entry text plus the cursor, a few hundred bytes. It goes in ab_calc (PSRAM on both boards, 082), not in static DIRAM. DIRAM's room today is 134,021 B on the stand-in and 126,386 B on Rev A (341,760 less 207,739 and 215,374).
 
-**The arena: as it is.** The matrix call's most is 8,160 B and EIGENVALUES's least 4,360 B (5,896 complex), inside `AB_CAS_ARENA`'s 16,384 B. casim's device bench ran every matrix row at 16,384 B with a 32 KB icache, and the deepest stack over them was CAS 054's 5,440 B. The worst over every row, 11,760 B with its interrupt allowance, is inside the 12 KiB task (release-1.21.0). The firmware calls the matrix op on the same task and arena as every CAS key.
+**The arena: as it is.** The matrix call's most is 8,160 B, EIGENVALUES's least 4,360 B (5,896 complex) and EIGENVECTORS' most 6,072 B at 4×4 (casim 056 §6), all inside `AB_CAS_ARENA`'s 16,384 B. casim's device bench ran every matrix row at 16,384 B with a 32 KB icache, and the deepest stack over them was CAS 054's 5,440 B. The worst over every row, 11,760 B with its interrupt allowance, is inside the 12 KiB task (release-1.21.0). The firmware calls the matrix op on the same task and arena as every CAS key.
 
 **The image: +0.** Matrices live in 082's expression store (48 slots of 192 B), with no new section. The editor's half-typed matrix is RAM only: power off in the editor loses the draft, and the stack is as it was (ask A2's note).
 
@@ -293,9 +323,10 @@ D68 measures the build, as for every unit.
 - **The modes:** CPLX on and off on `[[0,-1],[1,0]]`, and STU ONLY in 33s and 35s.
 - **The editor:** its limits (a 5th row refused, a 192nd byte refused, C leaves the stack).
 - **The report:** PARTIAL's polynomial row to the list.
+- **EIGVC's pages:** the count, page 0 equal to EIGEN's line, ENTER's column read back as a matrix (A×v against λ×v through the call), and EVAL's λ. These come once CAS 056 is pinned; until then the page lines wait.
 - **The screen:** what the screen draws, through %XDRAW and %LINES. The look itself is Michael's on glass.
 
-**The 25 repin lines that type a matrix name are amended with the reason (§5.4).** The census (make -i test before the change) names every other line that moves. abacus judges those.
+**The 25 repin lines that type a matrix name are amended with the reason (§5.4), each listed (ruled, #24219).** The census (make -i test before the change) must show only those, and lines the unit names, moving. **§12's oracle and falsify plan: accepted (#24219).**
 
 **Falsify:** a plant of four wrong expectations must fail exactly those four. Two mutations must each turn their lines red:
 - swap Y and X in LSOLV;
@@ -303,22 +334,57 @@ D68 measures the build, as for every unit.
 
 **On the board:** the stand-in under a lease. The editor's draw time on a 4×4, a 4×4 inverse end to end, and EIGEN on a 4×4. D68, clang-check and the relaxation check as for a repin.
 
-## 13. Michael's calls (asks, through abacus)
+## 13. Michael's calls: the note and the one ask (for T371)
 
-Each has my recommendation first. None of them blocks the build of the call and the names (§6, §5.4), which are the same whatever he answers.
+abacus's form (#24219): the eight in a note, each with its recommendation and its strongest reason against, and one ask under it, "All as recommended" or "Change something", as A285 is on T363. None of the eight blocks the call or the names (§6, §5.4), which are the same whatever he answers. The mockups (work/matrix-screen-evidence/mockups/) are drawn in Python with the calculator's own font, not by the firmware. The build replaces them with real frames.
+
+**The note:**
+
+> The matrix screen (T371): typing a matrix up to 4×4, working it on the stack, and Casimir's matrix operations on the
+> keys, eigenvalues and eigenvectors included. Eight choices; abacus has read the plan. Pictures: mock-0 is today, mock-1
+> to mock-5 the plan (drawn with the calculator's font, not yet by the firmware).
+>
+> 1. **Where it opens.** Recommended: a fourth page after CAS3, MATRIX, and the same page appears by itself when X holds
+>    a matrix (mock-1). Against: one more ▸ press to come round to CAS; the STACK menu's empty slot would be one press
+>    from the stack instead.
+> 2. **How a matrix is typed.** Recommended: NEW asks the size (SIZE 2×3), then you type the cells left to right, top to
+>    bottom, ENTER after each (mock-4). Against: the 50g lets you start typing and grows the grid as you go, with no size
+>    to decide first.
+> 3. **How it looks on X.** Recommended: a grid in tall brackets, fractions stacked, an inverse's common denominator in
+>    front as ½ (mock-1, mock-2); when three or four rows of fractions don't fit, a smaller size (mock-3). Against: the
+>    small size is hard to read on this screen; the other way shows a one-line summary on X and the full grid on SHOW.
+> 4. **How it looks on Y, Z, T.** Recommended: one line, `[2×2] [1,2]…` (mock-2). Against: you see only the first row;
+>    the other way shows the matrix's text, cut at the screen's edge.
+> 5. **What + − × and 1/x do.** Recommended: they work at once, like numbers (a matrix is a value); 1/x inverts it, as
+>    on the 50g; x² is X×X. Against: expressions with letters stay as typed until SIMP (the rule you set for them), and
+>    a matrix would behave differently from them.
+> 6. **The messages.** Recommended: SIZE MISMATCH, SINGULAR, NO SOLUTION, MULT SOLUTION (the calculator's own words for
+>    its built-in linear solve), UNLIKE ROOTS, and ENTRY NOT NUMERIC. Against: they're my words, not a manual's; "UNLIKE
+>    ROOTS" in particular is new.
+> 7. **Complex eigenvalues.** Recommended: the CPLX switch that already gives SOLVE complex roots (CAS3), shown on the
+>    matrix page too: one switch for both. Against: turning it on for a matrix also changes what SOLVE shows, until you
+>    turn it off.
+> 8. **When eigenvalues leave a polynomial** (most 3×3s and 4×4s), ENTER on it puts it in the equation list, for the
+>    numeric SOLVE. Against: SOLVE finds one root at a time from a guess; the other way just shows the polynomial.
+
+**The ask:** "The matrix screen: build it as in the note?" with the options **All as recommended** and **Change something**.
+
+The answers go back into this file's §3 to §9, with the struck forms kept, before any build.
+
+The table it summarizes (as sent to abacus, #24216):
 
 | | the ask | recommended | other ways |
 |---|---|---|---|
 | A1 | Where the matrix screen opens | a fourth page in the CAS ring (CAS → CAS2 → CAS3 → MATRIX) | STACK's free sixth item `MATRX`; a printed legend (a layout change) |
 | A2 | How a matrix is typed | SIZE first (`SIZE _×_`), then cells in reading order with ENTER; the draft is RAM only | the 50g's way: grow as you type, ENTER moving right or down by a toggle |
-| A3 | How a matrix looks on X | tbook's grid: brackets as tall as the grid, fractions stacked, INVERSE's ÷d as a ½-style prefactor; scale 2, then 1, then the grid read-only | the text as typed; the ÷d kept after the brackets |
+| A3 | How a matrix looks on X | tbook's grid: brackets as tall as the grid, fractions stacked, INVERSE's ÷d as a ½-style prefactor; scale 3, then 2, then 1 (new to tbook), then the grid read-only | the text as typed; the ÷d kept after the brackets; past 2, X's one-line form and SHOW's full view at 2 |
 | A4 | How a matrix shows on Y, Z, T | one line: `[2×2]` and as much of the first row as fits | the text cut with an ellipsis |
 | A5 | What the stack keys do to matrices | `+ − ×` work at once (a matrix is a value); 1/x is INVERSE (as the 50g's INV), x² is X×X | as typed, then SIMP (084's rule for expressions); 1/x NOT A NUMBER |
 | A6 | The status texts | SIZE MISMATCH, SINGULAR, NO SOLUTION, MULT SOLUTION, UNLIKE ROOTS; ENTRY NOT NUMERIC on the matrix path; RESULT TOO LONG for the editor's 191-byte edge | his words |
-| A7 | Complex eigenvalues | CAS3's CPLX, one setting for SOLVE and EIGEN, shown on MATRIX3 as well | a setting of the matrix screen's own |
+| A7 | Complex eigenvalues | CAS3's CPLX, one setting for SOLVE, EIGEN and EIGVC, shown on MATRIX3 as well | a setting of the matrix screen's own |
 | A8 | EIGEN's polynomial row | ENTER puts it in the equation list for the numeric SOLVE | shown only |
 
-And one for abacus, not Michael: §10's line form for T363's eigenvectors, and whether tutor's mat-01 to mat-04 need anything this blueprint doesn't give them.
+~~And one for abacus, not Michael: §10's line form for T363's eigenvectors, and whether tutor's mat-01 to mat-04 need anything this blueprint doesn't give them.~~ Answered (#24219): §10 follows T363; mat-01 to mat-04 need nothing beyond the menu.
 
 ## 14. What a lesson can write once the asks are answered (with the recommendations)
 
@@ -329,9 +395,25 @@ These are keystroke sequences in the recommended shape, so tutor's mat-01 to mat
 - **A system:** type A, ENTER; type b as a 2×1; `LSOLV`. X shows the solution as a column.
 - **Eigenvalues:** type A; `EIGEN`. The report opens: `SOLVED`, `X=1`, `X=3`. ▼ to a root and ENTER copies it to X.
 
+## 15. Ruled by abacus (#24219, read at 63d3d7f)
+
+abacus checked the probes and facts: AB_CAS_ARENA 16,384 (arena.h:43), msg.c:32-33's NO SOLUTION and MULT SOLUTION, and statuses 15-19 in casim.h's order.
+
+1. **Bytes:** decision 106 is Casimir's own line. abacus corrected its clause on A285 (T363 seq 11).
+2. **§10 follows T363,** whose design is casim's public work/056-eigenvectors.md (§1, §8, §13):
+   - the pages come through casim_step and the step pager;
+   - ▲/▼ pages, ENTER copies a column to X, EVAL copies λ;
+   - EIGENVECTORS joins STU's names, and EIGVC joins MATRIX3;
+   - the page forms wait on A285 (items 2, 3, 6, 7).
+3. **The 25 repin lines** (1.18.0 to 1.21.0) that type a matrix name may be amended in the unit. Each is listed with its reason, and the census must show that only those, plus lines the unit names, move.
+4. **The names are STU-only,** SYNTAX in 33s and 35s.
+5. **§12's oracle and falsify plan** are accepted.
+6. **Tutor's mat-01 to mat-04** need nothing beyond the menu: DET, TRN, INV, CROSS, NORM, RANK, RREF, LSOLV and EIGEN.
+7. **The ask:** A1 to A8 as one ask on T371, under a note (§13). abacus promotes it, then basecamp.
+
 ## Not in this unit
 
-- Eigenvectors themselves (T363: casim first, then §10's page).
+- The eigenvectors' own work (T363, casim's CAS 056). This unit shows its pages once casim's release is pinned.
 - Matrices past 4×4, and matrices of letters or complex entries (casim takes neither).
 - A numeric all-roots solve for EIGEN's polynomial. The numeric SOLVE finds one root from a guess, as today.
-- Steps for the matrix call. casim has none for it.
+- Steps for the other matrix operations. casim has none for them.
