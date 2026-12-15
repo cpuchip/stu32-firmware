@@ -1,0 +1,5 @@
+# the controls: the new stand-in map with libc dtoa's pool and .text.affine_exact_ each planted 4 larger before relaxing; the lines not reading 'relaxation':
+.literal libc.a(libc_a-dtoa.o): relaxed 68 -> 116, before relaxing 484 -> 488: NOT relaxation
+standin: 10 library .literal pools, 9 relaxation only, 1 not
+.text.affine_exact_ (fn.c.obj): relaxed 285 -> 293, before relaxing 297 -> 301: NOT relaxation
+standin: 11 .text and .literal sections, 10 relaxation only, 1 not

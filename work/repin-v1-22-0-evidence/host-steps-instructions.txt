@@ -1,0 +1,30 @@
+# The host's instructions inside casim_step, and inside casim_run (valgrind --tool=callgrind --toggle-collect=FN ./build/vectors FILE), for STEPBENCH's cases
+# typed as vectors through the keys (STEPS and every page); old: the worktree at 5f85bcb (929f272), new: 3c7d8a0 (21de0a5). Q01-Q04 are 1.21.0's; Q05 is new.
+Q01 | derive product, STEPS and every page (STEPBENCH's case) | RAD STU EQ:X^3×SIN(X)×EXP(X)×LN(X) CASD:X CASSTEPS SST SST SST SST | %STEPN=5 %STEPK=5
+Q02 | derive quotient, STEPS and every page | RAD STU EQ:(X^2+1)^5×(X-3)^4÷(X+2)^3 CASD:X CASSTEPS SST SST SST SST SST SST SST SST SST SST SST SST | %STEPN=13 %STEPK=13
+Q03 | solve V=IxR, STEPS and every page | RAD STU EQ:V=I×R CASSOLVE:R CASSTEPS SST SST | %STEPN=3 %STEPK=3
+Q04 | integrate pf4 (no move), STEPS open only | RAD STU EQ:1÷((X-1)×(X-2)×(X-3)×(X-4)) CASINT:X CASSTEPS | %STEPN=22 %STEPK=1
+Q05 | solve quadratic, STEPS and every page (STEPBENCH's case) | RAD STU EQ:X^2-5×X+6=0 CASSOLVE:X CASSTEPS SST SST SST | %STEPN=4 %STEPK=4
+# counts: case, pin, function, instructions, the vector's result
+Q01 old casim_step 232987  1/1 vectors, 2/2 expectations
+Q01 old casim_run 55936  1/1 vectors, 2/2 expectations
+Q02 old casim_step 900229  1/1 vectors, 2/2 expectations
+Q02 old casim_run 97837  1/1 vectors, 2/2 expectations
+Q03 old casim_step 271308  1/1 vectors, 2/2 expectations
+Q03 old casim_run 60342  1/1 vectors, 2/2 expectations
+Q04 old casim_step 3182828  1/1 vectors, 2/2 expectations
+Q04 old casim_run 733163  1/1 vectors, 2/2 expectations
+Q05 old casim_step 153414  1/1 vectors, 2/2 expectations
+Q05 old casim_run 29108  1/1 vectors, 2/2 expectations
+Q01 new casim_step 232727  1/1 vectors, 2/2 expectations
+Q01 new casim_run 55897  1/1 vectors, 2/2 expectations
+Q02 new casim_step 899241  1/1 vectors, 2/2 expectations
+Q02 new casim_run 97774  1/1 vectors, 2/2 expectations
+Q03 new casim_step 270999  1/1 vectors, 2/2 expectations
+Q03 new casim_run 60267  1/1 vectors, 2/2 expectations
+Q04 new casim_step 3181809  1/1 vectors, 2/2 expectations
+Q04 new casim_run 732743  1/1 vectors, 2/2 expectations
+Q05 new casim_step 153610  1/1 vectors, 2/2 expectations
+Q05 new casim_run 29154  1/1 vectors, 2/2 expectations
+# Q05c: Q05 with one page fewer, the instrument's positive control (new pin, casim_step): 117285
+# Q05 new casim_step rerun: 153602 (8 fewer than the first run; 1.21.0's Q01 rerun repeated exactly; untraced)

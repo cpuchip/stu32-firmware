@@ -1,0 +1,6 @@
+FAIL Y01: expected %XLINE=C×E^3×G×I×N×O×R×S×T×V, got C×E^3×G×I×N×O×R×S×T×V×X
+  the page, 0 row(s), newest last (dropped 0):
+FAIL Y06: expected %CASREP=SOLVED, got none
+FAIL Y10: expected %CASREP=SOLVED:_X=-0i1;_X=0i1;_X=2, got SOLVED:_X=2;_X=-0i1;_X=0i1
+FAIL Y12: expected %CASREP=SOLVED:_X=-3;_X=1;_X=1, got SOLVED:_X=-3;_X=1_(MULT_2)
+plant.txt: 9/13 vectors, 24/28 expectations

@@ -1,0 +1,47 @@
+# relax.py (1.21.0's) over D68's named sections, 5f85bcb -> 3c7d8a0
+.literal.__bid128_log1p (bid128_log1p.o): relaxed 24 -> 28, before relaxing 108 -> 108: relaxation
+.literal.__bid128_pow (bid128_pow.o): relaxed 176 -> 144, before relaxing 384 -> 384: relaxation
+.literal.__bid128_sinh (bid128_sinh.o): relaxed 56 -> 84, before relaxing 240 -> 240: relaxation
+.literal.__bid128_tan (bid128_tan.o): relaxed 108 -> 80, before relaxing 140 -> 140: relaxation
+.literal.affine_exact_ (fn.c.obj): relaxed 24 -> 40, before relaxing 64 -> 64: relaxation
+.literal.gdma_new_ahb_channel (gdma.c.obj): relaxed 92 -> 76, before relaxing 328 -> 328: relaxation
+.literal.gdma_register_tx_event_callbacks (gdma.c.obj): relaxed 88 -> 84, before relaxing 176 -> 176: relaxation
+.literal.gdma_release_group_handle (gdma.c.obj): relaxed 8 -> 40, before relaxing 52 -> 52: relaxation
+.literal.gdma_release_pair_handle (gdma.c.obj): relaxed 28 -> 8, before relaxing 36 -> 36: relaxation
+.literal.pxPortInitialiseStack (port.c.obj): relaxed 40 -> 36, before relaxing 48 -> 48: relaxation
+.text.affine_exact_ (fn.c.obj): relaxed 285 -> 293, before relaxing 297 -> 297: relaxation
+standin: 11 .text and .literal sections, 11 relaxation only, 0 not
+.literal.__bid128_div (bid128_div.o): relaxed 92 -> 96, before relaxing 208 -> 208: relaxation
+.literal.affine_exact_ (fn.c.obj): relaxed 28 -> 44, before relaxing 64 -> 64: relaxation
+.literal.bid_rounding_correction (bid128_fma.o): relaxed 12 -> 16, before relaxing 72 -> 72: relaxation
+.literal.to_rad_pair (fn.c.obj): relaxed 0 -> 4, before relaxing 36 -> 36: relaxation
+.text.ab_format_eng_view (fmt.c.obj): relaxed 535 -> 539, before relaxing 543 -> 543: relaxation
+.text.affine_exact_ (fn.c.obj): relaxed 289 -> 297, before relaxing 297 -> 297: relaxation
+.text.cos_reduced (fn.c.obj): relaxed 180 -> 196, before relaxing 208 -> 208: relaxation
+.text.is_odd_integer (fn.c.obj): relaxed 62 -> 74, before relaxing 74 -> 74: relaxation
+.text.pow_exact (fn.c.obj): relaxed 130 -> 138, before relaxing 138 -> 138: relaxation
+.text.prob_args (fn.c.obj): relaxed 80 -> 92, before relaxing 92 -> 92: relaxation
+.text.rad_part (fn.c.obj): relaxed 94 -> 114, before relaxing 114 -> 114: relaxation
+.text.round12 (fmt.c.obj): relaxed 240 -> 244, before relaxing 244 -> 244: relaxation
+.text.sure (fn.c.obj): relaxed 191 -> 195, before relaxing 207 -> 207: relaxation
+.text.tiny_trig (fn.c.obj): relaxed 117 -> 121, before relaxing 125 -> 125: relaxation
+.text.to_rad_pair (fn.c.obj): relaxed 202 -> 210, before relaxing 234 -> 234: relaxation
+.text.trig_exactish (fn.c.obj): relaxed 220 -> 224, before relaxing 240 -> 240: relaxation
+.text.trig_hp (fn.c.obj): relaxed 318 -> 326, before relaxing 342 -> 342: relaxation
+.text.trigx (fn.c.obj): relaxed 422 -> 426, before relaxing 474 -> 474: relaxation
+.text.trunc_rem$part$0 (fn.c.obj): relaxed 56 -> 64, before relaxing 64 -> 64: relaxation
+.text.ziv1 (fn.c.obj): relaxed 160 -> 164, before relaxing 164 -> 164: relaxation
+reva: 20 .text and .literal sections, 20 relaxation only, 0 not
+# relax-lib.py (new) over D68's unnamed library .literal pools
+.literal libc.a(libc_a-dtoa.o): relaxed 68 -> 116, before relaxing 484 -> 484: relaxation
+.literal libc.a(libc_a-iswspace_l.o): relaxed 0 -> 4, before relaxing 4 -> 4: relaxation
+.literal libc.a(libc_a-mbrtowc.o): relaxed 4 -> 12, before relaxing 12 -> 12: relaxation
+.literal libc.a(libc_a-strtoul.o): relaxed 0 -> 8, before relaxing 12 -> 12: relaxation
+.literal libc.a(libc_a-svfiprintf.o): relaxed 36 -> 96, before relaxing 120 -> 120: relaxation
+.literal libc.a(libc_a-svfiscanf.o): relaxed 12 -> 40, before relaxing 208 -> 208: relaxation
+.literal libc.a(libc_a-ungetc.o): relaxed 0 -> 8, before relaxing 36 -> 36: relaxation
+.literal libc.a(libc_a-vfiprintf.o): relaxed 36 -> 40, before relaxing 144 -> 144: relaxation
+.literal libc.a(libm_a-s_frexp.o): relaxed 4 -> 8, before relaxing 12 -> 12: relaxation
+.literal libgcc.a(_fixunsdfdi.o): relaxed 0 -> 4, before relaxing 4 -> 4: relaxation
+standin: 10 library .literal pools, 10 relaxation only, 0 not
+reva: 0 library .literal pools, 0 relaxation only, 0 not

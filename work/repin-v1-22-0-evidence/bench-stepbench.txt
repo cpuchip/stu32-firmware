@@ -1,0 +1,12 @@
+# STEPBENCH three times in one boot (the 1.22.0 repin's bench at 32 KB, abacus #24360)
+sleep 3
+wait : heap internal 30
+sleep 2
+send X
+wait state: 10
+send STEPBENCH
+expect stepbench: done 180
+send STEPBENCH
+expect stepbench: done 180
+send STEPBENCH
+expect stepbench: done 180

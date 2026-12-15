@@ -1,0 +1,24 @@
+# The Casimir 1.22.0 repin (CASIM_PIN 21de0a5, the v1.22.0 tag d7e5a38; abacus #24360, under Michael's #10856 rule).
+# CAS 056 adds EIGENVECTORS( to the matrix call (casim_matrix) and to its steps (casim_step with CASIM_MATRIX, a new rule
+# CASIM_RULE_EIGENVECTOR after BIQUADRATIC); no status is added. The firmware calls neither: casim_run never takes
+# CASIM_MATRIX, and the steps' request is only SOLVE's, D/DX's or ∫DX's (step_live). What 1.22.0 touches on its path:
+# - the parser every CAS key uses: the name (a name only when the matrix call parses), and the ids after it (F_MEVEC
+#   takes 107 and F_MLSOLVE moves to 108; the closer's "fn < F_MLSOLVE" still reads 21 and the opaque ids as before);
+# - SOLVE's root list: put_solution's factor loop and its sort moved into fac_roots and sort_roots, shared with CAS 056;
+# - the rule names: the firmware has no table of its own (calc.c's step page and vectors.c print casim_rule_name's).
+# Each line below types one of those through a CAS key and pins what the firmware shows; every line passes on 929f272
+# too (the census, make -i test on the new pin before this file, moved no line). 1.18.0's to 1.21.0's files still run.
+Y01 | EIGENVECTORS( outside the matrix call is letters times a group | STU EQ:EIGENVECTORS(X) CASSIMP | %XLINE=C×E^3×G×I×N×O×R×S×T×V %ERRMSG=none %EQN=2
+Y02 | and through d/dX | STU EQ:EIGENVECTORS(X)+1 CASD:X | %XLINE=C×E^3×G×I×N×O×R×S×T×V %ERRMSG=none %EQN=2
+Y03 | with two arguments it is a syntax error outside the matrix call | STU EQ:EIGENVECTORS(X,2) CASSIMP | ERR %ERRMSG=SYNTAX_ERROR %EQN=1
+Y04 | EIGENVECTORS( of a matrix is refused at "[" | STU EQ:EIGENVECTORS([[2,1],[1,2]]) CASSIMP | ERR %ERRMSG=UNSUPPORTED_[ %EQN=1
+Y05 | in a 35s equation EIGENVECTORS(X) is a syntax error | MODE35 EQ:EIGENVECTORS(X) C STU EQN CASSIMP | ERR %ERRMSG=SYNTAX_ERROR %EQN=1
+Y06 | the new rule can't be reached: SOLVE of EIGENVECTORS( of a matrix is refused at "[", no report and no request | STU EQ:EIGENVECTORS([[2,1],[1,2]]) CASSOLVE:X | ERR %ERRMSG=UNSUPPORTED_[ %CASREP=SOLVED %STEPREQ=- %STEPSON=0
+Y07 | and STEPS after it opens nothing | STU EQ:EIGENVECTORS([[2,1],[1,2]]) CASSOLVE:X CASSTEPS | ERR %ERRMSG=none %STEPREQ=- %STEPSON=0 %STEPN=-
+# SOLVE's root list (fac_roots and sort_roots): linear factors and a zero root, in order
+Y08 | x^3 - x: the zero root among the factors' roots, ascending | STU EQ:X^3-X CASSOLVE:X | %CASREP=SOLVED:_X=-1;_X=0;_X=1
+Y09 | a pair with CPLX off is counted, not printed | STU EQ:(X^2+1)×(X-2) CASSOLVE:X | %CASREP=SOLVED,_2_CPLX:_X=2
+Y10 | with CPLX on: the real root first, then the pair | STU CASCPLX EQ:(X^2+1)×(X-2) CASSOLVE:X | %CASREP=SOLVED:_X=-0i1;_X=0i1;_X=2
+Y11 | an inequality takes the roots before the sort (put_ineq) | STU EQ:X^2-1>0 CASSOLVE:X | %CASREP=SOLVED:_X<-1;_X>1
+Y12 | a double root once, with its multiplicity | STU EQ:(X-1)^2×(X+3) CASSOLVE:X | %CASREP=SOLVED:_X=-3;_X=1;_X=1
+Y13 | the steps' ANSWER page carries the same list | STU EQ:X^3-X CASSOLVE:X CASSTEPS BST | %STEP=ANSWER:_SOLVED:_X=-1;_X=0;_X=1 %STEPRULE=ANSWER %STEPN=5

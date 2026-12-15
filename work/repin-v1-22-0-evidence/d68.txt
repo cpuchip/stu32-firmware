@@ -1,0 +1,100 @@
+Preparing worktree (detached HEAD 5f85bcb)
+HEAD is now at 5f85bcb work/matrix-screen.md: mock-5's roots drawn as the device draws them (Michael's question on A286)
+gen_games: 9 game(s): BABAL (babal at bca20f0, staged: not checked as pushed), AIM (aim at 5fe8cea, staged: not checked as pushed), LAND (land at bca20f0, staged: not checked as pushed), SNAKE (snake at 5947c16, staged: not checked as pushed), MINES (mines at 7344045, staged: not checked as pushed), SALVO (salvo at bca20f0, staged: not checked as pushed), 3720 (rocks at 7686766, staged: not checked as pushed), MOLES (moles at 7686766, staged: not checked as pushed), CATCH (catch at 7686766, staged: not checked as pushed)
+casim 929f272494d0cc520529656a4468334d02b1762b
+Preparing worktree (detached HEAD 3c7d8a0)
+HEAD is now at 3c7d8a0 Casimir 1.22.0 repin: CASIM_PIN 929f272 -> 21de0a5 (v1.22.0 tag d7e5a38; abacus #24360)
+gen_games: 9 game(s): BABAL (babal at bca20f0, staged: not checked as pushed), AIM (aim at 5fe8cea, staged: not checked as pushed), LAND (land at bca20f0, staged: not checked as pushed), SNAKE (snake at 5947c16, staged: not checked as pushed), MINES (mines at 7344045, staged: not checked as pushed), SALVO (salvo at bca20f0, staged: not checked as pushed), 3720 (rocks at 7686766, staged: not checked as pushed), MOLES (moles at 7686766, staged: not checked as pushed), CATCH (catch at 7686766, staged: not checked as pushed)
+casim 21de0a59bfaf6542bd6f378e7e99dfcd9cf2923e
+
+### standin: 5f85bcb -> 3c7d8a0
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,461,504 | 2,468,224 | +6,720 |
+| internal RAM static (DIRAM, of 341,760) | 207,739 | 207,739 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 59,074 | 59,074 | +0 |
+| calc_task's frame (under every deep path's stack), B | 144 | 144 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 897,926 -> 904,398 (+6,472)
+- libc.a: 85,356 -> 85,528 (+172)
+- libesp_app_format.a: 76,866 -> 76,970 (+104)
+- libbid.a: 1,440,247 -> 1,440,219 (-28)
+- libesp_hw_support.a: 32,162 -> 32,154 (-8)
+- libfreertos.a: 19,502 -> 19,498 (-4)
+- libgcc.a: 117 -> 121 (+4)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 160,681 -> 160,681 (+0), none changed
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- .literal /opt/esp/tools/xtensa-esp-elf/esp-14.2.0_20241119/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/14.2.0/../../../../xtensa-esp-elf/lib/esp32s3/no-rtti/libc.a(libc_a-dtoa.o): 68 -> 116 (+48): object not in the build tree
+- .literal /opt/esp/tools/xtensa-esp-elf/esp-14.2.0_20241119/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/14.2.0/../../../../xtensa-esp-elf/lib/esp32s3/no-rtti/libc.a(libc_a-iswspace_l.o): 0 -> 4 (+4): object not in the build tree
+- .literal /opt/esp/tools/xtensa-esp-elf/esp-14.2.0_20241119/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/14.2.0/../../../../xtensa-esp-elf/lib/esp32s3/no-rtti/libc.a(libc_a-mbrtowc.o): 4 -> 12 (+8): object not in the build tree
+- .literal /opt/esp/tools/xtensa-esp-elf/esp-14.2.0_20241119/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/14.2.0/../../../../xtensa-esp-elf/lib/esp32s3/no-rtti/libc.a(libc_a-strtoul.o): 0 -> 8 (+8): object not in the build tree
+- .literal /opt/esp/tools/xtensa-esp-elf/esp-14.2.0_20241119/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/14.2.0/../../../../xtensa-esp-elf/lib/esp32s3/no-rtti/libc.a(libc_a-svfiprintf.o): 36 -> 96 (+60): object not in the build tree
+- .literal /opt/esp/tools/xtensa-esp-elf/esp-14.2.0_20241119/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/14.2.0/../../../../xtensa-esp-elf/lib/esp32s3/no-rtti/libc.a(libc_a-svfiscanf.o): 12 -> 40 (+28): object not in the build tree
+- .literal /opt/esp/tools/xtensa-esp-elf/esp-14.2.0_20241119/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/14.2.0/../../../../xtensa-esp-elf/lib/esp32s3/no-rtti/libc.a(libc_a-ungetc.o): 0 -> 8 (+8): object not in the build tree
+- .literal /opt/esp/tools/xtensa-esp-elf/esp-14.2.0_20241119/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/14.2.0/../../../../xtensa-esp-elf/lib/esp32s3/no-rtti/libc.a(libc_a-vfiprintf.o): 36 -> 40 (+4): object not in the build tree
+- .literal /opt/esp/tools/xtensa-esp-elf/esp-14.2.0_20241119/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/14.2.0/../../../../xtensa-esp-elf/lib/esp32s3/no-rtti/libc.a(libm_a-s_frexp.o): 4 -> 8 (+4): object not in the build tree
+- .literal /opt/esp/tools/xtensa-esp-elf/esp-14.2.0_20241119/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/14.2.0/esp32s3/no-rtti/libgcc.a(_fixunsdfdi.o): 0 -> 4 (+4): object not in the build tree
+- .literal.__bid128_log1p /project/build/intel-esp32s3/libbid.a(bid128_log1p.o): 24 -> 28 (+4): object identical
+- .literal.__bid128_pow /project/build/intel-esp32s3/libbid.a(bid128_pow.o): 176 -> 144 (-32): object identical
+- .literal.__bid128_sinh /project/build/intel-esp32s3/libbid.a(bid128_sinh.o): 56 -> 84 (+28): object identical
+- .literal.__bid128_tan /project/build/intel-esp32s3/libbid.a(bid128_tan.o): 108 -> 80 (-28): object identical
+- .literal.affine_exact_ esp-idf/main/libmain.a(fn.c.obj): 24 -> 40 (+16): object identical
+- .literal.gdma_new_ahb_channel esp-idf/esp_hw_support/libesp_hw_support.a(gdma.c.obj): 92 -> 76 (-16): object identical
+- .literal.gdma_register_tx_event_callbacks esp-idf/esp_hw_support/libesp_hw_support.a(gdma.c.obj): 88 -> 84 (-4): object identical
+- .literal.gdma_release_group_handle esp-idf/esp_hw_support/libesp_hw_support.a(gdma.c.obj): 8 -> 40 (+32): object identical
+- .literal.gdma_release_pair_handle esp-idf/esp_hw_support/libesp_hw_support.a(gdma.c.obj): 28 -> 8 (-20): object identical
+- .literal.pxPortInitialiseStack esp-idf/freertos/libfreertos.a(port.c.obj): 40 -> 36 (-4): object identical
+- .rodata.__esp_system_init_fn_init_show_app_info.str1.4 esp-idf/esp_app_format/libesp_app_format.a(esp_app_desc.c.obj): 76,234 -> 76,338 (+104): object identical
+- .text.affine_exact_ esp-idf/main/libmain.a(fn.c.obj): 285 -> 293 (+8): object identical
+
+(176 moved lines of the changed sources, CASIM_PIN, Makefile, casim.c, repin-v1-22-0-soroban.txt, not listed)
+
+### reva: 5f85bcb -> 3c7d8a0
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,390,400 | 2,397,152 | +6,752 |
+| internal RAM static (DIRAM, of 341,760) | 215,374 | 215,374 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 78,086 | 78,086 | +0 |
+| calc_task's frame (under every deep path's stack), B | 128 | 128 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 840,005 -> 846,669 (+6,664)
+- libesp_app_format.a: 74,950 -> 75,054 (+104)
+- libbid.a: 1,393,433 -> 1,393,441 (+8)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 133,343 -> 133,343 (+0), none changed
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- .literal.__bid128_div /project/build/intel-esp32s3/libbid.a(bid128_div.o): 92 -> 96 (+4): object identical
+- .literal.affine_exact_ esp-idf/main/libmain.a(fn.c.obj): 28 -> 44 (+16): object identical
+- .literal.bid_rounding_correction /project/build/intel-esp32s3/libbid.a(bid128_fma.o): 12 -> 16 (+4): object identical
+- .literal.to_rad_pair esp-idf/main/libmain.a(fn.c.obj): 0 -> 4 (+4): object identical
+- .rodata.__esp_system_init_fn_init_show_app_info.str1.4 esp-idf/esp_app_format/libesp_app_format.a(esp_app_desc.c.obj): 74,318 -> 74,422 (+104): object identical
+- .text.ab_format_eng_view esp-idf/main/libmain.a(fmt.c.obj): 535 -> 539 (+4): object identical
+- .text.affine_exact_ esp-idf/main/libmain.a(fn.c.obj): 289 -> 297 (+8): object identical
+- .text.cos_reduced esp-idf/main/libmain.a(fn.c.obj): 180 -> 196 (+16): object identical
+- .text.is_odd_integer esp-idf/main/libmain.a(fn.c.obj): 62 -> 74 (+12): object identical
+- .text.pow_exact esp-idf/main/libmain.a(fn.c.obj): 130 -> 138 (+8): object identical
+- .text.prob_args esp-idf/main/libmain.a(fn.c.obj): 80 -> 92 (+12): object identical
+- .text.rad_part esp-idf/main/libmain.a(fn.c.obj): 94 -> 114 (+20): object identical
+- .text.round12 esp-idf/main/libmain.a(fmt.c.obj): 240 -> 244 (+4): object identical
+- .text.sure esp-idf/main/libmain.a(fn.c.obj): 191 -> 195 (+4): object identical
+- .text.tiny_trig esp-idf/main/libmain.a(fn.c.obj): 117 -> 121 (+4): object identical
+- .text.to_rad_pair esp-idf/main/libmain.a(fn.c.obj): 202 -> 210 (+8): object identical
+- .text.trig_exactish esp-idf/main/libmain.a(fn.c.obj): 220 -> 224 (+4): object identical
+- .text.trig_hp esp-idf/main/libmain.a(fn.c.obj): 318 -> 326 (+8): object identical
+- .text.trigx esp-idf/main/libmain.a(fn.c.obj): 422 -> 426 (+4): object identical
+- .text.trunc_rem$part$0 esp-idf/main/libmain.a(fn.c.obj): 56 -> 64 (+8): object identical
+- .text.ziv1 esp-idf/main/libmain.a(fn.c.obj): 160 -> 164 (+4): object identical
+
+(161 moved lines of the changed sources, CASIM_PIN, Makefile, casim.c, repin-v1-22-0-soroban.txt, not listed)
+rc 0
