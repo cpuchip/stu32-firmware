@@ -1,0 +1,117 @@
+# Unit 112: scripts/keydiff.py, the same random keys on two builds (tests/keytrace.c), the first difference of each run,
+# grouped by the key. The positive control first: ee8f284 against e6f1845 (abacus #24776's regression); then ee8f284
+# against this build. 36,000 runs of 40 keys, seed 1; then seed 2.
+keydiff ee8f284..e6f1845: 36000 runs of 40 keys (seed 1), 1030 differ
+  first at key 169:23: 278 runs; e.g.
+    old 1014 15 s7 169:23 st0 x+0E-6176 stop3 pend4 cur0 n3 m1 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+    new 1014 15 s7 169:23 st0 x+0E-6176 stop0 pend0 cur0 n3 m1 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+  first at key 152:-5: 268 runs; e.g.
+    old 33 8 s12 152:-5 st0 x+0E-6176 stop3 pend2 cur0 n3 m0 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+    new 33 8 s12 152:-5 st0 x+0E-6176 stop0 pend0 cur0 n3 m0 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+  first at key 157:0: 160 runs; e.g.
+    old 379 32 s12 157:0 st0 x+0E-6176 stop0 pend1 cur0 n3 m0 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+    new 379 32 s12 157:0 st0 x+0E-6176 stop1 pend0 cur0 n3 m0 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+  first at key 168:23: 28 runs; e.g.
+    old 966 7 s14 168:23 st0 x+0E-6176 stop3 pend3 cur0 n3 m1 stu1 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+    new 966 7 s14 168:23 st0 x+0E-6176 stop0 pend0 cur0 n3 m1 stu1 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+  first at key 169:17: 18 runs; e.g.
+    old 1243 30 s1 169:17 st0 x+0E-6176 stop3 pend4 cur0 n3 m1 stu0 alg0 eqm0 typ0 prgm0 pc0 len2 msg0
+    new 1243 30 s1 169:17 st0 x+0E-6176 stop0 pend0 cur0 n3 m1 stu0 alg0 eqm0 typ0 prgm0 pc0 len2 msg0
+  first at key 169:0: 17 runs; e.g.
+    old 2543 30 s4 169:0 st0 x+0E-6176 stop3 pend4 cur0 n3 m1 stu0 alg0 eqm0 typ0 prgm0 pc1 len4 msg0
+    new 2543 30 s4 169:0 st0 x+0E-6176 stop0 pend0 cur0 n3 m1 stu0 alg0 eqm0 typ0 prgm0 pc1 len4 msg0
+  first at key 169:9: 17 runs; e.g.
+    old 3249 9 s8 169:9 st0 x+0E-6176 stop3 pend4 cur1 n4 m1 stu1 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+    new 3249 9 s8 169:9 st0 x+0E-6176 stop0 pend0 cur1 n4 m1 stu1 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+  first at key 169:6: 16 runs; e.g.
+    old 1930 31 s6 169:6 st0 x+0E-6176 stop3 pend4 cur1 n4 m1 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+    new 1930 31 s6 169:6 st0 x+0E-6176 stop0 pend0 cur1 n4 m1 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+  first at key 169:25: 15 runs; e.g.
+    old 196 28 s9 169:25 st0 x+0E-6176 stop3 pend4 cur1 n4 m0 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+    new 196 28 s9 169:25 st0 x+0E-6176 stop0 pend0 cur1 n4 m0 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+  first at key 169:19: 15 runs; e.g.
+    old 1411 37 s1 169:19 st0 x+0E-6176 stop3 pend4 cur2 n5 m1 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+    new 1411 37 s1 169:19 st0 x+0E-6176 stop0 pend0 cur2 n5 m1 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+  first at key 169:12: 14 runs; e.g.
+    old 188 29 s5 169:12 st0 x+0E-6176 stop3 pend4 cur0 n3 m1 stu1 alg0 eqm0 typ0 prgm0 pc2 len4 msg0
+    new 188 29 s5 169:12 st0 x+0E-6176 stop0 pend0 cur0 n3 m1 stu1 alg0 eqm0 typ0 prgm0 pc2 len4 msg0
+  first at key 169:10: 14 runs; e.g.
+    old 4954 20 s6 169:10 st0 x+0E-6176 stop3 pend4 cur1 n4 m0 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+    new 4954 20 s6 169:10 st0 x+0E-6176 stop0 pend0 cur1 n4 m0 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+  first at key 169:11: 12 runs; e.g.
+    old 2075 17 s2 169:11 st0 x+0E-6176 stop3 pend4 cur0 n3 m1 stu1 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+    new 2075 17 s2 169:11 st0 x+0E-6176 stop0 pend0 cur0 n3 m1 stu1 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+  first at key 169:2: 12 runs; e.g.
+    old 12410 18 s13 169:2 st0 x+0E-6176 stop3 pend4 cur1 n4 m1 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+    new 12410 18 s13 169:2 st0 x+0E-6176 stop0 pend0 cur1 n4 m1 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+  first at key 169:8: 11 runs; e.g.
+    old 545 23 s2 169:8 st0 x+0E-6176 stop3 pend4 cur0 n3 m1 stu1 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+    new 545 23 s2 169:8 st0 x+0E-6176 stop0 pend0 cur0 n3 m1 stu1 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+  first at key 169:15: 11 runs; e.g.
+    old 679 31 s11 169:15 st0 x+0E-6176 stop3 pend4 cur0 n4 m1 stu1 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+    new 679 31 s11 169:15 st0 x+0E-6176 stop0 pend0 cur0 n4 m1 stu1 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+  first at key 169:20: 11 runs; e.g.
+    old 2060 13 s3 169:20 st0 x+0E-6176 stop3 pend4 cur0 n3 m0 stu0 alg0 eqm0 typ0 prgm0 pc0 len4 msg0
+    new 2060 13 s3 169:20 st0 x+0E-6176 stop0 pend0 cur0 n3 m0 stu0 alg0 eqm0 typ0 prgm0 pc0 len4 msg0
+  first at key 169:13: 10 runs; e.g.
+    old 1129 7 s13 169:13 st0 x+0E-6176 stop3 pend4 cur0 n3 m1 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+    new 1129 7 s13 169:13 st0 x+0E-6176 stop0 pend0 cur0 n3 m1 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+  first at key 169:18: 10 runs; e.g.
+    old 1628 30 s9 169:18 st0 x+0E-6176 stop3 pend4 cur2 n5 m0 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+    new 1628 30 s9 169:18 st0 x+0E-6176 stop0 pend0 cur2 n5 m0 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+  first at key 169:5: 10 runs; e.g.
+    old 2692 31 s13 169:5 st0 x+0E-6176 stop3 pend4 cur1 n4 m0 stu0 alg0 eqm0 typ0 prgm0 pc4 len5 msg0
+    new 2692 31 s13 169:5 st0 x+0E-6176 stop0 pend0 cur1 n4 m0 stu0 alg0 eqm0 typ0 prgm0 pc4 len5 msg0
+  first at key 169:4: 10 runs; e.g.
+    old 2815 35 s10 169:4 st0 x+0E-6176 stop3 pend4 cur1 n4 m1 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+    new 2815 35 s10 169:4 st0 x+0E-6176 stop0 pend0 cur1 n4 m1 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+  first at key 169:21: 10 runs; e.g.
+    old 2831 16 s5 169:21 st0 x+0E-6176 stop3 pend4 cur1 n4 m1 stu1 alg0 eqm0 typ0 prgm0 pc1 len4 msg0
+    new 2831 16 s5 169:21 st0 x+0E-6176 stop0 pend0 cur1 n4 m1 stu1 alg0 eqm0 typ0 prgm0 pc1 len4 msg0
+  first at key 169:1: 10 runs; e.g.
+    old 6981 25 s12 169:1 st0 x+0E-6176 stop3 pend4 cur1 n4 m0 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+    new 6981 25 s12 169:1 st0 x+0E-6176 stop0 pend0 cur1 n4 m0 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+  first at key 169:22: 9 runs; e.g.
+    old 715 6 s13 169:22 st0 x+0E-6176 stop3 pend4 cur0 n3 m1 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+    new 715 6 s13 169:22 st0 x+0E-6176 stop0 pend0 cur0 n3 m1 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+  first at key 169:7: 9 runs; e.g.
+    old 1852 14 s1 169:7 st0 x+0E-6176 stop3 pend4 cur0 n3 m1 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+    new 1852 14 s1 169:7 st0 x+0E-6176 stop0 pend0 cur0 n3 m1 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+  first at key 169:14: 8 runs; e.g.
+    old 1481 2 s14 169:14 st0 x+0E-6176 stop3 pend4 cur0 n3 m1 stu1 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+    new 1481 2 s14 169:14 st0 x+0E-6176 stop0 pend0 cur0 n3 m1 stu1 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+  first at key 169:3: 7 runs; e.g.
+    old 5631 20 s9 169:3 st0 x+0E-6176 stop3 pend4 cur1 n4 m0 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+    new 5631 20 s9 169:3 st0 x+0E-6176 stop0 pend0 cur1 n4 m0 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+  first at key 169:16: 7 runs; e.g.
+    old 11559 11 s12 169:16 st0 x+0E-6176 stop3 pend4 cur0 n3 m0 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+    new 11559 11 s12 169:16 st0 x+0E-6176 stop0 pend0 cur0 n3 m0 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+  first at key 169:24: 7 runs; e.g.
+    old 11671 18 s0 169:24 st0 x+0E-6176 stop3 pend4 cur0 n3 m0 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+    new 11671 18 s0 169:24 st0 x+0E-6176 stop0 pend0 cur0 n3 m0 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+  first at key 168:2: 2 runs; e.g.
+    old 19907 26 s9 168:2 st0 x+0E-6176 stop3 pend3 cur3 n4 m1 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+    new 19907 26 s9 168:2 st0 x+0E-6176 stop0 pend0 cur3 n4 m1 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+  first at key 168:14: 1 runs; e.g.
+    old 7892 39 s12 168:14 st0 x+0E-6176 stop3 pend3 cur1 n4 m0 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+    new 7892 39 s12 168:14 st0 x+0E-6176 stop0 pend0 cur1 n4 m0 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+  first at key 168:0: 1 runs; e.g.
+    old 12864 36 s4 168:0 st0 x+0E-6176 stop3 pend3 cur2 n3 m1 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+    new 12864 36 s4 168:0 st0 x+0E-6176 stop0 pend0 cur2 n3 m1 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+  first at key 170:0: 1 runs; e.g.
+    old 19593 9 s13 170:0 st0 x+0E-6176 stop3 pend5 cur-1 n2 m0 stu0 alg0 eqm1 typ0 prgm0 pc-1 len0 msg0
+    new 19593 9 s13 170:0 st0 x+0E-6176 stop0 pend0 cur-1 n2 m0 stu0 alg0 eqm1 typ0 prgm0 pc-1 len0 msg0
+  first at key 168:4: 1 runs; e.g.
+    old 33894 30 s6 168:4 st0 x+0E-6176 stop3 pend3 cur1 n4 m0 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+    new 33894 30 s6 168:4 st0 x+0E-6176 stop0 pend0 cur1 n4 m0 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+keydiff ee8f284..worktree: 36000 runs of 40 keys (seed 1), 300 differ
+  first at key 157:0: 299 runs; e.g.
+    old 72 37 s1 157:0 st0 x+0E-6176 stop0 pend2 cur0 n3 m1 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+    new 72 37 s1 157:0 st16 x+0E-6176 stop0 pend0 cur0 n3 m1 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg1
+  first at key 170:0: 1 runs; e.g.
+    old 19593 9 s13 170:0 st0 x+0E-6176 stop3 pend5 cur-1 n2 m0 stu0 alg0 eqm1 typ0 prgm0 pc-1 len0 msg0
+    new 19593 9 s13 170:0 st0 x+0E-6176 stop0 pend0 cur-1 n2 m0 stu0 alg0 eqm1 typ0 prgm0 pc-1 len0 msg0
+keydiff ee8f284..worktree: 36000 runs of 40 keys (seed 2), 324 differ
+  first at key 157:0: 324 runs; e.g.
+    old 115 28 s11 157:0 st0 xkind1 stop0 pend4 cur0 n3 m1 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg0
+    new 115 28 s11 157:0 st4 xkind1 stop0 pend0 cur0 n3 m1 stu0 alg0 eqm0 typ0 prgm0 pc-1 len0 msg1

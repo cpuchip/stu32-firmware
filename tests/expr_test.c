@@ -1412,6 +1412,19 @@ static bool is_int(const abn *v, int32_t k)
     return abn_cmp(v, &w) == 0;
 }
 
+/* the section at body b, length len: del bytes at b + off taken out and ins put there; the section's length and the
+   image's put right, resealed: the image's new length */
+static size_t splice(uint8_t *p, size_t n, size_t b, size_t len, size_t off, size_t del, const uint8_t *ins, size_t nins)
+{
+    size_t at = b + off;
+    memmove(p + at + nins, p + at + del, n - at - del);
+    if (nins) memcpy(p + at, ins, nins);
+    n = n - del + nins;
+    put32(p + b - 4, (uint32_t)(len - del + nins));
+    reseal(p, n);
+    return n;
+}
+
 static void prog_keys(ab_calc *c, const ab_op *k, size_t n)
 {
     for (size_t i = 0; i < n; i++) ab_do(c, k[i]);
@@ -1529,19 +1542,121 @@ static void drops112(void)
             free(p);
         }
     }
-    /* damage still refused */
+    /* abacus #24776's rule (unit 112): "if the checksum is good and the user's data reads whole, a wrong mode or position
+       never costs them their memory". Each mode or setting that can't be, poked into a real save: it loads, that dropped
+       (16, or the run's, prompt's, solver's or edit's bit), A's 5, A+B and the program kept, and its own save then loads
+       with nothing dropped. The base: STU, 5 in A, A+B listed, LBL A, RTN, 1 ENTER 2 */
+    enum { T_MODES = 1, T_VARS = 3, T_IND = 5, T_PROG = 6, T_MODE25 = 12, T_ALG = 13, T_EQMODEL = 14, T_TABLE = 15,
+           T_GRAPH = 16, T_ZOOM = 17, T_CAS = 18, T_ENG = 19, T_EQNOTE = 20, T_CASCPLX = 21, T_ROUNDED = 25,
+           T_STATRND = 26 };
     ab_init(&ca);
+    ab_do_arg(&ca, AB_MODEL, AB_MODEL_STU);
     ab_do(&ca, AB_K5);
-    struct { const char *what; unsigned tag; long off; int bytes; unsigned v; bool end; } D[] = {
-        {"a stop's kind past the last", T_RUN, 4, 1, 40, false},
-        {"an equation line's ready flag 2", T_RUN, 17, 1, 2, false},
-        {"Equation mode's flag 2", T_EDITOR, 0, 1, 2, false},
-        {"a SOLVE's saved depth past the stack", T_SOLVE, 2, 1, AB_RTN_DEPTH, true},
-        {"a prompt's kind past the last", T_EDITOR, 3, 1, 7, true},
+    ab_do_arg(&ca, AB_STO, AB_VAR_A);
+    ab_eqn_add(&ca, "A+B");
+    ab_do(&ca, AB_CANCEL);
+    ab_do(&ca, AB_PRGM);
+    ab_do_arg(&ca, AB_LBL, 0);
+    ab_do(&ca, AB_RTN);
+    ab_do(&ca, AB_PRGM);
+    prog_keys(&ca, (const ab_op[]){AB_K1, AB_ENTER, AB_K2}, 3);
+    struct { const char *what; unsigned tag; long off; int bytes; unsigned v; bool end; unsigned drop; } F[] = {
+        {"the angle mode 9", T_MODES, 0, 1, 9, false, AB_DROP_MODE},
+        {"the display mode 9", T_MODES, 1, 1, 9, false, AB_DROP_MODE},
+        {"the base 7", T_MODES, 3, 1, 7, false, AB_DROP_MODE},
+        {"FDISP 2", T_MODES, 4, 1, 2, false, AB_DROP_MODE},
+        {"the fraction's denominator 1", T_MODES, 5, 2, 1, false, AB_DROP_MODE},
+        {"flags past the twelve", T_MODES, 11, 1, 0xF0, false, AB_DROP_MODE},
+        {"FN's label 30", T_MODES, 21, 1, 30, false, AB_DROP_MODE},
+        {"lift 2", T_MODES, 22, 1, 2, false, AB_DROP_MODE},
+        {"the model's flag 2", T_MODES, 23, 1, 2, false, AB_DROP_MODE},
+        {"a message's op past the last", T_MODES, 25, 2, 0x7FFF, false, AB_DROP_MODE},
+        {"a message's status past the last", T_MODES, 32, 1, 250, false, AB_DROP_MODE},
+        {"a label's mode 7", T_MODE25, 2, 1, 7, true, AB_DROP_MODE},
+        {"the message's mode 2", T_MODE25, 1, 1, 2, true, AB_DROP_MODE},
+        {"STU 2", T_ALG, 0, 1, 2, false, AB_DROP_MODE},
+        {"ALG on in Equation mode's absence of a line typed (abacus's ruling (a))", T_ALG, 1, 1, 1, false, AB_DROP_MODE},
+        {"an equation's model 7", T_EQMODEL, 1, 1, 7, false, AB_DROP_MODE},
+        {"TABLE's variable 40", T_TABLE, 0, 1, 40, false, AB_DROP_MODE},
+        {"a table open on no equation", T_TABLE, 6, 1, 1, true, AB_DROP_MODE},
+        {"a graph open on no equation", T_GRAPH, 5, 1, 1, true, AB_DROP_MODE},
+        {"the plot's zoom factor 0", T_ZOOM, 0, 2, 999, false, AB_DROP_MODE},
+        {"SUBST pending with nothing typed", T_CAS, 0, 1, 3, false, AB_DROP_MODE},
+        {"ENG's view on a HEX X", T_ENG, 0, 1, 2, false, AB_DROP_MODE},
+        {"an equation's label past the last", T_EQNOTE, 1, 1, 99, false, AB_DROP_MODE},
+        {"CPLX 2", T_CASCPLX, 0, 1, 2, false, AB_DROP_MODE},
+        {"the rounded marks past the six", T_ROUNDED, 0, 1, 0xFF, false, AB_DROP_MODE},
+        {"the statistics' marks past the six", T_STATRND, 0, 1, 0xFF, false, AB_DROP_MODE},
+        {"a stop's kind past the last", T_RUN, 4, 1, 40, false, AB_DROP_RUN},
+        {"an equation line's ready flag 2", T_RUN, 17, 1, 2, false, AB_DROP_RUN},
+        {"Equation mode's flag 2", T_EDITOR, 0, 1, 2, false, AB_DROP_MODE},
+        {"a prompt's kind past the last", T_EDITOR, 3, 1, 7, true, AB_DROP_PROMPT},
+        {"a SOLVE's saved depth past the stack", T_SOLVE, 2, 1, AB_RTN_DEPTH, true, AB_DROP_SOLVE},
+        {"a SOLVE's kind past the last", T_SOLVE, 0, 1, 9, false, AB_DROP_SOLVE},
+    };
+    for (size_t i = 0; i < sizeof F / sizeof F[0]; i++) {
+        size_t n, len;
+        static uint8_t again[300000];
+        abn_status st = poke_load(F[i].tag, F[i].off, F[i].bytes, F[i].v, F[i].end, &n);
+        bool found = sec_body(dimg, n, F[i].tag, &len) != 0;
+        bool kept = cb.eqn_count == 3 && is_int(&cb.var[0].re, 5) && cb.prog_len == 2;
+        size_t m = st == ABN_OK ? ab_state_save(&cb, again, sizeof again) : 0;
+        ab_init(&cn);
+        bool clean = m && ab_state_load(&cn, again, m) == ABN_OK && !cn.load_dropped;
+        snprintf(what, sizeof what, "112 (#24776): %s: loads, dropped %u (%u), the data kept, its save clean", F[i].what,
+                 F[i].drop, (unsigned)cb.load_dropped);
+        expect(found && st == ABN_OK && (F[i].drop ? (cb.load_dropped & F[i].drop) != 0 : cb.load_dropped != 0) && kept &&
+                   clean,
+               what);
+    }
+    /* counts a build could write only with the bytes to match: spliced in, the section's length and the image's put right */
+    {
+        size_t n = ab_state_save(&ca, dimg, sizeof dimg), len, b = sec_body(dimg, n, T_EQMODEL, &len);
+        dimg[b] = 2;                            /* the models' count 2, one model taken out: not the list's 3 */
+        n = splice(dimg, n, b, len, 1, 1, NULL, 0);
+        ab_init(&cb);
+        expect(ab_state_load(&cb, dimg, n) == ABN_OK && (cb.load_dropped & AB_DROP_MODE) && cb.eqn_count == 3 &&
+                   cb.eqn_model[0] == 35,
+               "112 (#24776): the models' count not the list's: loads, every equation stamped 35 (as before 031)");
+        static const uint8_t z[42];
+        n = ab_state_save(&ca, dimg, sizeof dimg), b = sec_body(dimg, n, T_RUN, &len);
+        dimg[b + 2] = 21;                       /* 21 return addresses (each line 0): past the stack's 20 */
+        n = splice(dimg, n, b, len, 3, 0, z, 42);
+        ab_init(&cb);
+        expect(ab_state_load(&cb, dimg, n) == ABN_OK && (cb.load_dropped & AB_DROP_RUN) && cb.rdepth == 0 &&
+                   is_int(&cb.var[0].re, 5),
+               "112 (#24776): a return depth past the stack: loads, the run dropped, A kept");
+    }
+    ab_init(&cn);                               /* the indirect registers' top a zero one: drawn in to the last one set */
+    cn = ca;
+    cn.ind[0] = abn_from_int(7);
+    cn.ind[1] = abn_from_int(0);
+    cn.ind_top = 1;
+    {
+        size_t n = ab_state_save(&cn, dimg, sizeof dimg);
+        ab_init(&cb);
+        expect(ab_state_load(&cb, dimg, n) == ABN_OK && (cb.load_dropped & AB_DROP_MODE) && cb.ind_top == 0 &&
+                   is_int(&cb.ind[0], 7),
+               "112 (#24776): the indirect registers' top a zero one: loads, the top the last one set (7 kept)");
+    }
+    ab_init(&cb);                               /* ruling (a) itself: ALG and Equation mode both on, ALG goes */
+    ab_init(&ca);
+    ab_do_arg(&ca, AB_MODEL, AB_MODEL_STU);
+    ab_do(&ca, AB_K5);
+    ab_do_arg(&ca, AB_STO, AB_VAR_A);
+    ab_do_arg(&ca, AB_EQN, 0);
+    expect(ca.eqn_mode && !ca.alg && poke_load(T_ALG, 1, 1, 1, false, NULL) == ABN_OK && !cb.alg && cb.eqn_mode &&
+               (cb.load_dropped & AB_DROP_MODE) && is_int(&cb.var[0].re, 5),
+           "112 (#24776, ruling (a)): STU, Equation mode, ALG on (an older build's): ALG off, Equation mode and A kept");
+    /* the user's data that doesn't read whole is still refused */
+    struct { const char *what; unsigned tag; long off; int bytes; unsigned v; } D[] = {
+        {"a list of one equation (the built-ins are two)", T_EQNS, 0, 1, 1},
+        {"27 variables", T_VARS, 0, 1, 27},
+        {"a program line with no op", T_PROG, 2, 2, 0x7FFF},
     };
     for (size_t i = 0; i < sizeof D / sizeof D[0]; i++) {
-        snprintf(what, sizeof what, "112: %s: still refused (damage, not a position)", D[i].what);
-        expect(poke_load(D[i].tag, D[i].off, D[i].bytes, D[i].v, D[i].end, NULL) == ABN_BAD_IMAGE, what);
+        snprintf(what, sizeof what, "112: %s: still refused (the user's data)", D[i].what);
+        expect(poke_load(D[i].tag, D[i].off, D[i].bytes, D[i].v, false, NULL) == ABN_BAD_IMAGE, what);
     }
 }
 

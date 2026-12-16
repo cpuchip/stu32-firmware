@@ -407,6 +407,10 @@ int main(int argc, char **argv)
             if (ab_state_load(&c, after, na) != ABN_OK) {
                 fprintf(stderr, "load_fuzz: case %ld: an accepted image's own save was refused\n", it);
                 bad++;
+            } else if (c.load_dropped) {        /* unit 112: a repair leaves a state the loader takes as it is */
+                fprintf(stderr, "load_fuzz: case %ld: an accepted image's own save needed a repair (%u)\n", it,
+                        (unsigned)c.load_dropped);
+                bad++;
             }
             again = save(&c, &ng);
             if (ng != na || memcmp(again, after, na) != 0) {

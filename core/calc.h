@@ -213,9 +213,10 @@ typedef enum {
 
 enum { AB_TEST_NE = 0, AB_TEST_LE, AB_TEST_LT, AB_TEST_GT, AB_TEST_GE, AB_TEST_EQ };   /* UG p.14-7 order */
 
-/* Unit 112 (T393): an image's leftover positions a load drops (ab_calc's load_dropped), the run, a prompt or the
-   solver stopped with them; the data loads */
-enum { AB_DROP_RUN = 1, AB_DROP_PROMPT = 2, AB_DROP_SOLVE = 4, AB_DROP_EDIT = 8 };
+/* Unit 112 (T393): what a load drops (ab_calc's load_dropped), the data kept: an image's leftover positions (the run,
+   a prompt or the solver stopped with them), and modes that can't be (their defaults) */
+enum { AB_DROP_RUN = 1, AB_DROP_PROMPT = 2, AB_DROP_SOLVE = 4, AB_DROP_EDIT = 8,
+       AB_DROP_MODE = 16 };      /* (16: a mode or setting that can't be, its default: abacus #24776's rule) */
 #define AB_VAR_A 0                  /* AB_VAR_A + k is the k-th letter; I and J are letters too */
 #define AB_VAR_IND_I 26             /* (I): the variable or register the number in I names */
 #define AB_VAR_IND_J 27             /* (J) */
@@ -465,6 +466,8 @@ typedef struct {
     int eqn_errpos;         /* SYNTAX ERROR: the character offset of the first error */
     int eqn_pending;        /* prompting for: 1 ENTER, 2 XEQ, 3 SOLVE, 4 integrate, 5 the 2*2 and
                                6 the 3*3 solver (unit 015); 0 none */
+    int eqn_pend_at;        /* unit 112: the list's equation a prompt began on (set with eqn_pending, and by a load);
+                               a key that leaves the list elsewhere ends the prompt. Never saved */
     int eqn_vars[27];       /* the variables to prompt for, in order (26: i, unit 025) */
     int eqn_nvars, eqn_next;
     /* unit 015: equations in programs; SOLVE and integrate of equations */

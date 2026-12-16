@@ -185,9 +185,12 @@ static bool harness_saveload(ab_calc *c)
 {
     const uint8_t *back;
     uint16_t beeps = c->beeps;      /* the BEEP count is the device's to read, not state (unit 027) */
+    uint8_t dropped = c->load_dropped;  /* unit 112: what the line's own LOAD dropped, kept for %DROPPED; this round
+                                       trip's load must drop nothing (keys never leave a stale position) */
     bool ok = buf_save(c, &himg, &himg_len, &himg_cap) && (back = through_store(himg, himg_len)) != NULL &&
-              ab_state_load(c, back, himg_len) == ABN_OK;
+              ab_state_load(c, back, himg_len) == ABN_OK && !c->load_dropped;
     c->beeps = beeps;
+    c->load_dropped = dropped;
     return ok;
 }
 
@@ -971,6 +974,7 @@ int vectors_run(const char *name, FILE *f)
                 static uint8_t *b2;
                 static size_t c2;
                 uint16_t hbeeps = 0;
+                uint8_t hdrop = c.load_dropped;     /* unit 112: the line's own LOAD's report, kept for %DROPPED */
                 const uint8_t *back = NULL;
                 if (!buf_save(&c, &himg, &himg_len, &himg_cap)) {
                     fprintf(stderr, "%s:%d: %s: save failed after '%s'\n", name, lineno, id, tok);
@@ -981,7 +985,12 @@ int vectors_run(const char *name, FILE *f)
                 } else if ((hbeeps = c.beeps, ab_state_load(&c, back, himg_len)) != ABN_OK) {
                     fprintf(stderr, "%s:%d: %s: load refused its own image after '%s'\n", name, lineno, id, tok);
                     op_errors += 1000;
+                } else if (c.load_dropped) {      /* unit 112: keys never leave a position the load must drop */
+                    fprintf(stderr, "%s:%d: %s: load repaired its own image (%u) after '%s'\n", name, lineno, id,
+                            (unsigned)c.load_dropped, tok);
+                    op_errors += 1000;
                 } else {
+                    c.load_dropped = hdrop;
                     n1 = ab_state_save(&c, NULL, 0);
                     if (n1 > c2) {
                         free(b2);

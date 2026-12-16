@@ -545,7 +545,8 @@ int main(void)
                    !strcmp(ab_eqn_mark(&t, "2^3^2+IDIV(7,2)", 33), ""),
                "041 D: the chain mark reads a 33s equation by its own names and separator");
     }
-    {   /* the image refuses an ENG view the key can't make (fresh eyes): in HEX, or past the key's bounds */
+    {   /* an ENG view the key can't make (fresh eyes): in HEX, or past the key's bounds. Refused until unit 112; now
+           (abacus #24776, ruling (a)) the image loads and the view goes */
         static uint8_t img[1 << 16];
         ab_calc t;
         ab_init(&t);
@@ -556,11 +557,14 @@ int main(void)
         expect(n > 0 && ab_state_load(&t, img, n) == ABN_OK, "041 C: an ENG view in the image loads");
         t.base = 16;
         n = ab_state_save(&t, img, sizeof img);
-        expect(n > 0 && ab_state_load(&t, img, n) == ABN_BAD_IMAGE, "041 C: an ENG view in HEX: refused");
+        expect(n > 0 && ab_state_load(&t, img, n) == ABN_OK && !t.eng_on && (t.load_dropped & AB_DROP_MODE) && t.base == 16,
+               "041 C: an ENG view in HEX: unit 112 (abacus #24776, ruling (a)): it loads, the view gone, HEX kept");
         t.base = 10;
+        t.eng_on = true;
         t.eng_e = 30000 - 30000 % 3;
         n = ab_state_save(&t, img, sizeof img);
-        expect(n > 0 && ab_state_load(&t, img, n) == ABN_BAD_IMAGE, "041 C: an ENG exponent past the key's bounds: refused");
+        expect(n > 0 && ab_state_load(&t, img, n) == ABN_OK && !t.eng_on && (t.load_dropped & AB_DROP_MODE),
+               "041 C: an ENG exponent past the key's bounds: unit 112, ruling (a): it loads, the view gone");
     }
     press(&a, "GOLD 2 k:4");
     expect(!c.cpolar, "xiy: back to rectangular");
@@ -3992,7 +3996,7 @@ int main(void)
         app_ui(&a, &ui);
         expect(!c.tbl_on && !ui.notice, "032: C after an erring ENTER leaves no OVERFLOW notice");
         /* review F4: an image with an open table and STU off, in program entry, a number typed, or no room
-           above its row is refused */
+           above its row was refused; from unit 112 (ruling (a)) it loads with the table closed */
         {
             static ab_calc z;
             static uint8_t img[1 << 16];
@@ -4005,21 +4009,25 @@ int main(void)
             expect(c.tbl_on && ab_state_load(&z, img, n) == ABN_OK, "032: an open table's image loads");
             c.stu = false;
             n = ab_state_save(&c, img, sizeof img);
-            expect(ab_state_load(&z, img, n) == ABN_BAD_IMAGE, "032: an open table with STU off is refused");
+            expect(ab_state_load(&z, img, n) == ABN_OK && !z.tbl_on && (z.load_dropped & AB_DROP_MODE) && z.eqn_count == 3,
+                   "032: an open table with STU off: unit 112, ruling (a): it loads, the table closed, X^2 kept");
             c.stu = true;
             c.prgm = true;
             n = ab_state_save(&c, img, sizeof img);
-            expect(ab_state_load(&z, img, n) == ABN_BAD_IMAGE, "032: an open table in program entry is refused");
+            expect(ab_state_load(&z, img, n) == ABN_OK && !z.tbl_on && (z.load_dropped & AB_DROP_MODE),
+                   "032: an open table in program entry: unit 112, ruling (a): it loads, the table closed");
             c.prgm = false;
             c.entry.active = true;
             c.entry.len = 1;
             c.entry.text[0] = '5';
             n = ab_state_save(&c, img, sizeof img);
-            expect(ab_state_load(&z, img, n) == ABN_BAD_IMAGE, "032: an open table with a number typed is refused");
+            expect(ab_state_load(&z, img, n) == ABN_OK && !z.tbl_on && (z.load_dropped & AB_DROP_MODE) && z.entry.active,
+                   "032: an open table with a number typed: unit 112, ruling (a): it loads, the table closed, the 5 kept");
             memset(&c.entry, 0, sizeof c.entry);
             c.tbl_k = INT32_MIN;
             n = ab_state_save(&c, img, sizeof img);
-            expect(ab_state_load(&z, img, n) == ABN_BAD_IMAGE, "032: an open table at INT32_MIN is refused");
+            expect(ab_state_load(&z, img, n) == ABN_OK && !z.tbl_on && (z.load_dropped & AB_DROP_MODE),
+                   "032: an open table at INT32_MIN: unit 112, ruling (a): it loads, the table closed");
         }
     }
 

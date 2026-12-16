@@ -29,3 +29,14 @@ M2 | a line inserted before an equation line prompting (flag 11) keeps the promp
 M3 | the prompting equation line deleted (the program's last): its prompts end, and the image loads with nothing dropped | MODE35 SF:11 PRGM CLPGM LBL:A EQ:A+B PRGM XEQ:A PRGM BKSP PRGM SAVE LOAD | %DROPPED=0
 M4 | a SOLVE's line kept through deleted lines (FN A: X-2, solved; then three lines deleted): the image loads with nothing dropped | MODE35 PRGM CLPGM LBL:A RCL:X 2 - RTN PRGM FN=:A 1 SOLVE:X PRGM BKSP BKSP BKSP PRGM SAVE LOAD | X=2 %DROPPED=0
 M5 | a list SOLVE's prompt for X ended by a new equation: as C leaves it, X's 0 shown and 7 below (no SOLVE had begun) | MODE35 EQ:A-X C 7 ENTER EQN SOLVE:A EQ:B+1 | X=0 Y=7
+R1 | abacus #24776's regression (e6f1845): an equation typed then XEQ, no ENTER: the one key stores it (the list moves) and begins its prompt, which stays | STU EQN 4 * RCL:X XEQ 5 RS | X=20
+R2 | the same after another equation | STU EQ:7×A 4 * RCL:X XEQ 5 RS | X=20
+R3 | the same in 35s mode | MODE35 EQN 4 * RCL:X XEQ 5 RS | X=20
+R4 | the same in 33s mode | MODE33 EQN 4 * RCL:X XEQ 5 RS | X=20
+R5 | SOLVE on an equation typed: its prompt for A stays | STU EQN RCL:X = 2 * RCL:A SOLVE:X 3 RS | X=6
+R6 | the same in 35s mode | MODE35 EQN RCL:X = 2 * RCL:A SOLVE:X 3 RS | X=6
+R6b | SOLVE on an equation typed after another (it lands second: its prompt's equation must be noted, not 0's) | STU EQ:7×A RCL:X = 2 * RCL:A SOLVE:X 3 RS | X=6
+R7 | integrate an equation typed: its prompt for A stays | STU 0 ENTER 1 EQN RCL:X * RCL:A INTEG:X 4 RS | X=2
+R8 | two prompts of an equation typed | STU EQN RCL:X - RCL:A XEQ 9 RS 4 RS | X=5
+R9 | with ENTER first (passed on e6f1845 too) | STU EQN 4 * RCL:X ENTER XEQ 5 RS | X=20
+K1 | a prompt on the list's second equation, saved and loaded: the load sets the prompt's equation, and it goes on | MODE35 EQ:X+A EQ:B+2 XEQ SAVE LOAD 3 RS | %DROPPED=0 X=5

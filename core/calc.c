@@ -2788,8 +2788,8 @@ static void susp_abort(ab_calc *c)
     c->peq_ready = false;
 }
 
-/* Unit 112 (T393, abacus #24765): a prompt belongs to the equation shown when it began; a key that moves the list off it
- * (EQN in 33s mode at a built-in, a new or deleted entry, ...) ends it, as C ends it but with X left as it is, and R/S
+/* Unit 112 (T393, abacus #24765): a prompt belongs to the equation shown when it began (eqn_pend_at); a key that leaves
+ * the list on another (EQN in 33s mode at a built-in, a new or deleted entry, ...) ends it, as C ends it but with X left as it is, and R/S
  * has nothing to resume. Before, the prompt stayed with no equation (eqn_cur -1): R/S evaluated eqn[-1], and from 111
  * a load refused the image. One check after every key, since the list's position has 13 writers. Only the list's
  * prompt ends: a SOLVE's own (a program's INPUT in its first evaluation) isn't the list's, and is left waiting. */
@@ -3516,9 +3516,8 @@ abn_status ab_eqn_add(ab_calc *c, const char *text)
 {
     if (c->prgm) return prog_insert_eqn(c, text);   /* in program entry: a line (p.13-7) */
     if (c->alg) return ABN_RPN_ONLY;                /* Equation mode is RPN's (unit 029 proposal 5) */
-    int cur0 = c->eqn_cur;
     abn_status st = eqn_insert(c, text);
-    if (c->eqn_pending && c->eqn_cur != cur0) prompt_gone(c);   /* unit 112 */
+    if (c->eqn_pending && c->eqn_cur != c->eqn_pend_at) prompt_gone(c);  /* unit 112 */
     if (st == ABN_OK) {
         c->eqn_mode = true;
         c->eqn_typing = false; c->cas_sub = c->cas_def = c->cas_pop = 0;
@@ -3772,6 +3771,7 @@ static abn_status eqn_solve_key(ab_calc *c, ab_op op, int code)
     if (!b) c->eqn_nvars = eqn_prompt_vars(c, c->eqn[c->eqn_cur], c->eqn_model[c->eqn_cur], false, c->eqn_vars);
     c->eqn_next = 0;
     c->eqn_pending = b ? 3 + b : op == AB_SOLVE ? 3 : 4;
+    c->eqn_pend_at = c->eqn_cur;                /* unit 112 */
     c->eqn_mode = false;
     return eqn_step(c);
 }
@@ -3866,6 +3866,7 @@ static abn_status eqn_evaluate(ab_calc *c, bool enter)
     c->eqn_nvars = eqn_vars(t, rhs, c->eqn_model[c->eqn_cur] == 33, c->eqn_model[c->eqn_cur], c->eqn_vars);
     c->eqn_next = 0;
     c->eqn_pending = enter ? 1 : 2;
+    c->eqn_pend_at = c->eqn_cur;                /* unit 112 */
     c->eqn_mode = false;
     return eqn_step(c);
 }
@@ -5892,9 +5893,10 @@ abn_status ab_do_arg(ab_calc *c, ab_op op, int arg)
     mark_begin(c, &m);
     c->mark_sel = 0;                            /* (unit 109: set by sel_key's CAS verbs during this key) */
     ab_rows_key_begin(c, op, arg);
-    int cur0 = c->eqn_cur;
     abn_status st = do_arg(c, op, arg);
-    if (c->eqn_pending && (c->eqn_cur < 0 || c->eqn_cur != cur0)) prompt_gone(c);     /* unit 112 */
+    if (c->eqn_pending && c->eqn_cur != c->eqn_pend_at) prompt_gone(c);  /* unit 112: the list left the prompt's equation
+                                                   (abacus #24776: not "moved during this key": a key that stores the
+                                                   typed text and then evaluates it moves the list and begins a prompt) */
     mark_end(c, op, arg, st, &m);
     ab_rows_key_end(c, op, arg, st);
     ab_rows_bare_key(c, op, arg, st);           /* unit 090 (B′), every mode */
