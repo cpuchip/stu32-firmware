@@ -483,3 +483,87 @@ EQN, ALG would be refused, and memory cleared. Repair it (ALG off) or keep it re
 - clang-check (u112-clang-check.txt): 76 files, 0 failing.
 - **D68** (u112-d68.txt, `resources.py static 83282f0 e6f1845`): flash +2,224 B on the stand-in and +2,288 on Rev A.
   Internal RAM, IRAM code and calc_task's frame are +0; load_dropped fits in existing padding.
+
+### After abacus's read (#24776): the regression, ruling (a) across the loader, and the key diff
+
+**The regression in e6f1845.** An equation typed and then evaluated with no ENTER no longer asked for its letters, in
+all three modes; abacus's file failed 8 of its 9 rows.
+- **Cause:** that one key stores the typed text, which moves the list, and then begins the prompt. prompt_gone's
+  check after the key, "the list moved during this key", ended the prompt it had just begun.
+- **Fix, as abacus suggested:** eqn_pend_at holds the equation a prompt began on. It is set with eqn_pending in both
+  places a prompt begins and set again by a load, and it is never saved. The check ends a prompt only when the list
+  is on another equation.
+- **Tests:** R1-R9 are abacus's rows, and all pass. K1 is a prompt on the list's second equation through a save and a
+  load, which goes on.
+- **Mutants:** c-guard-key puts back e6f1845's "during this key" and is caught by R1-R8. c-pend-xeq, c-pend-solve and
+  r-pend-load each leave one place unset.
+
+**The key diff (abacus's method, now ours):** tests/keytrace.c and scripts/keydiff.py.
+- keytrace presses random keys from fixed starts and prints one line of state after each key: the status, X, the
+  stop, the prompt and its equation, the list, the modes, the pointer and the program's length.
+- keydiff builds it against two commits' cores and reports the first difference in each run, grouped by key.
+- **ee8f284 to e6f1845** (36,000 runs of 40 keys): 1,030 runs differ. Every group read is the regression, except
+  SST (157), the intended change.
+- **ee8f284 to this build** (7c35f43): seed 1, 300 runs differ, 299 at SST (ruled (c)) and 1 at EQN (case B's prompt
+  ended at the list's top). Seed 2, 324 runs differ, all at SST. Nothing else moved on those keys.
+- It needs two commits and their builds, so it isn't part of make test. It runs at each unit and goes into the
+  evidence.
+
+**Ruling (a), applied to every check in the loader.** abacus's rule: "if the checksum is good and the user's data
+reads whole, a wrong mode or position never costs them their memory."
+- **need()**, a refusal, is now only for the user's data and a section's own framing: numbers, values, expressions,
+  texts, the number being typed, the program, the equations, the variables, the statistics, the indirect registers'
+  count, the rows, and each section's counts and length.
+- **Everything else goes through fix().** The field keeps the default the load's MEMORY CLEAR set, and load_dropped
+  gets a bit; AB_DROP_MODE (16) is new.
+- need() calls: 78 before, 42 now.
+
+| Section | Repaired, to MEMORY CLEAR's default |
+|---|---|
+| T_MODES | angle, display mode and digits, base, FDISP, the fraction's denominator, flags 8 and 9, complex polar, the flags past the twelve (masked), YES/NO, FN, lift, the model's flag, the message's flag, the message (dropped whole when its op, kind or status can't be), a VIEW |
+| T_MODE25 | a label's mode (35, as before 025), the message's mode |
+| T_ALG | STU's, ALG's and the line-shown flags; STU without the 35s model (the model put right, STU kept); ALG with Equation mode, program entry or an edit (ALG off: ruling (a)); a line shown without ALG |
+| T_EQMODEL | a stamp (35); a count not the list's or the program's (all unstamped, so 35) |
+| T_EQNOTE | a label (none); a count not the list's (no labels) |
+| T_TABLE, T_GRAPH | settings that can't be; an open table or graph that can't be is closed (the window kept) |
+| T_ZOOM | the plot screen's state |
+| T_CAS | SUBST's step |
+| T_ENG | the ENG view |
+| T_CASCPLX | CPLX |
+| T_IND | the top drawn in to the last register set |
+| T_ENTRY | the complex part, the vector length, program entry's flag |
+| T_EDITOR | Equation mode's and typing's flags, edit below -1, a prompt's kind or letters (the prompt dropped) |
+| T_RUN | a depth past the stack, rbase, a stop's kind or letter, the counts (the run dropped) |
+| T_SOLVE | its kinds, flags, letters, status and depths (the solver dropped) |
+| T_BARE | the bare mask (none bare) |
+| T_ROUNDED | the marks (all rounded, as an older image), a row mark not on the page (skipped) |
+| T_STATRND | the marks (all rounded) |
+| T_ROWREF | a value's row (none), the page's newest |
+
+**Tests for the repairs:**
+- **expr_test** pokes 32 modes and settings, each into a real STU save that holds data. Each load keeps A's 5, A+B
+  and the program, sets the drop bit, and its own save then loads with nothing dropped.
+- **Counts a build could only write with the bytes to match** (the models' count, a return depth of 21) are spliced
+  in, with the section's length put right.
+- **The indirect registers' zero top** is built in memory and saved.
+- **Ruling (a) itself:** STU, Equation mode and ALG all on. ALG goes; Equation mode and A stay.
+- **The user's data is still refused:** a list of one equation, 27 variables, a program line with no op.
+- **load_fuzz** now also requires an accepted image's own save to load with nothing dropped, so every repair has to
+  leave a state the loader takes as it is. Its mutated images are accepted more often now, with 0 violations.
+
+**Mutants** (u112-falsify.txt): 45, all caught. That's 25 from the first round, as updated, plus c-guard-key,
+c-pend-xeq, c-pend-solve, r-pend-load, and 16 for ruling (a) (a-*).
+- c-pend-solve survived at first: R5 and R6 type their equation at index 0, which matched eqn_pend_at's zero default.
+  R6b types it second.
+- a-mode-left (a repaired mode left as it was read) is caught by its own save failing to load clean.
+
+**Checks:**
+- make test (u112-make-test.txt): rc 0, 23,408/23,408 vectors, 63,583/63,583 expectations. The runner's AB_SAVELOAD
+  round trips now also fail if their own load drops anything. They keep the line's own `%DROPPED`, as they keep BEEP.
+- The walk at 7c35f43, eight seeds of 1,000,000 keys (u112-walk.txt): 0 refused or repaired.
+- clang-check (u112-clang-check.txt): 77 files, 0 failing.
+- **D68 for the whole unit** (u112-d68.txt, `resources.py static 83282f0 7c35f43`): flash +2,928 B on the stand-in and
+  **+3,536 B on Rev A**. Internal RAM, IRAM code and calc_task's frame are +0.
+  - Rev A is over the 3 KB that was abacus's figure for unit 111. I quoted that figure for unit 112's first round too,
+    though #24765 set none. Reported to abacus as it is.
+  - Round 1 (e6f1845) was +2,224 and +2,288. Ruling (a)'s repairs cost about 700 B on the stand-in and 1,250 on Rev A.
