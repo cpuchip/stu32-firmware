@@ -1430,6 +1430,39 @@ static void prog_keys(ab_calc *c, const ab_op *k, size_t n)
     for (size_t i = 0; i < n; i++) ab_do(c, k[i]);
 }
 
+/* Unit 113 (abacus #24870): a solver is active exactly while one is begun. The other half of the load's rule: a SOLVE
+   begun (suspended, phase 1) with active 0, which no keys make; only a damaged image holds it. Its stuck twin, active
+   with nothing suspended, is tests/golden-v29-0113-stuck-solver.img, saved by e50db25 (113-soroban.txt GS1-GS3) */
+static void drops113(void)
+{
+    enum { T_SOLVE = 11 };
+    ab_init(&ca);
+    ab_do_arg(&ca, AB_MODEL, 35);
+    ab_do(&ca, AB_K5);
+    ab_do_arg(&ca, AB_STO, AB_VAR_A + 2);
+    ab_do(&ca, AB_PRGM);
+    ab_do_arg(&ca, AB_LBL, 0);
+    ab_do_arg(&ca, AB_INPUT, AB_VAR_A + 1);
+    ab_do_arg(&ca, AB_RCL, AB_VAR_A + 23);
+    prog_keys(&ca, (const ab_op[]){AB_ADD, AB_RTN}, 2);
+    ab_do(&ca, AB_PRGM);
+    ab_do_arg(&ca, AB_FN, 0);
+    ab_do(&ca, AB_K1);
+    ab_do_arg(&ca, AB_SOLVE, AB_VAR_A + 23);
+    expect(ca.active && ca.susp.kind && ca.solve_phase == 1 && ca.stop == AB_STOP_INPUT && ca.prog_len == 5,
+           "113: LBL A: INPUT B, RCL X, +, RTN; 5 STO C, FN A, 1, SOLVE X waits at B");
+    size_t n = ab_state_save(&ca, dimg, sizeof dimg);
+    ab_init(&cb);
+    expect(n && ab_state_load(&cb, dimg, n) == ABN_OK && !cb.load_dropped && cb.active && cb.susp.kind &&
+               cb.stop == AB_STOP_INPUT,
+           "113: the control: its image loads with nothing dropped, the SOLVE still waiting");
+    abn_status st = poke_load(T_SOLVE, 0, 1, 0, false, NULL);     /* the solver's first byte: active, 0 */
+    expect(st == ABN_OK && cb.load_dropped == AB_DROP_SOLVE && !cb.active && !cb.susp.kind && !cb.solve_phase &&
+               is_int(&cb.x.re, 1) && is_int(&cb.y.re, 5) && is_int(&cb.var[2].re, 5) && cb.prog_len == 5 &&
+               cb.stop == AB_STOP_NONE,
+           "113: a SOLVE begun but not active loads with the SOLVE dropped (4), the stack as before it, C and the program kept");
+}
+
 static void drops112(void)
 {
     enum { T_EQNS = 7, T_EDITOR = 9, T_RUN = 10, T_SOLVE = 11 };
@@ -1724,6 +1757,7 @@ int main(int argc, char **argv)
     diff_fuzz();
     stack084();
     drops112();
+    drops113();
     printf("expr_test: %d/%d checks\n", checks - failures, checks);
     return failures != 0;
 }

@@ -1,0 +1,10 @@
+e50 seed 1: inv: active, nothing begun: 14 keys; begun, not active: 0 keys
+e50 seed 1: load_fuzz walk: 1000000 keys from 16667 starts, each saved and loaded: 91372 refused or repaired
+e50 seed 2: inv: active, nothing begun: 3 keys; begun, not active: 0 keys
+e50 seed 2: load_fuzz walk: 1000000 keys from 16667 starts, each saved and loaded: 91551 refused or repaired
+e50 seed 3: inv: active, nothing begun: 12 keys; begun, not active: 0 keys
+e50 seed 3: load_fuzz walk: 1000000 keys from 16667 starts, each saved and loaded: 92760 refused or repaired
+now seed 1: inv: active, nothing begun: 0 keys; begun, not active: 0 keys
+now seed 1: load_fuzz walk: 1000000 keys from 16667 starts, each saved and loaded: 0 refused or repaired
+now seed 2: inv: active, nothing begun: 0 keys; begun, not active: 0 keys
+now seed 2: load_fuzz walk: 1000000 keys from 16667 starts, each saved and loaded: 0 refused or repaired

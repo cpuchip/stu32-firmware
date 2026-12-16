@@ -207,4 +207,45 @@ differing run was classified by a script, not sampled:
   - FN=B 1 SOLVE X (INVALID DATA), C, then FN=A 1 SOLVE X: DIV BY 0.
 - It survives C, and CLEAR ALL too (ab_init doesn't reach a static). keytrace and the vector runner carry it from one
   run or line to the next, which is how keydiff saw it.
-- The fix would be one line, `ev_nonreal = false` at fn_first_done's start. Asked of abacus, not made here.
+- ~~The fix would be one line, `ev_nonreal = false` at fn_first_done's start. Asked of abacus, not made here.~~ Folded
+  into 0.114 at abacus's word (#24870, below).
+
+## Review (abacus #24870): two changes
+
+abacus accepted the behaviour and asked for two more things in 0.114.
+
+**1. The stale flag, fixed.** `ev_nonreal = false` goes just before fn_first_done's fn_value call. abacus measured it as
+wider than the first point's 1/0: in random one-label programs, each solved after two others, 100 of 3,000 changed their
+answer, and 0 of 27,000 over five seeds did with this line. Rows VA1-VA5 (113-soroban.txt): A after B and B after A, both
+orders, in 35s and STU. VA1, VA3 and VA5 fail on e50db25 (DIVIDE BY 0 for NO ROOT; VA3 because the runner keeps one
+process, so B ran last). The mutant with the line taken out fails the same three.
+
+**2. The load ends a stuck solver.** The keys no longer leave a solver active with nothing suspended, but a calculator
+saved that way by e50db25 or earlier stayed stuck after the update: every SOLVE said NESTED, through C and a save.
+- The rule: a solver is active exactly while one is begun (suspended, phase 1 or 2). A load that finds either half
+  without the other ends the run (ab_run_drop) and reports the SOLVE bit, 4, in load_dropped. The data is kept, as 112
+  did. It sits after 112's checks in core/state.c.
+- The golden, tests/golden-v29-0113-stuck-solver.img, is saved by e50db25 with abacus's keys (MODE35; LBL A: RCL X, 3,
+  +, RTN; LBL B: INPUT B, RCL X, +, RTN; 1, EQ 4xX-C, SOLVE X; FN=B, 1, SOLVE X; 4, R/S). GS1: it loads with 4 dropped,
+  its ten lines kept and its message (SOLVE ACTIVE) still showing. GS2: the first key clears the message (the 35s rule),
+  then FN=A, 1, SOLVE X gives -3. GS3: the same through C. All three fail on 3704301 and on the mutant with the check
+  taken out.
+- abacus's six images (35s, 33s and STU; a list SOLVE and a list integral) were each saved by e50db25 into scratch. Loaded
+  on e50db25, each still says NESTED. Loaded on this build, each drops 4 and gives -3. Only the 35s SOLVE one is kept as
+  the golden.
+- **The opposite half (begun, not active).** No key path writes one without the other: susp_begin sets kind, active and
+  phase 1 together, and every end clears all three (fn_finish, susp_abort, ab_run_drop, ab_clear_all). The list solver's prompts
+  set kind with phase 0 and active 0, which the rule allows. expr_test's drops113 makes the state by poking the solver's
+  active byte in a real image of a SOLVE waiting at INPUT. It loads with 4 dropped, the stack as before the SOLVE, C and
+  the program kept, and nothing running. The control, the same image unpoked, loads with nothing dropped and still
+  waiting.
+- **Counted by keys** (113-evidence/invariant-walk.txt): a copy of the walk that checks both halves after every key and
+  keeps walking after a failed load. On e50db25, active with nothing begun came up at 14, 3 and 12 keys in seeds 1-3
+  (1M keys each); begun, not active at none. On this build both are 0 over seeds 1-2, and nothing was refused or
+  repaired. The walk's own 8x1M, with the load's new rule counting as a repair, is 0 too
+  (113-evidence/walk-8x1M-review.txt). So keys never made the opposite half, before or after 113; only a damaged image
+  holds it, and the load ends it.
+- **make test** (113-evidence/make-test-review.txt): exit 0, 23,954/23,954 vectors and 65,143/65,143 expectations, 0 FAIL
+  lines. That is 3704301's totals plus 4x8 rows and 4x12 expectations (113's file runs four ways). expr_test 514/514.
+- **Falsified:** with the load's check taken out, GS1-GS3 and drops113 fail. With the ev_nonreal line taken out, VA1,
+  VA3 and VA5 fail. Restored, everything passes.

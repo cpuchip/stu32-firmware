@@ -1982,6 +1982,14 @@ abn_status ab_state_load(ab_calc *c, const uint8_t *buf, size_t len)
         ab_run_drop(c);
         c->load_dropped |= AB_DROP_SOLVE;
     }
+    /* unit 113 (abacus #24870): a solver is active exactly while one is begun (suspended, phase 1 or 2). e50db25 and
+       earlier saved one active with nothing suspended (a program SOLVE keyed at a list SOLVE's prompt, then R/S): every
+       SOLVE after said NESTED, through C and a save. The run ends; the opposite (begun, not active) no keys make, and an
+       image holding it is ended too */
+    if ((c->active != 0) != (c->susp.kind != 0 && c->solve_phase != 0)) {
+        ab_run_drop(c);
+        c->load_dropped |= AB_DROP_SOLVE;
+    }
     if (r.version < 27) {
         /* unit 099 (work/stu-indirect.md §3): an image from before STU's own indirect model. Its STU labels' (I) and (J)
            lines were written under the 35s's, so a label stamped STU that holds one is restamped 35, as 025 did for the

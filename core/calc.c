@@ -3145,6 +3145,9 @@ static abn_status fn_first_done(ab_calc *c, abn_status st)
     c->rdepth = c->susp.rdepth + 1;
     c->evals = 1;
     c->ev_cf = abn_zero();
+    ev_nonreal = false;                         /* unit 113 (abacus #24870): set only by fn_value, which a first
+                                                   evaluation that erred never reaches; the last SOLVE's was read here
+                                                   (a 1/0 there said DIVIDE BY 0 after a complex f, NO ROOT fresh) */
     if (st == ABN_OK) st = fn_value(c, &c->x, &c->ev_cf);
     if (st != ABN_OK && (!math_error(st) || ev_nonreal)) {
         susp_abort(c);

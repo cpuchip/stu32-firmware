@@ -139,3 +139,17 @@ LINL35 | new: MODE35, the 2x2 built-in waiting at its first prompt: a program in
 LINSST | new: STU, a list SOLVE of X-C waiting at C: a program integral keyed there, B 3: the integral of 3+X over 0..1 | STU 7 STO:C PRGM CLPGM LBL:A INPUT:B RCL:X + RTN LBL:G INPUT:C 2 * RTN PRGM FN=:A EQ:X-C SOLVE:X 0 ENTER 1 INTEG:X 3 RS | X~3.5 %STOP=DONE
 LINIST | new: STU, a list integral of X-C waiting at C: a program integral keyed there, B 3: the integral of 3+X over 0..1 | STU 7 STO:C PRGM CLPGM LBL:A INPUT:B RCL:X + RTN LBL:G INPUT:C 2 * RTN PRGM FN=:A 0 ENTER 1 EQ:X-C INTEG:X 0 ENTER 1 INTEG:X 3 RS | X~3.5 %STOP=DONE
 LINLST | new: STU, the 2x2 built-in waiting at its first prompt: a program integral keyed there, B 3: the integral of 3+X over 0..1 | STU 7 STO:C PRGM CLPGM LBL:A INPUT:B RCL:X + RTN LBL:G INPUT:C 2 * RTN PRGM FN=:A EQN SST SOLVE:X 0 ENTER 1 INTEG:X 3 RS | X~3.5 %STOP=DONE
+# abacus #24870 (1): the static flag that told a math error at SOLVE's first point (a point it can't use: NO ROOT) from a
+# non-real f was the last SOLVE's after a first evaluation that erred. LBL A: 1/0 at every point; LBL B: f complex.
+VA1 | new: SOLVE on B (INVALID DATA), C, then SOLVE on A: NO ROOT, as fresh (e50db25: DIVIDE BY 0) | MODE35 PRGM CLPGM LBL:A 0 INV RTN LBL:B 1 CI 1 RCL:X + RTN PRGM FN=:B 1 SOLVE:X C FN=:A 1 SOLVE:X | ERR %ERR=NO_ROOT
+VA2 | the other order: A, C, then B: INVALID DATA, as fresh | MODE35 PRGM CLPGM LBL:A 0 INV RTN LBL:B 1 CI 1 RCL:X + RTN PRGM FN=:A 1 SOLVE:X C FN=:B 1 SOLVE:X | ERR %ERR=DOMAIN
+VA3 | new: A after VA2 (the runner keeps one process, so B ran last: e50db25 says DIVIDE BY 0 here too), NO ROOT | MODE35 PRGM CLPGM LBL:A 0 INV RTN LBL:B 1 CI 1 RCL:X + RTN PRGM FN=:A 1 SOLVE:X | ERR %ERR=NO_ROOT
+VA4 | B fresh: INVALID DATA | MODE35 PRGM CLPGM LBL:A 0 INV RTN LBL:B 1 CI 1 RCL:X + RTN PRGM FN=:B 1 SOLVE:X | ERR %ERR=DOMAIN
+VA5 | new: the same in STU | STU PRGM CLPGM LBL:A 0 INV RTN LBL:B 1 CI 1 RCL:X + RTN PRGM FN=:B 1 SOLVE:X C FN=:A 1 SOLVE:X | ERR %ERR=NO_ROOT
+# abacus #24870 (2): tests/golden-v29-0113-stuck-solver.img, saved by e50db25 with abacus's keys (MODE35; LBL A: RCL X, 3, +, RTN; LBL B: INPUT B,
+# RCL X, +, RTN; 1, EQ 4xX-C, SOLVE X; FN=B, 1, SOLVE X; 4, R/S: NESTED), holds a solver active with nothing suspended.
+# 0.113 loads it with nothing dropped and every SOLVE says NESTED. Now the load ends the run (the SOLVE bit, 4), and keeps
+# the data.
+GS1 | new: the stuck image loads with the solver dropped, its programs and its message kept | MODE35 LOADFILE:tests/golden-v29-0113-stuck-solver.img | %DROPPED=4 %LINES=10 %STOP=NONE %ERRMSG=SOLVE(SOLVE)
+GS2 | new: the first key clears the message (35s), then SOLVE on A (X+3) gives -3 (0.113: NESTED) | MODE35 LOADFILE:tests/golden-v29-0113-stuck-solver.img FN=:A FN=:A 1 SOLVE:X | X=-3 %STOP=DONE
+GS3 | new: and through C first | MODE35 LOADFILE:tests/golden-v29-0113-stuck-solver.img C FN=:A 1 SOLVE:X | X=-3
