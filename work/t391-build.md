@@ -319,3 +319,59 @@ that's abacus's to rule.
 - clang-check (u111-clang-check.txt): 76 files, 0 failing.
 - **D68** (u111-d68.txt, `resources.py static 33fe5a4 c322043`): flash +544 B on the stand-in and +1,040 on Rev A, under
   abacus's 3 KB. Internal RAM, IRAM code and calc_task's frame are +0.
+
+## After abacus's read (#24748): the bits in every mode, n, and an older hole
+
+**The fault, a false exact from 096 on:** an image written in the 33s or 35s mode carried no bits, T_ROUNDED being
+STU's only. A save and a load there loaded every value exact, and STU then showed them exact. On a device: work in STU,
+switch to 35s, power off and on, switch back.
+
+**Settled first, abacus's question 4: how this build tells "no bits" from "an older build".** This build writes
+T_ROUNDED and T_STATRND in every mode, always, even when no bit is set. So every image it writes carries both, at
+version 29.
+- **An image without T_ROUNDED is an older build's, in any mode.** Its values load rounded: the stack, LASTx, ANS, the
+  letters and the rows (J1, J3, J4). Before, only an older STU image did.
+- **An image without T_STATRND** loads all six registers rounded when any is in use (J2).
+- **A value that was exact stays exact,** because its cleared bit is written (N1-N5).
+- **An older build still loads the values.** It skips tag 26, which it doesn't know, and shows OLDER FIRMWARE, as for
+  any version-29 image.
+
+**Tests:**
+- G1-G10, abacus's cases: a letter, X, a 33s save, the device's save, LASTx, a rounded matrix then DET, Σx and x̄ in
+  35s and 33s, a row. All read rounded; they read exact on c322043.
+- N1-N5, the same paths exact: a letter, x̄, 4 √, a matrix's DET, a row.
+- J1-J4, an older build's 35s image (both tags taken out, relabelled 24): loaded rounded.
+- app_test: UNDO and REDO in 35s, then STU. The registers' bits survive, as UNDO is an image like any other.
+- C tests are outside the mutant run, so each was failed on purpose too (u111-falsify-undo.txt). With the statistics'
+  bits written in STU's image only, the UNDO check fails.
+
+**Ruled (#24748): n stays out of "all".** A program's or a solver's Σ+ and Σ− set the other five bits, so P2 reads E
+again. n's bit is set only by a write through (I)/(J) (I6, added: m-n survived without it) or by its own add rounding.
+
+**An older hole the sanitizer found.** make test runs load_fuzz under ASan and UBSan. With the seeds' bytes moved (the
+tags in every image), seed 7 reached an image at an equation's prompt whose list sat at its top (current equation −1).
+It loaded, and R/S then evaluated equation −1 (calc.c eqn_step, an index of −1).
+- The load now refuses a prompt with no current equation (sec_editor, against the list section's current equation).
+- expr_test builds that image from a real prompt by setting the current equation to −1: it is refused, and loads when
+  the check is taken out (u111-falsify-undo.txt).
+- The same seed now runs 200,000 cases with 0 violations.
+
+**What every-mode version 29 moved:**
+- 025 N04, N13 and N14 relabel 35s and 33s images to version 4, so they drop tags 25 and 26 too. cas004 K26 drops 26.
+  N14 and K26 had passed for the wrong reason: N14 kept the message from before a refused LOAD, and K26 was refused for
+  tag 26.
+- rows_test: a 35s image is now version 29 and holds T_ROUNDED; before, 20 and none.
+- expr_test: the four non-STU goldens now load rounded and re-save at 29, 22 bytes longer. With both tags taken out and
+  version 20 put back, they match their pinned size and body CRC. The status-alone images are version 29.
+
+**Mutants** (u111-falsify.txt, rerun on the final tests): 31, of which 30 are caught. That's the earlier 28, with 'run'
+now leaving n out, plus three:
+- stu-w and stu-s: the bits written in STU's image only;
+- stu-old: an older image's values loaded rounded in STU only.
+'over' still survives, for the reason given above.
+
+**Checks:**
+- make test (u111-make-test.txt): rc 0, 23,340/23,340 vectors, 63,432/63,432 expectations.
+- clang-check (u111-clang-check.txt): 76 files, 0 failing.
+- **D68 for the whole unit** (u111-d68.txt, now `resources.py static 33fe5a4 ee8f284`): flash +864 B on the stand-in and
+  +944 on Rev A. Internal RAM, IRAM code and calc_task's frame are +0. The +544 and +1,040 above were c322043's.
