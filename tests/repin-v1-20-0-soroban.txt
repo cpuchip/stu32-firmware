@@ -7,14 +7,14 @@
 # and up, which returns before that test, so it reads as before). Each line below types one of those through a CAS key
 # and pins what the firmware shows; every line passes on e2ba73f too (the census, make -i test on the new pin before
 # this file, moved no line). repin-v1-18-0-soroban.txt and repin-v1-19-0-soroban.txt still run beside it.
-W01 | DOT( outside the matrix call is letters times a group | STU EQ:DOT(X) CASSIMP | %XLINE=D×O×T×X %ERRMSG=none %EQN=2
-W02 | so is CROSS( | STU EQ:CROSS(X) CASSIMP | %XLINE=C×O×R×S^2×X %ERRMSG=none %EQN=2
-W03 | and NORM(, through d/dX | STU EQ:NORM(X)+1 CASD:X | %XLINE=M×N×O×R %ERRMSG=none %EQN=2
-W04 | and PROJ( | STU EQ:PROJ(X) CASSIMP | %XLINE=J×O×P×R×X %ERRMSG=none %EQN=2
-W05 | DOT( with two arguments is a syntax error outside the matrix call | STU EQ:DOT(X,2) CASSIMP | ERR %ERRMSG=SYNTAX_ERROR %EQN=1
-W06 | and CROSS( with two, through d/dX | STU EQ:CROSS(X,Y) CASD:X | ERR %ERRMSG=SYNTAX_ERROR %EQN=1
-W07 | and PROJ( of two vectors | STU EQ:PROJ([[1,2]],[[3,4]]) CASSIMP | ERR %ERRMSG=SYNTAX_ERROR %EQN=1
-W08 | NORM( of a vector is refused at "[" | STU EQ:NORM([[1,1]]) CASSIMP | ERR %ERRMSG=UNSUPPORTED_[ %EQN=1
+W01 | DOT( outside the matrix call is letters times a group. Amended by T371 (the matrix screen, work/matrix-screen-build.md step 1): STU reads the matrix names as names now (§5.4), and the matrix call wants DOT's two arguments: its SYNTAX. Until then it expected %XLINE=D×O×T×X %ERRMSG=none %EQN=2 | STU EQ:DOT(X) CASSIMP | ERR %ERRMSG=SYNTAX_ERROR %EQN=1
+W02 | so is CROSS(. Amended by T371 (the matrix screen, work/matrix-screen-build.md step 1): STU reads the matrix names as names now (§5.4), and the matrix call wants CROSS's two arguments: its SYNTAX. Until then it expected %XLINE=C×O×R×S^2×X %ERRMSG=none %EQN=2 | STU EQ:CROSS(X) CASSIMP | ERR %ERRMSG=SYNTAX_ERROR %EQN=1
+W03 | and NORM(, through d/dX. Amended by T371 (the matrix screen, work/matrix-screen-build.md step 1): STU reads the matrix names as names now (§5.4), and d/dX doesn't take one: UNSUPPORTED and the name. Until then it expected %XLINE=M×N×O×R %ERRMSG=none %EQN=2 | STU EQ:NORM(X)+1 CASD:X | ERR %ERRMSG=UNSUPPORTED_NORM %EQN=1
+W04 | and PROJ(. Amended by T371 (the matrix screen, work/matrix-screen-build.md step 1): STU reads the matrix names as names now (§5.4), and the matrix call wants PROJ's two arguments: its SYNTAX. Until then it expected %XLINE=J×O×P×R×X %ERRMSG=none %EQN=2 | STU EQ:PROJ(X) CASSIMP | ERR %ERRMSG=SYNTAX_ERROR %EQN=1
+W05 | DOT( with two arguments is a syntax error outside the matrix call. Amended by T371 (the matrix screen, work/matrix-screen-build.md step 1): STU reads the matrix names as names now (§5.4), and the matrix call reads both, and X is no entry: ENTRY NOT NUMERIC. Until then it expected ERR %ERRMSG=SYNTAX_ERROR %EQN=1 | STU EQ:DOT(X,2) CASSIMP | ERR %ERRMSG=ENTRY_NOT_NUMERIC %EQN=1
+W06 | and CROSS( with two, through d/dX. Amended by T371 (the matrix screen, work/matrix-screen-build.md step 1): STU reads the matrix names as names now (§5.4), and d/dX doesn't take one: UNSUPPORTED and the name. Until then it expected ERR %ERRMSG=SYNTAX_ERROR %EQN=1 | STU EQ:CROSS(X,Y) CASD:X | ERR %ERRMSG=UNSUPPORTED_CROSS %EQN=1
+W07 | and PROJ( of two vectors. Amended by T371 (the matrix screen, work/matrix-screen-build.md step 1): STU reads the matrix names as names now (§5.4), and the matrix call answers: (u·v÷v·v)×v, 11÷25 of [3,4] by hand, shaped as v. Until then it expected ERR %ERRMSG=SYNTAX_ERROR %EQN=1 | STU EQ:PROJ([[1,2]],[[3,4]]) CASSIMP | %EQ=[[33÷25,44÷25]] %ERRMSG=none %EQN=2
+W08 | NORM( of a vector is refused at "[". Amended by T371 (the matrix screen, work/matrix-screen-build.md step 1): SIMP sends a matrix text to the matrix call now (§6): the length of [1,1], SQRT(2). Until then it expected ERR %ERRMSG=UNSUPPORTED_[ %EQN=1 | STU EQ:NORM([[1,1]]) CASSIMP | %EQ=SQRT(2) %ERRMSG=none %EQN=2
 W09 | a sum of unlike roots (the matrix call's UNLIKE_RADICALS) is simplify's, kept | STU EQ:SQRT(2)+1 CASSIMP | %XLINE=SQRT(2)+1 %ERRMSG=none %EQN=2
 W10 | and two unlike roots | STU EQ:SQRT(2)+SQRT(3) CASSIMP | %XLINE=SQRT(2)+SQRT(3) %ERRMSG=none %EQN=2
 W11 | and through d/dX | STU EQ:SQRT(2)×X+SQRT(3) CASD:X | %XLINE=SQRT(2) %ERRMSG=none %EQN=2

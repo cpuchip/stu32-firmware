@@ -51,6 +51,10 @@ const char *ab_status_message(abn_status st)
     case ABN_CAS_NOT_NUMERIC: return "COEF NOT NUMERIC";
     case ABN_CAS_CONDITION: return "CONDITION FAILS";       /* the CAS 038 repin */
     case ABN_NO_REGISTER: return "NO REGISTER";             /* unit 099: STU's (i) (decision 100's card's words) */
+    case ABN_MAT_SIZE: return "SIZE MISMATCH";              /* T371: Michael's A286 (A6, as recommended) */
+    case ABN_MAT_SINGULAR: return "SINGULAR";
+    case ABN_MAT_UNLIKE: return "UNLIKE ROOTS";
+    case ABN_MAT_NOT_NUMERIC: return "ENTRY NOT NUMERIC";
     case ABN_CAS_NOT_INTEGRABLE: return "CAN'T INTEGRATE";
     case ABN_CAS_EXPR_ONLY: return "EXPRESSION ONLY";
     case ABN_CAS_IMPROPER: return "IMPROPER INTEGRAL";         /* unit 056: the texts ruled in #5630 */

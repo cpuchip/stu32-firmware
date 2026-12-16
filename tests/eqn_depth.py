@@ -62,9 +62,9 @@ def _load():
     if rng:
         hidden |= set(enum[enum.index(rng.group(1)):enum.index(rng.group(2)) + 1])
     stu = set()                                 # unit 097: names refused outside STU's equations (eqn.c's own range)
-    srng = re.search(r"f->id >= (F_\w+) && f->id <= (F_\w+) && !p->implied", src)
+    srng = re.search(r"f->id >= (F_\w+) && !p->implied", src)   # (T371: 097's and the matrix names, to the enum's end)
     if srng:
-        stu = set(enum[enum.index(srng.group(1)):enum.index(srng.group(2)) + 1])
+        stu = set(enum[enum.index(srng.group(1)):])
     ind_i = _c_string(re.search(r"#define IND_I (\"[^\n]*\")", src).group(1))
     ind_j = _c_string(re.search(r"#define IND_J (\"[^\n]*\")", src).group(1))
     return names, only33, only35, hidden, ind_i, ind_j, stu
@@ -182,6 +182,9 @@ def parse_prim(p):
     if p.at(b"["):
         if p.m33:
             raise Fail
+        if p.implied and p.ch() == b"[":     # T371: STU's matrix, rows of 1 to 4 entries, 1 to 4 rows, a row a group
+            parse_matrix(p)
+            return
         p.descend(8)
         k = 0
         while True:
@@ -241,6 +244,32 @@ def parse_prim(p):
         p.i += 1
         return
     raise Fail
+
+
+def parse_matrix(p):
+    p.descend(8)
+    rows = 0
+    while True:
+        if rows == 4 or not p.at(b"["):
+            raise Fail
+        p.descend(8)
+        k = 0
+        while True:
+            if k == 4:
+                raise Fail
+            parse_add(p)
+            k += 1
+            if not p.at(b","):
+                break
+        p.ascend(8)
+        if not p.at(b"]"):
+            raise Fail
+        rows += 1
+        if not p.at(b","):
+            break
+    p.ascend(8)
+    if not p.at(b"]"):
+        raise Fail
 
 
 def parse_post(p):

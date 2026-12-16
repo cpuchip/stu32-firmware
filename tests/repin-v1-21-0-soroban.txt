@@ -7,10 +7,10 @@
 #   replacement holding RAND or SEED is refused (CAN'T COPY RAND).
 # Each line below types one of those through a CAS key and pins what the firmware shows; every line passes on 9515b3a
 # too (the census, make -i test on the new pin before this file, moved no line). 1.18.0's to 1.20.0's files still run.
-X01 | EIGENVALUES( outside the matrix call is letters times a group | STU EQ:EIGENVALUES(X) CASSIMP | %XLINE=A×E^3×G×I×L×N×S×U×V×X %ERRMSG=none %EQN=2
-X02 | and through d/dX | STU EQ:EIGENVALUES(X)+1 CASD:X | %XLINE=A×E^3×G×I×L×N×S×U×V %ERRMSG=none %EQN=2
+X01 | EIGENVALUES( outside the matrix call is letters times a group. Amended by T371 (the matrix screen, work/matrix-screen-build.md step 1): STU reads the matrix names as names now (§5.4), and SIMP sends EIGENVALUES( to the matrix call: ENTRY NOT NUMERIC. Until then it expected %XLINE=A×E^3×G×I×L×N×S×U×V×X %ERRMSG=none %EQN=2 | STU EQ:EIGENVALUES(X) CASSIMP | ERR %ERRMSG=ENTRY_NOT_NUMERIC %EQN=1
+X02 | and through d/dX. Amended by T371 (the matrix screen, work/matrix-screen-build.md step 1): STU reads the matrix names as names now (§5.4), and d/dX doesn't take one: UNSUPPORTED and the name. Until then it expected %XLINE=A×E^3×G×I×L×N×S×U×V %ERRMSG=none %EQN=2 | STU EQ:EIGENVALUES(X)+1 CASD:X | ERR %ERRMSG=UNSUPPORTED_EIGENVALUES %EQN=1
 X03 | with two arguments it is a syntax error outside the matrix call | STU EQ:EIGENVALUES(X,2) CASSIMP | ERR %ERRMSG=SYNTAX_ERROR %EQN=1
-X04 | EIGENVALUES( of a matrix is refused at "[" | STU EQ:EIGENVALUES([[1,2],[3,4]]) CASSIMP | ERR %ERRMSG=UNSUPPORTED_[ %EQN=1
+X04 | EIGENVALUES( of a matrix is refused at "[". Amended by T371 (the matrix screen, work/matrix-screen-build.md step 1): SIMP sends it to the matrix call now (§6), and its line opens SOLVE's report (§9), nothing inserted: X^2-5×X-2's roots by hand. Until then it expected ERR %ERRMSG=UNSUPPORTED_[ %EQN=1 | STU EQ:EIGENVALUES([[1,2],[3,4]]) CASSIMP | %CASREP=SOLVED:_X=(5-SQRT(33))÷2;_X=(5+SQRT(33))÷2 %ERRMSG=none %EQN=1
 X05 | in a 35s equation EIGENVALUES(X) is a syntax error | MODE35 EQ:EIGENVALUES(X) C STU EQN CASSIMP | ERR %ERRMSG=SYNTAX_ERROR %EQN=1
 X06 | SUBST of a draw for one X is kept (the count is 1) | STU EQ:X+1 CASSUB:X RAND ENTER | %EQ=1+RAND %ERRMSG=none %EQN=2
 X07 | for three X it is refused (the count is 3; K13 in work/cas004-vectors.txt has 2) | STU EQ:X+X^2+X^3 CASSUB:X RAND ENTER | ERR %EQ=X+X^2+X^3 %ERRMSG=CAN'T_COPY_RAND %EQN=1

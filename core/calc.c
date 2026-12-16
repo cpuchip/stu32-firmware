@@ -3998,6 +3998,24 @@ static const char *nd_name_in(const char *text)
     return NULL;
 }
 
+#ifdef AB_CASIM
+/* T371 (work/matrix-screen.md §6): whether an STU text is one for casim's matrix call: it holds a matrix ("[[") or one of
+   casim's matrix names with its "(" (STU's parser reads each as that name, never as letters: eqn.c's NAMES). Such a
+   text goes to the matrix call wherever it would go to simplify. */
+static const char *const MAT_NAMES[] = {"DET(", "TRANSPOSE(", "INVERSE(", "RANK(", "RREF(", "NORM(", "EIGENVALUES(",
+                                        "EIGENVECTORS(", "LINSOLVE(", "DOT(", "CROSS(", "PROJ("};
+static bool cas_mat_text(const char *t, char *first, size_t cap)
+{
+    const char *at = strstr(t, "[["), *name = "[";
+    for (size_t i = 0; i < sizeof MAT_NAMES / sizeof MAT_NAMES[0]; i++) {
+        const char *m = strstr(t, MAT_NAMES[i]);
+        if (m && (!at || m < at)) at = m, name = MAT_NAMES[i];
+    }
+    if (at && first) snprintf(first, cap, "%.*s", (int)strcspn(name, "("), name);   /* the first, as casim's refusal names one */
+    return at != NULL;
+}
+#endif
+
 static abn_status cas_step(ab_calc *c, int op, int var, const char *repl, const char *repl2)
 {
 #ifdef AB_CASIM
@@ -4026,6 +4044,18 @@ static abn_status cas_step(ab_calc *c, int op, int var, const char *repl, const 
         if (r == 2) return ABN_CAS_TOO_LONG;
         text = t33;
     }
+    if (model == AB_MODEL_STU && cas_mat_text(text, c->cas_bad, sizeof c->cas_bad)) {
+        if (op != CASIM_SIMPLIFY && op != CASIM_EXPAND)
+            return ABN_CAS_UNSUPPORTED;         /* T371 (§5.4): no other op takes a matrix (casim reads its names only in
+                                                   the matrix call: SYNTAX elsewhere): UNSUPPORTED and the first name, or
+                                                   [, as casim refused [ before the names (repin 1.18.0 U06) */
+        op = CASIM_MATRIX;                      /* T371 (§6): a matrix text to the matrix call */
+        if (strstr(text, "EIGENVECTORS(")) {    /* its answer is pages (casim_step), which the pager shows (§10): until
+                                                   then refused, as no other key takes it */
+            snprintf(c->cas_bad, sizeof c->cas_bad, "EIGENVECTORS");
+            return ABN_CAS_UNSUPPORTED;
+        }
+    }
     casim_req rq = {(casim_op)op, text, model, var, repl, AB_MODEL_STU,
                     (int)c->angle | (c->cas_cplx ? CASIM_COMPLEX : 0), repl2};  /* repl2: ∫AB's upper bound (056); 076:
                                                    CPLX's bit on every op, as CAS 020 rule 2 allows */
@@ -4044,13 +4074,15 @@ static abn_status cas_step(ab_calc *c, int op, int var, const char *repl, const 
     }
     if ((op == CASIM_PDIV || op == CASIM_CANCEL || op == CASIM_SUM) && cs == CASIM_OK)
         return cas_rows(c, op, out);            /* units 057, 070 */
-    if (op == CASIM_SOLVE && cs == CASIM_OK) {  /* a report, not an equation: its view opens on the status row */
+    bool eig = op == CASIM_MATRIX && strstr(text, "EIGENVALUES(");     /* T371 (§9): solve's line, casim's whole text */
+    if ((op == CASIM_SOLVE || eig) && cs == CASIM_OK) {     /* a report, not an equation: its view opens on the status row */
         if (!c->cas_cplx && model != 33 && !strcmp(out, "NO REAL ROOTS"))
-            snprintf(out, sizeof out, "NO REAL ROOTS. CAS3 CPLX ON");   /* 076: where to turn it on (stu-discover; a 33s
+            snprintf(out, sizeof out, eig ? "NO REAL ROOTS. MATRIX3 CPLX ON"   /* T371: the page EIGEN is on (A7) */
+                                          : "NO REAL ROOTS. CAS3 CPLX ON");   /* 076: where to turn it on (stu-discover; a 33s
                                                    equation has no complex numbers, so not there) */
         snprintf(c->cas_rep, sizeof c->cas_rep, "%s", out);
         c->cas_row = 0;
-        step_keep(c, &rq, NULL);                /* unit 095: its steps, while the report is open */
+        if (!eig) step_keep(c, &rq, NULL);      /* unit 095: its steps, while the report is open (EIGENVALUES has none) */
         c->cas_rep_row = onx ? c->x.row : 0;   /* unit 094: what the answer's row links to (none from the list) */
         return ABN_OK;
     }
@@ -4085,7 +4117,12 @@ static abn_status cas_step(ab_calc *c, int op, int var, const char *repl, const 
     case CASIM_TOO_LONG: return ABN_CAS_TOO_LONG;
     case CASIM_NO_ROOM: return ABN_CAS_NO_ROOM;
     case CASIM_NOT_POLYNOMIAL: return ABN_CAS_NOT_POLY;          /* unit 048 rule 6 */
-    case CASIM_NOT_NUMERIC: return ABN_CAS_NOT_NUMERIC;
+    case CASIM_NOT_NUMERIC: return op == CASIM_MATRIX ? ABN_MAT_NOT_NUMERIC : ABN_CAS_NOT_NUMERIC;   /* T371 (A6) */
+    case CASIM_SIZE_MISMATCH: return ABN_MAT_SIZE;          /* T371 (A6, §7): the matrix call's statuses */
+    case CASIM_SINGULAR: return ABN_MAT_SINGULAR;
+    case CASIM_INCONSISTENT: return ABN_NO_SOLUTION;        /* the calculator's own words for its linear solve (msg.c) */
+    case CASIM_MANY_SOLUTIONS: return ABN_MULT_SOLUTION;
+    case CASIM_UNLIKE_RADICALS: return ABN_MAT_UNLIKE;
     case CASIM_NOT_INTEGRABLE: return ABN_CAS_NOT_INTEGRABLE;
     case CASIM_BAD_ARG:                     /* ∫ and FACTOR take an expression; the variable and angle are in range */
         if (op == CASIM_SUM) return ABN_CAS_BAD_BOUND;  /* 070: the equation was refused before the call */

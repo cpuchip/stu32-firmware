@@ -28,7 +28,9 @@ enum {
     F_REGX, F_REGY, F_REGZ, F_REGT,
     F_AND, F_XOR, F_OR, F_NOT, F_NAND, F_NOR, F_PCT,
     F_CUBE, F_CBRT,
-    F_ERF, F_ERFC, F_NCDF, F_NCDFC, F_NCDFINV       /* unit 097: STU's only */
+    F_ERF, F_ERFC, F_NCDF, F_NCDFC, F_NCDFINV,      /* unit 097: STU's only */
+    F_MDET, F_MTRN, F_MINV, F_MRANK, F_MRREF, F_MNORM, F_MEIGV, F_MEVEC,   /* T371: casim's matrix names, STU's only */
+    F_MLSOLVE, F_MDOT, F_MCROSS, F_MPROJ                                    /* (two arguments) */
 };
 
 static const fname NAMES[] = {
@@ -64,6 +66,12 @@ static const fname NAMES[] = {
        in STU); in STU's equations and lines only (refused as SYNTAX in 33s and 35s ones, which have neither) */
     {"ERF", K1, F_ERF}, {"ERFC", K1, F_ERFC}, {"NCDF", K1, F_NCDF}, {"NCDFC", K1, F_NCDFC},
     {"NCDFINV", K1, F_NCDFINV},
+    /* T371 (work/matrix-screen.md §5.4, abacus #24219 rule 4): casim's matrix names (docs/language.md's matrix), so they
+       aren't written apart into letters; in STU's equations and lines only, as 097's, and never a number: a matrix's
+       answer comes from the matrix call (cas_step), and read as a number it is NOT A NUMBER (082) */
+    {"DET", K1, F_MDET}, {"TRANSPOSE", K1, F_MTRN}, {"INVERSE", K1, F_MINV}, {"RANK", K1, F_MRANK},
+    {"RREF", K1, F_MRREF}, {"NORM", K1, F_MNORM}, {"EIGENVALUES", K1, F_MEIGV}, {"EIGENVECTORS", K1, F_MEVEC},
+    {"LINSOLVE", K2, F_MLSOLVE}, {"DOT", K2, F_MDOT}, {"CROSS", K2, F_MCROSS}, {"PROJ", K2, F_MPROJ},
 };
 
 /* Unit 041 D (abacus #4880, strict both ways): a name only the 33s's equations take (33), only the 35s's and STU's (35),
@@ -144,12 +152,12 @@ typedef struct {
 
 /* Unit 086: one operation of the parse, as ab_eqn_words rebuilds the tree from them (a number's text by its offset and
    length, a variable's or an indirect's letter, a name's id, a binary operator's character) */
-enum { SN_NUM, SN_VAR, SN_NAME0, SN_ANS, SN_IND, SN_NEG, SN_FACT, SN_FN1, SN_FN2, SN_BIN, SN_VEC, SN_EQ };
+enum { SN_NUM, SN_VAR, SN_NAME0, SN_ANS, SN_IND, SN_NEG, SN_FACT, SN_FN1, SN_FN2, SN_BIN, SN_VEC, SN_EQ, SN_ROW, SN_MAT };
 #define SAY_NODES (2 * AB_EQN_LEN)  /* a node a byte at most, and an implied product one more between two */
 typedef struct {
     uint8_t kind, op, n;            /* n: its operands, the last n nodes before it */
     int16_t id, at, len;
-    int16_t kid[3];
+    int16_t kid[4];                 /* (T371: a matrix's row has up to 4 entries, a matrix up to 4 rows) */
 } say_node;
 struct say_rec {
     say_node nd[SAY_NODES];
@@ -260,6 +268,10 @@ static void kop(parser *p, ab_op op, const ab_val *y, ab_val *x)
 /* Two arguments, as typed (a, b): RPN's Y, X order kept, XROOT's reversed (p.6-16). */
 static void apply2(parser *p, int id, ab_val *a, const ab_val *b)
 {
+    if (id >= F_MLSOLVE) {                      /* T371: a matrix name has no number (above) */
+        if (!p->check) fail(p, ABN_NOT_NUMBER);
+        return;
+    }
     if (id == F_XROOT) {
         ab_val i = *a;
         *a = *b;
@@ -471,6 +483,42 @@ static __attribute__((noinline)) void parse_vector(parser *p, ab_val *v)
     if (k > 2) v->p3 = e[2].re;
 }
 
+/* T371 (work/matrix-screen.md §2): a matrix in STU, as casim's matrix call reads one (docs/language.md's matrix): rows
+   [a,b,...] of 1 to 4 entries each, 1 to 4 of them, each entry an expression; rows of unlike lengths are casim's to
+   refuse (SIZE MISMATCH). A matrix is never a number: evaluated it is NOT A NUMBER (082), and only the matrix call
+   works it. The outer "[" is read; the parse stands at the first row's "[". Each row costs a group's 8 units (047). */
+static __attribute__((noinline)) void parse_matrix(parser *p, ab_val *v)
+{
+    int rows = 0;
+    if (!descend(p, 8)) return;
+    do {
+        int k = 0;
+        if (rows == 4 || !at(p, "[")) {
+            fail(p, ABN_SYNTAX);
+            break;
+        }
+        if (!descend(p, 8)) break;
+        do {
+            ab_val e;
+            if (k == 4) {
+                fail(p, ABN_SYNTAX);
+                break;
+            }
+            parse_add(p, &e);
+            k++;
+        } while (p->st == ABN_OK && at(p, ","));
+        ascend(p, 8);
+        if (p->st == ABN_OK && !at(p, "]")) fail(p, ABN_SYNTAX);
+        rec(p, SN_ROW, 0, 0, 0, 0, k);
+        rows++;
+    } while (p->st == ABN_OK && at(p, ","));
+    ascend(p, 8);
+    if (p->st == ABN_OK && !at(p, "]")) fail(p, ABN_SYNTAX);
+    rec(p, SN_MAT, 0, 0, 0, 0, rows);
+    if (!p->check) fail(p, ABN_NOT_NUMBER);
+    (void)v;
+}
+
 /* RND(x:n)'s n, after RND's x is in v (PROVISIONAL: abacus #4880; Michael's field check on his 33s): x rounded as the
    display mode would with digit setting n (33s p.6-15) */
 static __attribute__((noinline)) void parse_rnd2(parser *p, ab_val *v)
@@ -579,7 +627,8 @@ static void parse_prim(parser *p, ab_val *v)
             fail(p, ABN_SYNTAX);
             return;
         }
-        parse_vector(p, v);
+        if (p->implied && p->s[p->i] == '[') parse_matrix(p, v);  /* T371: STU's [[ is a matrix */
+        else parse_vector(p, v);
         return;
     }
     /* a name: the longest that fits; a function name needs its "(" */
@@ -593,7 +642,7 @@ static void parse_prim(parser *p, ab_val *v)
                 fail(p, ABN_SYNTAX);
                 return;
             }
-            if (f->id >= F_ERF && f->id <= F_NCDFINV && !p->implied) {     /* unit 097: STU's names */
+            if (f->id >= F_ERF && !p->implied) {     /* unit 097's names and T371's: STU's only */
                 fail(p, ABN_SYNTAX);
                 return;
             }
@@ -620,6 +669,10 @@ static void parse_prim(parser *p, ab_val *v)
                 return;
             }
             rec(p, SN_FN1, f->id, 0, 0, 0, 1);
+            if (f->id >= F_MDET) {              /* T371: a matrix name has no number */
+                if (!p->check) fail(p, ABN_NOT_NUMBER);
+                return;
+            }
             kop(p, OPS[f->id], NULL, v);
             return;
         }
@@ -996,6 +1049,11 @@ static const say_name SAY_NAMES[] = {
     {F_ERF, "the error function of", 0, 0}, {F_ERFC, "the complementary error function of", 0, 0},       /* (097) */
     {F_NCDF, "the normal probability below", 0, 0}, {F_NCDFC, "the normal probability above", 0, 0},
     {F_NCDFINV, "the normal quantile of", 0, 0},
+    {F_MDET, "the determinant of", 0, 0}, {F_MTRN, "the transpose of", 0, 0}, {F_MINV, "the inverse of", 0, 0},  /* T371 */
+    {F_MRANK, "the rank of", 0, 0}, {F_MRREF, "the reduced row echelon form of", 0, 0}, {F_MNORM, "the norm of", 0, 0},
+    {F_MEIGV, "the eigenvalues of", 0, 0}, {F_MEVEC, "the eigenvectors of", 0, 0},
+    {F_MLSOLVE, "the solution X of", "times X equals", 0}, {F_MDOT, "the dot product of", "and", 0},
+    {F_MCROSS, "the cross product of", "and", 0}, {F_MPROJ, "the projection of", "onto", 0},
     /* two arguments */
     {F_IDIV, "the integer quotient of", "and", 0}, {F_RMDR, "the remainder of", "divided by", 0},
     {F_PCTCHG, "the percent change from", "to", 0}, {F_XROOT, "the root of index", "of", 0},
@@ -1157,7 +1215,8 @@ static void say_num(say_out *w, const say_node *d)
    complex) */
 static bool say_lone(const say_out *w, const say_node *d)
 {
-    if (d->kind == SN_VAR || d->kind == SN_NAME0 || d->kind == SN_IND || d->kind == SN_ANS) return true;
+    if (d->kind == SN_VAR || d->kind == SN_NAME0 || d->kind == SN_IND || d->kind == SN_ANS || d->kind == SN_MAT)
+        return true;                            /* (T371: a matrix ends itself, "end matrix") */
     if (d->kind != SN_NUM || say_frac(w, d)) return false;
     for (int i = 0; i < d->len; i++)
         if (w->src[d->at + i] == 'i' || (unsigned char)w->src[d->at + i] == 0xce) return false;
@@ -1204,6 +1263,15 @@ static void say_say(say_out *w, int k, int cx)
         if (wrap) say_w(w, "end quantity");
         return;
     }
+    case SN_MAT:                                /* T371: "the matrix row 1 and 2 row 3 and 4 end matrix" */
+        say_w(w, "the matrix");
+        for (int i = 0; i < d->n; i++) {
+            const say_node *r = &w->nd[d->kid[i]];
+            say_w(w, "row");
+            for (int j = 0; j < r->n; j++) { if (j) say_w(w, "and"); say_say(w, r->kid[j], CX_MORE); }
+        }
+        say_w(w, "end matrix");
+        return;
     case SN_VEC:
         say_w(w, "the vector");
         for (int i = 0; i < d->n; i++) { if (i) say_w(w, "and"); say_say(w, d->kid[i], i == d->n - 1 ? CX_LAST : CX_MORE); }
@@ -1283,7 +1351,7 @@ static int say_text(ab_calc *c, const char *text, int model, bool ans, char *out
     int stk[SAY_NODES], sn = 0;                 /* the postfix record rebuilt as a tree */
     for (int i = 0; i < r.n; i++) {
         say_node *d = &r.nd[i];
-        if (d->n > sn || d->n > 3) return -1;
+        if (d->n > sn || d->n > 4) return -1;
         for (int j = d->n - 1; j >= 0; j--) d->kid[j] = (int16_t)stk[--sn];
         stk[sn++] = i;
     }

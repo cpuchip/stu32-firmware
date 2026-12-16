@@ -13,5 +13,5 @@ U04 | a vector through d/dX is refused at "[" | MODE35 EQ:[1,2]+X C STU EQN CASD
 U05 | a vector through SOLVE is refused at "[" | MODE35 EQ:[1,2]×[3,4] C STU EQN CASSOLVE:X | ERR %ERRMSG=UNSUPPORTED_[ %EQN=1
 U06 | a matrix's text is refused at "[" | MODE35 EQ:[[1,2],[3,4]] C STU EQN CASSIMP | ERR %ERRMSG=UNSUPPORTED_[ %EQN=1
 U07 | DET of a row is refused at "[" | STU EQ:DET([1,2]) CASSIMP | ERR %ERRMSG=UNSUPPORTED_[ %EQN=1
-U08 | DET( outside the matrix call is three letters times a group | STU EQ:DET(X)+1 CASSIMP | %XLINE=D×E×T×X+1 %ERRMSG=none %EQN=2
-U09 | so is TRANSPOSE(, through d/dX | STU EQ:TRANSPOSE(X) CASD:X | %XLINE=A×E×N×O×P×R×S^2×T %ERRMSG=none %EQN=2
+U08 | DET( outside the matrix call is three letters times a group. Amended by T371 (the matrix screen, work/matrix-screen-build.md step 1): STU reads the matrix names as names now (§5.4), and SIMP sends DET( to the matrix call, where the letter X is no entry: ENTRY NOT NUMERIC (A6). Until then it expected %XLINE=D×E×T×X+1 %ERRMSG=none %EQN=2 | STU EQ:DET(X)+1 CASSIMP | ERR %ERRMSG=ENTRY_NOT_NUMERIC %EQN=1
+U09 | so is TRANSPOSE(, through d/dX. Amended by T371 (the matrix screen, work/matrix-screen-build.md step 1): STU reads the matrix names as names now (§5.4), and no key but SIMP takes one (casim reads them only in the matrix call): UNSUPPORTED and the name. Until then it expected %XLINE=A×E×N×O×P×R×S^2×T %ERRMSG=none %EQN=2 | STU EQ:TRANSPOSE(X) CASD:X | ERR %ERRMSG=UNSUPPORTED_TRANSPOSE %EQN=1

@@ -92,9 +92,15 @@ typedef enum {
                                fails at the stored values: CONDITION FAILS (abacus's word; a card to Michael) */
     ABN_NO_REGISTER,        /* unit 099 (work/stu-indirect.md, decision 100's simpler STU model): STU's (i) given an index
                                that names no register (or, in a jump, no label 1-26): NO REGISTER */
+    ABN_MAT_SIZE,           /* T371 (A6, work/matrix-screen.md §7): casim's SIZE_MISMATCH, sizes a matrix op can't take:
+                               SIZE MISMATCH */
+    ABN_MAT_SINGULAR,       /* T371: casim's SINGULAR, the inverse of a singular matrix: SINGULAR */
+    ABN_MAT_UNLIKE,         /* T371: casim's UNLIKE_RADICALS, a sum of unlike square roots: UNLIKE ROOTS */
+    ABN_MAT_NOT_NUMERIC,    /* T371: casim's NOT_NUMERIC on the matrix call, an entry not a number (or EIGENVALUES of a
+                               matrix carrying a root): ENTRY NOT NUMERIC */
 } abn_status;
 
-#define ABN_STATUS_LAST ABN_NO_REGISTER        /* the last status: loops over every status end here (056: screen_test's
+#define ABN_STATUS_LAST ABN_MAT_NOT_NUMERIC        /* the last status: loops over every status end here (056: screen_test's
                                                ended at ABN_BAD_IMAGE and missed every one after it) */
 
 abn abn_zero(void);

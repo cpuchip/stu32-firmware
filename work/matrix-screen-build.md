@@ -26,4 +26,65 @@ Each step ends green (`make test`, the census showing only the lines the step na
 
 ## The record
 
-(Filled in as each step lands.)
+### Step 1: the call and the names
+
+**What it does:**
+- **The names (§5.4).** eqn.c learns DET, TRANSPOSE, INVERSE, RANK, RREF, NORM, EIGENVALUES, EIGENVECTORS (one
+  argument) and LINSOLVE, DOT, CROSS, PROJ (two). They're STU's only, refused as SYNTAX in 33s and 35s equations, as
+  097's ERF and NCDF are (abacus #24219 rule 4). A name read as a number is NOT A NUMBER (082), so no number is ever
+  made from one. `2DET(A)` is 2×DET(A), `ADET(A)` is A×DET(A).
+- **The matrix (§2).** In STU, `[[` starts a matrix: 1 to 4 rows of 1 to 4 entries, each entry an expression. Read as a
+  number it is NOT A NUMBER. A 35s vector, `[1,2]`, is read as before.
+- **The call (§6).** An STU text holding `[[` or a name with its `(` goes to `casim_run` with `CASIM_MATRIX`
+  wherever it went to simplify (SIMP and EXPND, on the list and on X). The answer replaces X or is inserted as
+  SIMP's is; a number alone is a number (088). EIGENVALUES' line opens SOLVE's report (§9), nothing inserted.
+- **The statuses (§7, A6).** SIZE MISMATCH, SINGULAR, UNLIKE ROOTS and ENTRY NOT NUMERIC are four new statuses (51
+  to 54); casim's INCONSISTENT and MANY_SOLUTIONS read NO SOLUTION and MULT SOLUTION, the calculator's existing
+  statuses for its linear solve (msg.c:32-33). casim's NOT_NUMERIC on the matrix call reads ENTRY NOT NUMERIC; on
+  SOLVE it still reads COEF NOT NUMERIC.
+- **The speech (unit 086).** A matrix is said by rows, "the matrix row 1 and 2 row 3 and 4 end matrix", and each name
+  in words ("the determinant of", "the solution X of A times X equals B"). say_node's kids went from 3 to 4, host only
+  (the devices record nothing).
+
+**Where it differs from the blueprint, each my call within the asks, for abacus to rule on:**
+1. **The image version is 28, not "+0" (§11).** A message is saved with the image, and each status has the version
+   from which an image may hold it (state.c's STATUS_SINCE). The four new statuses are 28, so an image saved while one
+   of them shows is 28; any other image is saved as before. That is 097's and 099's way. tests/golden-v28-4c.img (the
+   newer firmware's image, 4C) became golden-v29-4c.img, regenerated at 29 by scripts/mk_golden_newer.py, as at each
+   bump.
+2. **The other CAS keys refuse a matrix text by name.** The list now keeps `DET(` as the name, so d/dX, SOLVE, ∫,
+   FACTOR and the rest would pass it to casim, whose only answer outside the matrix call is SYNTAX. They refuse it
+   first with UNSUPPORTED and the first name in the text, or `[` for a matrix with no name. That is what they said for
+   `[` before (1.18.0's U06).
+3. **EIGENVECTORS( is refused by name until step 7** (SIMP: UNSUPPORTED EIGENVECTORS). The matrix call's plain line
+   for it is the pages joined with " | ", which isn't an equation, and step 7 shows the pages.
+4. **EIGEN's hint names its own page:** `NO REAL ROOTS. MATRIX3 CPLX ON`. §8 offered "CPLX ON" for both; SOLVE's
+   `NO REAL ROOTS. CAS3 CPLX ON` is unchanged, so no older line moves.
+5. **A name on a letter is ENTRY NOT NUMERIC,** as casim answers (`DET(X)`: the letter is no entry); on a number it is
+   SIZE MISMATCH (`DET(2)`). §5.4 said SIZE MISMATCH for both.
+
+**The tests:** tests/matrix-screen-soroban.txt, run by `make test`:
+- 22 M lines from work/matrix-screen-evidence/oracle.py, which works each answer in Python's fractions (cofactors,
+  the adjugate, Gauss-Jordan, substitution back; no casim). `make test` runs `oracle.py --check` on the file first.
+- N lines for X, LASTx, the names in each model, the other keys and the speech; S lines for each status and a
+  version 28 image; E lines for EIGENVALUES and CPLX.
+
+**The census:** at the step's code, before the new file, `make -i test` moved the five repin files' lines that type a
+matrix name, and nothing else but two tests of the image version (below):
+- **24 lines amended, each saying why** ("Amended by T371 ... Until then it expected ..."): 1.18.0's U08, U09;
+  1.19.0's V01 to V07; 1.20.0's W01 to W08; 1.21.0's X01, X02, X04; 1.22.0's Y01 to Y04 and Y06 (Y03 and, on its way,
+  Y01 move to step 7's interim refusal). abacus's ruling allowed 25 (#24219); the 1.22.0 file's are 5 more.
+- **expr_test's and screen_test's 4C checks** failed on the version until the fixture was regenerated (above).
+- **056's D56** passed throughout, but its "one past the last status" (51) became a status, refused only for its
+  version. It now writes 55, the new one past.
+- The depth model (tests/eqn_depth.py, which eqn_depth_fuzz checks against the parser) learned the matrix; the fuzz
+  now builds matrices too.
+
+**Measured:** `make test` rc 0, 22,942/22,942 vectors and 62,648/62,648 expectations
+(work/matrix-screen-evidence/step1-make-test.txt).
+
+**Falsified (step1-falsify.txt):**
+- four planted expectations failed exactly those four;
+- CASIM_COMPLEX dropped on the matrix path failed E03 alone;
+- the oracle's --check caught a changed M line;
+- eqn_depth.py's row cost changed from 8 to 6 made 331 of 3,000 equations differ.

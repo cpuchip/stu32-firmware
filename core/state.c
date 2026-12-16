@@ -62,6 +62,7 @@ static const uint8_t STATUS_SINCE[] = {
     21, 21, 21,                 /* unit 082: ABN_EXPR_FULL, ABN_NOT_NUMBER, ABN_OLDER_FW (4C) */
     22,                         /* the CAS 038 repin: ABN_CAS_CONDITION */
     27,                         /* unit 099: ABN_NO_REGISTER */
+    28, 28, 28, 28,             /* T371: ABN_MAT_SIZE .. ABN_MAT_NOT_NUMERIC */
 };
 _Static_assert(sizeof STATUS_SINCE == ABN_STATUS_LAST + 1, "an image version for every status (STATUS_SINCE)");
 

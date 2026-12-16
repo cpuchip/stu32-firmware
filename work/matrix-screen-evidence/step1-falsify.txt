@@ -1,0 +1,15 @@
+# step 1's falsify runs (tests/matrix-screen-soroban.txt at step 1; $SCRATCH is the seat's scratch directory)
+## the plant: four expectations made wrong (M03 72->-72, S02 SINGULAR->SIZE_MISMATCH, E01 X=3->X=2, N02 ÷2->÷4)
+FAIL M03: expected %EQ=-72, got 72
+FAIL N02: expected %XEXPR=[[-4,2],[3,-1]]÷4, got [[-4,2],[3,-1]]÷2
+FAIL S02: expected %ERRMSG=SIZE_MISMATCH, got SINGULAR
+FAIL E01: expected %CASREP=SOLVED:_X=1;_X=2, got SOLVED:_X=1;_X=3
+$SCRATCH/plant-s1.txt: 45/49 vectors, 108/112 expectations
+## the mutation: CASIM_COMPLEX dropped on the matrix path (cas_step's request), then restored
+FAIL E03: expected %CASREP=SOLVED:_X=-0i1;_X=0i1, got NO_REAL_ROOTS
+tests/matrix-screen-soroban.txt: 48/49 vectors, 111/112 expectations
+## the oracle's own plant: M03's 72 made 73 in a copy
+oracle --check: 21/22 M lines are the oracle's: differ M03
+## the depth model's plant: tests/eqn_depth.py's row descend 8 made 6
+eqn_depth_fuzz: 3000 equations (460 past 153), 331 differing
+## restored: eqn_depth_fuzz 0 differing; tests/matrix-screen-soroban.txt 49/49, 112/112

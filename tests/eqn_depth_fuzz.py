@@ -44,6 +44,11 @@ def nest(model):
         if k < 0.2:
             return "(" + build(budget - 2, depth + 1) + ")"
         if k < 0.3:
+            if model == "STU" and R.random() < 0.4:    # T371: an STU matrix, 1 to 4 rows of 1 to 4, one entry nested
+                rows, cols = R.randint(1, 4), R.randint(1, 4)
+                cells = [[operand() for _ in range(cols)] for _ in range(rows)]
+                cells[R.randrange(rows)][R.randrange(cols)] = build(budget - 6 * rows * cols, depth + 1)
+                return "[[" + "],[".join(",".join(r) for r in cells) + "]]"
             return "[" + build(budget - 3, depth + 1) + ("," + operand() if R.random() < 0.5 else "") + "]"
         if k < 0.5:
             f = R.choice(FUNCS)

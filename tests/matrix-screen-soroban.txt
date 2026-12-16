@@ -1,0 +1,56 @@
+# T371, the matrix screen (work/matrix-screen.md, Michael's A286 "All as recommended"; the build: work/matrix-screen-build.md).
+# Step 1, the call and the names (§5.4, §6, §7). M lines: each answer worked again apart from casim, in Python's fractions,
+# by work/matrix-screen-evidence/oracle.py, which `make test` runs with --check against this file before it runs.
+M01 | DET of a 2×2 (oracle.py) | STU EQ:DET([[1,2],[3,4]]) CASSIMP | %EQ=-2 %ERRMSG=none %EQN=2
+M02 | DET of a 3×3 (oracle.py) | STU EQ:DET([[2,-1,0],[-1,2,-1],[0,-1,2]]) CASSIMP | %EQ=4 %ERRMSG=none %EQN=2
+M03 | DET of a 4×4 (oracle.py) | STU EQ:DET([[1,2,3,4],[5,6,7,8],[2,6,4,8],[3,1,1,2]]) CASSIMP | %EQ=72 %ERRMSG=none %EQN=2
+M04 | DET of fractions (a Hilbert 3×3) (oracle.py) | STU EQ:DET([[1,1÷2,1÷3],[1÷2,1÷3,1÷4],[1÷3,1÷4,1÷5]]) CASSIMP | %EQ=1÷2160 %ERRMSG=none %EQN=2
+M05 | TRANSPOSE of a 2×3 (oracle.py) | STU EQ:TRANSPOSE([[1,2,3],[4,5,6]]) CASSIMP | %EQ=[[1,4],[2,5],[3,6]] %ERRMSG=none %EQN=2
+M06 | INVERSE of a 2×2, over one number (oracle.py) | STU EQ:INVERSE([[1,2],[3,4]]) CASSIMP | %EQ=[[-4,2],[3,-1]]÷2 %ERRMSG=none %EQN=2
+M07 | INVERSE of a 3×3 (oracle.py) | STU EQ:INVERSE([[2,-1,0],[-1,2,-1],[0,-1,2]]) CASSIMP | %EQ=[[3,2,1],[2,4,2],[1,2,3]]÷4 %ERRMSG=none %EQN=2
+M08 | INVERSE of a 4×4 (oracle.py) | STU EQ:INVERSE([[1,2,3,4],[5,6,7,8],[2,6,4,8],[3,1,1,2]]) CASSIMP | %EQ=[[-6,2,-2,12],[-30,10,8,-12],[6,10,-10,-12],[21,-13,4,12]]÷36 %ERRMSG=none %EQN=2
+M09 | INVERSE of fractions (the Hilbert 3×3: integers) (oracle.py) | STU EQ:INVERSE([[1,1÷2,1÷3],[1÷2,1÷3,1÷4],[1÷3,1÷4,1÷5]]) CASSIMP | %EQ=[[9,-36,30],[-36,192,-180],[30,-180,180]] %ERRMSG=none %EQN=2
+M10 | RANK of a singular 3×3 (oracle.py) | STU EQ:RANK([[1,2,3],[4,5,6],[7,8,9]]) CASSIMP | %EQ=2 %ERRMSG=none %EQN=2
+M11 | RREF of a singular 3×3 (oracle.py) | STU EQ:RREF([[1,2,3],[4,5,6],[7,8,9]]) CASSIMP | %EQ=[[1,0,-1],[0,1,2],[0,0,0]] %ERRMSG=none %EQN=2
+M12 | RREF of a 2×4 (oracle.py) | STU EQ:RREF([[2,4,-2,6],[1,3,1,4]]) CASSIMP | %EQ=[[1,0,-5,1],[0,1,2,1]] %ERRMSG=none %EQN=2
+M13 | LINSOLVE of a 3×3 system (oracle.py) | STU EQ:LINSOLVE([[2,-1,0],[-1,2,-1],[0,-1,2]],[[1],[0],[1]]) CASSIMP | %EQ=[[1],[1],[1]] %ERRMSG=none %EQN=2
+M14 | LINSOLVE with two right sides (oracle.py) | STU EQ:LINSOLVE([[1,2],[3,4]],[[5,1],[6,0]]) CASSIMP | %EQ=[[-8,-4],[9,3]]÷2 %ERRMSG=none %EQN=2
+M15 | DOT of a row and a column (oracle.py) | STU EQ:DOT([[1,2,3]],[[4],[-5],[6]]) CASSIMP | %EQ=12 %ERRMSG=none %EQN=2
+M16 | CROSS of two rows (oracle.py) | STU EQ:CROSS([[1,2,3]],[[4,5,6]]) CASSIMP | %EQ=[[-3,6,-3]] %ERRMSG=none %EQN=2
+M17 | PROJ onto a column, shaped as it (oracle.py) | STU EQ:PROJ([[3,4,0]],[[1],[1],[1]]) CASSIMP | %EQ=[[7÷3],[7÷3],[7÷3]] %ERRMSG=none %EQN=2
+M18 | NORM with a square factor (oracle.py) | STU EQ:NORM([[2,4,4,6]]) CASSIMP | %EQ=6×SQRT(2) %ERRMSG=none %EQN=2
+M19 | NORM that is whole (oracle.py) | STU EQ:NORM([[3],[4]]) CASSIMP | %EQ=5 %ERRMSG=none %EQN=2
+M20 | a 2×3 times a 3×2 (oracle.py) | STU EQ:[[1,2,3],[4,5,6]]×[[7,8],[9,10],[11,12]] CASSIMP | %EQ=[[58,64],[139,154]] %ERRMSG=none %EQN=2
+M21 | a sum of fractions (oracle.py) | STU EQ:[[1÷2,1÷3]]+[[1÷6,-1÷3]] CASSIMP | %EQ=[[2÷3,0]] %ERRMSG=none %EQN=2
+M22 | a difference (oracle.py) | STU EQ:[[1,2,3,4],[5,6,7,8],[2,6,4,8],[3,1,1,2]]-[[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]] CASSIMP | %EQ=[[0,1,2,3],[4,5,6,7],[1,5,3,7],[2,0,0,1]] %ERRMSG=none %EQN=2
+# On X (unit 088's CAS on the stack): a number alone is a number, a matrix an expression, LASTx the old X
+N01 | DET on X is a number | STU EQ:DET([[1,2],[3,4]]) EQDROP CASSIMP | %XLINE=-2.0000 %XEXPR=none
+N02 | INVERSE on X is an expression, over one number | STU EQ:INVERSE([[1,2],[3,4]]) EQDROP CASSIMP | %XEXPR=[[-4,2],[3,-1]]÷2
+N03 | LASTx holds the typed text | STU EQ:INVERSE([[1,2],[3,4]]) EQDROP CASSIMP LASTX | %XEXPR=INVERSE([[1,2],[3,4]]) %YEXPR=[[-4,2],[3,-1]]÷2
+# The names: STU's own, read as names (2DET is 2×DET), refused as SYNTAX in 33s and 35s equations (abacus #24219 rule 4)
+N04 | a number before a name multiplies it | STU EQ:2DET([[1,2],[3,4]]) CASSIMP | %EQ=-4 %EQN=2
+N05 | a letter before a name: A×DET(…), and the letter is no entry | STU EQ:ADET([[1,2],[3,4]]) CASSIMP | ERR %EQ=A×DET([[1,2],[3,4]]) %ERRMSG=ENTRY_NOT_NUMERIC %EQN=1
+N06 | in a 35s equation DET( is a syntax error | MODE35 EQ:DET(A) C STU EQN CASSIMP | ERR %ERRMSG=SYNTAX_ERROR %EQN=1
+N07 | and in a 33s equation | MODE33 EQ:DET(A) C STU EQN CASSIMP | ERR %ERRMSG=SYNTAX_ERROR %EQN=1
+N08 | d/dX doesn't take a matrix: UNSUPPORTED and the first name | STU EQ:DET([[X,1],[1,X]]) CASD:X | ERR %ERRMSG=UNSUPPORTED_DET %EQN=1
+N09 | nor SOLVE, a matrix with no name: UNSUPPORTED [ | STU EQ:[[1,2]]×[[X],[1]]=3 CASSOLVE:X | ERR %ERRMSG=UNSUPPORTED_[ %CASREP=none
+N10 | the spoken equation reads a matrix by rows (unit 086) | STU EQ:DET([[1,2],[3,4]]) | %EQSAY=the determinant of the matrix row 1 and 2 row 3 and 4 end matrix
+N11 | and a name of two arguments in its own words | STU EQ:LINSOLVE([[1,2],[3,4]],[[5],[6]]) | %EQSAY=the solution X of the matrix row 1 and 2 row 3 and 4 end matrix times X equals the matrix row 5 row 6 end matrix
+# The statuses (A6): casim's five matrix statuses and NOT_NUMERIC on the matrix call, each in the calculator's words
+S01 | sizes that don't fit | STU EQ:[[1,2],[3,4]]+[[1,2,3],[4,5,6],[7,8,9]] CASSIMP | ERR %ERRMSG=SIZE_MISMATCH %EQN=1
+S02 | the inverse of a singular matrix | STU EQ:INVERSE([[1,2],[2,4]]) CASSIMP | ERR %ERRMSG=SINGULAR %EQN=1
+S03 | a system with no solution: the built-in solve's words (msg.c) | STU EQ:LINSOLVE([[1,2],[2,4]],[[1],[3]]) CASSIMP | ERR %ERRMSG=NO_SOLUTION %EQN=1
+S04 | a system with many | STU EQ:LINSOLVE([[1,2],[2,4]],[[1],[2]]) CASSIMP | ERR %ERRMSG=MULT_SOLUTION %EQN=1
+S05 | a sum of unlike roots | STU EQ:NORM([[1,1]])+1 CASSIMP | ERR %ERRMSG=UNLIKE_ROOTS %EQN=1
+S06 | an entry that isn't a number | STU EQ:[[X,1]]+[[1,1]] CASSIMP | ERR %ERRMSG=ENTRY_NOT_NUMERIC %EQN=1
+S07 | past 4 entries a row | STU EQ:[[1,2,3,4,5]]×2 CASSIMP | ERR %ERRMSG=SIZE_MISMATCH %EQN=1
+S08 | COEF NOT NUMERIC stays SOLVE's | STU EQ:A×X^3+X=1 CASSOLVE:X | ERR %ERRMSG=COEF_NOT_NUMERIC
+S09 | an image saved with a matrix message showing loads with it (version 28) | STU EQ:[[1,2]]+[[1],[2]] CASSIMP SAVE LOAD | ERR %ERRMSG=SIZE_MISMATCH
+S10 | the last status, 54, loads from it | STU EQ:[[1,2]]+[[1],[2]] CASSIMP SAVE SETBYTE:50:54 FIXCRC LOAD | ERR %ERRMSG=ENTRY_NOT_NUMERIC
+# EIGENVALUES (§8, §9, A7): solve's line opens SOLVE's report, nothing inserted; complex ones under CAS3's CPLX
+E01 | two real eigenvalues | STU EQ:EIGENVALUES([[2,1],[1,2]]) CASSIMP | %CASREP=SOLVED:_X=1;_X=3 %EQN=1 %STEPREQ=-
+E02 | none real, CPLX off: where to turn it on | STU EQ:EIGENVALUES([[0,-1],[1,0]]) CASSIMP | %CASREP=NO_REAL_ROOTS._MATRIX3_CPLX_ON
+E03 | with CPLX on | STU CASCPLX EQ:EIGENVALUES([[0,-1],[1,0]]) CASSIMP | %CASREP=SOLVED:_X=-0i1;_X=0i1
+E04 | SOLVE's own hint is unchanged | STU EQ:X^2+1 CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON
+N12 | a name on a number is the matrix call's SIZE MISMATCH (casim: any of the names on a number) | STU EQ:DET(2) CASSIMP | ERR %ERRMSG=SIZE_MISMATCH %EQN=1
+N13 | a letter holds a matrix, as any expression (the blueprint's P08) | STU EQ:[[1,2],[3,4]] EQDROP STO:A CLX RCL:A | %XEXPR=[[1,2],[3,4]]
