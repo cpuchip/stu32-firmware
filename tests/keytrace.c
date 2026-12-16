@@ -21,7 +21,8 @@ static unsigned long long next(void)
 static unsigned below(unsigned n) { return (unsigned)(next() % n); }
 
 /* the starts: a clear calculator, a program stopped by an error, an equation's prompt, a SOLVE's prompt, an equation
-   being typed; in 33s, 35s and STU */
+   being typed; unit 113: a program's SOLVE and its integral waiting at INPUT B (LBL A: INPUT B, RCL X, +, RTN; FN A);
+   in 33s, 35s and STU */
 static void start(ab_calc *c, int s)
 {
     static const int M[3] = {33, 35, AB_MODEL_STU};
@@ -40,6 +41,15 @@ static void start(ab_calc *c, int s)
         break;
     case 4:
         ab_do_arg(c, AB_EQN, 0);
+        break;
+    case 5: case 6:
+        ab_do(c, AB_PRGM), ab_do_arg(c, AB_LBL, 0), ab_do_arg(c, AB_INPUT, AB_VAR_A + 1);
+        ab_do_arg(c, AB_RCL, AB_VAR_A + 23), ab_do(c, AB_ADD), ab_do(c, AB_RTN), ab_do(c, AB_PRGM);
+        ab_do_arg(c, AB_FN, 0);
+        if (s / 3 == 6) ab_do(c, AB_K0), ab_do(c, AB_ENTER);
+        ab_do(c, AB_K1);
+        c->budget = 2000;
+        ab_do_arg(c, s / 3 == 5 ? AB_SOLVE : AB_INTEG, AB_VAR_A + 23);
         break;
     default:
         break;
@@ -86,7 +96,7 @@ int main(int argc, char **argv)
     static ab_calc c;
     rng = ((argc > 3 ? strtoull(argv[3], NULL, 0) : 1) * 0x9E3779B97F4A7C15ull) | 1;
     for (long r = 0; r < runs; r++) {
-        int s = (int)below(15);
+        int s = (int)below(21);
         start(&c, s);
         for (long k = 0; k < keys; k++) {
             int op, arg;

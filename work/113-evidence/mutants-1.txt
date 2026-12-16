@@ -1,0 +1,15 @@
+insert  4 rows (I1 I2 I3 I4) | 4 rows (I1 I2 I3 I4) | walk: 0 refused or repaired
+delete  9 rows (D1 D2 D3 D4 K1 ...) | 9 rows (D1 D2 D3 D4 K1 ...) | walk: 0 refused or repaired
+clear   5 rows (C1 C2 C3 C4 S1) | 5 rows (C1 C2 C3 C4 S1) | walk: 110 refused or repaired
+fn_eqn  0 rows () | 0 rows () | walk: 0 refused or repaired
+pc      7 rows (D1 D3 D4 I1 I2 ...) | 7 rows (D1 D3 D4 I1 I2 ...) | walk: 0 refused or repaired
+gtopos  3 rows (GPI33 GPI35 GPIST) | 6 rows (GPI33 GPI35 GPIST GPS33 GPS35 ...) | walk: 41 refused or repaired
+xeq     21 rows (XEI33 XEI35 XEIST XES33 XES35 ...) | 24 rows (XEI33 XEI35 XEIST XES33 XES35 ...) | walk: 11 refused or repaired
+gto     6 rows (GGI33 GGI35 GGIST GGS33 GGS35 ...) | 6 rows (GGI33 GGI35 GGIST GGS33 GGS35 ...) | walk: 8 refused or repaired
+rtn     3 rows (RTI33 RTI35 RTIST) | 6 rows (RTI33 RTI35 RTIST RTS33 RTS35 ...) | walk: 62 refused or repaired
+stack   BUILD ~/scratch/soroban/mut113/calc.c: In function ‘solve_end’:
+~/scratch/soroban/mut113/calc.c:1450:40: error: unused parameter ‘stack’ [-Werror=unused-parameter]
+ 1450 | static void 
+letter  18 rows (GGI33 GGI35 GGIST GPI33 GPI35 ...) | 18 rows (GGI33 GGI35 GGIST GPI33 GPI35 ...) | walk: 0 refused or repaired
+
+[exited with code 0]

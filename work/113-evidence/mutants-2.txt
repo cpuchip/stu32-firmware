@@ -1,0 +1,6 @@
+# second set (after list_solve_end): rows plain | under AB_SAVELOAD | walk 300000 seed 4
+stack    6 rows (XQI33 XQI35 XQIST XQS33 ...) | 6 rows | walk: 0
+l-xeq    8 rows | 8 rows | walk: 0
+l-solve  16 rows | 16 rows | walk: 0
+l-integ  8 rows (LIN*, after the rows were added) | | walk: 0
+l-susp   0 rows | 0 rows | walk: 0 (equivalent: see the record)

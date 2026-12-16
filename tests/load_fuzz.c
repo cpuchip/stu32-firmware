@@ -222,6 +222,8 @@ static void walk_key(ab_calc *c)
     if (c->stop == AB_STOP_SLICE) ab_continue(c);
 }
 
+static void aim_start(ab_calc *c, int start);
+
 static int walk(long keys)
 {
     static ab_calc c, d;
@@ -229,8 +231,9 @@ static int walk(long keys)
     long fails = 0, n = 0, starts = 0;
     int ops[60][2];
     while (n < keys) {
-        int start = (int)below(9);
-        walk_start(&c, start);
+        int start = (int)below(14);     /* unit 113 (abacus #24803): aim's five too, a program SOLVE and integral
+                                           waiting at INPUT among them; the nine alone never reached an edit under one */
+        aim_start(&c, start);
         starts++;
         for (int k = 0; k < 60 && n < keys; k++, n++) {
             if (k) {

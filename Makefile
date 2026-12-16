@@ -366,6 +366,8 @@ test: all
 	./build/vectors tests/111-soroban.txt    # (unit 111, T392: the statistics registers' bits)
 	./build/vectors tests/112-soroban.txt    # (unit 112, T393: positions left behind; images that load)
 	AB_SAVELOAD=1 AB_STORE=1 ./build/vectors tests/112-soroban.txt
+	./build/vectors tests/113-soroban.txt    # (unit 113, abacus #24803, #24863: a waiting SOLVE ended by edits and run keys)
+	AB_SAVELOAD=1 AB_STORE=1 ./build/vectors tests/113-soroban.txt
 	$(MAKE) -s casim-config    # (unit 108, abacus #24580: the core as casim builds it, no AB_CASIM, in every make test; fails on 2454e31)
 	./build/rows_test
 	./build/eqn_say_test tests/086-corpus.txt    # (unit 086: the round trip over every equation the vectors type)
@@ -602,6 +604,8 @@ sanitize: build/san/load_fuzz build/san/expr_test build/san/app_test build/san/v
 	./build/san/vectors tests/h105-abacus.txt
 	./build/san/vectors tests/106-soroban.txt
 	./build/san/vectors tests/h106-abacus.txt
+	./build/san/vectors tests/113-soroban.txt   # (unit 113: solver states ended by edits and run keys)
+	AB_SAVELOAD=1 AB_STORE=1 ./build/san/vectors tests/113-soroban.txt
 	./build/san/store_sim tests/092-soroban-store.txt   # (unit 092)
 	./build/san/app_test
 	for f in $(KEYV) work/016-vectors.txt work/017-vectors.txt; do AB_SAVELOAD=1 AB_STORE=1 ./build/san/vectors $$f || exit 1; done

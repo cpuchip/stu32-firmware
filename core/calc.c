@@ -1435,6 +1435,51 @@ static void run_lines_moved(ab_calc *c, int k, bool inserted)
 #undef RL_MOVED
 }
 
+/* Unit 113 (abacus #24803, #24859, #24860): a SOLVE or integral begun on a program (phase 1, waiting at an INPUT of its
+ * first evaluation; phase 2 never stops: no slice inside a solver) ends at any change to program memory, as ab_run_drop ends it on a load: the
+ * stack and the unknown as before it, the run, prompt and solver cleared, silently. The function may XEQ any label, so
+ * any line is part of it; before, R/S resumed it in the program the user changed under it (CLEAR PGM: the SOLVE gone,
+ * B not stored; BKSP: DONE, X 0, a root of nothing). The edit's own pointer is kept: ab_run_drop sends pc to TOP, and
+ * the next line typed would go in at the top (abacus #24860). A list SOLVE's prompts (phase 0, fn_eqn) aren't a
+ * program's: left as they are.
+ * The keys that move or restart the run (RTN, GTO, GTO . and XEQ label from the keyboard; abacus #24863) end it too:
+ * its first evaluation is abandoned. Before, they emptied the return stack under the solver's base (the load dropped
+ * the run), and a program XEQ'd there that stopped and resumed handed the solver its answer as f (XEQ G, 4, R/S: 0, not
+ * G's 8). Those keep the stack (stack false): the number typed at the prompt may be the next program's (3 XEQ Q: 9);
+ * only the unknown's letter goes back, as C puts it. */
+static void solve_end(ab_calc *c, bool stack)
+{
+    if (!(c->susp.kind && c->solve_phase && c->fn_eqn < 0)) return;
+    int pc = c->pc;
+    if (!stack) {
+        if (c->susp.var >= 0 && c->susp.var <= 26) c->var[c->susp.var] = c->susp.var0;
+        c->susp.kind = 0;                       /* (so ab_run_drop leaves the stack: no susp_abort) */
+        c->ev_cached = false;
+    }
+    ab_run_drop(c);
+    c->pc = pc;
+}
+
+static void prog_edited(ab_calc *c)
+{
+    solve_end(c, true);
+}
+
+static void prompt_gone(ab_calc *c);
+
+/* Unit 113, the same rule for the list's own (#24863's last line): a SOLVE, integral or built-in solve of a list
+ * equation waiting at its prompts (phase 0) ends, silently and the stack as it is, when a key starts a program run or
+ * a program's solver over it (XEQ label, SOLVE, integrate). Before, the new one took the same susp: R/S at its INPUT
+ * went to the list's prompt (XEQ G, 4, R/S showed the list's root, not G's 8), and a program SOLVE keyed there was
+ * finished by the list's end, which left a solver active with nothing suspended: every SOLVE after said NESTED, through
+ * C and a save (e50db25 and 0.110 alike; the walk's seed 4). GTO and RTN start no run: R/S still finds the prompt. */
+static void list_solve_end(ab_calc *c)
+{
+    if (!(c->susp.kind && !c->solve_phase && c->eqn_pending >= 3)) return;
+    prompt_gone(c);
+    c->susp.kind = 0;
+}
+
 /* Records a line after the one shown, at PRGM TOP before all (UG p.13-6). A label owns at most
  * AB_LABEL_LINES lines, the address form A001..A999 (UG p.13-4; past it MEMORY FULL, ours). */
 static abn_status prog_insert(ab_calc *c, int op, int32_t arg)
@@ -1462,6 +1507,7 @@ static abn_status prog_insert(ab_calc *c, int op, int32_t arg)
     targets_symbolic(c, k, true);
     run_lines_moved(c, k, true);                /* unit 112 */
     c->pc = k;
+    prog_edited(c);                             /* unit 113 (a refused line, MEMORY FULL, changed nothing: above) */
     return ABN_OK;
 }
 
@@ -1540,6 +1586,7 @@ static void prog_delete(ab_calc *c, int k)
     targets_symbolic(c, k, false);
     run_lines_moved(c, k, false);               /* unit 112 */
     c->pc = k - 1;
+    prog_edited(c);                             /* unit 113 */
 }
 
 static void prog_clear(ab_calc *c)
@@ -1549,6 +1596,7 @@ static void prog_clear(ab_calc *c)
     memset(c->peqn_used, 0, sizeof c->peqn_used);
     c->peq_line = -1;
     c->pc = AB_PC_TOP;
+    prog_edited(c);                             /* unit 113: a SOLVE begun on the program ends (its pc set to TOP below) */
     c->rdepth = 0;
     c->stop_line = 0;                           /* unit 112 (T393): no line left to name (a load refused the old one) */
     c->susp.pc = AB_PC_TOP;                     /* a SOLVE's run (waiting or not: the image holds it): its program is gone;
@@ -1585,6 +1633,7 @@ static abn_status prog_goto_pos(ab_calc *c, int arg)
 {
     int i = arg == AB_PC_TOP ? AB_PC_TOP : prog_target(c, arg);
     if (arg != AB_PC_TOP && i < 0) return ABN_NONEXISTENT;
+    solve_end(c, false);                        /* unit 113 (abacus #24863) */
     c->pc = i;
     c->rdepth = 0;
     c->stop = AB_STOP_NONE;
@@ -2853,6 +2902,7 @@ static abn_status solve_op(ab_calc *c, int code)
     if (ab_is_sym(sl.val) || ab_is_sym(&c->x)) return ABN_NOT_NUMBER;     /* 082: the unknown or the guess */
     if (sl.val->kind != AB_REAL || c->x.kind != AB_REAL) return ABN_DOMAIN;   /* BAD GUESS (p.F-1) */
     if (c->rdepth >= AB_RTN_DEPTH) return ABN_XEQ_OVERFLOW;
+    list_solve_end(c);                          /* unit 113 */
     susp_begin(c, AB_SOLVE, slot_id(c, &sl), code, *sl.val);
     return fn_first(c);
 }
@@ -3048,6 +3098,7 @@ static abn_status integ_op(ab_calc *c, int code)
     if (ab_is_sym(&c->x) || ab_is_sym(&c->y)) return ABN_NOT_NUMBER;   /* 082: a limit */
     if (c->x.kind != AB_REAL || c->y.kind != AB_REAL) return ABN_DOMAIN;
     if (c->rdepth >= AB_RTN_DEPTH) return ABN_XEQ_OVERFLOW;
+    list_solve_end(c);                          /* unit 113 */
     susp_begin(c, AB_INTEG, slot_id(c, &sl), code, *sl.val);
     return fn_first(c);
 }
@@ -7164,6 +7215,8 @@ static abn_status do_key(ab_calc *c, ab_op op, int arg)
         if (st != ABN_OK) return st;
         i = prog_target(c, t);
         if (i < 0) return ABN_NONEXISTENT;
+        solve_end(c, false);                    /* unit 113 (abacus #24863) */
+        list_solve_end(c);
         c->rdepth = 0;
         c->stop = AB_STOP_NONE;
         c->pc = i;
@@ -7176,6 +7229,7 @@ static abn_status do_key(ab_calc *c, ab_op op, int arg)
         if (st != ABN_OK) return st;
         i = prog_target(c, t);
         if (i < 0) return ABN_NONEXISTENT;
+        solve_end(c, false);                    /* unit 113 (abacus #24863) */
         c->pc = i;
         c->rdepth = 0;
         c->stop = AB_STOP_NONE;
@@ -7194,6 +7248,7 @@ static abn_status do_key(ab_calc *c, ab_op op, int arg)
         }
         return prog_resume(c, c->budget);       /* neutral itself (UG p.B-5) */
     case AB_RTN:
+        solve_end(c, false);                    /* unit 113 (abacus #24863) */
         c->pc = AB_PC_TOP;                      /* from the keyboard (ours: the guide does not say) */
         c->rdepth = 0;
         break;

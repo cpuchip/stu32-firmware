@@ -1,0 +1,169 @@
+FAIL C1: expected X=1, got +0E-6176
+FAIL C1: expected Y=5, got +0E-6176
+FAIL C1: expected %STOP=NONE, got INPUT:B
+FAIL C2: expected Y=1, got +0E-6176
+FAIL C3: expected X=1, got +0E-6176
+FAIL C3: expected Y=5, got +0E-6176
+FAIL C3: expected %STOP=NONE, got INPUT:B
+FAIL C4: expected X=1, got +0E-6176
+FAIL C4: expected Y=0, got +9957276855604063196034273487631642E-34
+FAIL C4: expected Z=5, got +0E-6176
+FAIL C4: expected %STOP=NONE, got INPUT:B
+FAIL C4: expected @X=0, got +9957276855604063196034273487631642E-34
+FAIL D1: expected X=1, got +0E-6176
+FAIL D1: expected Y=5, got +0E-6176
+FAIL D1: expected %STOP=NONE, got INPUT:B
+FAIL D2: expected X=3, got +0E-6176
+FAIL D3: expected X=1, got +0E-6176
+FAIL D3: expected Y=5, got +0E-6176
+FAIL D3: expected %STOP=NONE, got INPUT:B
+FAIL D4: expected X=1, got +0E-6176
+FAIL D4: expected Y=0, got +9957276855604063196034273487631642E-34
+FAIL D4: expected Z=5, got +0E-6176
+FAIL D4: expected %STOP=NONE, got INPUT:B
+FAIL I1: expected X=1, got +0E-6176
+FAIL I1: expected Y=5, got +0E-6176
+FAIL I1: expected %STOP=NONE, got INPUT:B
+FAIL I2: expected X=1, got +0E-6176
+FAIL I2: expected Y=5, got +0E-6176
+FAIL I3: expected X=1, got +0E-6176
+FAIL I3: expected Y=0, got +9957276855604063196034273487631642E-34
+FAIL I3: expected Z=5, got +0E-6176
+FAIL I3: expected %STOP=NONE, got INPUT:B
+FAIL I4: expected X=1, got +0E-6176
+FAIL I4: expected Y=5, got +0E-6176
+FAIL I4: expected %STOP=NONE, got INPUT:B
+FAIL K1: expected X=1, got +0E-6176
+FAIL K1: expected Y=5, got +0E-6176
+FAIL K2: expected X=1, got +0E-6176
+FAIL K2: expected Y=5, got +0E-6176
+FAIL R1: expected X=1, got +0E-6176
+FAIL R1: expected Y=5, got +0E-6176
+FAIL R1: expected %STOP=NONE, got INPUT:B
+FAIL R2: expected X=3, got +0E-6176
+FAIL R2: expected @B=0, got +3E+0
+FAIL S1: expected %DROPPED=0, got 1
+FAIL S2: expected %DROPPED=0, got 4
+FAIL XGS33: expected X=8, got +0E-6176
+FAIL XGI33: expected X=8, got +5000000000000000000000000000000000E-34
+FAIL GGS33: expected X=8, got +0E-6176
+FAIL GGI33: expected X=8, got +5000000000000000000000000000000000E-34
+FAIL XES33: expected X=5, got +6E+0
+FAIL XES33: expected %STOP=STOP, got DONE
+FAIL XEI33: expected X=5, got +6E+0
+FAIL XEI33: expected %STOP=STOP, got DONE
+FAIL XEI33: expected @X=0, got +9957276855604063196034273487631642E-34
+FAIL XFS33: expected X=6, got +0E-6176
+FAIL XFS33: expected %STOP=DONE, got INPUT:B
+FAIL XFI33: expected X=6, got +0E-6176
+FAIL XFI33: expected %STOP=DONE, got INPUT:B
+FAIL XQI33: expected @X=0, got +9957276855604063196034273487631642E-34
+FAIL RTI33: expected @X=0, got +9957276855604063196034273487631642E-34
+FAIL GPI33: expected @X=0, got +9957276855604063196034273487631642E-34
+FAIL XGS35: expected X=8, got +0E-6176
+FAIL XGI35: expected X=8, got +5000000000000000000000000000000000E-34
+FAIL GGS35: expected X=8, got +0E-6176
+FAIL GGI35: expected X=8, got +5000000000000000000000000000000000E-34
+FAIL XES35: expected X=5, got +6E+0
+FAIL XES35: expected %STOP=STOP, got DONE
+FAIL XEI35: expected X=5, got +6E+0
+FAIL XEI35: expected %STOP=STOP, got DONE
+FAIL XEI35: expected @X=0, got +9957276855604063196034273487631642E-34
+FAIL XFS35: expected X=6, got +0E-6176
+FAIL XFS35: expected %STOP=DONE, got INPUT:B
+FAIL XFI35: expected X=6, got +0E-6176
+FAIL XFI35: expected %STOP=DONE, got INPUT:B
+FAIL XQI35: expected @X=0, got +9957276855604063196034273487631642E-34
+FAIL RTI35: expected @X=0, got +9957276855604063196034273487631642E-34
+FAIL GPI35: expected @X=0, got +9957276855604063196034273487631642E-34
+FAIL XGSST: expected X=8, got +0E-6176
+FAIL XGIST: expected X=8, got +5000000000000000000000000000000000E-34
+FAIL GGSST: expected X=8, got +0E-6176
+FAIL GGIST: expected X=8, got +5000000000000000000000000000000000E-34
+FAIL XESST: expected X=5, got +6E+0
+FAIL XESST: expected %STOP=STOP, got DONE
+FAIL XEIST: expected X=5, got +6E+0
+FAIL XEIST: expected %STOP=STOP, got DONE
+FAIL XEIST: expected @X=0, got +9957276855604063196034273487631642E-34
+FAIL XFSST: expected X=6, got +0E-6176
+FAIL XFSST: expected %STOP=DONE, got INPUT:B
+FAIL XFIST: expected X=6, got +0E-6176
+FAIL XFIST: expected %STOP=DONE, got INPUT:B
+FAIL XQIST: expected @X=0, got +9957276855604063196034273487631642E-34
+FAIL RTIST: expected @X=0, got +9957276855604063196034273487631642E-34
+FAIL GPIST: expected @X=0, got +9957276855604063196034273487631642E-34
+FAIL LXGS33: expected X=8, got +40000000000000000000000000000000E-31
+FAIL LXGS33: expected %STOP=DONE, got NONE
+FAIL LSVS33: 1 operation(s) returned an error
+FAIL LSVS33: expected X=-3, got +1E+0
+FAIL LSVS33: expected %STOP=DONE, got NONE
+FAIL LSNS33: 2 operation(s) returned an error
+FAIL LSNS33: expected %STOP=INPUT:B, got NONE
+FAIL LXGI33: expected X=8, got -3500000000000000000000000000000000E-33
+FAIL LXGI33: expected %STOP=DONE, got NONE
+FAIL LSVI33: 1 operation(s) returned an error
+FAIL LSVI33: expected X=-3, got +1E+0
+FAIL LSVI33: expected %STOP=DONE, got NONE
+FAIL LSNI33: 2 operation(s) returned an error
+FAIL LSNI33: expected %STOP=INPUT:B, got NONE
+FAIL LXGS35: expected X=8, got +40000000000000000000000000000000E-31
+FAIL LXGS35: expected %STOP=DONE, got NONE
+FAIL LSVS35: 1 operation(s) returned an error
+FAIL LSVS35: expected X=-3, got +1E+0
+FAIL LSVS35: expected %STOP=DONE, got NONE
+FAIL LSNS35: 2 operation(s) returned an error
+FAIL LSNS35: expected %STOP=INPUT:B, got NONE
+FAIL LXGI35: expected X=8, got -3500000000000000000000000000000000E-33
+FAIL LXGI35: expected %STOP=DONE, got NONE
+FAIL LSVI35: 1 operation(s) returned an error
+FAIL LSVI35: expected X=-3, got +1E+0
+FAIL LSVI35: expected %STOP=DONE, got NONE
+FAIL LSNI35: 2 operation(s) returned an error
+FAIL LSNI35: expected %STOP=INPUT:B, got NONE
+FAIL LXGL35: expected X=8, got +0E-6176
+FAIL LXGL35: expected %STOP=DONE, got INPUT:B
+FAIL LSVL35: expected X=-3, got +3E+0
+FAIL LSVL35: expected %STOP=DONE, got INPUT:B
+FAIL LSNL35: 1 operation(s) returned an error
+FAIL LXGSST: expected X=8, got +40000000000000000000000000000000E-31
+FAIL LXGSST: expected %STOP=DONE, got NONE
+FAIL LSVSST: 1 operation(s) returned an error
+FAIL LSVSST: expected X=-3, got +1E+0
+FAIL LSVSST: expected %STOP=DONE, got NONE
+FAIL LSNSST: 2 operation(s) returned an error
+FAIL LSNSST: expected %STOP=INPUT:B, got NONE
+FAIL LXGIST: expected X=8, got -3500000000000000000000000000000000E-33
+FAIL LXGIST: expected %STOP=DONE, got NONE
+FAIL LSVIST: 1 operation(s) returned an error
+FAIL LSVIST: expected X=-3, got +1E+0
+FAIL LSVIST: expected %STOP=DONE, got NONE
+FAIL LSNIST: 2 operation(s) returned an error
+FAIL LSNIST: expected %STOP=INPUT:B, got NONE
+FAIL LXGLST: expected X=8, got +0E-6176
+FAIL LXGLST: expected %STOP=DONE, got INPUT:B
+FAIL LSVLST: expected X=-3, got +3E+0
+FAIL LSVLST: expected %STOP=DONE, got INPUT:B
+FAIL LSNLST: 1 operation(s) returned an error
+FAIL LINS33: 1 operation(s) returned an error
+FAIL LINS33: expected X~3.5, got +1E+0
+FAIL LINS33: expected %STOP=DONE, got NONE
+FAIL LINI33: 1 operation(s) returned an error
+FAIL LINI33: expected X~3.5, got +1E+0
+FAIL LINI33: expected %STOP=DONE, got NONE
+FAIL LINS35: 1 operation(s) returned an error
+FAIL LINS35: expected X~3.5, got +1E+0
+FAIL LINS35: expected %STOP=DONE, got NONE
+FAIL LINI35: 1 operation(s) returned an error
+FAIL LINI35: expected X~3.5, got +1E+0
+FAIL LINI35: expected %STOP=DONE, got NONE
+FAIL LINL35: expected X~3.5, got +3E+0
+FAIL LINL35: expected %STOP=DONE, got INPUT:B
+FAIL LINSST: 1 operation(s) returned an error
+FAIL LINSST: expected X~3.5, got +1E+0
+FAIL LINSST: expected %STOP=DONE, got NONE
+FAIL LINIST: 1 operation(s) returned an error
+FAIL LINIST: expected X~3.5, got +1E+0
+FAIL LINIST: expected %STOP=DONE, got NONE
+FAIL LINLST: expected X~3.5, got +3E+0
+FAIL LINLST: expected %STOP=DONE, got INPUT:B
+tests/113-soroban.txt: 45/128 vectors, 228/376 expectations

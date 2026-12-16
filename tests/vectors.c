@@ -186,7 +186,8 @@ static bool harness_saveload(ab_calc *c)
     const uint8_t *back;
     uint16_t beeps = c->beeps;      /* the BEEP count is the device's to read, not state (unit 027) */
     uint8_t dropped = c->load_dropped;  /* unit 112: what the line's own LOAD dropped, kept for %DROPPED; this round
-                                       trip's load must drop nothing (keys never leave a stale position) */
+                                       trip's load must drop nothing: keys leave no stale position (true from 113 on: 112's edits
+                                       and RTN, GTO, XEQ under a waiting SOLVE did; load_fuzz's walk, 14 starts) */
     bool ok = buf_save(c, &himg, &himg_len, &himg_cap) && (back = through_store(himg, himg_len)) != NULL &&
               ab_state_load(c, back, himg_len) == ABN_OK && !c->load_dropped;
     c->beeps = beeps;
@@ -473,6 +474,14 @@ static int apply_token(ab_calc *c, const char *tok, int *errors)
         }
         if (strncmp(tok, "SLICE:", 6) == 0) {
             c->slice = atol(tok + 6);
+            return 0;
+        }
+        if (strncmp(tok, "DELLBL:", 7) == 0 && tok[7] >= 'A' && tok[7] <= 'Z' && !tok[8]) {
+            abn_status st = ab_prog_delete_label(c, tok[7] - 'A');    /* unit 113: the PGM catalog's CLEAR (app.c) */
+            if (st != ABN_OK) {
+                last_err = st;
+                (*errors)++;
+            }
             return 0;
         }
         if (strcmp(tok, "CONT") == 0) {
@@ -985,7 +994,7 @@ int vectors_run(const char *name, FILE *f)
                 } else if ((hbeeps = c.beeps, ab_state_load(&c, back, himg_len)) != ABN_OK) {
                     fprintf(stderr, "%s:%d: %s: load refused its own image after '%s'\n", name, lineno, id, tok);
                     op_errors += 1000;
-                } else if (c.load_dropped) {      /* unit 112: keys never leave a position the load must drop */
+                } else if (c.load_dropped) {      /* unit 112: keys leave no position the load must drop (from 113) */
                     fprintf(stderr, "%s:%d: %s: load repaired its own image (%u) after '%s'\n", name, lineno, id,
                             (unsigned)c.load_dropped, tok);
                     op_errors += 1000;
@@ -1101,8 +1110,9 @@ int vectors_run(const char *name, FILE *f)
                         else snprintf(got, sizeof got, "%c%03d", 'A' + a / 1000, a % 1000);
                     }
                 } else if (strcmp(ex, "%DROPPED") == 0) {
-                    /* unit 112 (T393): what the last load dropped (AB_DROP_*, 0 for nothing): keys never leave a
-                       stale position, so a cause undone shows here, not hidden by the load's repair */
+                    /* unit 112 (T393): what the last load dropped (AB_DROP_*, 0 for nothing): keys leave no stale
+                       position (from 113: edits and run keys under a waiting SOLVE did), so a cause undone shows
+                       here, not hidden by the load's repair */
                     snprintf(got, sizeof got, "%u", (unsigned)c.load_dropped);
                 } else if (strcmp(ex, "%ERR") == 0) {
                     snprintf(got, sizeof got, "%s", (unsigned)last_err < sizeof STATUS_NAMES / sizeof STATUS_NAMES[0]
@@ -1323,6 +1333,16 @@ int vectors_run(const char *name, FILE *f)
                     snprintf(got, sizeof got, "%d", c.eqn_errpos);
                 } else if (strcmp(ex, "%LINES") == 0) {
                     snprintf(got, sizeof got, "%d", c.prog_len);
+                } else if (strcmp(ex, "%PROG") == 0) {     /* unit 113: the listing, line by line, ; between */
+                    size_t at = 0;
+                    got[0] = 0;
+                    for (int i = 0; i < c.prog_len && at < sizeof got - 1; i++) {
+                        char t[64];
+                        ab_prog_line(&c, i, NULL, t, sizeof t);
+                        at += (size_t)snprintf(got + at, sizeof got - at, "%s%s", i ? ";" : "", t);
+                    }
+                    for (char *q = got; *q; q++)
+                        if (*q == ' ') *q = '_';
                 } else if (strcmp(ex, "%YES") == 0) {
                     snprintf(got, sizeof got, "%d", c.yes ? 1 : 0);
                 } else if (strcmp(ex, "%LINE") == 0) {     /* ALG's expression line (unit 029) */

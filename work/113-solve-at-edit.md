@@ -44,8 +44,10 @@ So the edit and a later load agree by construction, and a save after the edit lo
   it. abacus's harmless-looking D2 already says DONE with a false root. A narrower rule (end only when FN's label
   goes) would keep D2's case, which is wrong. The cost of the wide rule: a user who edits a typo while a SOLVE waits
   must press SOLVE again. That's the same as after C, and they're in PRGM mode already.
-- **Not ended:** moving the pointer in PRGM mode (SST, BST, GTO): N1 shows the resume point is kept. Entering and
-  leaving PRGM with no edit is also not an edit. A program stopped by STOP or an error, with no SOLVE, keeps 112's
+- **Not ended:** moving the pointer in PRGM mode with SST or BST: N1 shows the resume point is kept. Entering and
+  leaving PRGM with no edit is also not an edit. *(Corrected in the build: GTO was wrong here. GTO . and the keys' RTN,
+  GTO and XEQ emptied the return stack under the solver's base, a state the load drops, and XEQ of another label fed
+  that label's answer to the solver. abacus ruled they end it: see "The build", below.)* A program stopped by STOP or an error, with no SOLVE, keeps 112's
   behaviour: its return stack moves with the edit (run_lines_moved).
 - **The list's SOLVE** (an equation's prompts, phase 0, `fn_eqn`): not this unit. Its prompts belong to the equation
   list, which program edits don't touch. B1 and L1 of 112 stay as they are. An equation *line* in the program,
@@ -53,23 +55,24 @@ So the edit and a later load agree by construction, and a save after the edit lo
 - **A SOLVE from a program line** (`susp.from_prog`), waiting at an INPUT in its function: the same end, which also
   ends the program that ran it. ab_run_drop already clears the run.
 - **Phase 2, a later evaluation:** INPUT is skipped there, so nothing waits at a prompt. The keys can't edit during a
-  run: the app takes only C and R/S while a program runs, slices included (firmware/app.c, "only C and R/S, which
-  interrupt (UG p.13-19)"). The core alone doesn't refuse between slices, because `c->running` is 0 at a slice stop.
-  So the guard below covers phase 2 too: a core caller that edits between slices gets the same end.
+  run: the app takes only C and R/S while a program runs (firmware/app.c, "only C and R/S, which interrupt (UG
+  p.13-19)"). *(Corrected in the build: I wrote that a core caller could edit between slices of phase 2. There are no
+  such slices: prog_run_lines makes a slice stop only when `!c->active`, so a solver's evaluations run whole. Phase 2
+  is never seen by an edit; the guard's `solve_phase` test is for phase 1.)*
 - **CLPGM run as a program line:** unreachable. AB_CLPGM is in ab_line_ok's not-a-line set (state.c), so no program
   holds it and no image loads one. calc.c's exec case for it stays as dead code, named in the build.
-- **rbase after CLEAR PGM** (abacus: "rdepth 0 with rbase still 1"): the drop clears both. Without a waiting SOLVE,
-  prog_clear sets rbase 0 beside rdepth 0, in the same change.
+- **rbase after CLEAR PGM** (abacus: "rdepth 0 with rbase still 1"): the drop clears both. *(Corrected in the build: I
+  also set rbase 0 in prog_clear. Its mutant survived every row and the walk: rbase is above 0 only while a solver's
+  run is begun, and that's exactly when the drop runs. So the line was dead, and it's out.)*
 
 ## Where it goes
 
 One helper, `prog_edited(c)`, called once at the end of each successful prog_insert, prog_delete and prog_clear:
-`if (c->susp.kind && c->solve_phase && c->fn_eqn < 0) ab_run_drop(c);`. Plus the rbase line in prog_clear.
+`if (c->susp.kind && c->solve_phase && c->fn_eqn < 0) ab_run_drop(c);`, keeping the edit's own pc (abacus #24860).
 - **The guard is not the load's predicate, and needn't be.** The load drops a begun solver only when its function or
   unknown can't be (112). The edit ends a begun solver whenever its function is a program, because the program
   changed. What makes them agree is the end itself: both call ab_run_drop. So a state an edit leaves is one the load
-  takes with nothing dropped, and the walk's reload checks exactly that. Phase 2 is in the guard: the keys can't
-  reach it (above), but a core caller between slices can.
+  takes with nothing dropped, and the walk's reload checks exactly that.
 - **The cost:** one test per edit (no per-line or per-key cost). Flash in the tens of bytes. RAM, IRAM and the frame
   +0. To be measured by D68, as always.
 
@@ -99,3 +102,109 @@ One helper, `prog_edited(c)`, called once at the end of each successful prog_ins
 1. **Silent, or CANCELLED?** C at the prompt shows CANCELLED. I propose silent, as a dropped position on a load
    (ruling (b)): the user is in PRGM mode, and a message there would sit over the line they edit. Your call.
 2. **Every edit** (proposed), or only one that removes the function's label?
+
+## Rulings (abacus)
+
+- **#24860:** GO, with the edit's own pc kept (ab_run_drop sends pc to TOP). (1) Silent, yes. (2) Every edit, yes.
+  Rows for two lines typed in order, D1's exact listing and the catalog's delete; a failed edit changes nothing; a number
+  half typed in PRGM stays the number typed.
+- **#24863 (ruled (A), in this unit):** keyboard RTN, GTO, GTO . and XEQ label end a begun program SOLVE or integral,
+  silently, but leave the stack as it is (3 XEQ Q must still show 9): only the unknown's letter goes back, as C puts
+  it, then the key does its own work. The catalog's label delete is an edit (the stack put back). Unchanged and right:
+  XEQ on a list equation under a waiting SOLVE (2xC, 4: 8), SOLVE on one (NESTED), keys typed at the prompt then R/S
+  (root -7). "If you find another key that can resume or restart a run under a waiting SOLVE, the same rule applies."
+
+## The build (VER 0.114)
+
+**core/calc.c:**
+- `solve_end(c, stack)`: a begun program SOLVE or integral (`susp.kind && solve_phase && fn_eqn < 0`) ends through
+  ab_run_drop with the caller's pc kept. With `stack` false, only the unknown's letter goes back and susp.kind is
+  cleared first, so ab_run_drop skips susp_abort's stack.
+- `prog_edited(c)` = solve_end(c, true), at the end of each successful prog_insert, prog_delete and prog_clear. A
+  refused line (MEMORY FULL, a line the image can't hold) returns before it.
+- solve_end(c, false) in the keys' RTN, GTO, XEQ label (after the target is found: a refused key changes nothing)
+  and prog_goto_pos (GTO . in and out of PRGM).
+- **The list's own, under the ruling's last line** (the walk's seed 4 found it): `list_solve_end(c)`, in XEQ label,
+  solve_op and integ_op just before susp_begin. A list SOLVE, integral or built-in solve waiting at its prompts
+  (`susp.kind`, phase 0, `eqn_pending >= 3`) ends silently, the stack as it is (prompt_gone, susp cleared). Before,
+  e50db25 and 0.110 alike:
+  - XEQ G, 4, R/S at a list SOLVE's prompt showed the list's root: R/S went to the list's prompt, and G's 4 into C.
+  - With a list integral waiting, the same keys showed -3.5, the list's integral with C 4.
+  - A program SOLVE keyed there was finished by the list's end (eqn_solve_finish read the program SOLVE's susp and
+    cleared it), leaving a solver active with nothing suspended. Every SOLVE after said NESTED, through C and through
+    a save and load, until CLEAR ALL.
+  GTO and RTN start no run, and R/S still finds the list's prompt after them (rows LGTS*), so they're left.
+
+**tests:** tests/113-soroban.txt, 128 rows, plain and under AB_SAVELOAD (make test), and under ASan and UBSan both ways
+(make sanitize). tests/vectors.c: `%PROG` (the listing), `DELLBL:L` (the catalog's delete), and the three comments
+corrected. tests/load_fuzz.c: the walk starts from all 14 (aim's five too). tests/keytrace.c: two starts, a program
+SOLVE and integral waiting at INPUT.
+
+**Falsified on e50db25** (this runner against e50db25's core): 83 of the 128 rows fail there, exactly the 83 tagged
+"new"; the other 45 (no edit, C, SST, the list's own XEQ and SOLVE, refused keys, the twins, GTO at a list prompt)
+pass on both.
+
+**The walk** (save and load after every key, 14 starts):
+
+| core | keys | refused or repaired | last keys of those |
+|---|---|---|---|
+| e50db25 | 300,000 | 743 | CLPGM 234, RTN 164, CLALL 161, GTO . 121, XEQ 38, GTO 25 |
+| edits only (mid-build) | 300,000 | 297 | RTN 156, GTO . 86, XEQ 30, GTO 25 |
+| this build | 8 seeds x 1,000,000 | 0 | (seed 4 gave 1 before list_solve_end: CLEAR ALL after the stuck solver) |
+
+**Mutants** (each built from a changed calc.c; 113's rows plain and under AB_SAVELOAD, and a walk):
+
+| mutant | rows failing | walk |
+|---|---|---|
+| prog_insert's call removed | 4 (I1-I4) | 0 |
+| prog_delete's | 9 (D1-D4, K1, K2, R1, R2, S2) | 0 |
+| prog_clear's | 5 (C1-C4, S1) | 110 |
+| the edit's pc not kept | 7 (D1, D3, D4, I1-I3, S2) | 0 |
+| GTO . (prog_goto_pos) | 3 plain, 6 under save-load | 41 |
+| XEQ | 21 / 24 | 11 |
+| GTO | 6 / 6 | 8 |
+| RTN | 3 / 6 | 62 |
+| the stack put back for the keys | 6 (XQ*: 3 XEQ Q shows 1 squared) | 0 |
+| the unknown's letter not put back | 18 | 0 |
+| list_solve_end in XEQ | 8 | 0 |
+| in solve_op | 16 | 0 |
+| in integ_op | 8 (LIN*, added for it) | 0 |
+| **survivors:** | | |
+| the guard's `fn_eqn < 0` | 0 | 0 |
+| list_solve_end leaving susp.kind | 0 | 0 |
+
+The two survivors are equivalent:
+- **`fn_eqn < 0`:** a begun solver (phase 1) waits only at a program's INPUT, since an equation has none, and phase 2
+  never stops (no slice inside a solver: prog_run_lines slices only when `!c->active`). So with the keys, a begun solver
+  always has fn_eqn -1. Kept, as the load's own predicate has it.
+- **susp.kind left set:** its only reader that ignores the phase is eqn_prompt_vars, and it runs just after a list
+  SOLVE sets susp afresh. Only the saved image's solver byte differs, and it loads with nothing dropped. Kept, so the
+  image holds no solver that isn't there.
+
+**make test** (113-evidence/make-test.txt): rc 0, 23,922/23,922 vectors and 65,095/65,095 expectations, 0 FAIL lines
+(5 min 47 s). That's 112's 23,410 and 63,591 (t391-evidence/u112-make-test.txt, by the same tally) plus 113's file run
+four ways (128 and 376 each).
+
+**keydiff e50db25 to this build** (113-evidence/keydiff-*.txt; keytrace now has the two waiting-solver starts). Every
+differing run was classified by a script, not sampled:
+
+| seed | runs of 40 keys | differ | at a key in PRGM (an edit) | after an ending key | after a visit to PRGM | from a start with no program solver | unexplained |
+|---|---|---|---|---|---|---|---|
+| 1 | 36,000 | 7,599 | 1,593 | 5,997 | 6 | 3 | 0 |
+| 2 | 36,000 | 7,528 | 1,579 | 5,944 | 3 | 2 | 0 |
+
+- The ending keys are RTN, XEQ, GTO, GTO ., CLEAR PGM, CLEAR ALL, SOLVE and integrate. No SOLVE or integrate is a
+  first difference without an ending key or an edit before it.
+- Four of the five from other starts are XEQ ending a list integral's prompt (pend 4 to 0), as ruled.
+- **The fifth, seed 1's run 27907, isn't 113's** (below). Both cores give the same answer in a fresh process.
+
+**Found, not fixed (pre-existing, e50db25 and this build alike): a stale flag decides SOLVE's error.**
+- fn_first_done reads `ev_nonreal`, a static outside ab_calc, to tell a math error at the first point (a point SOLVE
+  can't use, then NO ROOT) from a non-real f (stop). fn_value resets it, but fn_first_done calls fn_value only when the
+  first evaluation succeeded. After a 1/0 there, the flag is whatever the last evaluation left.
+- By keys, MODE35, LBL A: 0, 1/x, RTN; LBL B: 1 i 1, RCL X, +, RTN:
+  - FN=A 1 SOLVE X, fresh: NO ROOT.
+  - FN=B 1 SOLVE X (INVALID DATA), C, then FN=A 1 SOLVE X: DIV BY 0.
+- It survives C, and CLEAR ALL too (ab_init doesn't reach a static). keytrace and the vector runner carry it from one
+  run or line to the next, which is how keydiff saw it.
+- The fix would be one line, `ev_nonreal = false` at fn_first_done's start. Asked of abacus, not made here.
