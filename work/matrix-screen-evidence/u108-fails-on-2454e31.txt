@@ -1,0 +1,30 @@
+## on 2454e31 (a scratch worktree): its vectors binary on tests/108-soroban.txt
+FAIL R01: expected %SEL=2, got -
+FAIL R01: expected %ROWS=3, got 4
+FAIL R01: expected X=12, got +4E+0
+FAIL R01: expected Y=0, got +12E+0
+FAIL R01: expected %LBL:X=3, got 4
+FAIL R02: expected %SEL=2, got -
+FAIL R02: expected %ROWS=3, got 4
+FAIL R02: expected X=12, got +4E+0
+FAIL R02: expected Y=0, got +12E+0
+FAIL R02: expected %LBL:X=3, got 4
+FAIL R03: expected %SEL=2, got -
+FAIL R03: expected %ROWS=3, got 4
+FAIL R03: expected X=12, got +4E+0
+FAIL R03: expected Y=0, got +12E+0
+FAIL R03: expected %LBL:X=3, got 4
+FAIL R05: expected %SEL=2, got -
+tests/108-soroban.txt: 2/6 vectors, 21/37 expectations
+## its make casim-config (the core without AB_CASIM)
+core/calc.c:5858:51: error: unknown type name ‘casim_status’; did you mean ‘abn_status’?
+core/calc.c:5908:12: error: implicit declaration of function ‘step_page_cs’; did you mean ‘step_page’? [-Wimplicit-function-declaration]
+core/calc.c:6952:47: error: ‘CASIM_SIMPLIFY’ undeclared (first use in this function)
+core/calc.c:6952:82: error: ‘CASIM_EXPAND’ undeclared (first use in this function)
+core/calc.c:6952:97: error: ‘CASIM_SOLVE’ undeclared (first use in this function); did you mean ‘AB_SOLVE’?
+core/calc.c:6951:12: error: this statement may fall through [-Werror=implicit-fallthrough=]
+core/calc.c:5969:19: error: ‘eig_open’ defined but not used [-Werror=unused-function]
+core/calc.c:5080:19: error: ‘mat_edit_x’ defined but not used [-Werror=unused-function]
+core/calc.c:3997:20: error: ‘nd_name_in’ defined but not used [-Werror=unused-function]
+cc1: all warnings being treated as errors
+make: *** [Makefile:446: casim-config] Error 1

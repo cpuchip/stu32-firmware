@@ -1,0 +1,13 @@
+# Unit 108 (abacus #24580, scope #24586; VER 0.109): SIMP, EXPND and SOLVE on a selected number row. They were a verb
+# on the row (093: COPY, then the verb on X), so a number row was copied into the rows and X, and then the verb refused
+# NO EQUATION with the stack moved and the selection gone. Now a number row is refused before the copy and nothing
+# changes: the rows, the selection, the stack and LASTx. Of the CAS keys only these three copy first. The others (D/DX,
+# COLCT, SUBST, the list's keys) act as any key does with a row selected: the selection goes and the key acts, NO
+# EQUATION on a number, nothing copied. R01-R03 fail on 2454e31. The state after SEL alone is R00's; X's row is 3 and
+# LASTx's 2.
+R00 | the state SEL leaves: row 2 selected, three rows | STU 3 ENTER 4 * SEL | %SEL=2 %ROWS=3 %EQN=0 X=12 Y=0 %LBL:LASTX=2 %LBL:X=3
+R01 | SIMP on a selected number row: NO EQUATION, nothing changed | STU 3 ENTER 4 * SEL CASSIMP | ERR %ERR=NO_EQN %SEL=2 %ROWS=3 %EQN=0 X=12 Y=0 %LBL:LASTX=2 %LBL:X=3
+R02 | EXPND: the same | STU 3 ENTER 4 * SEL CASEXP | ERR %ERR=NO_EQN %SEL=2 %ROWS=3 %EQN=0 X=12 Y=0 %LBL:LASTX=2 %LBL:X=3
+R03 | SOLVE: the same | STU 3 ENTER 4 * SEL CASSOLVE:X | ERR %ERR=NO_EQN %SEL=2 %ROWS=3 %EQN=0 X=12 Y=0 %LBL:LASTX=2 %LBL:X=3
+R04 | an expression row is still copied and worked, as 093 made it | STU EQ:X^2+2×X^2 EQDROP SEL CASSIMP | %XEXPR=3×X^2 %SEL=- %ERR=OK
+R05 | a number row beside an expression: refused, the selection kept | STU EQ:X^2+2×X^2 EQDROP 5 SEL CASSIMP | ERR %ERR=NO_EQN %SEL=2 X=5

@@ -3991,6 +3991,7 @@ static void step_keep(ab_calc *c, const casim_req *rq, const char *answer)
 #endif
 static abn_status steps_open(ab_calc *c);      /* (below, beside the view's keys) */
 
+#ifdef AB_CASIM   /* (unit 108: used only by cas_step's AB_CASIM half) */
 /* Unit 097: the first of the normal distribution's names in text (longest first: NCDFINV before NCDF), or NULL. casim's
    language has no such names (docs/language.md: an unknown name is SYNTAX), so the CAS refuses an equation holding one
    by name, UNSUPPORTED, as 041 D's 33s names casim lacks; casim learning them would be a CAS unit of its own */
@@ -4001,6 +4002,7 @@ static const char *nd_name_in(const char *text)
         if (strstr(text, ND[i])) return ND[i];
     return NULL;
 }
+#endif
 
 #ifdef AB_CASIM
 /* T371 (work/matrix-screen.md §6): whether an STU text is one for casim's matrix call: it holds a matrix ("[[") or one of
@@ -4020,8 +4022,8 @@ static bool cas_mat_text(const char *t, char *first, size_t cap)
 }
 #endif
 
-static abn_status eig_open(ab_calc *c, const char *text, bool *bad_arg);     /* T371 (§10, below) */
 #ifdef AB_CASIM
+static abn_status eig_open(ab_calc *c, const char *text, bool *bad_arg);     /* T371 (§10, below) */
 static abn_status cas_refusal(ab_calc *c, int op, casim_status cs, const char *out, const char *repl, const char *repl2);
 
 /* SOLVE's report opened on casim's line out (unit 048; T371: EIGENVALUES's, eig, from cas_step or EIGEN's key) */
@@ -5077,9 +5079,9 @@ static int mat_grid_text(const ab_calc *c, char *out, int size)
    LINSOLVE is the text's last operation, and a text starting [[ has neither last, so its answer is entry by entry; a
    tail after the brackets is INVALID DATA (#24544 item 8: the loop that spread such a ÷d into the cells was unreachable,
    removed) */
+#ifdef AB_CASIM   /* (unit 108: called only from AB_CASIM code) */
 static abn_status mat_edit_x(ab_calc *c)
 {
-#ifdef AB_CASIM
     char out[AB_EQN_LEN];
     const char *x = ab_expr_text(c, &c->x);
     if (!ab_is_matrix(c, &c->x) || !x) return ABN_DOMAIN;      /* (no matrix in X: INVALID DATA, as →EQN's number) */
@@ -5120,11 +5122,8 @@ static abn_status mat_edit_x(ab_calc *c)
     c->mat_edit = true;
     c->mat_rows = (uint8_t)rows, c->mat_cols = (uint8_t)cols;
     return ABN_OK;
-#else
-    (void)c;
-    return ABN_DOMAIN;
-#endif
 }
+#endif
 
 /* The cursor's cell kept (its text as typed: mat_cell_text reads it when the matrix is made) */
 static void mat_keep(ab_calc *c)
@@ -5784,6 +5783,11 @@ static abn_status sel_key(ab_calc *c, ab_op op, int arg, bool *handled)
     case AB_ROWFRAC: return sel_view(c, c->sel_row, 2);
     case AB_ROWINFO: return sel_view(c, c->sel_row, 1);
     case AB_CASSIMP: case AB_CASEXP: case AB_CASSOLVE: {
+        ab_val v;
+        if (ab_rows_peek(c, c->sel_row, &v, NULL, 0) && !ab_is_sym(&v))
+            return ABN_NO_EQN;                  /* unit 108 (abacus #24580): a number row is refused before the copy, as
+                                                   the verb refuses a number in X, nothing changed (the list, the
+                                                   selection, the stack, LASTx); it copied first, then refused */
         abn_status st = sel_copy(c, c->sel_row);    /* a verb: COPY, then the verb on X */
         *handled = st != ABN_OK;
         return st;
@@ -5855,7 +5859,7 @@ bool ab_steps_req(const ab_calc *c, char *out, int size)
 /* Page k of the request's steps (each call is complete in itself: Casimir runs the op again with steps on, so only the
    page shown is computed): its text as casim prints it, "RULE: text" without the indent, its rule and depth; the count
    too. A C during the call discards the page and leaves the view (048's rule); a refusal leaves it with its message. */
-static abn_status step_page_cs(ab_calc *c, int k, casim_status *why)  /* (why: casim's status, #24569) */
+static abn_status step_page_cs(ab_calc *c, int k, int *why)  /* (why: casim's status, #24569; an int, unit 108) */
 {
 #ifdef AB_CASIM
     casim_req rq = {(casim_op)(c->step_op - 1), c->step_eqn, c->step_model, c->step_var, NULL, AB_MODEL_STU,
@@ -5863,7 +5867,7 @@ static abn_status step_page_cs(ab_calc *c, int k, casim_status *why)  /* (why: c
     casim_step_info in = {0, 0, 0, 0};
     char out[220];
     casim_status cs = casim_step(&rq, k, CASIM_STEPS_ONE_LINE, &in, out, sizeof out, ab_cas_arena, sizeof ab_cas_arena);
-    if (why) *why = cs;
+    if (why) *why = (int)cs;
     if (c->intr_after > 0 && --c->intr_after == 0) c->intr = true;     /* the tests' interrupt */
     if (c->intr) {
         c->intr = false;
@@ -5966,10 +5970,10 @@ bool ab_eig_vec(const ab_calc *c, int i, char *out, int size)
 
 /* EIGVC (and SIMP of a typed EIGENVECTORS( text): the request kept as the pager's, its pages opened on page 0; a
    refusal on page 0 is the matrix call's (ENTRY NOT NUMERIC, SIZE MISMATCH, ...), nothing opened */
+#ifdef AB_CASIM   /* (unit 108: called only from AB_CASIM code) */
 static abn_status eig_open(ab_calc *c, const char *text, bool *bad_arg)
 {
-#ifdef AB_CASIM
-    casim_status why = CASIM_OK;
+    int why = CASIM_OK;
     if (strlen(text) >= sizeof c->step_eqn) return ABN_CAS_TOO_LONG;
     ab_steps_clear(c);
     c->step_op = CASIM_MATRIX + 1;
@@ -5980,14 +5984,11 @@ static abn_status eig_open(ab_calc *c, const char *text, bool *bad_arg)
     c->step_open = true;
     abn_status st = step_page_cs(c, 0, &why);
     if (st != ABN_OK) ab_steps_clear(c);
-    if (bad_arg) *bad_arg = st != ABN_OK && why == CASIM_BAD_ARG;  /* (#24569: not the whole text, by casim's reading;
+    if (bad_arg) *bad_arg = st != ABN_OK && why == (int)CASIM_BAD_ARG;  /* (#24569: not the whole text, by casim's reading;
                                                    the caller asks casim_run for the refusal) */
     return st;
-#else
-    (void)c, (void)text, (void)bad_arg;
-    return ABN_DOMAIN;
-#endif
 }
+#endif
 
 /* A key on EIGVC's pages, before steps_key's own: ◀ ▶ pick a vector on a vector page (kept inside its count); ENTER
    copies the chosen vector into X as a matrix (a column), EVAL the page's eigenvalue (a number alone as a number), each
@@ -6949,8 +6950,12 @@ static abn_status do_key(ab_calc *c, ab_op op, int arg)
         if (!c->stu) return ABN_STU_ONLY;
         if (!ab_is_sym(&c->x)) return ABN_NO_EQN;      /* a number in X: as before */
         if (op == AB_CASSOLVE && (arg < 0 || arg > 25)) return ABN_DOMAIN;
+#ifdef AB_CASIM
         return cas_step(c, op == AB_CASSIMP ? CASIM_SIMPLIFY : op == AB_CASEXP ? CASIM_EXPAND : CASIM_SOLVE,
                         op == AB_CASSOLVE ? arg : 0, NULL, NULL);
+#else
+        return cas_step(c, 0, 0, NULL, NULL);   /* (unit 108: no casim, its refusal) */
+#endif
     case AB_EQSTORE:                            /* unit 088: →EQN from the stack's bar, X's text into the list; a number
                                                    in X (no bar then) NO EQN, as before */
         if (!c->stu) return ABN_STU_ONLY;

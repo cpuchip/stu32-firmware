@@ -350,6 +350,8 @@ test: all
 	./build/vectors tests/matrix-screen-soroban.txt    # (T371, the matrix screen: work/matrix-screen-build.md)
 	python3 work/matrix-screen-evidence/oracle.py --eigen tests/107-soroban.txt    # (unit 107: its vectors are A's)
 	./build/vectors tests/107-soroban.txt    # (unit 107, abacus #24544: T371's fixes; each L line says whether it fails on 7c28c86)
+	./build/vectors tests/108-soroban.txt    # (unit 108: CAS verbs on a selected number row refuse before the copy; R01-R03 fail on 2454e31)
+	$(MAKE) -s casim-config    # (unit 108, abacus #24580: the core as casim builds it, no AB_CASIM, in every make test; fails on 2454e31)
 	./build/rows_test
 	./build/eqn_say_test tests/086-corpus.txt    # (unit 086: the round trip over every equation the vectors type)
 	./build/eqn_say_test tests/101-alg-corpus.txt    # (unit 101: the ALG lines the vectors state, said by ab_alg_words)

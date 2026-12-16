@@ -660,3 +660,30 @@ and tbook:
 Against the unit 107 run, only tests/107-soroban.txt (15 -> 22 lines) and its oracle line (1/1 -> 2/2) moved; 0
 ignored errors. clang-check (u107b-clang-check.txt): 76 files, 0 failing. D68 not rerun: the change is one call
 path's routing and a guard, no buffer and no drawing.
+
+## Unit 108 (abacus #24580, scope #24586): the core without casim, and CAS verbs on a number row (VER 0.109)
+
+Not T371's (accepted at 2454e31), but recorded here beside it, since two of its causes are T371's.
+
+**1. The core compiles without AB_CASIM.** casim builds the core with no AB_CASIM (casim-config's flags: -std=c11
+-Wall -Wextra -Wpedantic -Werror). At 2454e31 core/calc.c failed with nine errors (u108-fails-on-2454e31.txt):
+- `casim_status` in step_page_cs's parameter (2454e31) and its implicit declaration;
+- `CASIM_SIMPLIFY`, `_EXPAND`, `_SOLVE` in do_key's CAS keys on X, and the fallthrough that followed (unit 088,
+  eba074f);
+- eig_open and mat_edit_x (T371) and nd_name_in (unit 097), defined but unused without casim.
+Now step_page_cs takes casim's status as an int. do_key names casim's ops only under AB_CASIM, and calls cas_step's
+no-casim refusal otherwise. The three unused functions are defined only under AB_CASIM. The AB_CASIM build is
+unchanged: make test moved only in the version, the 108 file and casim-config.
+- **casim-config now runs in every `make test`** (it was only in all-checks). On 2454e31 it stops with Error 1, which
+  stops make test.
+- casim-build (casim's own build, casim at CASIM_PIN, against this core's HEAD): u108-casim-build.txt.
+
+**2. SIMP, EXPND and SOLVE on a selected number row.** They were a verb on the row (093: COPY, then the verb on X),
+so a number row was copied into the rows and X, and then refused NO EQUATION, with the stack moved and the selection
+gone. Now a number row is refused before the copy, and nothing changes: the rows, the selection, the stack, LASTx.
+Of the CAS keys only these three copy first (sel_key). D/DX, COLCT and SUBST act as any key does with a row
+selected: the selection goes and the key acts, NO EQUATION on a number, nothing copied (probed; unchanged).
+- tests/108-soroban.txt R00-R05. R01-R03 (one per verb) and R05 (a number row beside an expression) fail on
+  2454e31 (u108-fails-on-2454e31.txt); R04 is 093's expression row, still copied and worked.
+
+**make test** (u108-make-test.txt): rc 0, 23,096/23,096 vectors and 62,967/62,967 expectations; 0 ignored errors.
