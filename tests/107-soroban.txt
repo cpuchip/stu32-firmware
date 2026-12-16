@@ -27,3 +27,14 @@ L13 | page 3 the same | STU EQ:[[7524,278,19967,6],[-432,-28,-1144,-19],[-2819,-
 # pages' behaviour under them (they pass on 7c28c86 too)
 L14 | a NO VECTOR page (CPLX off): casim's text, no vector, ENTER does nothing | STU EQ:[[0,0,2],[1,0,0],[0,1,0]] EQDROP MATEIGVC SST ENTER | %STEPK=2 %STEP=X=2^(1÷3),_NO_VECTOR:_DEGREE_3 %EIGVEC=- %XEXPR=[[0,0,2],[1,0,0],[0,1,0]]
 L15 | a complex vector page: the second vector picked, ENTER copies it with casim's 0i1 | STU CASCPLX EQ:[[1,-7,0,0],[2,1,0,0],[0,0,1,-7],[0,0,2,1]] EQDROP MATEIGVC SST > ENTER | %XEXPR=[[0],[0],[1],[SQRT(14)×0i1÷7]] %STEPK=-
+# abacus #24569: casim decides what is EIGENVECTORS( whole: in parentheses it is (language.md's Eigenvalues item), so
+# the pages open; any other text holding it is casim_step's BAD_ARG, then casim_run's refusal, UNSUPPORTED
+# EIGENVECTORS (L06, L07 above). A joined page line is never stored. L16-L19 and L22 fail on 20d58c8 (6a5aa8c), where
+# the parenthesized text was stored as an answer; they pass on 7c28c86, as abacus measured
+L16 | (EIGENVECTORS(A)) from the list: its pages, nothing stored | STU EQ:(EIGENVECTORS([[2,1],[1,2]])) CASSIMP | %STEPK=1 %STEPN=3 %EQN=1 %EQ=(EIGENVECTORS([[2,1],[1,2]])) %ERRMSG=none
+L17 | ((EIGENVECTORS(A))) from the list: the same | STU EQ:((EIGENVECTORS([[2,1],[1,2]]))) CASSIMP | %STEPK=1 %STEPN=3 %EQN=1 %ERRMSG=none
+L18 | (EIGENVECTORS(A)) from X: its pages, X kept | STU EQ:(EIGENVECTORS([[2,1],[1,2]])) EQDROP CASSIMP | %STEPK=1 %STEPN=3 %XEXPR=(EIGENVECTORS([[2,1],[1,2]])) %ERRMSG=none
+L19 | ((EIGENVECTORS(A))) from X: the same | STU EQ:((EIGENVECTORS([[2,1],[1,2]]))) EQDROP CASSIMP | %STEPK=1 %STEPN=3 %XEXPR=((EIGENVECTORS([[2,1],[1,2]]))) %ERRMSG=none
+L20 | (2×EIGENVECTORS(A)) from the list: UNSUPPORTED EIGENVECTORS, nothing opened or stored | STU EQ:(2×EIGENVECTORS([[2,1],[1,2]])) CASSIMP | ERR %ERRMSG=UNSUPPORTED_EIGENVECTORS %STEPK=- %EQN=1
+L21 | 2×EIGENVECTORS(A) from X: the same, X kept | STU EQ:2×EIGENVECTORS([[2,1],[1,2]]) EQDROP CASSIMP | ERR %ERRMSG=UNSUPPORTED_EIGENVECTORS %STEPK=- %XEXPR=2×EIGENVECTORS([[2,1],[1,2]])
+L22 | (EIGENVECTORS(A)) ▼ ENTER: the vector into X, as V19 | STU EQ:(EIGENVECTORS([[2,1],[1,2]])) CASSIMP SST ENTER | %XEXPR=[[1],[-1]] %STEPK=-

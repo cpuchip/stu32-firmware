@@ -12,6 +12,7 @@ INVERSE's and LINSOLVE's answer as integers over one positive number (no ÷1), a
                                      eigenvector the file expects is one: A×v = λ×v exactly, v not 0 (step 8, §12)
     python3 oracle.py --eigen FILE   the eigenvector check alone (tests/107-soroban.txt, abacus #24544)
 """
+import re
 import sys
 from fractions import Fraction as F
 from math import gcd, isqrt
@@ -324,12 +325,13 @@ def eigen_lines(path):
         if len(f) != 4 or ("MATEIGVC" not in f[2] and "EIGENVECTORS(" not in f[2]):
             continue
         a = f[2].split("EQ:", 1)[1].split()[0]
-        a = a[len("EIGENVECTORS("):-1] if a.startswith("EIGENVECTORS(") else a
         vs = [ex.split(":", 1)[1] for ex in f[3].split() if ex.startswith("%EIGVEC=") and ex != "%EIGVEC=-"]
         vs += [ex[len("%XEXPR="):] for ex in f[3].split() if ex.startswith("%XEXPR=[[") and "ENTER" in f[2].split()
                and not any("," in r for r in ex[len("%XEXPR=[["):-2].split("],["))]   # (X a column: ENTER copied a
                                                 # vector; V11's X is A, nothing copied)
         if vs:                                  # (the refusals' lines expect no vector, and their A isn't one)
+            a = re.search(r"\[\[.*?\]\]", a).group(0)   # (the matrix, however wrapped: EIGENVECTORS(...), (...);
+                                                # #24569)
             rows = [[int(x) for x in r.split(",")] for r in a[2:-2].split("],[")]
             out += [(f[0], rows, v) for v in vs]
     return out

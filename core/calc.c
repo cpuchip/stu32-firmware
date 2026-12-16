@@ -4020,20 +4020,7 @@ static bool cas_mat_text(const char *t, char *first, size_t cap)
 }
 #endif
 
-static abn_status eig_open(ab_calc *c, const char *text);     /* T371 (§10, below) */
-
-/* T371 (#24544 item 5): whether text is name's call and nothing else, NAME( ... ) with its ) the last character */
-static bool whole_call(const char *text, const char *name)
-{
-    size_t n = strlen(name);
-    if (strncmp(text, name, n)) return false;
-    int depth = 1;
-    for (const char *p = text + n; *p; p++) {
-        if (*p == '(') depth++;
-        else if (*p == ')' && --depth == 0) return p[1] == 0;
-    }
-    return false;
-}
+static abn_status eig_open(ab_calc *c, const char *text, bool *bad_arg);     /* T371 (§10, below) */
 #ifdef AB_CASIM
 static abn_status cas_refusal(ab_calc *c, int op, casim_status cs, const char *out, const char *repl, const char *repl2);
 
@@ -4085,15 +4072,25 @@ static abn_status cas_step(ab_calc *c, int op, int var, const char *repl, const 
                                                    the matrix call: SYNTAX elsewhere): UNSUPPORTED and the first name, or
                                                    [, as casim refused [ before the names (repin 1.18.0 U06) */
         op = CASIM_MATRIX;                      /* T371 (§6): a matrix text to the matrix call */
-        if (whole_call(text, "EIGENVECTORS(")) return eig_open(c, text);  /* its answer is pages (casim_step): the
-                                                   pager's (§10), as EIGVC's. Only the whole text (#24544 item 5): inside
-                                                   anything else it is casim's refusal, UNSUPPORTED EIGENVECTORS, as
-                                                   EIGENVALUES' is */
+        if (strstr(text, "EIGENVECTORS(")) {    /* its answer is pages (casim_step): the pager's (§10), as EIGVC's.
+                                                   casim decides what is the whole text (abacus #24569: parentheses
+                                                   around it are); its BAD_ARG, anything else, falls to casim_run below,
+                                                   which names the refusal: UNSUPPORTED EIGENVECTORS (#24544 item 5) */
+            bool bad = false;
+            abn_status st = eig_open(c, text, &bad);
+            if (!bad) return st;
+        }
     }
     casim_req rq = {(casim_op)op, text, model, var, repl, AB_MODEL_STU,
                     (int)c->angle | (c->cas_cplx ? CASIM_COMPLEX : 0), repl2};  /* repl2: ∫AB's upper bound (056); 076:
                                                    CPLX's bit on every op, as CAS 020 rule 2 allows */
     cs = casim_run(&rq, out, sizeof out, ab_cas_arena, sizeof ab_cas_arena);
+    if (op == CASIM_MATRIX && cs == CASIM_OK && strstr(text, "EIGENVECTORS(")) {    /* (#24569: casim_run joins the
+                                                   pages by " | "; that is never an answer to store. casim_step took the
+                                                   text above, so a right build doesn't reach here) */
+        snprintf(c->cas_bad, sizeof c->cas_bad, "EIGENVECTORS");
+        return ABN_CAS_UNSUPPORTED;
+    }
     if (cs == CASIM_DECIMAL_FORM) cs = CASIM_OK;    /* CAS 019 rule 5: fractions past the cap or the arena, so casim's
                                                    answer in 4f24e3e's decimal form: an answer as before (its label waits
                                                    on Michael's word, abacus #8809) */
@@ -5315,7 +5312,7 @@ static abn_status mat_key(ab_calc *c, ab_op op)
     if (n < 0 || n >= AB_MAT_REQ) return ABN_CAS_TOO_LONG;
     c->step_op = 0;                             /* (unit 095: a new CAS op replaces the steps' request) */
     c->step_ans[0] = '\0';
-    if (op == AB_MATEIGVC) return eig_open(c, text);  /* §10: its pages, X kept */
+    if (op == AB_MATEIGVC) return eig_open(c, text, NULL);    /* §10: its pages, X kept */
     if (op == AB_MATEIGEN) {
         casim_req rq = {CASIM_MATRIX, text, AB_MODEL_STU, 0, NULL, AB_MODEL_STU,
                         (int)c->angle | (c->cas_cplx ? CASIM_COMPLEX : 0), NULL};
@@ -5858,7 +5855,7 @@ bool ab_steps_req(const ab_calc *c, char *out, int size)
 /* Page k of the request's steps (each call is complete in itself: Casimir runs the op again with steps on, so only the
    page shown is computed): its text as casim prints it, "RULE: text" without the indent, its rule and depth; the count
    too. A C during the call discards the page and leaves the view (048's rule); a refusal leaves it with its message. */
-static abn_status step_page(ab_calc *c, int k)
+static abn_status step_page_cs(ab_calc *c, int k, casim_status *why)  /* (why: casim's status, #24569) */
 {
 #ifdef AB_CASIM
     casim_req rq = {(casim_op)(c->step_op - 1), c->step_eqn, c->step_model, c->step_var, NULL, AB_MODEL_STU,
@@ -5866,6 +5863,7 @@ static abn_status step_page(ab_calc *c, int k)
     casim_step_info in = {0, 0, 0, 0};
     char out[220];
     casim_status cs = casim_step(&rq, k, CASIM_STEPS_ONE_LINE, &in, out, sizeof out, ab_cas_arena, sizeof ab_cas_arena);
+    if (why) *why = cs;
     if (c->intr_after > 0 && --c->intr_after == 0) c->intr = true;     /* the tests' interrupt */
     if (c->intr) {
         c->intr = false;
@@ -5900,9 +5898,14 @@ static abn_status step_page(ab_calc *c, int k)
     else snprintf(c->step_page, sizeof c->step_page, "%s: %s", casim_rule_name(in.rule), out);
     return ABN_OK;
 #else
-    (void)c, (void)k;
+    (void)c, (void)k, (void)why;
     return ABN_OK;
 #endif
+}
+
+static abn_status step_page(ab_calc *c, int k)
+{
+    return step_page_cs(c, k, NULL);
 }
 
 /* ---- T371 (work/matrix-screen.md §10): EIGVC's pages, in the step pager ---- */
@@ -5963,9 +5966,10 @@ bool ab_eig_vec(const ab_calc *c, int i, char *out, int size)
 
 /* EIGVC (and SIMP of a typed EIGENVECTORS( text): the request kept as the pager's, its pages opened on page 0; a
    refusal on page 0 is the matrix call's (ENTRY NOT NUMERIC, SIZE MISMATCH, ...), nothing opened */
-static abn_status eig_open(ab_calc *c, const char *text)
+static abn_status eig_open(ab_calc *c, const char *text, bool *bad_arg)
 {
 #ifdef AB_CASIM
+    casim_status why = CASIM_OK;
     if (strlen(text) >= sizeof c->step_eqn) return ABN_CAS_TOO_LONG;
     ab_steps_clear(c);
     c->step_op = CASIM_MATRIX + 1;
@@ -5974,11 +5978,13 @@ static abn_status eig_open(ab_calc *c, const char *text)
     c->step_angle = (int)c->angle | (c->cas_cplx ? CASIM_COMPLEX : 0);
     snprintf(c->step_eqn, sizeof c->step_eqn, "%s", text);
     c->step_open = true;
-    abn_status st = step_page(c, 0);
+    abn_status st = step_page_cs(c, 0, &why);
     if (st != ABN_OK) ab_steps_clear(c);
+    if (bad_arg) *bad_arg = st != ABN_OK && why == CASIM_BAD_ARG;  /* (#24569: not the whole text, by casim's reading;
+                                                   the caller asks casim_run for the refusal) */
     return st;
 #else
-    (void)c, (void)text;
+    (void)c, (void)text, (void)bad_arg;
     return ABN_DOMAIN;
 #endif
 }

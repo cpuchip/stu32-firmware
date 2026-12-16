@@ -588,9 +588,22 @@ with a …. abacus's case parses now (2), so frame 84 draws it whole. Frame 89, 
 85, and screen_test's header checks, which fail on 7c28c86). L14 pins the page and ENTER doing nothing on it. Step 7's
 claim that no such page appeared is struck above.
 
-**5. EIGENVECTORS( only as the whole text.** `2×EIGENVECTORS(A)` SIMP said INVALID DATA. Now only a text that is the
-whole call opens the pages (`whole_call`), and inside anything else it's casim's refusal, UNSUPPORTED EIGENVECTORS,
-as EIGENVALUES's is. L06, L07 fail on 7c28c86; L08 is EIGENVALUES's, for comparison.
+**5. EIGENVECTORS( only as the whole text.** `2×EIGENVECTORS(A)` SIMP said INVALID DATA. ~~Now only a text that is
+the whole call opens the pages (`whole_call`),~~ and inside anything else it's casim's refusal, UNSUPPORTED
+EIGENVECTORS, as EIGENVALUES's is. L06, L07 fail on 7c28c86; L08 is EIGENVALUES's, for comparison.
+- **Struck, abacus #24569:** `whole_call` was my own reading of "whole", and casim's is wider. A text in parentheses,
+  `(EIGENVECTORS(A))`, is whole to casim (language.md's Eigenvalues item). whole_call sent it to casim_run, which
+  joined the pages with " | ", and the firmware stored that as an answer, in the list or in X. At 7c28c86 it opened the
+  pages.
+- **Now casim decides,** as abacus suggested. Any text holding EIGENVECTORS( tries the pages (casim_step).
+  casim_step's BAD_ARG, its "not the whole text", falls to casim_run, which names the refusal. A guard after casim_run
+  refuses a joined page line, so one is never stored. A right build doesn't reach it, so it's falsified with a
+  mutation.
+- **L16-L22:** one and two pairs of parentheses, from the list and from X; `(2×EIGENVECTORS(A))` and
+  `2×EIGENVECTORS(A)` from X refused; ENTER from a parenthesized text's pages. L16-L19 and L22 fail on 20d58c8
+  (u107b-fails-on-20d58c8.txt), and L06 and L07 stay.
+- **Falsified** (u107-falsify.txt, its second part): with the pages' route skipped, the guard refuses and nothing is
+  stored. With the guard removed too, abacus's fault comes back (the joined line stored, `%EQN=2`).
 
 **6. A page past 191 B says so.** Once its message is dismissed the page reads RESULT TOO LONG (the message's own
 text, ab_status_message). Abacus's matrix, pages 2 and 3: L11-L13 and frame 86. L12 and L13 fail on 7c28c86.
@@ -642,3 +655,8 @@ and tbook:
 - **make clang-check** (u107-clang-check.txt): rc 0, 76 files, 0 failing, the control refused.
 - **Not run for unit 107: the board.** The board script's pages are real 2×2 and 4×4 ones, whose frames stand
   unchanged in screen_test, and abacus's replay runs ASan in docker.
+
+**After #24569** (u107b-make-test.txt): `make test` rc 0, 23,090/23,090 vectors and 62,930/62,930 expectations.
+Against the unit 107 run, only tests/107-soroban.txt (15 -> 22 lines) and its oracle line (1/1 -> 2/2) moved; 0
+ignored errors. clang-check (u107b-clang-check.txt): 76 files, 0 failing. D68 not rerun: the change is one call
+path's routing and a guard, no buffer and no drawing.

@@ -1,0 +1,16 @@
+## L16-L22 run on 20d58c8 (6a5aa8c's code; a scratch worktree, its own vectors binary)
+FAIL L16: expected %STEPK=1, got -
+FAIL L16: expected %STEPN=3, got -
+FAIL L16: expected %EQN=1, got 2
+FAIL L16: expected %EQ=(EIGENVECTORS([[2,1],[1,2]])), got SOLVED:_X=1;_X=3_|_X=1,_1_VECTOR:_[[1],[-1]]_|_X=3,_1_VECTOR:_[[1],[1]]
+FAIL L17: expected %STEPK=1, got -
+FAIL L17: expected %STEPN=3, got -
+FAIL L17: expected %EQN=1, got 2
+FAIL L18: expected %STEPK=1, got -
+FAIL L18: expected %STEPN=3, got -
+FAIL L18: expected %XEXPR=(EIGENVECTORS([[2,1],[1,2]])), got SOLVED:_X=1;_X=3_|_X=1,_1_VECTOR:_[[1],[-1]]_|_X=3,_1_VECTOR:_[[1],[1]]
+FAIL L19: expected %STEPK=1, got -
+FAIL L19: expected %STEPN=3, got -
+FAIL L19: expected %XEXPR=((EIGENVECTORS([[2,1],[1,2]]))), got SOLVED:_X=1;_X=3_|_X=1,_1_VECTOR:_[[1],[-1]]_|_X=3,_1_VECTOR:_[[1],[1]]
+FAIL L22: expected %XEXPR=[[1],[-1]], got none
+tests/107-soroban.txt: 17/22 vectors, 50/64 expectations
