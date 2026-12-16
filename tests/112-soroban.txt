@@ -40,3 +40,4 @@ R7 | integrate an equation typed: its prompt for A stays | STU 0 ENTER 1 EQN RCL
 R8 | two prompts of an equation typed | STU EQN RCL:X - RCL:A XEQ 9 RS 4 RS | X=5
 R9 | with ENTER first (passed on e6f1845 too) | STU EQN 4 * RCL:X ENTER XEQ 5 RS | X=20
 K1 | a prompt on the list's second equation, saved and loaded: the load sets the prompt's equation, and it goes on | MODE35 EQ:X+A EQ:B+2 XEQ SAVE LOAD 3 RS | %DROPPED=0 X=5
+G1 | abacus #24821: 0.112 (ee8f284) saved a SOLVE waiting at INPUT with its program cleared (MODE35 5 STO:C PRGM CLPGM LBL:A INPUT:B RCL:X + RTN PRGM FN=:A 1 SOLVE:X PRGM CLPGM PRGM SAVE); 0.110 and 0.112 refuse it; 0.113 loads it, the run and the solver dropped, C kept (device/standin/boot112-solve.txt runs it on the board) | LOADFILE:tests/golden-v29-0112-solve-clpgm.img | %DROPPED=5 @C=5 %LINES=0 %STOP=NONE

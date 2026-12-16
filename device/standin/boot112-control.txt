@@ -1,0 +1,22 @@
+# Unit 112's boot test's control (abacus #24821): boot112.txt's image, tests/golden-v28-0110-staleline.img, on the
+# 0.110 firmware (5545ec7), the build that wrote it. Run with that firmware flashed and BOOT_IMAGE as boot112.txt's. Its
+# own build refuses it: the boot prints "load: image refused: MEMORY CLEAR", and A is empty (0) after it, the program
+# gone. 9 typed first, so a key the board ignored can't pass for A's 0. Ends with a control that must FAIL.
+reset 30
+expect-since-reset load: image refused: MEMORY CLEAR 5
+expect-since-reset ver=0.110 5
+sleep 2
+send X
+expect lines=0 5
+send K27
+sleep 0.25
+send X
+expect state: X=9 stop 5
+send K13
+sleep 0.25
+send K6
+sleep 0.25
+send X
+expect state: X=0 stop 5
+send FRAMECRC
+expect framecrc: rows 21-205 00000000 5

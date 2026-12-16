@@ -30,6 +30,10 @@ Copies every line the board prints to stdout and LOG. With a SCRIPT, runs its li
     reset [SECONDS]        pulse EN through the board's auto-reset (RTS, with DTR held low); passes when the
                            firmware shows a new boot (new=1 on its boot line, 068) within SECONDS (20)
     expect-boot REASON [SECONDS]  sends X and checks the boot's reason=REASON (POWERON, SW, DEEPSLEEP, ...)
+    expect-since-reset TEXT [SECONDS]
+                           expect, but from the last reset's pulse: the lines a boot prints before its own boot
+                           line (load: ..., the state image's verdict) are behind the place reset leaves
+                           (unit 112, BOOT_IMAGE's boot test)
     press0 MS              hold IO0 low for MS ms through the auto-reset's DTR line (RTS high), as
                            pressing BOOT: a key for the light-sleep probe (unit 023)
     sleep SECONDS
@@ -205,6 +209,7 @@ def send(text):
 
 failures = 0
 remembered = {}
+reset_from = None                   # (unit 112: the line count at the last reset's pulse)
 if script:
     pos = [0]
     for n, raw in enumerate(open(script, encoding="utf-8"), 1):
@@ -291,6 +296,8 @@ if script:
             # POWERON starts boots= again, and an X reply lost while the port reopens can take new=1 (abacus #7605 (2))
             send("X")
             before = wait_boot(5, pos) or {}
+            with lock:
+                reset_from = len(lines)         # (unit 112: where expect-since-reset looks from)
             set_lines(dtr=False, rts=True)
             time.sleep(0.15)
             set_lines(dtr=False, rts=False)
@@ -308,6 +315,15 @@ if script:
             was, got = before.get("boots"), after.get("boots")
             note(f"talk.py: {'PASS' if fresh else 'FAIL'} line {n}: reset (boots {was} -> {got}, new boot {'seen' if fresh else 'not seen'})")
             failures += not fresh
+        elif word == "expect-since-reset":     # unit 112: a line the boot printed before its boot line
+            p = rest.rsplit(" ", 1)
+            text, limit = (p[0], float(p[1])) if len(p) == 2 and p[1].replace(".", "", 1).isdigit() else (rest, 10.0)
+            since = [reset_from]
+            ok = reset_from is not None and wait_for(text, limit, since)
+            if ok:
+                pos[0] = max(pos[0], since[0])
+            note(f"talk.py: {'PASS' if ok else 'FAIL'} line {n}: expect-since-reset {text!r}")
+            failures += not ok
         elif word == "expect-boot":           # the boot's reason by name (068): POWERON, SW, DEEPSLEEP, BROWNOUT, ...
             p = rest.split()
             reason, limit = p[0], float(p[1]) if len(p) > 1 else 10.0

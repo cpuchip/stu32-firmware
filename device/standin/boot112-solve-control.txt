@@ -1,0 +1,18 @@
+# boot112-solve.txt's image, tests/golden-v29-0112-solve-clpgm.img, on the 0.110 firmware (5545ec7): refused (the host's
+# 0.110 and 0.112 builds both refuse it), MEMORY CLEAR, C empty. 9 typed first. Ends with a control that must FAIL.
+reset 30
+expect-since-reset load: image refused: MEMORY CLEAR 5
+expect-since-reset ver=0.110 5
+sleep 2
+send K27
+sleep 0.25
+send X
+expect state: X=9 stop 5
+send K13
+sleep 0.25
+send K8
+sleep 0.25
+send X
+expect state: X=0 stop 5
+send FRAMECRC
+expect framecrc: rows 21-205 00000000 5
