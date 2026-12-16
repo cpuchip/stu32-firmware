@@ -1091,6 +1091,10 @@ int vectors_run(const char *name, FILE *f)
                         if (a / 1000 >= 26) snprintf(got, sizeof got, "NONE");
                         else snprintf(got, sizeof got, "%c%03d", 'A' + a / 1000, a % 1000);
                     }
+                } else if (strcmp(ex, "%DROPPED") == 0) {
+                    /* unit 112 (T393): what the last load dropped (AB_DROP_*, 0 for nothing): keys never leave a
+                       stale position, so a cause undone shows here, not hidden by the load's repair */
+                    snprintf(got, sizeof got, "%u", (unsigned)c.load_dropped);
                 } else if (strcmp(ex, "%ERR") == 0) {
                     snprintf(got, sizeof got, "%s", (unsigned)last_err < sizeof STATUS_NAMES / sizeof STATUS_NAMES[0]
                                                          ? STATUS_NAMES[last_err] : "?");

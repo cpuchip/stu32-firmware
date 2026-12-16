@@ -1,0 +1,190 @@
+# Unit 112's mutants (T393), each alone: a cause's fix undone (core/calc.c) or a dropped position refused again (core/state.c);
+# then tests/112-soroban.txt, expr_test (its FAIL lines) and the walk (load_fuzz walk 200000 1). 25 mutants.
+== mutation c-line: an edit doesn't move the line an error stopped at
+FAIL M1: expected %MSG=A+B, got C+D
+tests/112-soroban.txt: 22/23 vectors, 51/52 expectations
+expr_test: 468/468 checks
+load_fuzz walk: 200000 keys from 3334 starts, each saved and loaded: 0 refused or repaired
+== mutation c-clamp: a deleted last line leaves the stop line past the end
+FAIL S1: expected %DROPPED=0, got 1
+FAIL M3: expected %DROPPED=0, got 1
+FAIL M4: expected %DROPPED=0, got 1
+tests/112-soroban.txt: 20/23 vectors, 49/52 expectations
+expr_test: 468/468 checks
+load_fuzz walk: 200000 keys from 4550 starts, each saved and loaded: 2305 refused or repaired
+== mutation c-peq: an edit doesn't move an equation line's prompts
+FAIL M2: expected X=4, got +0E-6176
+tests/112-soroban.txt: 22/23 vectors, 51/52 expectations
+expr_test: 468/468 checks
+load_fuzz walk: 200000 keys from 3334 starts, each saved and loaded: 0 refused or repaired
+== mutation c-peq-gone: a deleted equation line keeps its prompts
+FAIL M3: expected %DROPPED=0, got 1
+tests/112-soroban.txt: 22/23 vectors, 51/52 expectations
+expr_test: 468/468 checks
+load_fuzz walk: 200000 keys from 3334 starts, each saved and loaded: 0 refused or repaired
+== mutation c-rstack: an edit doesn't move the return stack
+FAIL P1: expected Y=7, got +1E+0
+FAIL P1: expected Z=1, got +7E+0
+FAIL P2: expected Y=7, got +0E-6176
+tests/112-soroban.txt: 21/23 vectors, 49/52 expectations
+expr_test: 468/468 checks
+load_fuzz walk: 200000 keys from 3334 starts, each saved and loaded: 0 refused or repaired
+== mutation c-susp: an edit doesn't move a SOLVE's line
+FAIL M4: expected %DROPPED=0, got 4
+tests/112-soroban.txt: 22/23 vectors, 51/52 expectations
+expr_test: 468/468 checks
+load_fuzz walk: 200000 keys from 3334 starts, each saved and loaded: 0 refused or repaired
+== mutation c-clear-line: a cleared program keeps the line an error stopped at
+FAIL A1: expected %DROPPED=0, got 1
+FAIL A2: expected %DROPPED=0, got 1
+FAIL A4: expected %DROPPED=0, got 1
+FAIL A5: expected %DROPPED=0, got 1
+FAIL A6: expected %DROPPED=0, got 1
+FAIL A7: expected %DROPPED=0, got 1
+tests/112-soroban.txt: 17/23 vectors, 46/52 expectations
+expr_test: 468/468 checks
+load_fuzz walk: 200000 keys from 4176 starts, each saved and loaded: 1361 refused or repaired
+== mutation c-clear-susp: a cleared program keeps a SOLVE's line
+FAIL A1: expected %DROPPED=0, got 4
+FAIL A2: expected %DROPPED=0, got 4
+FAIL A4: expected %DROPPED=0, got 4
+FAIL A5: expected %DROPPED=0, got 4
+FAIL A6: expected %DROPPED=0, got 4
+FAIL A7: expected %DROPPED=0, got 4
+tests/112-soroban.txt: 17/23 vectors, 46/52 expectations
+expr_test: 468/468 checks
+load_fuzz walk: 200000 keys from 4429 starts, each saved and loaded: 1943 refused or repaired
+== mutation c-guard: a key that moves the list off a prompt leaves it
+FAIL B1: expected %DROPPED=0, got 2
+FAIL B2: expected an error, none returned
+FAIL B2: expected %ERR=NOT_IN_EQN, got OK
+tests/112-soroban.txt: 21/23 vectors, 50/52 expectations
+expr_test: 468/468 checks
+load_fuzz walk: 200000 keys from 3340 starts, each saved and loaded: 11 refused or repaired
+== mutation c-guard-add: a new equation typed at a prompt leaves it
+FAIL B4: expected an error, none returned
+FAIL B4: expected %ERR=NOT_IN_EQN, got OK
+FAIL B4: expected X=2, got +0E-6176
+tests/112-soroban.txt: 22/23 vectors, 50/52 expectations
+expr_test: 468/468 checks
+load_fuzz walk: 200000 keys from 3334 starts, each saved and loaded: 0 refused or repaired
+== mutation c-sst: SST at an equation's prompt steps the program
+FAIL S1: expected %DROPPED=0, got 1
+FAIL S2: expected X=5, got +3E+0
+FAIL S2: expected Y=3, got +2E+0
+FAIL S4: expected X=5, got +3E+0
+FAIL S4: expected Y=3, got +2E+0
+FAIL B3: expected X=2, got +0E-6176
+tests/112-soroban.txt: 19/23 vectors, 46/52 expectations
+expr_test: 468/468 checks
+load_fuzz walk: 200000 keys from 3334 starts, each saved and loaded: 0 refused or repaired
+== mutation c-alg: ALG comes on in Equation mode at a prompt
+FAIL L1: expected %ERR=NOT_IN_EQN, got BAD_IMAGE
+tests/112-soroban.txt: 22/23 vectors, 51/52 expectations
+expr_test: 468/468 checks
+load_fuzz walk: 200000 keys from 3334 starts, each saved and loaded: 0 refused or repaired
+== mutation r-eqcur: the list's current equation past it refused
+tests/112-soroban.txt: 23/23 vectors, 52/52 expectations
+FAIL: 112: the list's current equation past it: loads, that dropped (2), A's 5 and the program kept, nothing running
+expr_test: 467/468 checks
+load_fuzz walk: 200000 keys from 3334 starts, each saved and loaded: 0 refused or repaired
+== mutation r-edit: the entry being edited past the list refused
+tests/112-soroban.txt: 23/23 vectors, 52/52 expectations
+FAIL: 112: the entry being edited past the list: loads, that dropped (8), A's 5 and the program kept, nothing running
+expr_test: 467/468 checks
+load_fuzz walk: 200000 keys from 3334 starts, each saved and loaded: 0 refused or repaired
+== mutation r-errpos: the error's mark past the text refused
+tests/112-soroban.txt: 23/23 vectors, 52/52 expectations
+FAIL: 112: the error's mark past any text: loads, that dropped (8), A's 5 and the program kept, nothing running
+expr_test: 467/468 checks
+load_fuzz walk: 200000 keys from 3334 starts, each saved and loaded: 0 refused or repaired
+== mutation r-ecur: the cursor past the text refused
+tests/112-soroban.txt: 23/23 vectors, 52/52 expectations
+FAIL: 112: the editor's cursor past its text: loads, that dropped (8), A's 5 and the program kept, nothing running
+FAIL: 112: the cursor past the text being edited: at its end, the text kept
+expr_test: 466/468 checks
+load_fuzz walk: 200000 keys from 3334 starts, each saved and loaded: 0 refused or repaired
+== mutation r-prompt: a prompt with no equation, or its next letter past its letters, refused
+tests/112-soroban.txt: 23/23 vectors, 52/52 expectations
+FAIL: 111, as unit 112 rules (abacus #24765): the same image with no current equation loads, its prompt dropped
+FAIL: 112: a prompt's next letter past its letters: loads, that dropped (2), A's 5 and the program kept, nothing running
+expr_test: 466/468 checks
+load_fuzz walk: 200000 keys from 3334 starts, each saved and loaded: 0 refused or repaired
+== mutation r-rs: a return address past the end refused
+tests/112-soroban.txt: 23/23 vectors, 52/52 expectations
+FAIL: 112: a return address past the end: loads, the return stack and the run dropped, A kept
+expr_test: 467/468 checks
+load_fuzz walk: 200000 keys from 3334 starts, each saved and loaded: 0 refused or repaired
+== mutation r-run: the pointer, the stop line or an equation line's prompts past the end refused
+tests/112-soroban.txt: 23/23 vectors, 52/52 expectations
+FAIL: 112: the line the error stopped at past the end (0.108's and 0.110's, after CLEAR ALL): loads, that dropped (1), A's 5 and the program kept, nothing running
+FAIL: 112: the pointer past the end: loads, that dropped (1), A's 5 and the program kept, nothing running
+FAIL: 112: an equation line's prompts past the end: loads, that dropped (1), A's 5 and the program kept, nothing running
+FAIL: 112: that, a stale line too: loads, the prompt stopped as C stops it (X's 0 shown, 7 in Y: no SOLVE begun)
+FAIL: 112: that, a stale line too: loads, the SOLVE abandoned, the stack as before it (3, 7)
+FAIL: 112: tests/golden-v28-0110-staleline.img: loads, the stale line dropped, A, B, the program and A+B kept
+FAIL: 112: tests/golden-v29-0112-staleline.img: loads, the stale line dropped, A, B, the program and A+B kept
+expr_test: 461/468 checks
+load_fuzz walk: 200000 keys from 3334 starts, each saved and loaded: 0 refused or repaired
+== mutation r-fn: a SOLVE's equation past the list, or a built-in, refused
+tests/112-soroban.txt: 23/23 vectors, 52/52 expectations
+FAIL: 112: a SOLVE's equation past the list: loads, that dropped (4), A's 5 and the program kept, nothing running
+FAIL: 112: a SOLVE's equation a built-in: loads, that dropped (4), A's 5 and the program kept, nothing running
+expr_test: 466/468 checks
+load_fuzz walk: 200000 keys from 3334 starts, each saved and loaded: 0 refused or repaired
+== mutation r-spc: a SOLVE's line past the end refused
+tests/112-soroban.txt: 23/23 vectors, 52/52 expectations
+FAIL: 112: a SOLVE's line past the end: loads, that dropped (4), A's 5 and the program kept, nothing running
+expr_test: 467/468 checks
+load_fuzz walk: 200000 keys from 3334 starts, each saved and loaded: 0 refused or repaired
+== mutation r-stop: the run, the prompt and the SOLVE not stopped after a drop
+tests/112-soroban.txt: 23/23 vectors, 52/52 expectations
+FAIL: 112: the line the error stopped at past the end (0.108's and 0.110's, after CLEAR ALL): loads, that dropped (1), A's 5 and the program kept, nothing running
+FAIL: 112: the pointer past the end: loads, that dropped (1), A's 5 and the program kept, nothing running
+FAIL: 112: an equation line's prompts past the end: loads, that dropped (1), A's 5 and the program kept, nothing running
+FAIL: 112: a SOLVE's line past the end: loads, that dropped (4), A's 5 and the program kept, nothing running
+FAIL: 112: a SOLVE's equation past the list: loads, that dropped (4), A's 5 and the program kept, nothing running
+FAIL: 112: a SOLVE's equation a built-in: loads, that dropped (4), A's 5 and the program kept, nothing running
+FAIL: 112: the list's current equation past it: loads, that dropped (2), A's 5 and the program kept, nothing running
+FAIL: 112: a prompt's next letter past its letters: loads, that dropped (2), A's 5 and the program kept, nothing running
+FAIL: 112: a return address past the end: loads, the return stack and the run dropped, A kept
+FAIL: 112: that, a stale line too: loads, the prompt stopped as C stops it (X's 0 shown, 7 in Y: no SOLVE begun)
+FAIL: 112: that, a stale line too: loads, the SOLVE abandoned, the stack as before it (3, 7)
+expr_test: 457/468 checks
+load_fuzz walk: 200000 keys from 3334 starts, each saved and loaded: 0 refused or repaired
+== mutation r-report: the load reports nothing dropped
+tests/112-soroban.txt: 23/23 vectors, 52/52 expectations
+FAIL: 111, as unit 112 rules (abacus #24765): the same image with no current equation loads, its prompt dropped
+FAIL: 112: the line the error stopped at past the end (0.108's and 0.110's, after CLEAR ALL): loads, that dropped (1), A's 5 and the program kept, nothing running
+FAIL: 112: the pointer past the end: loads, that dropped (1), A's 5 and the program kept, nothing running
+FAIL: 112: an equation line's prompts past the end: loads, that dropped (1), A's 5 and the program kept, nothing running
+FAIL: 112: a SOLVE's line past the end: loads, that dropped (4), A's 5 and the program kept, nothing running
+FAIL: 112: a SOLVE's equation past the list: loads, that dropped (4), A's 5 and the program kept, nothing running
+FAIL: 112: a SOLVE's equation a built-in: loads, that dropped (4), A's 5 and the program kept, nothing running
+FAIL: 112: the list's current equation past it: loads, that dropped (2), A's 5 and the program kept, nothing running
+FAIL: 112: the entry being edited past the list: loads, that dropped (8), A's 5 and the program kept, nothing running
+FAIL: 112: the error's mark past any text: loads, that dropped (8), A's 5 and the program kept, nothing running
+FAIL: 112: the editor's cursor past its text: loads, that dropped (8), A's 5 and the program kept, nothing running
+FAIL: 112: a prompt's next letter past its letters: loads, that dropped (2), A's 5 and the program kept, nothing running
+FAIL: 112: the cursor past the text being edited: at its end, the text kept
+FAIL: 112: a return address past the end: loads, the return stack and the run dropped, A kept
+FAIL: 112: that, a stale line too: loads, the prompt stopped as C stops it (X's 0 shown, 7 in Y: no SOLVE begun)
+FAIL: 112: that, a stale line too: loads, the SOLVE abandoned, the stack as before it (3, 7)
+FAIL: 112: tests/golden-v28-0110-staleline.img: loads, the stale line dropped, A, B, the program and A+B kept
+FAIL: 112: tests/golden-v29-0112-staleline.img: loads, the stale line dropped, A, B, the program and A+B kept
+expr_test: 450/468 checks
+load_fuzz walk: 200000 keys from 3334 starts, each saved and loaded: 0 refused or repaired
+== mutation r-abort: a load's stop leaves a waiting first evaluation's stack
+tests/112-soroban.txt: 23/23 vectors, 52/52 expectations
+FAIL: 112: that, a stale line too: loads, the SOLVE abandoned, the stack as before it (3, 7)
+expr_test: 467/468 checks
+load_fuzz walk: 200000 keys from 3334 starts, each saved and loaded: 0 refused or repaired
+== mutation r-abort-any: a load's stop restores any SOLVE's stack, a list SOLVE's prompts too (none begun)
+tests/112-soroban.txt: 23/23 vectors, 52/52 expectations
+FAIL: 112: that, a stale line too: loads, the prompt stopped as C stops it (X's 0 shown, 7 in Y: no SOLVE begun)
+expr_test: 467/468 checks
+load_fuzz walk: 200000 keys from 3334 starts, each saved and loaded: 0 refused or repaired
+== restored
+tests/112-soroban.txt: 23/23 vectors, 52/52 expectations
+expr_test: 468/468 checks
+load_fuzz walk: 200000 keys from 3334 starts, each saved and loaded: 0 refused or repaired

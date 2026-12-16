@@ -39,6 +39,8 @@ static uint8_t *save(const ab_calc *c, size_t *n)
     return b;
 }
 
+static int last_op, last_arg;       /* (unit 112: the key just sent, for the walk's report) */
+
 /* A key a device could send: a valid argument for the operations that take one. */
 static void random_key(ab_calc *c)
 {
@@ -71,6 +73,7 @@ static void random_key(ab_calc *c)
     default: break;
     }
     c->budget = 2000;                   /* random programs may loop */
+    last_op = (int)op, last_arg = arg;
     ab_do_arg(c, op, arg);
     if (c->stop == AB_STOP_SLICE) ab_continue(c);
 }
@@ -152,8 +155,117 @@ static int line_rule_sweep(void)
     return bad;
 }
 
+/* Unit 112 (T393, abacus #24765): the key walk. load_fuzz mutates images, so it can't reach a state real keys make and
+   the load refuses: this does. From each of nine starts (a program stopped by an error, an equation's prompt, a solver's
+   prompt, in each of the three modes), keys at random: half from the keys that move a program, the list or a prompt,
+   half from random_key's. After EVERY key the state is saved and loaded into a fresh calculator; the walk goes on from
+   the loaded one. A refusal, or a load that had to drop a position (load_dropped), is a failure: real keys made it. */
+static void walk_start(ab_calc *c, int start)
+{
+    static const int M[3] = {33, 35, AB_MODEL_STU};
+    ab_init(c);
+    ab_do_arg(c, AB_MODEL, M[start % 3]);
+    switch (start / 3) {
+    case 0:                             /* LBL A, 0, 1/x, RTN; XEQ A: an error on its second line */
+        ab_do(c, AB_PRGM);
+        ab_do_arg(c, AB_LBL, 0);
+        ab_do(c, AB_K0);
+        ab_do(c, AB_INV);
+        ab_do(c, AB_RTN);
+        ab_do(c, AB_PRGM);
+        ab_do_arg(c, AB_XEQ, 0);
+        break;
+    case 1:                             /* X+A evaluated: its prompt for X */
+        ab_eqn_add(c, "X+A");
+        ab_do_arg(c, AB_EQN, 0);
+        ab_do_arg(c, AB_XEQ, AB_TGT_EQN);
+        break;
+    default:                            /* A-X solved for A: its prompt for X (in 35s mode and STU, the 2x2 built-in's
+                                           first prompt every other walk) */
+        if (start % 3 && below(2)) {
+            ab_do_arg(c, AB_EQN, 0);
+            ab_do(c, AB_SST);
+            ab_do_arg(c, AB_SOLVE, AB_VAR_A + 23);
+        } else {
+            ab_eqn_add(c, "A-X");
+            ab_do_arg(c, AB_EQN, 0);
+            ab_do_arg(c, AB_SOLVE, AB_VAR_A);
+        }
+        break;
+    }
+}
+
+static void walk_key(ab_calc *c)
+{
+    static const ab_op F[] = {AB_CANCEL, AB_CLALL, AB_CLPGM, AB_SST, AB_BST, AB_RS, AB_EQN, AB_PRGM, AB_KBKSP,
+                              AB_MODEL, AB_XEQ, AB_GTO, AB_GTOPOS, AB_SOLVE, AB_INTEG, AB_EQTOP, AB_ENTER, AB_K1,
+                              AB_K0, AB_INV, AB_RTN, AB_LBL, AB_INPUT, AB_SIGMAPLUS, AB_KLEFT, AB_KRIGHT, AB_EQDROP};
+    if (below(2)) {
+        random_key(c);
+        return;
+    }
+    ab_op op = F[below(sizeof F / sizeof F[0])];
+    int arg = 0;
+    switch (op) {
+    case AB_MODEL: arg = (int[]){33, 35, AB_MODEL_STU}[below(3)]; break;
+    case AB_XEQ: arg = below(4) ? (int)below(3) * 1000 : AB_TGT_EQN; break;
+    case AB_GTO: case AB_GTOPOS: arg = below(4) ? (int)below(3) * 1000 + (int)below(4) : AB_PC_TOP; break;
+    case AB_SOLVE: case AB_INTEG: case AB_INPUT: arg = AB_VAR_A + (int)(below(2) ? 23 : below(27)); break;
+    case AB_LBL: arg = (int)below(3); break;
+    default: break;
+    }
+    if (op == AB_GTOPOS && arg == AB_PC_TOP) op = AB_GTO;
+    if (op == AB_GTO && arg == AB_PC_TOP) op = AB_GTOPOS;
+    c->budget = 2000;
+    last_op = (int)op, last_arg = arg;
+    ab_do_arg(c, op, arg);
+    if (c->stop == AB_STOP_SLICE) ab_continue(c);
+}
+
+static int walk(long keys)
+{
+    static ab_calc c, d;
+    static uint8_t img[1 << 17];
+    long fails = 0, n = 0, starts = 0;
+    int ops[60][2];
+    while (n < keys) {
+        int start = (int)below(9);
+        walk_start(&c, start);
+        starts++;
+        for (int k = 0; k < 60 && n < keys; k++, n++) {
+            if (k) {
+                walk_key(&c);
+                ops[k][0] = last_op, ops[k][1] = last_arg;
+            }
+            size_t m = ab_state_save(&c, img, sizeof img);
+            ab_init(&d);
+            abn_status st = m && m <= sizeof img ? ab_state_load(&d, img, m) : ABN_BAD_IMAGE;
+            if (st != ABN_OK || d.load_dropped) {
+                if (fails < 12)
+                    fprintf(stderr, "walk: start %d, key %d: %s (dropped %u; stop %d, pc %d of %d, pending %d, eqn %d)\n",
+                            start, k, st != ABN_OK ? "REFUSED" : "repaired", (unsigned)d.load_dropped, (int)c.stop, c.pc,
+                            c.prog_len, c.eqn_pending, c.eqn_cur);
+                if (fails < 12) {
+                    fprintf(stderr, "  keys (op:arg) after the start:");
+                    for (int j = 1; j <= k; j++) fprintf(stderr, " %d:%d", ops[j][0], ops[j][1]);
+                    fprintf(stderr, "\n");
+                }
+                fails++;
+                break;                      /* (a new start: this state's keys would repeat the fault) */
+            }
+            c = d;
+        }
+    }
+    printf("load_fuzz walk: %ld keys from %ld starts, each saved and loaded: %ld refused or repaired\n", n, starts, fails);
+    return fails != 0;
+}
+
 int main(int argc, char **argv)
 {
+    if (argc > 1 && strcmp(argv[1], "walk") == 0) {
+        if (argc > 3) rng = (strtoull(argv[3], NULL, 0) * 0x9E3779B97F4A7C15ull) | 1;
+        return walk(argc > 2 ? atol(argv[2]) : 20000);
+    }
     long iters = argc > 1 ? atol(argv[1]) : 20000;
     static ab_calc c;
     uint8_t *seeds[10];

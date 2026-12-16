@@ -1408,6 +1408,33 @@ static void targets_symbolic(ab_calc *c, int k, bool inserted)
     }
 }
 
+/* Unit 112 (T393, abacus #24765): the run's own places in the program kept through an edit, as targets_symbolic keeps
+ * the jumps: the line an error or a message stopped at, a program equation's pending prompts, the return stack and a
+ * waiting SOLVE's or integral's line. A line inserted at k moves those at or after it down one; a line deleted at k
+ * moves those after it up one, and one that was that line keeps k (the line after it) or, where it named the line
+ * itself, ends: an equation line's prompts, a SOLVE keyed from it (it finishes as one keyed from the keys). Before,
+ * only the jumps moved, and a load refused the stale lines left behind (a stop_line past the end, from 0.108 on). */
+static void run_lines_moved(ab_calc *c, int k, bool inserted)
+{
+    int d = inserted ? 1 : -1;
+#define RL_MOVED(p) ((p) >= 0 && ((p) > k || (inserted && (p) == k)) ? (p) + d : (p))
+    c->stop_line = RL_MOVED(c->stop_line);
+    if (c->stop_line >= c->prog_len) c->stop_line = c->prog_len > 0 ? c->prog_len - 1 : 0;
+    if (!inserted && c->peq_line == k) {
+        c->peq_line = -1;
+        c->peq_ready = false;
+    }
+    c->peq_line = RL_MOVED(c->peq_line);
+    for (int i = 0; i < AB_RTN_DEPTH; i++) c->rstack[i] = RL_MOVED(c->rstack[i]);
+    if (!inserted && c->susp.from_prog && c->susp.pc == k) {     /* (a finished one's line too: the image holds it) */
+        c->susp.from_prog = false;
+        c->susp.pc = k - 1 >= 0 ? k - 1 : AB_PC_TOP;
+    } else {
+        c->susp.pc = RL_MOVED(c->susp.pc);
+    }
+#undef RL_MOVED
+}
+
 /* Records a line after the one shown, at PRGM TOP before all (UG p.13-6). A label owns at most
  * AB_LABEL_LINES lines, the address form A001..A999 (UG p.13-4; past it MEMORY FULL, ours). */
 static abn_status prog_insert(ab_calc *c, int op, int32_t arg)
@@ -1433,6 +1460,7 @@ static abn_status prog_insert(ab_calc *c, int op, int32_t arg)
     c->prog[k].arg = arg;
     c->prog_len++;
     targets_symbolic(c, k, true);
+    run_lines_moved(c, k, true);                /* unit 112 */
     c->pc = k;
     return ABN_OK;
 }
@@ -1510,6 +1538,7 @@ static void prog_delete(ab_calc *c, int k)
     memmove(&c->prog[k], &c->prog[k + 1], (size_t)(c->prog_len - k - 1) * sizeof c->prog[0]);
     c->prog_len--;
     targets_symbolic(c, k, false);
+    run_lines_moved(c, k, false);               /* unit 112 */
     c->pc = k - 1;
 }
 
@@ -1521,6 +1550,11 @@ static void prog_clear(ab_calc *c)
     c->peq_line = -1;
     c->pc = AB_PC_TOP;
     c->rdepth = 0;
+    c->stop_line = 0;                           /* unit 112 (T393): no line left to name (a load refused the old one) */
+    c->susp.pc = AB_PC_TOP;                     /* a SOLVE's run (waiting or not: the image holds it): its program is gone;
+                                                   one waiting finishes as the keys' would */
+    c->susp.rbase = c->susp.rdepth = 0;
+    c->susp.from_prog = false;
     prog_labels(c);
 }
 
@@ -2754,6 +2788,34 @@ static void susp_abort(ab_calc *c)
     c->peq_ready = false;
 }
 
+/* Unit 112 (T393, abacus #24765): a prompt belongs to the equation shown when it began; a key that moves the list off it
+ * (EQN in 33s mode at a built-in, a new or deleted entry, ...) ends it, as C ends it but with X left as it is, and R/S
+ * has nothing to resume. Before, the prompt stayed with no equation (eqn_cur -1): R/S evaluated eqn[-1], and from 111
+ * a load refused the image. One check after every key, since the list's position has 13 writers. Only the list's
+ * prompt ends: a SOLVE's own (a program's INPUT in its first evaluation) isn't the list's, and is left waiting. */
+static void prompt_gone(ab_calc *c)
+{
+    c->eqn_pending = c->eqn_nvars = c->eqn_next = 0;
+    if (c->stop == AB_STOP_INPUT) c->stop = AB_STOP_NONE;
+}
+
+void ab_run_drop(ab_calc *c)
+{
+    if (c->susp.kind && c->solve_phase == 1) susp_abort(c);   /* a first evaluation waiting: the stack as before it,
+                                                   as C leaves it (a list SOLVE's prompts, phase 0, haven't begun one) */
+    c->susp.kind = 0;
+    c->active = c->solve_phase = 0;
+    c->fn_eqn = -1;
+    c->eqn_pending = c->eqn_nvars = c->eqn_next = 0;
+    c->pc = AB_PC_TOP;
+    c->rdepth = c->rbase = 0;
+    c->stop = AB_STOP_NONE;
+    c->stop_var = -1;
+    c->stop_line = 0;
+    c->peq_line = -1;
+    c->peq_ready = false;
+}
+
 /* SOLVE var (UG p.7-2, 7-8, 15-1): the guesses are the variable and X; the root goes to the
  * variable and X, the previous estimate to Y, f at the root to Z; T keeps its value and lift is
  * enabled (ours: the guide does not say; SOLVE is in neither of p.B-5's lists); LAST X is kept
@@ -3454,7 +3516,9 @@ abn_status ab_eqn_add(ab_calc *c, const char *text)
 {
     if (c->prgm) return prog_insert_eqn(c, text);   /* in program entry: a line (p.13-7) */
     if (c->alg) return ABN_RPN_ONLY;                /* Equation mode is RPN's (unit 029 proposal 5) */
+    int cur0 = c->eqn_cur;
     abn_status st = eqn_insert(c, text);
+    if (c->eqn_pending && c->eqn_cur != cur0) prompt_gone(c);   /* unit 112 */
     if (st == ABN_OK) {
         c->eqn_mode = true;
         c->eqn_typing = false; c->cas_sub = c->cas_def = c->cas_pop = 0;
@@ -5828,7 +5892,9 @@ abn_status ab_do_arg(ab_calc *c, ab_op op, int arg)
     mark_begin(c, &m);
     c->mark_sel = 0;                            /* (unit 109: set by sel_key's CAS verbs during this key) */
     ab_rows_key_begin(c, op, arg);
+    int cur0 = c->eqn_cur;
     abn_status st = do_arg(c, op, arg);
+    if (c->eqn_pending && (c->eqn_cur < 0 || c->eqn_cur != cur0)) prompt_gone(c);     /* unit 112 */
     mark_end(c, op, arg, st, &m);
     ab_rows_key_end(c, op, arg, st);
     ab_rows_bare_key(c, op, arg, st);           /* unit 090 (B′), every mode */
@@ -7131,6 +7197,9 @@ static abn_status do_key(ab_calc *c, ab_op op, int arg)
         c->rdepth = 0;
         break;
     case AB_SST:
+        if (c->eqn_pending) return do_key(c, AB_RS, 0);     /* unit 112 (T393): at an equation's prompt, as R/S there:
+                                                   X stored, the next prompt or the value (as SST at INPUT, p.G-9);
+                                                   before, it stepped the program past a line it never stopped at */
         return prog_resume(c, 1);               /* executes the line (UG p.13-11) */
     case AB_BST:
         c->pc = c->pc < 0 ? c->prog_len - 1 : c->pc - 1;
@@ -7260,6 +7329,9 @@ static abn_status do_key(ab_calc *c, ab_op op, int arg)
         if (arg == 1) {
             if (!c->stu) return ABN_DOMAIN;
             if (c->alg) return ABN_OK;
+            if (c->eqn_mode) return ABN_NOT_IN_EQN;     /* unit 112 (T393): as Equation mode's own keys refuse it (rule 7);
+                                                   at a prompt they reach here, and ALG came on in Equation mode, a
+                                                   state the load refuses (load_fuzz's walk) */
             c->ans = c->x;
             c->alg = true;
             c->eqn_typing = true;

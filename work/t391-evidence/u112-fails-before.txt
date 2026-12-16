@@ -1,0 +1,44 @@
+# Unit 112 (T393): tests/112-soroban.txt on 83282f0 (0.112 as pushed; a worktree, build/vectors built there). S3 (the
+# R/S control) and M5 (where a list SOLVE's prompt ends: X and Y as before) pass on both. Then each old build's own image (tests/golden-v28-0110-staleline.img from 5545ec7,
+# 0.110; tests/golden-v29-0112-staleline.img from 83282f0), written by its own runner (SAVEFILE) and refused by it (LOADFILE).
+== tests/112-soroban.txt at 83282f0
+FAIL A1: expected %ERR=DIV_ZERO, got BAD_IMAGE
+FAIL A2: expected %ERR=DIV_ZERO, got BAD_IMAGE
+FAIL A3: expected %ERR=DIV_ZERO, got BAD_IMAGE
+FAIL A4: expected %ERR=DIV_ZERO, got BAD_IMAGE
+FAIL A5: expected %ERR=SELECT_FN, got BAD_IMAGE
+FAIL A6: expected %ERR=SELECT_FN, got BAD_IMAGE
+FAIL A7: expected %ERR=SELECT_FN, got BAD_IMAGE
+FAIL S1: 1 operation(s) returned an error
+FAIL S2: expected X=5, got +3E+0
+FAIL S2: expected Y=3, got +2E+0
+FAIL S4: expected X=5, got +3E+0
+FAIL S4: expected Y=3, got +2E+0
+FAIL B1: expected %ERR=NOT_IN_EQN, got BAD_IMAGE
+FAIL B2: expected an error, none returned
+FAIL B2: expected %ERR=NOT_IN_EQN, got OK
+FAIL B3: expected X=2, got +0E-6176
+FAIL B4: expected an error, none returned
+FAIL B4: expected %ERR=NOT_IN_EQN, got OK
+FAIL B4: expected X=2, got +0E-6176
+FAIL L1: expected %ERR=NOT_IN_EQN, got BAD_IMAGE
+FAIL P1: expected Y=7, got +1E+0
+FAIL P1: expected Z=1, got +7E+0
+FAIL P2: expected Y=7, got +0E-6176
+FAIL M1: expected %MSG=A+B, got C+D
+FAIL M2: expected X=4, got +0E-6176
+FAIL M3: 1 operation(s) returned an error
+FAIL M4: 1 operation(s) returned an error
+tests/112-soroban.txt (its %DROPPED expectations taken out: 0.112's runner has none): 2/23 vectors, 18/40 expectations
+== 5545ec7 writes tests/golden-v28-0110-staleline.img and loads it
+W1 | write | MODE35 PRGM CLPGM LBL:A 0 INV RTN PRGM XEQ:A C CLALL 5 STO:A 2 STO:B PRGM LBL:B RTN PRGM EQ:A+B C SAVEFILE:tests/golden-v28-0110-staleline.img | ERR %ERR=DIV_ZERO
+W2 | its own build loads it | LOADFILE:tests/golden-v28-0110-staleline.img RCL:A | X=5
+FAIL W2: 1 operation(s) returned an error
+FAIL W2: expected X=5, got +0E-6176
+<scratch>/w-5545ec7.txt: 1/2 vectors, 1/2 expectations
+== 83282f0 writes tests/golden-v29-0112-staleline.img and loads it
+W1 | write | MODE35 PRGM CLPGM LBL:A 0 INV RTN PRGM XEQ:A C CLALL 5 STO:A 2 STO:B PRGM LBL:B RTN PRGM EQ:A+B C SAVEFILE:tests/golden-v29-0112-staleline.img | ERR %ERR=DIV_ZERO
+W2 | its own build loads it | LOADFILE:tests/golden-v29-0112-staleline.img RCL:A | X=5
+FAIL W2: 1 operation(s) returned an error
+FAIL W2: expected X=5, got +0E-6176
+<scratch>/w-83282f0.txt: 1/2 vectors, 1/2 expectations

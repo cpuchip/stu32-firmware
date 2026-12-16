@@ -213,6 +213,9 @@ typedef enum {
 
 enum { AB_TEST_NE = 0, AB_TEST_LE, AB_TEST_LT, AB_TEST_GT, AB_TEST_GE, AB_TEST_EQ };   /* UG p.14-7 order */
 
+/* Unit 112 (T393): an image's leftover positions a load drops (ab_calc's load_dropped), the run, a prompt or the
+   solver stopped with them; the data loads */
+enum { AB_DROP_RUN = 1, AB_DROP_PROMPT = 2, AB_DROP_SOLVE = 4, AB_DROP_EDIT = 8 };
 #define AB_VAR_A 0                  /* AB_VAR_A + k is the k-th letter; I and J are letters too */
 #define AB_VAR_IND_I 26             /* (I): the variable or register the number in I names */
 #define AB_VAR_IND_J 27             /* (J) */
@@ -349,6 +352,8 @@ typedef struct {
     uint8_t stat_rnd;       /* unit 111 (T392): which statistics registers are rounded, bit i for stat[i]; set by Σ+
                                and Σ- (never cleared by them), by a write through (I)/(J); cleared by CLΣ and MEMORY
                                CLEAR */
+    uint8_t load_dropped;   /* unit 112 (T393): what the last load dropped, an image's position left stale (AB_DROP_*);
+                               0 after any other load, and never saved. Keys never leave one: load_fuzz's walk */
     uint32_t frac_c;        /* maximum denominator /c, 2..4095 */
     bool flag8, flag9;      /* fraction format flags (UG p.5-6) */
     int base;               /* 10, 16, 8 or 2 (unit 008) */
@@ -623,6 +628,9 @@ bool ab_mark_tracked(ab_op op, int arg);
 /* Unit 111 (T392): a statistic's result v (or a register recalled) is rounded apart from its own one rounding: a register
    it reads is rounded, or (s, σ, r) its root fails the back-check */
 bool ab_stat_rounded(const ab_calc *c, ab_op op, const abn *v);
+/* Unit 112 (T393): a load's: any run, prompt or waiting SOLVE or integral stopped, as if never begun (the stack as
+   before a SOLVE's prompts, the pointer at PRGM TOP), the data kept. For an image whose positions were stale. */
+void ab_run_drop(ab_calc *c);
 /* Unit 041 C (B5): MEM's catalogs (33s p.3-3, p.12-20). Deletes label l's program (its LBL line and the lines after
    it to the next label), the pointer to the line before it, ending what R/S could resume; ABN_NONEXISTENT if there
    is no such label. Clears variable v (0..25; 26 the 33s's i) to zero. Neither runs while a program runs. */

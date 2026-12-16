@@ -1,0 +1,31 @@
+# Unit 112 (T393, VER 0.113; abacus #24765): positions a program, a prompt or the solver leave behind. A program stopped
+# by an error, then cleared or shortened, kept the line it stopped at, and from 0.108 on every image after was refused
+# (Rev A then cleared memory). A prompt outlived its equation (EQN in 33s mode at a built-in's prompt). SST at an
+# equation's prompt stepped the program past a line it never stopped at. ALG came on in Equation mode at a prompt.
+# Each image here loads. The causes are fixed where they start (calc.c: run_lines_moved, prog_clear, prompt_gone, SST,
+# ENTRYM); a stale position in an older image is dropped on load (expr_test, drops112); load_fuzz's walk saves and
+# loads after every key (make test). ERR %ERR=<the program's error>: a refused LOAD would leave BAD_IMAGE last.
+# %DROPPED=0: the load dropped nothing (a cause undone would show here, its image loaded by the repair).
+A1 | abacus's A: an error on line 2, C, CLEAR ALL, 5 STO A, save: it loads (0.108 to 0.112 refused it) | MODE35 PRGM CLPGM LBL:A 0 INV RTN PRGM XEQ:A C CLALL 5 STO:A SAVE LOAD RCL:A | ERR %ERR=DIV_ZERO X=5 %DROPPED=0
+A2 | the same with CLEAR PGM | MODE35 PRGM CLPGM LBL:A 0 INV RTN PRGM XEQ:A C CLPGM 5 STO:A SAVE LOAD RCL:A | ERR %ERR=DIV_ZERO X=5 %DROPPED=0
+A3 | the same with the lines deleted by backspace in program entry | MODE35 PRGM CLPGM LBL:A 0 INV RTN PRGM XEQ:A C PRGM BKSP BKSP BKSP BKSP PRGM 5 STO:A SAVE LOAD RCL:A | ERR %ERR=DIV_ZERO X=5 %DROPPED=0
+A4 | in 33s mode | MODE33 PRGM CLPGM LBL:A 0 INV RTN PRGM XEQ:A C CLALL 5 STO:A SAVE LOAD RCL:A | ERR %ERR=DIV_ZERO X=5 %DROPPED=0
+A5 | abacus's: a program's Σ+ then integrate X with no FN, R/S, CLEAR ALL | MODE35 PRGM CLPGM SIGMA+ INTEG:X PRGM RS C CLALL 5 STO:A SAVE LOAD RCL:A | ERR %ERR=SELECT_FN X=5 %DROPPED=0
+A6 | the same with SOLVE | MODE35 PRGM CLPGM SIGMA+ SOLVE:X PRGM RS C CLALL 5 STO:A SAVE LOAD RCL:A | ERR %ERR=SELECT_FN X=5 %DROPPED=0
+A7 | the same in STU, C clearing the message | STU PRGM CLPGM SIGMA+ INTEG:X PRGM RS C CLALL 5 STO:A SAVE LOAD RCL:A | ERR %ERR=SELECT_FN X=5 %DROPPED=0
+S1 | abacus's second way: at an equation's prompt, PRGM, R/S, C, SST, R/S, SST: it loads (SST stepped past the end) | MODE35 EQ:X+A ENTER ENTER PRGM RS C SST RS SST SAVE LOAD | X=0 %DROPPED=0
+S2 | SST at an equation's prompt is R/S there: X stored, the next prompt, then the value (X+A, X=2, A=3) | MODE35 EQ:X+A XEQ 2 SST 3 SST | X=5 Y=3
+S3 | the same with R/S, for comparison | MODE35 EQ:X+A XEQ 2 RS 3 RS | X=5 Y=3
+S4 | the same in 33s mode | MODE33 EQ:X+A XEQ 2 SST 3 SST | X=5 Y=3
+B1 | abacus's B: the 2x2 built-in's prompt, 33s mode, EQN: the list's top ends the prompt; it loads, and R/S is Equation mode's (no equation evaluated) | MODE35 EQN SST SOLVE:X MODE33 EQN SAVE LOAD RS | ERR %ERR=NOT_IN_EQN X=0 %DROPPED=0
+B2 | the same without the save: R/S evaluates nothing (it evaluated equation -1) | MODE35 EQN SST SOLVE:X MODE33 EQN RS | ERR %ERR=NOT_IN_EQN X=0
+B3 | a prompt, then SST in Equation mode moves the list: the prompt ends, R/S evaluates nothing | MODE35 EQ:X+A XEQ 2 EQN SST RS | X=2
+B4 | a prompt, then a new equation typed (ab_eqn_add): the prompt ends, R/S is Equation mode's (on 0.112 it went on with the old prompt's letters) | MODE35 EQ:X+A XEQ 2 EQ:B+1 RS | ERR %ERR=NOT_IN_EQN X=2
+L1 | ALG at a prompt in Equation mode is refused, as Equation mode's keys refuse it (it came on, and the load refused that) | STU EQN SST SOLVE:X EQN ALG SAVE LOAD | ERR %ERR=NOT_IN_EQN %DROPPED=0
+P1 | a line inserted before a waiting return keeps the return on its line: LBL A, XEQ B, 7, RTN, LBL B, R/S, RTN; XEQ A stops in B; BST to XEQ B, 1 inserted after it; R/S runs 1, 7, then returns to the 7 (on 0.112: to the 1, 7 1 7) | MODE35 PRGM CLPGM LBL:A XEQ:B001 7 RTN LBL:B RS RTN PRGM XEQ:A PRGM BST BST BST BST BST 1 PRGM RS | X=7 Y=7 Z=1
+P2 | a line deleted before it: the XEQ B line itself deleted, R/S from LBL A runs 7 and returns to the 7 (on 0.112: to the RTN after it, 7 0 0) | MODE35 PRGM CLPGM LBL:A XEQ:B001 7 RTN LBL:B RS RTN PRGM XEQ:A PRGM BST BST BST BST BST BKSP PRGM RS | X=7 Y=7 Z=0
+M1 | a line inserted before a message's line keeps the message on its line (flag 10: A+B shown; BST to LBL A, the line C+D inserted after it) | MODE35 SF:10 PRGM CLPGM LBL:A EQ:A+B RTN PRGM XEQ:A PRGM BST BST EQ:C+D PRGM | %MSG=A+B
+M2 | a line inserted before an equation line prompting (flag 11) keeps the prompts with it: R/S from the new line stores X in A and runs into A+B, which prompts for A again (4) | MODE35 SF:11 PRGM CLPGM LBL:A EQ:A+B RTN PRGM XEQ:A PRGM BST 7 PRGM 4 RS | X=4
+M3 | the prompting equation line deleted (the program's last): its prompts end, and the image loads with nothing dropped | MODE35 SF:11 PRGM CLPGM LBL:A EQ:A+B PRGM XEQ:A PRGM BKSP PRGM SAVE LOAD | %DROPPED=0
+M4 | a SOLVE's line kept through deleted lines (FN A: X-2, solved; then three lines deleted): the image loads with nothing dropped | MODE35 PRGM CLPGM LBL:A RCL:X 2 - RTN PRGM FN=:A 1 SOLVE:X PRGM BKSP BKSP BKSP PRGM SAVE LOAD | X=2 %DROPPED=0
+M5 | a list SOLVE's prompt for X ended by a new equation: as C leaves it, X's 0 shown and 7 below (no SOLVE had begun) | MODE35 EQ:A-X C 7 ENTER EQN SOLVE:A EQ:B+1 | X=0 Y=7

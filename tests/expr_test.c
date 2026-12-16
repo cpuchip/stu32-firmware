@@ -528,7 +528,8 @@ static void reader(void)
         e[at + 7] = 0xFF;                       /* the current equation -1: the list's top */
         reseal(e, m4);
         ab_init(&cb);
-        expect(ab_state_load(&cb, e, m4) != ABN_OK, "111: the same image with no current equation is refused");
+        expect(ab_state_load(&cb, e, m4) == ABN_OK && cb.load_dropped == AB_DROP_PROMPT && !cb.eqn_pending,
+               "111, as unit 112 rules (abacus #24765): the same image with no current equation loads, its prompt dropped");
     }
     /* MEMORY FULL or NOT A NUMBER showing with no expression in the image: version 21 for the status alone */
     for (int k2 = 0; k2 < 2; k2++) {
@@ -1372,6 +1373,178 @@ static void stack084(void)
            "084: a complex number x an expression is NOT A NUMBER, nothing changed");
 }
 
+/* ---- unit 112 (T393, abacus #24765): positions left stale are dropped, the data loads; damage is still refused ---- */
+
+static uint8_t dimg[300000];
+
+/* the body of the section with tag t in an image, and its length; 0 when there's none */
+static size_t sec_body(const uint8_t *p, size_t n, unsigned t, size_t *len)
+{
+    size_t at = 12;
+    while (at + 6 <= n - 4) {
+        size_t l = (size_t)(p[at + 2] | p[at + 3] << 8 | p[at + 4] << 16 | (uint32_t)p[at + 5] << 24);
+        if ((unsigned)(p[at] | p[at + 1] << 8) == t) {
+            *len = l;
+            return at + 6;
+        }
+        at += 6 + l;
+    }
+    return 0;
+}
+
+/* ca saved, one field poked (lo, then hi when two bytes), resealed, loaded into cb: its status */
+static abn_status poke_load(unsigned tag, long off, int bytes, unsigned v, bool from_end, size_t *n_out)
+{
+    size_t n = ab_state_save(&ca, dimg, sizeof dimg), len = 0, b = sec_body(dimg, n, tag, &len);
+    if (!b) return ABN_DOMAIN;
+    size_t at = from_end ? b + len - (size_t)off : b + (size_t)off;
+    dimg[at] = (uint8_t)v;
+    if (bytes == 2) dimg[at + 1] = (uint8_t)(v >> 8);
+    reseal(dimg, n);
+    if (n_out) *n_out = n;
+    ab_init(&cb);
+    return ab_state_load(&cb, dimg, n);
+}
+
+static bool is_int(const abn *v, int32_t k)
+{
+    abn w = abn_from_int(k);
+    return abn_cmp(v, &w) == 0;
+}
+
+static void prog_keys(ab_calc *c, const ab_op *k, size_t n)
+{
+    for (size_t i = 0; i < n; i++) ab_do(c, k[i]);
+}
+
+static void drops112(void)
+{
+    enum { T_EQNS = 7, T_EDITOR = 9, T_RUN = 10, T_SOLVE = 11 };
+    char what[200];
+    /* a program stopped by an error on its line 2 (LBL A, 0, 1/x, RTN; XEQ A), 5 in A */
+    ab_init(&ca);
+    ab_do_arg(&ca, AB_MODEL, 35);
+    ab_do(&ca, AB_K5);
+    ab_do_arg(&ca, AB_STO, AB_VAR_A);
+    ab_do(&ca, AB_PRGM);
+    ab_do_arg(&ca, AB_LBL, 0);
+    prog_keys(&ca, (const ab_op[]){AB_K0, AB_INV, AB_RTN}, 3);
+    ab_do(&ca, AB_PRGM);
+    expect(ab_do_arg(&ca, AB_XEQ, 0) == ABN_DIV_ZERO && ca.stop == AB_STOP_ERROR && ca.stop_line == 2 && ca.prog_len == 4,
+           "112: LBL A, 0, 1/x, RTN: XEQ A stops on line 2 with DIVIDE BY 0");
+    struct { const char *what; unsigned tag; long off; int bytes; unsigned v; bool end; unsigned drop; } P[] = {
+        {"the line the error stopped at past the end (0.108's and 0.110's, after CLEAR ALL)", T_RUN, 9, 2, 9, false, AB_DROP_RUN},
+        {"the pointer past the end", T_RUN, 0, 2, 5, false, AB_DROP_RUN},
+        {"an equation line's prompts past the end", T_RUN, 15, 2, 4, false, AB_DROP_RUN},
+        {"a SOLVE's line past the end", T_SOLVE, 5, 2, 7, true, AB_DROP_SOLVE},
+        {"a SOLVE's equation past the list", T_SOLVE, -6, 1, 2, false, AB_DROP_SOLVE},
+        {"a SOLVE's equation a built-in", T_SOLVE, -6, 1, 0, false, AB_DROP_SOLVE},
+        {"the list's current equation past it", T_EQNS, 1, 1, 2, false, AB_DROP_PROMPT},
+        {"the entry being edited past the list", T_EDITOR, 2, 1, 3, false, AB_DROP_EDIT},
+        {"the error's mark past any text", T_EDITOR, 5, 2, 300, true, AB_DROP_EDIT},
+        {"the editor's cursor past its text", T_EDITOR, 7, 2, 40, true, AB_DROP_EDIT},
+        {"a prompt's next letter past its letters", T_EDITOR, 1, 1, 3, true, AB_DROP_PROMPT},
+    };
+    for (size_t i = 0; i < sizeof P / sizeof P[0]; i++) {
+        long off = P[i].off < 0 ? -P[i].off : P[i].off;
+        abn_status st = poke_load(P[i].tag, off, P[i].bytes, P[i].v, P[i].end, NULL);
+        snprintf(what, sizeof what, "112: %s: loads, that dropped (%u), A's 5 and the program kept, nothing running",
+                 P[i].what, P[i].drop);
+        expect(st == ABN_OK && cb.load_dropped == P[i].drop && is_int(&cb.var[0].re, 5) && cb.prog_len == 4 &&
+                   (P[i].drop == AB_DROP_EDIT || (cb.stop == AB_STOP_NONE && cb.pc == AB_PC_TOP && !cb.eqn_pending &&
+                                                  !cb.susp.kind && cb.stop_line == 0)),
+               what);
+    }
+    /* the editor's cursor: at the text's end (a text typed: X+1, the cursor poked to 40) */
+    ab_eqn_add(&ca, "X");
+    ab_do_arg(&ca, AB_EQN, 0);
+    ab_do(&ca, AB_KLEFT);                         /* (an edit open on X: its text in the buffer) */
+    if (ca.eqn_typing) {
+        expect(poke_load(T_EDITOR, 7, 2, 40, true, NULL) == ABN_OK && cb.load_dropped == AB_DROP_EDIT &&
+                   cb.ecur == (int)strlen(cb.ebuf) && !strcmp(cb.ebuf, ca.ebuf),
+               "112: the cursor past the text being edited: at its end, the text kept");
+    }
+    /* a return address past the end: LBL A, XEQ B, RTN, LBL B, STOP, RTN; XEQ A stops in B, one address waiting */
+    ab_init(&ca);
+    ab_do(&ca, AB_K5);
+    ab_do_arg(&ca, AB_STO, AB_VAR_A);
+    ab_do(&ca, AB_PRGM);
+    ab_do_arg(&ca, AB_LBL, 0);
+    ab_do_arg(&ca, AB_XEQ, 1000);
+    ab_do(&ca, AB_RTN);
+    ab_do_arg(&ca, AB_LBL, 1);
+    ab_do(&ca, AB_RS);
+    ab_do(&ca, AB_RTN);
+    ab_do(&ca, AB_PRGM);
+    ab_do_arg(&ca, AB_XEQ, 0);
+    expect(ca.rdepth == 1 && ca.stop == AB_STOP_STOP, "112: XEQ A stops in B, one return address waiting");
+    expect(poke_load(T_RUN, 3, 2, 9, false, NULL) == ABN_OK && cb.load_dropped == AB_DROP_RUN && cb.rdepth == 0 &&
+               cb.pc == AB_PC_TOP && is_int(&cb.var[0].re, 5),
+           "112: a return address past the end: loads, the return stack and the run dropped, A kept");
+    /* a SOLVE's prompt and a stale line: the run dropped stops the SOLVE too, the stack as before it (7 in X) */
+    ab_init(&ca);
+    ab_do_arg(&ca, AB_MODEL, 35);
+    ab_eqn_add(&ca, "A-X");
+    ab_do_arg(&ca, AB_EQN, 0);
+    ab_do(&ca, AB_CANCEL);
+    ab_do(&ca, AB_K7);
+    ab_do(&ca, AB_ENTER);
+    ab_do_arg(&ca, AB_EQN, 0);
+    ab_do_arg(&ca, AB_SOLVE, AB_VAR_A);
+    expect(ca.eqn_pending == 3 && ca.susp.kind, "112: A-X, 7 ENTER, SOLVE A: a prompt for X, the SOLVE waiting");
+    expect(poke_load(T_RUN, 9, 2, 9, false, NULL) == ABN_OK && cb.load_dropped == AB_DROP_RUN && !cb.susp.kind &&
+               !cb.active && !cb.eqn_pending && is_int(&cb.x.re, 0) && is_int(&cb.y.re, 7),
+           "112: that, a stale line too: loads, the prompt stopped as C stops it (X's 0 shown, 7 in Y: no SOLVE begun)");
+    /* a SOLVE waiting in its first evaluation (a program's INPUT: LBL A, INPUT B, RCL X, RCL B, -, RTN; FN A; 7 ENTER
+       3 SOLVE X), a stale line too: the SOLVE abandoned, the stack as before it (3, 7) */
+    ab_init(&ca);
+    ab_do_arg(&ca, AB_MODEL, 35);
+    ab_do(&ca, AB_PRGM);
+    ab_do_arg(&ca, AB_LBL, 0);
+    ab_do_arg(&ca, AB_INPUT, AB_VAR_A + 1);
+    ab_do_arg(&ca, AB_RCL, AB_VAR_A + 23);
+    ab_do_arg(&ca, AB_RCL, AB_VAR_A + 1);
+    prog_keys(&ca, (const ab_op[]){AB_SUB, AB_RTN}, 2);
+    ab_do(&ca, AB_PRGM);
+    ab_do_arg(&ca, AB_FN, 0);
+    prog_keys(&ca, (const ab_op[]){AB_K7, AB_ENTER, AB_K3}, 3);
+    ab_do_arg(&ca, AB_SOLVE, AB_VAR_A + 23);
+    expect(ca.susp.kind && ca.solve_phase == 1 && ca.stop == AB_STOP_INPUT, "112: FN A, SOLVE X: A's INPUT B, the SOLVE waiting");
+    expect(poke_load(T_RUN, 9 + 2 * ca.rdepth, 2, 9, false, NULL) == ABN_OK && cb.load_dropped == AB_DROP_RUN && !cb.susp.kind &&
+               !cb.active && cb.stop == AB_STOP_NONE && is_int(&cb.x.re, 3) && is_int(&cb.y.re, 7),
+           "112: that, a stale line too: loads, the SOLVE abandoned, the stack as before it (3, 7)");
+    /* the real path: images 0.110 (5545ec7) and 0.112 as pushed (83282f0) wrote, each refused by its own build: an
+       error on line 2, C, CLEAR ALL, then 5 in A, 2 in B, LBL B, RTN, A+B listed. They load, the line dropped */
+    {
+        static const char *const F[] = {"tests/golden-v28-0110-staleline.img", "tests/golden-v29-0112-staleline.img"};
+        for (int f = 0; f < 2; f++) {
+            size_t n;
+            uint8_t *p = file(F[f], &n);
+            ab_init(&cb);
+            snprintf(what, sizeof what, "112: %s: loads, the stale line dropped, A, B, the program and A+B kept", F[f]);
+            expect(p && ab_state_load(&cb, p, n) == ABN_OK && cb.load_dropped == AB_DROP_RUN && is_int(&cb.var[0].re, 5) &&
+                       is_int(&cb.var[1].re, 2) && cb.prog_len == 2 && cb.eqn_count == 3 && (!strcmp(cb.eqn[0], "A+B") || !strcmp(cb.eqn[2], "A+B")) &&
+                       cb.stop == AB_STOP_NONE,
+                   what);
+            free(p);
+        }
+    }
+    /* damage still refused */
+    ab_init(&ca);
+    ab_do(&ca, AB_K5);
+    struct { const char *what; unsigned tag; long off; int bytes; unsigned v; bool end; } D[] = {
+        {"a stop's kind past the last", T_RUN, 4, 1, 40, false},
+        {"an equation line's ready flag 2", T_RUN, 17, 1, 2, false},
+        {"Equation mode's flag 2", T_EDITOR, 0, 1, 2, false},
+        {"a SOLVE's saved depth past the stack", T_SOLVE, 2, 1, AB_RTN_DEPTH, true},
+        {"a prompt's kind past the last", T_EDITOR, 3, 1, 7, true},
+    };
+    for (size_t i = 0; i < sizeof D / sizeof D[0]; i++) {
+        snprintf(what, sizeof what, "112: %s: still refused (damage, not a position)", D[i].what);
+        expect(poke_load(D[i].tag, D[i].off, D[i].bytes, D[i].v, D[i].end, NULL) == ABN_BAD_IMAGE, what);
+    }
+}
+
 int main(int argc, char **argv)
 {
     bool write_golden = argc > 1 && !strcmp(argv[1], "--write-golden");
@@ -1390,6 +1563,7 @@ int main(int argc, char **argv)
     op_fuzz();
     diff_fuzz();
     stack084();
+    drops112();
     printf("expr_test: %d/%d checks\n", checks - failures, checks);
     return failures != 0;
 }

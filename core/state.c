@@ -75,10 +75,11 @@ enum { T_MODES = 1, T_STACK, T_VARS, T_STAT, T_IND, T_PROG, T_EQNS, T_ENTRY, T_E
        T_EQMODEL, T_TABLE, T_GRAPH, T_ZOOM, T_CAS, T_ENG, T_EQNOTE, T_CASCPLX,
        T_ROWREF, T_ROWS,       /* unit 089 (version 23): the rows values hold; the device's save, the page */
        T_BARE,                 /* unit 090 (version 24): which of X, Y, Z, T are bare (B′), in STU, when one is */
-       T_ROUNDED,              /* unit 096 (version 25): which values are rounded, in STU, always (an STU image without
-                                  it is older than the mark, its values untracked: loaded rounded) */
-       T_STATRND };            /* unit 111 (version 29): which statistics registers are rounded, in STU, always (an STU
-                                  image without it is older: its nonzero registers load rounded) */
+       T_ROUNDED,              /* unit 096 (version 25): which values are rounded, in STU, always; in every mode since
+                                  unit 111 (an image without it is older than the mark, in any mode: its values
+                                  untracked, loaded rounded) */
+       T_STATRND };            /* unit 111 (version 29): which statistics registers are rounded, in every mode, always
+                                  (an image without it is older: its registers in use load rounded) */
 
 #define BUILTIN2 "\x01" "2*2 lin. solve"
 #define BUILTIN3 "\x01" "3*3 lin. solve"
@@ -696,6 +697,7 @@ typedef struct {
     uint8_t xlen[AB_EXPR_SLOTS];
     int nx;
     bool dropped;                   /* 4C: a newer image, or a section this build can't read skipped: OLDER FIRMWARE */
+    unsigned drop;                  /* unit 112: positions left stale, dropped (AB_DROP_*): the data loads, the run stops */
     bool had_rows;                  /* unit 089: the page was in it (the device's save) */
     bool had_rounded;               /* unit 096: T_ROUNDED was in it */
     bool had_statrnd;               /* unit 111: T_STATRND was in it */
@@ -1413,7 +1415,11 @@ static void sec_eqns(rd *r)
 {
     int n = (int)r8(r), cur = ri8(r), b2 = -1, b3 = -1;
     char t[AB_EQN_LEN];
-    need(r, n >= 2 && n <= AB_EQN_MAX + 2 && cur >= -1 && cur < n);
+    need(r, n >= 2 && n <= AB_EQN_MAX + 2 && cur >= -1);
+    if (cur >= n) {                             /* unit 112: a position, the list's: its top, any prompt stopped */
+        cur = -1;
+        r->drop |= AB_DROP_PROMPT;
+    }
     for (int i = 0; i < n && !r->bad; i++) {
         rtext(r, t, AB_EQN_LEN, true);
         if (r->bad) return;
@@ -1476,12 +1482,28 @@ static void sec_editor(rd *r)
         need(r, vars[i] < 27);                  /* 26: i (unit 025) */
     }
     next = (int)r8(r);
-    need(r, flag_byte(mode) && flag_byte(typing) && edit >= -1 && edit < r->eqn_count &&
-                (edit < 0 || !typing || !r->builtin[edit]) && errpos <= AB_EQN_LEN && pending <= 6 && next <= nvars &&
-                (!pending || r->eqn_cur >= 0));  /* unit 111: a prompt is an equation's: none at the list's top (load_fuzz
-                                                   found R/S then evaluating equation -1) */
+    /* Unit 112 (T393, abacus #24765): what can't be is refused (a flag not 0 or 1, a prompt's kind, a letter past i);
+       a place in something else is a position, and one left stale is dropped, the data kept: the entry being edited
+       (its text then a new entry), the cursor (to the text's end), the error's mark, a prompt's place in its letters,
+       and a prompt with no equation shown (111 refused it, and the keys made it: EQN in 33s mode at a built-in's) */
+    need(r, flag_byte(mode) && flag_byte(typing) && edit >= -1 && pending <= 6);
     if (r->bad) return;
-    need(r, ecur <= (int)strlen(t) && ((unsigned char)t[ecur] & 0xC0) != 0x80);
+    if (edit >= r->eqn_count || (edit >= 0 && typing && r->builtin[edit])) {
+        edit = -1;
+        r->drop |= AB_DROP_EDIT;
+    }
+    if (errpos > AB_EQN_LEN) {
+        errpos = 0;
+        r->drop |= AB_DROP_EDIT;
+    }
+    if (ecur > (int)strlen(t) || ((unsigned char)t[ecur] & 0xC0) == 0x80) {
+        ecur = (int)strlen(t);
+        r->drop |= AB_DROP_EDIT;
+    }
+    if (next > nvars || (pending && r->eqn_cur < 0)) {
+        pending = nvars = next = 0;
+        r->drop |= AB_DROP_PROMPT;
+    }
     r->emode = mode;
     r->typing = typing;
     r->edit = edit;
@@ -1506,7 +1528,7 @@ static void sec_run(rd *r)
     need(r, rdepth <= AB_RTN_DEPTH);
     for (int i = 0; i < rdepth && !r->bad; i++) {
         rs[i] = ri16(r);
-        need(r, rs[i] >= -1 && rs[i] <= r->prog_len);
+        if (rs[i] < -1 || rs[i] > r->prog_len) r->drop |= AB_DROP_RUN;     /* (unit 112: a position) */
     }
     rbase = (int)r8(r);
     stop = (int)r8(r);
@@ -1516,10 +1538,17 @@ static void sec_run(rd *r)
     peq_line = ri16(r);
     peq_ready = r8(r);
     run_lines = r32(r);
-    need(r, (pc == AB_PC_TOP || (pc >= 0 && pc <= r->prog_len)) && rbase <= rdepth && stop <= AB_STOP_SLICE &&
-                id_ok(stop_var, true) && stop_line < (r->prog_len > 0 ? r->prog_len : 1) && evals <= 100000000u &&
-                peq_line >= -1 && peq_line < r->prog_len && flag_byte(peq_ready) && run_lines <= 0x7FFFFFFFu);
-    if (r->bad || !r->c) return;
+    /* Unit 112 (T393): refused, what can't be: a depth past the stack's, a stop's kind, a stop's letter, the counts.
+       Dropped, a line in the program: the pointer, a return address, the line an error or message stopped at (0.108
+       and 0.110 left it past the end once the program was cleared or shortened, and every image after was refused:
+       Rev A cleared memory), an equation line's prompts. The run stops (ab_run_drop, after the sections). */
+    need(r, rbase <= rdepth && stop <= AB_STOP_SLICE && id_ok(stop_var, true) && evals <= 100000000u &&
+                peq_line >= -1 && flag_byte(peq_ready) && run_lines <= 0x7FFFFFFFu);
+    if (!(pc == AB_PC_TOP || (pc >= 0 && pc <= r->prog_len)) || stop_line < 0 ||
+        stop_line >= (r->prog_len > 0 ? r->prog_len : 1) || peq_line >= r->prog_len) {
+        r->drop |= AB_DROP_RUN;
+    }
+    if (r->bad || !r->c) return;                /* (the values are put back by ab_run_drop when the run is dropped) */
     r->c->pc = pc;
     r->c->rdepth = rdepth;
     for (int i = 0; i < rdepth; i++) r->c->rstack[i] = rs[i];
@@ -1564,14 +1593,26 @@ static void sec_solve(rd *r)
     srbase = r8(r);
     srdepth = r8(r);
     sfrom = r8(r);
-    need(r, active <= 2 && (svar_ == 0 || id_ok(svar_, false)) && phase <= 2 && fn_eqn >= -1 && fn_eqn < r->eqn_count &&
-                (fn_eqn < 0 || !r->builtin[fn_eqn]) && flag_byte(cached) &&
+    /* Unit 112 (T393): refused, what can't be (kinds, flags, letters, a status, depths past the stack's); dropped, a
+       position: the equation it evaluates (past the list, or a built-in) and the line its run stood at. The SOLVE or
+       integral stops with the run (ab_run_drop) */
+    need(r, active <= 2 && (svar_ == 0 || id_ok(svar_, false)) && phase <= 2 && fn_eqn >= -1 && flag_byte(cached) &&
                 (cst == ABN_OK || cst == ABN_DIV_ZERO || cst == ABN_RANGE || cst == ABN_DOMAIN || cst == ABN_OVERFLOW ||
                  cst == ABN_UNDERFLOW) && skind <= 2 &&
                 (svar == 0 || svar == -1 || id_ok(svar, false)) && scode >= -1 && scode <= AB_VAR_SI &&
-                flag_byte(slift) && (spc == AB_PC_TOP || (spc >= 0 && spc <= r->prog_len)) &&
-                srbase <= AB_RTN_DEPTH && srdepth < AB_RTN_DEPTH && flag_byte(sfrom));
-    if (r->bad || !c) return;
+                flag_byte(slift) && srbase <= AB_RTN_DEPTH && srdepth < AB_RTN_DEPTH && flag_byte(sfrom));
+    if (r->bad) return;
+    if (fn_eqn >= r->eqn_count || (fn_eqn >= 0 && r->builtin[fn_eqn])) {
+        fn_eqn = -1;
+        r->drop |= AB_DROP_SOLVE;
+    }
+    if (!(spc == AB_PC_TOP || (spc >= 0 && spc <= r->prog_len))) {
+        spc = AB_PC_TOP;
+        srbase = srdepth = 0;
+        sfrom = 0;
+        r->drop |= AB_DROP_SOLVE;
+    }
+    if (!c) return;
     c->active = kind_of(active);
     c->solve_var = svar_;
     c->solve_phase = (int)phase;
@@ -1829,6 +1870,8 @@ abn_status ab_state_load(ab_calc *c, const uint8_t *buf, size_t len)
                                                    Σx²); all at 0, none */
         for (int i = 0; i < AB_STAT_REGS; i++)
             if (!abn_is_zero(&c->stat[i])) c->stat_rnd = 0x3F;
+    if (r.drop & (AB_DROP_RUN | AB_DROP_PROMPT | AB_DROP_SOLVE)) ab_run_drop(c);  /* unit 112: positions dropped */
+    c->load_dropped = (uint8_t)r.drop;
     ab_rows_loaded(c);                          /* unit 089: a value's row that isn't on the page is no row */
     if (!c->alg || (c->hist_row && !ab_rows_find(c, c->hist_row, NULL))) c->hist_row = 0;    /* (090: UNDO hid it) */
     ab_sel_clear(c);                            /* unit 093: an image loaded selects nothing (SAVE, LOAD, UNDO) */
