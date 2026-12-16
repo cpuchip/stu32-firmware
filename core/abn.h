@@ -184,9 +184,12 @@ bool abn_small_int(const abn *a, int32_t *v);
 int abn_sig_digits(const abn *a);
 
 /* Unit 096: the sticky "rounded" flag: set by every library result accepted with its inexact flag, and by the core
-   where it makes a value no rounding call reported (abn_round_note); cleared per key by the core. */
-void abn_round_clear(void);
-bool abn_round_seen(void);
+   where it makes a value no rounding call reported (abn_round_note); cleared per key by the core. Unit 114: cleared
+   and read inline, as a program line does both (two calls across files a line were half the per-line mark's cost on
+   the host, work/114-program-line-marks.md) */
+extern bool abn_rounded_seen;
+static inline void abn_round_clear(void) { abn_rounded_seen = false; }
+static inline bool abn_round_seen(void) { return abn_rounded_seen; }
 void abn_round_note(void);
 
 #endif

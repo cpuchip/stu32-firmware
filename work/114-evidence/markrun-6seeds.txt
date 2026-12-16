@@ -1,0 +1,6 @@
+markrun: 5000 cases: 5000 compared on every program way (2050 errored), 1804 also by hand; 0 not compared (a way stopped elsewhere); bits differ in 0
+markrun: 5000 cases: 5000 compared on every program way (2173 errored), 1871 also by hand; 0 not compared (a way stopped elsewhere); bits differ in 0
+markrun: 5000 cases: 5000 compared on every program way (2182 errored), 1776 also by hand; 0 not compared (a way stopped elsewhere); bits differ in 0
+markrun: 5000 cases: 5000 compared on every program way (2167 errored), 1798 also by hand; 0 not compared (a way stopped elsewhere); bits differ in 0
+markrun: 5000 cases: 5000 compared on every program way (2121 errored), 1795 also by hand; 0 not compared (a way stopped elsewhere); bits differ in 0
+markrun: 5000 cases: 5000 compared on every program way (2163 errored), 1805 also by hand; 0 not compared (a way stopped elsewhere); bits differ in 0

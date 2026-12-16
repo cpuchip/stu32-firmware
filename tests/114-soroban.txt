@@ -1,0 +1,126 @@
+# Unit 114 (T396; work/114-program-line-marks.md at 5dd2cd2; abacus #24839, #24845, #24892, #24893): a program's line
+# marks its result as its key does, so an exact program answer has no ≈. Written from the blueprint and run on 7fd02bb
+# before src: exactly the rows tagged "new:" fail there. Run plain, with a save and load after every key
+# (AB_SAVELOAD), and with a slice of 1 line (AB_SLICE=1: every run continued line by line, the board's path).
+# Tutor's 51 (abacus #24845, worked from the maths): the lessons' own programs from stu32-tutor e75df8d, in STU
+TU-DER-01-D01 | new: tutor der-01:D01 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=12.002 @A=3 | STU FIX4 GTO.. PRGM LBL:V STO:H RCL:A + SQ 2 * RCL:A SQ 2 * - RCL:H / RTN PRGM 3 STO:A 0.001 XEQ:V | %ROUNDED-X=E
+TU-DER-01-D02 | new: tutor der-01:D02 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=11.998 | STU FIX4 GTO.. PRGM LBL:V STO:H RCL:A + SQ 2 * RCL:A SQ 2 * - RCL:H / RTN PRGM 3 STO:A 0.001 XEQ:V 0.001 CHS XEQ:V | %ROUNDED-X=E
+TU-DER-01-D02B | new: tutor der-01:D02B (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=12.0002 | STU FIX4 GTO.. PRGM LBL:V STO:H RCL:A + SQ 2 * RCL:A SQ 2 * - RCL:H / RTN PRGM 3 STO:A 0.001 XEQ:V 0.001 CHS XEQ:V 0.0001 XEQ:V | %ROUNDED-X=E
+TU-DER-01-D03 | new: tutor der-01:D03 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=2.002 @A=0.5 | STU FIX4 GTO.. PRGM LBL:V STO:H RCL:A + SQ 2 * RCL:A SQ 2 * - RCL:H / RTN PRGM 3 STO:A 0.001 XEQ:V 0.001 CHS XEQ:V 0.0001 XEQ:V 0.5 STO:A 0.001 XEQ:V | %ROUNDED-X=E
+TU-FN-01-F02 | new: tutor fn-01:F02 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=13 | STU FIX4 PRGM LBL:F 2 * 3 + RTN PRGM 5 XEQ:F | %ROUNDED-X=E
+TU-FN-01-F03 | new: tutor fn-01:F03 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=6 | STU FIX4 PRGM LBL:F 2 * 3 + RTN PRGM 5 XEQ:F 1.5 XEQ:F | %ROUNDED-X=E
+TU-FN-01-F04 | new: tutor fn-01:F04 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=-5 | STU FIX4 PRGM LBL:F 2 * 3 + RTN PRGM 5 XEQ:F 1.5 XEQ:F 4 CHS XEQ:F | %ROUNDED-X=E
+TU-FN-01-G02 | new: tutor fn-01:G02 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=12 | STU FIX4 PRGM LBL:F 2 * 3 + RTN PRGM 5 XEQ:F 1.5 XEQ:F 4 CHS XEQ:F PRGM LBL:G ENTER SQ + RTN PRGM 3 XEQ:G | %ROUNDED-X=E
+TU-FN-01-M03 | new: tutor fn-01:M03 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=17 | STU FIX4 PRGM LBL:F 2 * 3 + RTN PRGM 5 XEQ:F 1.5 XEQ:F 4 CHS XEQ:F PRGM LBL:G ENTER SQ + RTN PRGM 3 XEQ:G PRGM LBL:K 2 * 3 + BKSP - RTN PRGM 10 XEQ:K | %ROUNDED-X=E
+TU-FN-01-D02 | new: tutor fn-01:D02 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects ERR X=13 | STU FIX4 PRGM LBL:F 2 * 3 + RTN PRGM 5 XEQ:F 1.5 XEQ:F 4 CHS XEQ:F PRGM LBL:G ENTER SQ + RTN PRGM 3 XEQ:G PRGM LBL:K 2 * 3 + BKSP - RTN PRGM 10 XEQ:K PRGM LBL:F C PRGM 5 XEQ:F | ERR %ROUNDED-X=E
+TU-FN-01-E01 | new: tutor fn-01:E01 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects ERR X=-3 | STU FIX4 PRGM LBL:F 2 * 3 + RTN PRGM 5 XEQ:F 1.5 XEQ:F 4 CHS XEQ:F PRGM LBL:G ENTER SQ + RTN PRGM 3 XEQ:G PRGM LBL:K 2 * 3 + BKSP - RTN PRGM 10 XEQ:K PRGM LBL:F C PRGM 5 XEQ:F PRGM LBL:H 2 * 5 XY - RTN PRGM 4 XEQ:H | ERR %ROUNDED-X=E
+TU-FN-01-E02 | new: tutor fn-01:E02 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects ERR X=2 | STU FIX4 PRGM LBL:F 2 * 3 + RTN PRGM 5 XEQ:F 1.5 XEQ:F 4 CHS XEQ:F PRGM LBL:G ENTER SQ + RTN PRGM 3 XEQ:G PRGM LBL:K 2 * 3 + BKSP - RTN PRGM 10 XEQ:K PRGM LBL:F C PRGM 5 XEQ:F PRGM LBL:H 2 * 5 XY - RTN PRGM 4 XEQ:H 2 CHS XEQ:G | ERR %ROUNDED-X=E
+TU-FN-02-Q02 | new: tutor fn-02:Q02 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=-1 Y=2 | STU FIX4 PRGM LBL:Q ENTER ENTER SQ XY 4 * - 3 + RTN PRGM 2 XEQ:Q | %ROUNDED-X=E
+TU-FN-02-T02 | new: tutor fn-02:T02 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=3 Y=0 | STU FIX4 PRGM LBL:Q ENTER ENTER SQ XY 4 * - 3 + RTN PRGM 2 XEQ:Q PRGM LBL:T 0.004 STO:I LBL:U RCL:I IP XEQ:Q RS ISG:I GTO:U RTN PRGM XEQ:T | %ROUNDED-X=E
+TU-FN-02-T03 | new: tutor fn-02:T03 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=0 Y=1 | STU FIX4 PRGM LBL:Q ENTER ENTER SQ XY 4 * - 3 + RTN PRGM 2 XEQ:Q PRGM LBL:T 0.004 STO:I LBL:U RCL:I IP XEQ:Q RS ISG:I GTO:U RTN PRGM XEQ:T RS | %ROUNDED-X=E
+TU-FN-02-T04 | new: tutor fn-02:T04 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=-1 Y=2 | STU FIX4 PRGM LBL:Q ENTER ENTER SQ XY 4 * - 3 + RTN PRGM 2 XEQ:Q PRGM LBL:T 0.004 STO:I LBL:U RCL:I IP XEQ:Q RS ISG:I GTO:U RTN PRGM XEQ:T RS RS | %ROUNDED-X=E
+TU-FN-02-T05 | new: tutor fn-02:T05 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=0 Y=3 | STU FIX4 PRGM LBL:Q ENTER ENTER SQ XY 4 * - 3 + RTN PRGM 2 XEQ:Q PRGM LBL:T 0.004 STO:I LBL:U RCL:I IP XEQ:Q RS ISG:I GTO:U RTN PRGM XEQ:T RS RS RS | %ROUNDED-X=E
+TU-FN-02-T06 | new: tutor fn-02:T06 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=3 Y=4 | STU FIX4 PRGM LBL:Q ENTER ENTER SQ XY 4 * - 3 + RTN PRGM 2 XEQ:Q PRGM LBL:T 0.004 STO:I LBL:U RCL:I IP XEQ:Q RS ISG:I GTO:U RTN PRGM XEQ:T RS RS RS RS | %ROUNDED-X=E
+TU-FN-02-T07 | new: tutor fn-02:T07 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=3 Y=4 %STOP=DONE | STU FIX4 PRGM LBL:Q ENTER ENTER SQ XY 4 * - 3 + RTN PRGM 2 XEQ:Q PRGM LBL:T 0.004 STO:I LBL:U RCL:I IP XEQ:Q RS ISG:I GTO:U RTN PRGM XEQ:T RS RS RS RS RS | %ROUNDED-X=E
+TU-FN-02-G01 | new: tutor fn-02:G01 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=-0.75 | STU FIX4 PRGM LBL:Q ENTER ENTER SQ XY 4 * - 3 + RTN PRGM 2 XEQ:Q PRGM LBL:T 0.004 STO:I LBL:U RCL:I IP XEQ:Q RS ISG:I GTO:U RTN PRGM XEQ:T RS RS RS RS RS 1.5 XEQ:Q | %ROUNDED-X=E
+TU-FN-02-G02 | new: tutor fn-02:G02 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=-0.75 | STU FIX4 PRGM LBL:Q ENTER ENTER SQ XY 4 * - 3 + RTN PRGM 2 XEQ:Q PRGM LBL:T 0.004 STO:I LBL:U RCL:I IP XEQ:Q RS ISG:I GTO:U RTN PRGM XEQ:T RS RS RS RS RS 1.5 XEQ:Q 2.5 XEQ:Q | %ROUNDED-X=E
+TU-FN-02-E01 | new: tutor fn-02:E01 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=0 | STU FIX4 PRGM LBL:Q ENTER ENTER SQ XY 4 * - 3 + RTN PRGM 2 XEQ:Q PRGM LBL:T 0.004 STO:I LBL:U RCL:I IP XEQ:Q RS ISG:I GTO:U RTN PRGM XEQ:T RS RS RS RS RS 1.5 XEQ:Q 2.5 XEQ:Q 1 XEQ:Q | %ROUNDED-X=E
+TU-FN-02-E02 | new: tutor fn-02:E02 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=8 | STU FIX4 PRGM LBL:Q ENTER ENTER SQ XY 4 * - 3 + RTN PRGM 2 XEQ:Q PRGM LBL:T 0.004 STO:I LBL:U RCL:I IP XEQ:Q RS ISG:I GTO:U RTN PRGM XEQ:T RS RS RS RS RS 1.5 XEQ:Q 2.5 XEQ:Q 1 XEQ:Q 5 XEQ:Q | %ROUNDED-X=E
+TU-FN-02-E03 | new: tutor fn-02:E03 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=-1 Y=2 | STU FIX4 PRGM LBL:Q ENTER ENTER SQ XY 4 * - 3 + RTN PRGM 2 XEQ:Q PRGM LBL:T 0.004 STO:I LBL:U RCL:I IP XEQ:Q RS ISG:I GTO:U RTN PRGM XEQ:T RS RS RS RS RS 1.5 XEQ:Q 2.5 XEQ:Q 1 XEQ:Q 5 XEQ:Q 2.006 STO:I XEQ:U | %ROUNDED-X=E
+TU-FN-02-E03B | new: tutor fn-02:E03B (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=15 Y=6 | STU FIX4 PRGM LBL:Q ENTER ENTER SQ XY 4 * - 3 + RTN PRGM 2 XEQ:Q PRGM LBL:T 0.004 STO:I LBL:U RCL:I IP XEQ:Q RS ISG:I GTO:U RTN PRGM XEQ:T RS RS RS RS RS 1.5 XEQ:Q 2.5 XEQ:Q 1 XEQ:Q 5 XEQ:Q 2.006 STO:I XEQ:U RS RS RS RS | %ROUNDED-X=E
+TU-FN-03-D01 | new: tutor fn-03:D01 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=0.25 | STU FIX4 PRGM LBL:R INV RTN LBL:S 2 - SQRT RTN PRGM 4 XEQ:R | %ROUNDED-X=E
+TU-FN-03-S01 | new: tutor fn-03:S01 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects ERR X=2 | STU FIX4 PRGM LBL:R INV RTN LBL:S 2 - SQRT RTN PRGM 4 XEQ:R 0 XEQ:R C PRGM PRGM 6 XEQ:S | ERR %ROUNDED-X=E
+TU-FN-03-S02 | new: tutor fn-03:S02 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects ERR X=0 | STU FIX4 PRGM LBL:R INV RTN LBL:S 2 - SQRT RTN PRGM 4 XEQ:R 0 XEQ:R C PRGM PRGM 6 XEQ:S 2 XEQ:S | ERR %ROUNDED-X=E
+TU-FN-03-E01 | new: tutor fn-03:E01 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects ERR X=-0.5 | STU FIX4 PRGM LBL:R INV RTN LBL:S 2 - SQRT RTN PRGM 4 XEQ:R 0 XEQ:R C PRGM PRGM 6 XEQ:S 2 XEQ:S 1 XEQ:S C PRGM PRGM GTO.. PRGM PRGM 2 CHS XEQ:R | ERR %ROUNDED-X=E
+TU-FN-03-E02 | new: tutor fn-03:E02 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects ERR X=0.5 | STU FIX4 PRGM LBL:R INV RTN LBL:S 2 - SQRT RTN PRGM 4 XEQ:R 0 XEQ:R C PRGM PRGM 6 XEQ:S 2 XEQ:S 1 XEQ:S C PRGM PRGM GTO.. PRGM PRGM 2 CHS XEQ:R 2.25 XEQ:S | ERR %ROUNDED-X=E
+TU-INT-01-A01 | new: tutor int-01:A01 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=14 | STU FIX4 GTO.. PRGM LBL:A STO:N 1000 / 1 + STO:I 0 STO:T LBL:B RCL:I IP 3 * RCL:N / SQ 3 * RCL:N / STO+:T ISG:I GTO:B RCL:T RTN PRGM 3 XEQ:A | %ROUNDED-X=E
+TU-INT-01-A02 | new: tutor int-01:A02 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=9.455 | STU FIX4 GTO.. PRGM LBL:A STO:N 1000 / 1 + STO:I 0 STO:T LBL:B RCL:I IP 3 * RCL:N / SQ 3 * RCL:N / STO+:T ISG:I GTO:B RCL:T RTN PRGM 3 XEQ:A 30 XEQ:A | %ROUNDED-X=E
+TU-INT-01-A03 | new: tutor int-01:A03 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=9.04505 | STU FIX4 GTO.. PRGM LBL:A STO:N 1000 / 1 + STO:I 0 STO:T LBL:B RCL:I IP 3 * RCL:N / SQ 3 * RCL:N / STO+:T ISG:I GTO:B RCL:T RTN PRGM 3 XEQ:A 30 XEQ:A 300 XEQ:A | %ROUNDED-X=E
+TU-LIM-01-L01 | new: tutor lim-01:L01 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=2.1 | STU FIX4 GTO.. PRGM LBL:L ENTER SQ 1 - XY 1 - / RTN PRGM 1.1 XEQ:L | %ROUNDED-X=E
+TU-LIM-01-L02 | new: tutor lim-01:L02 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=2.01 | STU FIX4 GTO.. PRGM LBL:L ENTER SQ 1 - XY 1 - / RTN PRGM 1.1 XEQ:L 1.01 XEQ:L | %ROUNDED-X=E
+TU-LIM-01-L03 | new: tutor lim-01:L03 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=2.001 | STU FIX4 GTO.. PRGM LBL:L ENTER SQ 1 - XY 1 - / RTN PRGM 1.1 XEQ:L 1.01 XEQ:L 1.001 XEQ:L | %ROUNDED-X=E
+TU-LIM-01-L04 | new: tutor lim-01:L04 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=1.9 | STU FIX4 GTO.. PRGM LBL:L ENTER SQ 1 - XY 1 - / RTN PRGM 1.1 XEQ:L 1.01 XEQ:L 1.001 XEQ:L 0.9 XEQ:L | %ROUNDED-X=E
+TU-LIM-01-L05 | new: tutor lim-01:L05 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=1.99 | STU FIX4 GTO.. PRGM LBL:L ENTER SQ 1 - XY 1 - / RTN PRGM 1.1 XEQ:L 1.01 XEQ:L 1.001 XEQ:L 0.9 XEQ:L 0.99 XEQ:L | %ROUNDED-X=E
+TU-LIM-01-L06 | new: tutor lim-01:L06 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=1.999 | STU FIX4 GTO.. PRGM LBL:L ENTER SQ 1 - XY 1 - / RTN PRGM 1.1 XEQ:L 1.01 XEQ:L 1.001 XEQ:L 0.9 XEQ:L 0.99 XEQ:L 0.999 XEQ:L | %ROUNDED-X=E
+TU-LIM-02-D01 | new: tutor lim-02:D01 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=4.2 | STU FIX4 GTO.. PRGM LBL:D STO:H 1 + SQ 2 * 2 - RCL:H / RTN PRGM 0.1 XEQ:D | %ROUNDED-X=E
+TU-LIM-02-D02 | new: tutor lim-02:D02 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=4.02 | STU FIX4 GTO.. PRGM LBL:D STO:H 1 + SQ 2 * 2 - RCL:H / RTN PRGM 0.1 XEQ:D 0.01 XEQ:D | %ROUNDED-X=E
+TU-LIM-02-D03 | new: tutor lim-02:D03 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=4.002 | STU FIX4 GTO.. PRGM LBL:D STO:H 1 + SQ 2 * 2 - RCL:H / RTN PRGM 0.1 XEQ:D 0.01 XEQ:D 0.001 XEQ:D | %ROUNDED-X=E
+TU-LIM-02-D03B | new: tutor lim-02:D03B (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=3.998 | STU FIX4 GTO.. PRGM LBL:D STO:H 1 + SQ 2 * 2 - RCL:H / RTN PRGM 0.1 XEQ:D 0.01 XEQ:D 0.001 XEQ:D 0.001 CHS XEQ:D | %ROUNDED-X=E
+TU-POLY-01-P02 | new: tutor poly-01:P02 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=1 | STU FIX4 PRGM LBL:P ENTER ENTER ENTER 2 * 3 - * 4 + * 5 - RTN PRGM 1.5 XEQ:P | %ROUNDED-X=E
+TU-POLY-01-P03 | new: tutor poly-01:P03 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=-14 | STU FIX4 PRGM LBL:P ENTER ENTER ENTER 2 * 3 - * 4 + * 5 - RTN PRGM 1.5 XEQ:P 1 CHS XEQ:P | %ROUNDED-X=E
+TU-POLY-01-E02 | new: tutor poly-01:E02 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=0.125 | STU FIX4 PRGM LBL:N ENTER ENTER ENTER 1 * 0 + * 2 - * 1 + RTN PRGM 0.5 XEQ:N | %ROUNDED-X=E
+TU-SEQ-01-P02 | new: tutor seq-01:P02 (stu32-tutor e75df8d), its program's answer in STU: exact; lesson expects X=510 @T=510 | STU FIX4 PRGM LBL:Z 0 STO:T 1.015 STO:I LBL:W RCL:I IP 2 * 18 + STO+:T ISG:I GTO:W RCL:T RTN PRGM XEQ:Z | %ROUNDED-X=E
+TU-LIM-02-D04 | tutor lim-02:D04 (stu32-tutor e75df8d), its program's answer in STU: rounded (abacus #24845: a control); lesson expects X=4 | STU FIX4 GTO.. PRGM LBL:D STO:H 1 + SQ 2 * 2 - RCL:H / RTN PRGM 0.1 XEQ:D 0.01 XEQ:D 0.001 XEQ:D 0.001 CHS XEQ:D 1 E 20 CHS XEQ:D | %ROUNDED-X=R
+TU-LIM-02-D05 | tutor lim-02:D05 (stu32-tutor e75df8d), its program's answer in STU: rounded (abacus #24845: a control); lesson expects X=0 | STU FIX4 GTO.. PRGM LBL:D STO:H 1 + SQ 2 * 2 - RCL:H / RTN PRGM 0.1 XEQ:D 0.01 XEQ:D 0.001 XEQ:D 0.001 CHS XEQ:D 1 E 20 CHS XEQ:D 1 E 34 CHS XEQ:D | %ROUNDED-X=R
+TU-LIM-02-E01 | tutor lim-02:E01 (stu32-tutor e75df8d), its program's answer in STU: rounded (abacus #24845: a control); lesson expects X=0 | STU FIX4 GTO.. PRGM LBL:D STO:H 1 + SQ 2 * 2 - RCL:H / RTN PRGM 0.1 XEQ:D 0.01 XEQ:D 0.001 XEQ:D 0.001 CHS XEQ:D 1 E 20 CHS XEQ:D 1 E 34 CHS XEQ:D 6 E 34 CHS XEQ:D 1 E 40 CHS XEQ:D | %ROUNDED-X=R
+TU-LIM-02-D06 | tutor lim-02:D06 (stu32-tutor e75df8d), its program's answer in STU: rounded (abacus #24845: a control); lesson expects X=6.666666666666666666666666666666667 | STU FIX4 GTO.. PRGM LBL:D STO:H 1 + SQ 2 * 2 - RCL:H / RTN PRGM 0.1 XEQ:D 0.01 XEQ:D 0.001 XEQ:D 0.001 CHS XEQ:D 1 E 20 CHS XEQ:D 1 E 34 CHS XEQ:D 6 E 34 CHS XEQ:D | %ROUNDED-X=R
+# The stops (work/114-program-line-marks.md, "Every way a run stops"): each line has marked itself, so any stop leaves the
+# last finished line's bits; nothing marks at the stop
+ST1 | new: INPUT's reply 3 stored in B (X's bit, as STO), then 2 + | STU PRGM CLPGM LBL:A INPUT:B RCL:B 2 + RTN PRGM XEQ:A 3 RS | X=5 %ROUNDED-X=E
+ST2 | the control: the reply 1/3 | STU PRGM CLPGM LBL:A INPUT:B RCL:B RTN PRGM XEQ:A 3 INV RS | %ROUNDED-X=R
+ST3 | new: a STOP line after 2 3 + | STU PRGM CLPGM LBL:A 2 ENTER 3 + RS 7 RTN PRGM XEQ:A | X=5 %ROUNDED-X=E %STOP=STOP
+ST4 | the control: a STOP line after 1/3 | STU PRGM CLPGM LBL:A 3 INV RS 7 RTN PRGM XEQ:A | %ROUNDED-X=R %STOP=STOP
+ST5 | new: then R/S runs on: 7, exact, and Y the 5 | STU PRGM CLPGM LBL:A 2 ENTER 3 + RS 7 RTN PRGM XEQ:A RS | X=7 Y=5 %ROUNDED-X=E %ROUNDED-Y=E
+ST6 | an error after 2 3 +: the + stands, exact | STU PRGM CLPGM LBL:A 2 ENTER 3 + 0 / RTN PRGM XEQ:A | ERR %ERR=DIV_ZERO %ROUNDED-Y=E %ROUNDED-X=E
+ST7 | new: PSE after 2 3 +, then 7 | STU PRGM CLPGM LBL:A 2 ENTER 3 + PSE 7 RTN PRGM XEQ:A | X=7 Y=5 %ROUNDED-X=E %ROUNDED-Y=E
+ST8 | new: XEQ into B and back: 2, B multiplies by 4, 3 + | STU PRGM CLPGM LBL:A 2 XEQ:B 3 + RTN LBL:B 4 * RTN PRGM XEQ:A | X=11 %ROUNDED-X=E
+ST9 | the control: B makes 1/3 | STU PRGM CLPGM LBL:A 3 XEQ:B 3 + RTN LBL:B INV RTN PRGM XEQ:A | %ROUNDED-X=R
+ST10 | new: a slice of 2 lines between every pair, continued to the end: as unbroken | STU PRGM CLPGM LBL:A 2 ENTER 3 + 4 * RTN PRGM SLICE:2 XEQ:A CONT CONT CONT CONT | X=20 %ROUNDED-X=E %STOP=DONE
+ST11 | new: a save and load at the STOP, then R/S: the bits travel in the image | STU PRGM CLPGM LBL:A 2 ENTER 3 + RS 4 * RTN PRGM XEQ:A SAVE LOAD RS | X=20 %ROUNDED-X=E
+ST12 | the control: the same with 1/3 before the STOP | STU PRGM CLPGM LBL:A 3 INV RS 4 * RTN PRGM XEQ:A SAVE LOAD RS | %ROUNDED-X=R
+ST13 | new: SST through the program line by line: as the run | STU PRGM CLPGM LBL:A 2 ENTER 3 + RTN PRGM GTO:A SST SST SST SST SST | X=5 %ROUNDED-X=E
+# Letters, LASTx and statistics a program writes: as STO, LASTx and Σ+ by keys
+LT1 | new: a letter a program stores keeps the value's bit (096 U02 reversed) | STU PRGM CLPGM LBL:P 4 STO:B RTN PRGM XEQ:P CLX RCL:B | X=4 %ROUNDED-X=E
+LT2 | the control: 1/3 stored | STU PRGM CLPGM LBL:P 3 INV STO:B RTN PRGM XEQ:P CLX RCL:B | %ROUNDED-X=R
+LT3 | new: LASTx after a program's 2 3 + | STU PRGM CLPGM LBL:P 2 ENTER 3 + RTN PRGM XEQ:P LASTX | X=3 %ROUNDED-X=E
+LT4 | new: Σ+ in a program: Σx of 1 and 2 is exact (111 P1 reversed) | STU PRGM CLPGM LBL:C 1 SIGMA+ 2 SIGMA+ RTN PRGM XEQ:C SUMX | X=3 %ROUNDED-X=E
+LT5 | the control: Σ+ of 1/3 in a program: Σx rounded | STU PRGM CLPGM LBL:C 3 INV SIGMA+ RTN PRGM XEQ:C SUMX | %ROUNDED-X=R
+LT6 | n stays a count | STU PRGM CLPGM LBL:C 3 INV SIGMA+ RTN PRGM XEQ:C NSUM | X=1 %ROUNDED-X=E
+# ISG and DSE keep the counter's bit when its step is exact
+LP1 | new: ISG on 1.005 | STU PRGM CLPGM LBL:A 1.005 STO:I ISG:I RTN PRGM XEQ:A RCL:I | %ROUNDED-X=E
+LP2 | new: DSE loops 5 to 0: the counter and the sum exact | STU PRGM CLPGM LBL:A 5 STO:N 0 STO:S LBL:B RCL:N STO+:S DSE:N GTO:B RCL:S RTN PRGM XEQ:A | X=15 %ROUNDED-X=E
+LP3 | the control: a counter of 1/3 stays rounded | STU PRGM CLPGM LBL:A 3 INV STO:I ISG:I RTN PRGM XEQ:A RCL:I | %ROUNDED-X=R
+LP4 | ISG's own step rounds: 1E40 + 1 needs 41 digits | STU PRGM CLPGM LBL:A 1 E 40 STO:I ISG:I RTN PRGM XEQ:A RCL:I | %ROUNDED-X=R
+# Equation lines: the value by its own evaluation
+EL1 | new: an equation line 2×3 | STU PRGM CLPGM LBL:A EQ:2×3 RTN PRGM XEQ:A | X=6 %ROUNDED-X=E
+EL2 | the control: 1÷3 | STU PRGM CLPGM LBL:A EQ:1÷3 RTN PRGM XEQ:A | %ROUNDED-X=R
+EL3 | new: with flag 11 set, its prompt for B answered 4: B×3 | STU PRGM CLPGM LBL:A EQ:B×3 RTN PRGM SF:11 XEQ:A 4 RS | X=12 %ROUNDED-X=E
+EL4 | the control: B answered 1/3: B×3 is 1, but B's 1/3 was rounded | STU PRGM CLPGM LBL:A EQ:B×3 RTN PRGM SF:11 XEQ:A 3 INV RS | %ROUNDED-X=R
+# A line that clamps or flushes to 0: rounded, as the key (096 K15, U06)
+CL1 | a program's overflow, the largest number: rounded | STU PRGM CLPGM LBL:A 1 E 6000 ENTER * RTN PRGM XEQ:A | %ROUNDED-X=R
+CL2 | a program's 10^x of -7000, 0: rounded | STU PRGM CLPGM LBL:A 7000 CHS TENX RTN PRGM XEQ:A | X=0 %ROUNDED-X=R
+CL3 | new: a line after the clamp that makes its own exact value | STU PRGM CLPGM LBL:A 1 E 6000 ENTER * CLX 7 RTN PRGM XEQ:A | X=7 %ROUNDED-X=E
+# SOLVE and integrate: the root and the value rounded, marked where the solver ends; the lines after mark themselves
+SV1 | new: a program SOLVEs (B: X-2), then computes 5 | STU PRGM CLPGM LBL:A FN=:B 1 SOLVE:X CLX 5 RTN LBL:B RCL:X 2 - RTN PRGM XEQ:A | X=5 %ROUNDED-X=E
+SV2 | the control: SOLVE's root as the program's answer | STU PRGM CLPGM LBL:A FN=:B 1 SOLVE:X RTN LBL:B RCL:X 2 - RTN PRGM XEQ:A | X=2 %ROUNDED-X=R
+SV3 | a SOLVE waiting at INPUT, resumed by R/S: its root rounded | STU PRGM CLPGM LBL:B INPUT:C RCL:X RCL:C - RTN PRGM FN=:B 1 SOLVE:X 2 RS | X=2 %ROUNDED-X=R
+SV4 | a letter the function writes while SOLVE evaluates: rounded (untracked) | STU PRGM CLPGM LBL:B RCL:X STO:D 2 - RTN PRGM FN=:B 1 SOLVE:X RCL:D | %ROUNDED-X=R
+SV5 | new: a program integrates (B: 2), then computes 5 | STU PRGM CLPGM LBL:A FN=:B 0 ENTER 1 INTEG:X CLX 5 RTN LBL:B 2 RTN PRGM XEQ:A | X=5 %ROUNDED-X=E
+# An untracked op's result stays rounded, and an op the table leaves to the long way marks by the key's own rule
+UT1 | a program's π: untracked, rounded | STU PRGM CLPGM LBL:A PI RTN PRGM XEQ:A | %ROUNDED-X=R
+UT2 | new: a program's 8, 3, XROOT: 2 by root_exact's back-check, exact (the long way) | STU PRGM CLPGM LBL:A 8 ENTER 3 XROOT RTN PRGM XEQ:A | X=2 %ROUNDED-X=E
+LW1 | STO+ with a rounded X: the letter rounded (the long way, STO+'s letter rule) | STU PRGM CLPGM LBL:A 1 STO:A 3 INV STO+:A RTN PRGM XEQ:A RCL:A | %ROUNDED-X=R
+LW2 | new: STO+ with an exact X: the letter exact | STU PRGM CLPGM LBL:A 1 STO:A 2 STO+:A RTN PRGM XEQ:A RCL:A | X=3 %ROUNDED-X=E
+# The modes: tracked alike in 33s and 35s (shown only in STU)
+MD1 | new: MODE35, a letter a program stores | MODE35 PRGM CLPGM LBL:P 4 STO:B RTN PRGM XEQ:P CLX RCL:B | X=4 %ROUNDED-X=E
+MD2 | new: MODE33, the same | MODE33 PRGM CLPGM LBL:P 4 STO:B RTN PRGM XEQ:P CLX RCL:B | X=4 %ROUNDED-X=E
+MD3 | new: MODE35 then STU: a 35s program's exact answer has no mark in STU | MODE35 PRGM CLPGM LBL:P 2 ENTER 3 + RTN PRGM XEQ:P STU | X=5 %ROUNDED-X=E
+# An error or the budget ends a run with the bits its lines left (today: a rounded value left marked exact, as no line
+# marked it and the run's end wasn't marked on an error; abacus #24893)
+ER1 | new: 3, 1/x, 0, ÷ stops on DIVIDE BY 0: Y's 1/3 rounded | STU PRGM CLPGM LBL:A 3 INV 0 / RTN PRGM XEQ:A | ERR %ERR=DIV_ZERO %ROUNDED-Y=R %ROUNDED-X=E
+ER2 | the control: 2, ENTER, 0, ÷: Y's 2 exact | STU PRGM CLPGM LBL:A 2 ENTER 0 / RTN PRGM XEQ:A | ERR %ERR=DIV_ZERO %ROUNDED-Y=E
+BU1 | the budget after 2 ENTER 3: exact | STU PRGM CLPGM LBL:A 2 ENTER 3 + 4 * RTN PRGM BUDGET:4 XEQ:A | ERR %ERR=BUDGET %STOP=BUDGET %ROUNDED-X=E
+BU2 | new: the budget after 3 1/x: rounded | STU PRGM CLPGM LBL:A 3 INV 4 * 5 + RTN PRGM BUDGET:3 XEQ:A | ERR %ERR=BUDGET %ROUNDED-X=R
+# A clamp and a flush to 0 by key, beside the program's (CL1, CL2): rounded both ways
+CK1 | the overflow by keys | STU 1 E 6000 ENTER * | %ROUNDED-X=R
+CK2 | 10^x of -7000 by keys | STU 7000 CHS TENX | X=0 %ROUNDED-X=R
+# A solver's results are marked where it ends (fn_finish), whatever key ran it. 096 marked a list SOLVE's X and letter
+# only: its Y (the previous estimate) and Z (f at the root) came back exact, and a list integral's Y (its uncertainty)
+LS1 | new: a list SOLVE of X^2-2: X, Y and Z rounded | STU 1 EQ:X^2-2 SOLVE:X | %ROUNDED-X=R %ROUNDED-Y=R %ROUNDED-Z=R
+LS2 | new: a list integral of 2 over 0..1: X and Y rounded | STU 0 ENTER 1 EQ:2 INTEG:X | %ROUNDED-X=R %ROUNDED-Y=R
+LS3 | a program SOLVE's, as before | STU PRGM CLPGM LBL:B RCL:X SQ 2 - RTN PRGM FN=:B 1 SOLVE:X | %ROUNDED-X=R %ROUNDED-Y=R %ROUNDED-Z=R
+# tests/golden-v29-0114-midrun.img, saved by e50db25 in the middle of a run (LBL A: 5, STO B, 2, ENTER, 3, +, 7, RTN; a slice of 3 lines, so B is
+# stored and marked rounded by 096's rule). The old bits load as they are; the lines after mark themselves
+GM1 | the image loads mid-run, nothing dropped | STU LOADFILE:tests/golden-v29-0114-midrun.img | %STOP=SLICE %DROPPED=0 X=5
+GM2 | new: continued: 2 ENTER 3 + 7 exact (e50db25: rounded) | STU LOADFILE:tests/golden-v29-0114-midrun.img SLICE:0 CONT | X=7 Y=5 %ROUNDED-X=E %ROUNDED-Y=E %STOP=DONE
+GM3 | B keeps the bit e50db25 gave it | STU LOADFILE:tests/golden-v29-0114-midrun.img SLICE:0 CONT RCL:B | X=5 %ROUNDED-X=R

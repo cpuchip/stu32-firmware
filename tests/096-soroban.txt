@@ -45,7 +45,7 @@ I05 | 096's own image (version 25): X √2, Y 2, Z √2, B √2 | LOADFILE:tests
 I06 | and its letter B rounded | LOADFILE:tests/mark-fixture-v25.img CLX RCL:B | %ROUNDED-X=R
 # Untracked paths are rounded (revision 1)
 U01 | a program's stack when it stops | STU PRGM CLPGM LBL:P 1 ENTER 3 / ENTER RTN PRGM XEQ:P | %ROUNDED-Y=R %ROUNDED-X=R
-U02 | a letter a program stores | STU PRGM CLPGM LBL:P 4 STO:B RTN PRGM XEQ:P CLX RCL:B | X=4 %ROUNDED-X=R
+U02 | a letter a program stores (unit 114, abacus #24892: carries its value's bit, as STO by keys; 096 marked it rounded) | STU PRGM CLPGM LBL:P 4 STO:B RTN PRGM XEQ:P CLX RCL:B | X=4 %ROUNDED-X=E
 U03 | SOLVE's root | STU PRGM CLPGM LBL:Q RCL:X SQ RCL:X + 6 - RTN PRGM 0 STO:X 10 FN=:Q SOLVE:X | X=2 %ROUNDED-X=R
 U04 | the letter SOLVE stores | STU PRGM CLPGM LBL:Q RCL:X SQ RCL:X + 6 - RTN PRGM 0 STO:X 10 FN=:Q SOLVE:X CLX RCL:X | %ROUNDED-X=R
 U05 | CAS's number in X (2+3×4 to 14): exact (unit 109, T391: casim's exact answer from exact X, abacus #24638; was R, an untracked path) | STU EQ:2+3×4 EQDROP CASSIMP | X=14 %ROUNDED-X=E

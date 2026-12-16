@@ -167,3 +167,108 @@ So the flag is right but shared by all the answers. lin_key marks all of them ro
 3. Rule 6: a solver's evaluations stay untracked (everything rounded). Tracking them is possible but costs on every
    evaluation, and SOLVE's result is rounded anyway.
 4. The 2×2/3×3: its own unit or in 114.
+
+## Rulings (abacus #24892, #24893)
+
+GO, VER 0.115.
+1. The table plus the long way, with the round flag read directly. abacus decides the cost (a false ≈ on every exact
+   program answer is the worse fault) and tells Michael.
+2. The table in RAM, built once, ready before any line runs on every path, and checked in make test against
+   ab_rows_op and mark_tracked for all 178 ops, with a mutant.
+3. A solver's evaluations stay untracked.
+4. 2×2 and 3×3 folded in, as a separate commit.
+
+#24893 found that ab_continue still marked at a run's end, so every run past one slice came back rounded. Rule 7 now
+reads: nothing marks at a run's end, by a key or by ab_continue.
+
+## The build (VER 0.115)
+
+**What changed** (core/calc.c, core/abn.h, core/abn_intel.c):
+- The default case of prog_run_lines takes the table or the long way (line_tab, line_mark_long).
+- The table is built by line_tab_build in ab_init, and again at prog_run_lines' entry for an ab_calc made another way.
+  ab_line_mark_entry is the test hook.
+- loop_op adds the step's rounding to the counter's own bit. Equation lines take their value's bit from their own
+  evaluation.
+- store_val marks letters only while a solver evaluates. Σ+ in a program uses the key's rule.
+- fn_finish marks what a solver leaves.
+- mark_end_key's ROWK_RUN and ab_continue no longer mark.
+- abn_round_clear and abn_round_seen are inline (abn.h), reading abn_rounded_seen.
+
+**A sibling, fixed.** Marking at fn_finish covers every solver. 096 marked a list SOLVE's X and its letter only, so its
+Y (the previous estimate) and Z (f at the root) came back exact, and a list integral's Y (its uncertainty) did too. They
+are rounded now (LS1, LS2; LS3, the program SOLVE's, is unchanged).
+
+**The oracle.**
+- **tests/114-soroban.txt:** 105 rows, run plain, under AB_SAVELOAD, under AB_SLICE=1, and under ASan/UBSan (plain and
+  sliced). Exactly the 75 rows tagged "new:" fail on 7fd02bb's core.
+- **The rows abacus asked for in #24892:**
+  - Clamp and underflow, both ways: CL1-CL3 by program, CK1 and CK2 by keys.
+  - The e50db25 mid-run image: GM1-GM3, golden tests/golden-v29-0114-midrun.img (950 B), saved by e50db25 at a slice
+    after STO B, so B is rounded by 096's rule. B keeps that bit; the lines after mark themselves, and X=7 and Y=5 come
+    out exact (e50db25 marks them rounded).
+  - A run that stops on an error: ER1, 3, 1/x, 0, ÷ leaves Y's 1/3 rounded (7fd02bb: exact).
+  - The budget: BU1 and BU2.
+  - SST: ST13, and every fuzz case.
+  - A slice: ST10, and AB_SLICE=1 over the whole file.
+- **tests/markrun.c (make test: 5,000 cases, seed 1):**
+  - The table checked against this file's own reading of ab_rows_op and ab_mark_tracked for all 178 ops: 65 by the
+    table, 113 the long way, 0 differ.
+  - The fuzz in 33s, 35s and STU: random keys by hand, and the same keys as a program run unbroken, stepped by SST (a
+    save and a load after every line half the time), in slices of 1-4 lines with saves at random slices, and stopped
+    by a budget of 2 lines or more (compared with SST to the same line).
+  - Errors are compared too: the hand stops at the key that erred.
+  - Over seeds 1-6, 30,000 cases: about 42% err, about 36% also have a hand twin, and 0 bits differ
+    (114-evidence/markrun-6seeds.txt).
+  - A case with ISG, DSE or an equation line has no hand twin. A program skips the line after ISG/DSE and a key skips
+    nothing, so the hand isn't the same computation. The first run compared them and reported 8 false differences,
+    which is how this was found.
+- **The three reversed rows** (096 U02, 100 I05, 111 P1) are rewritten with the reason. Nothing else moved in make
+  test.
+- **make test** exits 0: 24,479/24,479 vectors, 65,938/65,938 expectations, 0 FAIL lines (114-evidence/make-test.txt).
+  That is 7fd02bb's totals plus 114's file run five ways.
+
+**Mutants** (114-evidence/mutants.txt), each predicted to fail. Every one is caught by make test:
+
+| mutant | caught by |
+|---|---|
+| ab_continue marks again (#24893) | GM2, ST10; 63 rows under AB_SLICE; markrun 1,774 cases |
+| the table without the round flag | 13 rows; markrun 117 |
+| the table without the input bits | 4 rows (ST2, lim-02's three); markrun 52 |
+| the table without the untracked bit | UT1; markrun 44 |
+| ISG/DSE: the step's rounding dropped | LP4 |
+| an equation line exact when it rounded | EL2, EL4 |
+| the solver's end not marking | LS1-LS3, SV2, SV3 |
+| store_val marking letters during a run again | 24 rows; markrun 287 |
+| the long way skipping mark_end_key | markrun 108 |
+| the table's special list emptied | UT2; markrun 50 |
+| the table left empty | the table check only: every row and every fuzz case still right |
+
+The last one answers ruling 2's worry from the other side. A line the table doesn't hold takes the key's own mark, so
+a table not yet built is slower, never wrong. The run loop's own build check is equivalent where ab_init ran: taking it
+out changed nothing, since every path here calls ab_init first.
+
+**The cost, the build itself** (host, 114-evidence/host-bench-build.txt, medians of 3, ns per line, 7fd02bb against
+0.115):
+- tight + loop: 102.4 against 105.3 (+2.8%)
+- SIN loop: 611.1 against 610.5 (no change)
+- 2, ×, + loop: 94.5 against 95.1 (+0.6%)
+
+The inline flag helps every caller, not only the run loop, so the build costs less than semtab5's +3-5%. The chip
+figures stay those above: below layout's swing. D68's stack figure for line_mark_long comes with the docker replay.
+
+## Answers for the record (abacus #24892)
+
+- **GRAPH and TABLE of a program.** They can't take one. Both evaluate a listed equation (eval_at through eqn_eval),
+  never a program's lines. eval_at puts back the variable, the flags, the seed and the error state, and an equation
+  can't run Σ+, so nothing is left in letters or statistics. GRAPH's ROOT, EXTR and AREA tools call solve_core and
+  integ_core directly with ev_graph set: no susp_begin, so `active` stays clear, and no fn_finish. 114 changes none of
+  their paths, and a tool's result entered to X is marked as it was.
+- **SST against a run:** the same bits, a third way in the fuzz (with a save and a load after every line half the time)
+  and row ST13.
+- **A slice or the budget between any two lines:** the same bits as an unbroken run (the fuzz, ST10, BU1, BU2,
+  AB_SLICE=1).
+  - A budget of 1 takes SST's path (prog_resume's limit 1): the run stops as STOP, without BUDGET's error. The device's
+    budget is never 1, so it's a test-only edge, noted and not changed.
+- **A line that clamps or flushes to 0:** rounded both ways (CL1-CL3, CK1, CK2).
+- **A program image saved by e50db25 mid-run:** the old bits load as they are, and the lines after mark themselves
+  (GM1-GM3).

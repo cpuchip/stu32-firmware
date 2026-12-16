@@ -21,7 +21,7 @@ LIBS := -lm
 # make accuracy needs a python with mpmath: make all-checks PYTHON=...
 PYTHON ?= python3
 KEYV := $(filter-out work/002-vectors.txt work/016-vectors.txt work/017-vectors.txt work/018-vectors.txt,$(filter-out %-fmt-vectors.txt,$(wildcard work/*-vectors.txt))) tests/021-soroban.txt tests/019-soroban.txt tests/003-soroban.txt tests/018-soroban.txt tests/029-soroban.txt tests/034-soroban.txt tests/harness-soroban.txt tests/046-soroban.txt tests/047-soroban.txt tests/050-soroban.txt tests/054-soroban.txt tests/fc-soroban.txt tests/067-soroban.txt tests/082-soroban.txt tests/084-soroban.txt tests/085-soroban.txt tests/086-soroban.txt
-all: build/vectors-dec build/device_host build/rows_test build/standin_test build/app_test build/standin_replay build/keymap_test build/help_test build/power_test build/offscreen_test build/screen_test build/tbook_test build/keys_test build/ls027_test build/draw_test build/store_test build/store_sim build/store_img build/steps_test build/mark_drive build/load_fuzz build/expr_test build/eqn_say_test build/vectors build/fmt_vectors build/fmt_drive build/fn_drive build/cx_drive build/xnum_test build/abn_test build/diff_test build/bi_drive build/hp_drive build/deep_test build/eqn_depth build/eqn_stack build/stackkeys build/namedrive
+all: build/vectors-dec build/device_host build/rows_test build/standin_test build/app_test build/standin_replay build/keymap_test build/help_test build/power_test build/offscreen_test build/screen_test build/tbook_test build/keys_test build/ls027_test build/draw_test build/store_test build/store_sim build/store_img build/steps_test build/mark_drive build/load_fuzz build/markrun build/expr_test build/eqn_say_test build/vectors build/fmt_vectors build/fmt_drive build/fn_drive build/cx_drive build/xnum_test build/abn_test build/diff_test build/bi_drive build/hp_drive build/deep_test build/eqn_depth build/eqn_stack build/stackkeys build/namedrive
 
 # every build/ target is order-only on the directory: a fresh clone has none (abacus #3803)
 build:
@@ -144,6 +144,9 @@ build/eqn_say_test: $(CORE) $(HDRS) $(ENGINE) tests/eqn_say_test.c | build
 
 build/load_fuzz: $(CORE) $(HDRS) $(ENGINE) tests/load_fuzz.c | build
 	$(CC) $(CFLAGS) -Icore -o $@ $(CORE) tests/load_fuzz.c $(ENGINE) $(LIBS)
+
+build/markrun: $(CORE) $(HDRS) $(ENGINE) tests/markrun.c | build
+	$(CC) $(CFLAGS) -Icore -o $@ $(CORE) tests/markrun.c $(ENGINE) $(LIBS)
 
 build/vectors: $(CORE) $(HDRS) $(ENGINE) $(SCREEN) firmware/screen.h tests/vectors.c tests/norm.h tests/opnames.h firmware/store.c firmware/store.h firmware/keymap.c firmware/keymap.h | build
 	$(CC) $(CFLAGS) -Icore -Ifirmware -Itests -o $@ $(CORE) $(SCREEN) firmware/store.c firmware/keymap.c tests/vectors.c $(ENGINE) $(LIBS)
@@ -368,6 +371,10 @@ test: all
 	AB_SAVELOAD=1 AB_STORE=1 ./build/vectors tests/112-soroban.txt
 	./build/vectors tests/113-soroban.txt    # (unit 113, abacus #24803, #24863: a waiting SOLVE ended by edits and run keys)
 	AB_SAVELOAD=1 AB_STORE=1 ./build/vectors tests/113-soroban.txt
+	./build/vectors tests/114-soroban.txt    # (unit 114, abacus #24892: a program line marks its result as its key does)
+	AB_SAVELOAD=1 AB_STORE=1 ./build/vectors tests/114-soroban.txt
+	AB_SLICE=1 ./build/vectors tests/114-soroban.txt    # (every run continued a line at a time: the board's path, abacus #24893)
+	./build/markrun 5000 1                    # (unit 114: the line table; hand, run, stepped, sliced, budget: the same bits)
 	$(MAKE) -s casim-config    # (unit 108, abacus #24580: the core as casim builds it, no AB_CASIM, in every make test; fails on 2454e31)
 	./build/rows_test
 	./build/eqn_say_test tests/086-corpus.txt    # (unit 086: the round trip over every equation the vectors type)
@@ -606,6 +613,8 @@ sanitize: build/san/load_fuzz build/san/expr_test build/san/app_test build/san/v
 	./build/san/vectors tests/h106-abacus.txt
 	./build/san/vectors tests/113-soroban.txt   # (unit 113: solver states ended by edits and run keys)
 	AB_SAVELOAD=1 AB_STORE=1 ./build/san/vectors tests/113-soroban.txt
+	./build/san/vectors tests/114-soroban.txt   # (unit 114: program lines' marks)
+	AB_SLICE=1 ./build/san/vectors tests/114-soroban.txt
 	./build/san/store_sim tests/092-soroban-store.txt   # (unit 092)
 	./build/san/app_test
 	for f in $(KEYV) work/016-vectors.txt work/017-vectors.txt; do AB_SAVELOAD=1 AB_STORE=1 ./build/san/vectors $$f || exit 1; done

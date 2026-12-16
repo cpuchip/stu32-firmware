@@ -1,0 +1,78 @@
+[0] ab_continue marks again (#24893):
+   114: 2 rows fail GM2 ST10
+   114 slice: 63 rows fail CL3 EL1 EL3 GM2 LP2 LT3
+   markrun 1: rc 1 |  not compared (a way stopped elsewhere); bits differ in 1774
+   markrun 2: rc 1 |  not compared (a way stopped elsewhere); bits differ in 1705
+[1] the table without the round flag:
+   114: 13 rows fail BU2 CL1 CL2 ER1 LT2 LT5
+   114 slice: 13 rows fail BU2 CL1 CL2 ER1 LT2 LT5
+   markrun 1: rc 1 | 0 not compared (a way stopped elsewhere); bits differ in 117
+   markrun 2: rc 1 | 0 not compared (a way stopped elsewhere); bits differ in 123
+[2] the table without the input bits:
+   114: 4 rows fail ST2 TU-LIM-02-D04 TU-LIM-02-D05 TU-LIM-02-E01
+   114 slice: 4 rows fail ST2 TU-LIM-02-D04 TU-LIM-02-D05 TU-LIM-02-E01
+   markrun 1: rc 1 |  0 not compared (a way stopped elsewhere); bits differ in 52
+   markrun 2: rc 1 |  0 not compared (a way stopped elsewhere); bits differ in 45
+[3] the table without the untracked bit:
+   114: 0 rows fail 
+   114 slice: 0 rows fail 
+   markrun 1: rc 1 |  0 not compared (a way stopped elsewhere); bits differ in 44
+   markrun 2: rc 1 |  0 not compared (a way stopped elsewhere); bits differ in 52
+[4] ISG/DSE: the step's rounding dropped:
+   114: 1 rows fail LP4
+   114 slice: 1 rows fail LP4
+   markrun 1: rc 0 | ; 0 not compared (a way stopped elsewhere); bits differ in 0
+   markrun 2: rc 0 | ; 0 not compared (a way stopped elsewhere); bits differ in 0
+[5] an equation line exact when it rounded:
+   114: 2 rows fail EL2 EL4
+   114 slice: 2 rows fail EL2 EL4
+   markrun 1: rc 0 | ; 0 not compared (a way stopped elsewhere); bits differ in 0
+   markrun 2: rc 0 | ; 0 not compared (a way stopped elsewhere); bits differ in 0
+the solver's end not marking BUILD: core/calc.c:5866:13: error: ‘mark_run_end’ defined but not used [-Werror=unused-function]
+cc1: all warnings being treated as errors
+make: *** [Makefile:152: build/vectors] Error 1
+[7] store_val marking letters during a run again:
+   114: 24 rows fail LP1 LP2 LT1 MD1 MD2 TU-DER-01-D01
+   114 slice: 24 rows fail LP1 LP2 LT1 MD1 MD2 TU-DER-01-D01
+   markrun 1: rc 1 | 0 not compared (a way stopped elsewhere); bits differ in 287
+   markrun 2: rc 1 | 0 not compared (a way stopped elsewhere); bits differ in 313
+[8] the long way skipping mark_end_key:
+   114: 0 rows fail 
+   114 slice: 0 rows fail 
+   markrun 1: rc 1 | 0 not compared (a way stopped elsewhere); bits differ in 108
+   markrun 2: rc 1 | 0 not compared (a way stopped elsewhere); bits differ in 113
+the table's special list emptied BUILD: core/calc.c:5885:14: error: suggest parentheses around ‘&&’ within ‘||’ [-Werror=parentheses]
+cc1: all warnings being treated as errors
+make: *** [Makefile:152: build/vectors] Error 1
+[10] the table not built before a run:
+   114: 0 rows fail 
+   114 slice: 0 rows fail 
+   markrun 1: rc 0 | ; 0 not compared (a way stopped elsewhere); bits differ in 0
+   markrun 2: rc 0 | ; 0 not compared (a way stopped elsewhere); bits differ in 0
+restored, rebuilt: ok
+[3] the table without the untracked bit:
+   114: 1 rows fail UT1
+   114 slice: 1 rows fail UT1
+   markrun 1: rc 1 |  0 not compared (a way stopped elsewhere); bits differ in 44
+   markrun 2: rc 1 |  0 not compared (a way stopped elsewhere); bits differ in 52
+[6] the solver's end not marking:
+   114: 5 rows fail LS1 LS2 LS3 SV2 SV3
+   114 slice: 5 rows fail LS1 LS2 LS3 SV2 SV3
+   markrun 1: rc 0 | ; 0 not compared (a way stopped elsewhere); bits differ in 0
+   markrun 2: rc 0 | ; 0 not compared (a way stopped elsewhere); bits differ in 0
+[8] the long way skipping mark_end_key:
+   114: 0 rows fail 
+   114 slice: 0 rows fail 
+   markrun 1: rc 1 | 0 not compared (a way stopped elsewhere); bits differ in 108
+   markrun 2: rc 1 | 0 not compared (a way stopped elsewhere); bits differ in 113
+[9] the table's special list emptied:
+   114: 1 rows fail UT2
+   114 slice: 1 rows fail UT2
+   markrun 1: rc 1 |  0 not compared (a way stopped elsewhere); bits differ in 50
+   markrun 2: rc 1 |  0 not compared (a way stopped elsewhere); bits differ in 50
+[11] the table left empty: every line the long way (correct, slower):
+   114: 0 rows fail 
+   114 slice: 0 rows fail 
+   markrun 1: rc 1 | ; 0 not compared (a way stopped elsewhere); bits differ in 0
+   markrun 2: rc 1 | ; 0 not compared (a way stopped elsewhere); bits differ in 0
+restored, rebuilt: ok

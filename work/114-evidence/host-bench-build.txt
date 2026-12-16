@@ -1,0 +1,7 @@
+host (x86-64 -O2), ns per line, best of 7 per run, 3 runs each: 7fd02bb (0.114) against this build (0.115)
+body 0: 115  105.2 105.3 107.0
+body 0: 7fd  101.7 102.4 104.0
+body 1: 115  607.5 610.5 614.1
+body 1: 7fd  603.7 611.1 614.9
+body 2: 115  94.5 95.1 97.0
+body 2: 7fd  94.5 94.5 97.2

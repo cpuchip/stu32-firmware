@@ -628,6 +628,9 @@ abn_status ab_do_arg(ab_calc *c, ab_op op, int arg);
 /* Unit 096: an op whose path the mark tracks (its result exact when its inputs are and no rounding was reported); every
    other op's result is rounded. Expressions (eqn.c) ask it for each op they run. */
 bool ab_mark_tracked(ab_op op, int arg);
+/* Unit 114 (test hook, tests/marktab_test.c): a program line's mark table entry for op (calc.c line_tab: 0 the long way,
+   else bit 15 on, bits 0-3 the levels it reads, 4-5 the levels it makes, 8 RCL of a letter, 9 tracked) */
+unsigned ab_line_mark_entry(ab_op op);
 /* Unit 111 (T392): a statistic's result v (or a register recalled) is rounded apart from its own one rounding: a register
    it reads is rounded, or (s, σ, r) its root fails the back-check */
 bool ab_stat_rounded(const ab_calc *c, ab_op op, const abn *v);

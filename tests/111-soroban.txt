@@ -72,8 +72,8 @@ I3 | 35s: a rounded 1/3 stored into Σx: rounded | MODE35 1 SIGMA+ 28 CHS STO:I 
 I4 | 35s: the same, x̄ reads it: rounded | MODE35 1 SIGMA+ 2 SIGMA+ 28 CHS STO:I 3 INV STO:(I) XBAR | %ROUNDED-X=R
 I5 | 35s: x<> with Σx gives it X's bit, exact | MODE35 3 INV SIGMA+ 28 CHS STO:I 6 XVAR:(I) SUMX | X=6 %ROUNDED-X=E
 I6 | 35s: a rounded 1/3 stored into n through (I): n rounded (n's bit, abacus #24748: only (I) or its own add sets it) | MODE35 1 SIGMA+ 27 CHS STO:I 3 INV STO:(I) NSUM | %ROUNDED-X=R
-P1 | Σ+ in a program sets every bit: Σx rounded | STU PRGM CLPGM LBL:C 1 SIGMA+ 2 SIGMA+ RTN PRGM XEQ:C SUMX | X=3 %ROUNDED-X=R
-P2 | the same: n is a count, exact (abacus #24748: a program's Σ+ sets every bit but n's) | STU PRGM CLPGM LBL:C 1 SIGMA+ 2 SIGMA+ RTN PRGM XEQ:C NSUM | X=2 %ROUNDED-X=E
+P1 | Σ+ in a program by the key's rule (unit 114, abacus #24892; 111 set every bit): Σx of 1 and 2 exact | STU PRGM CLPGM LBL:C 1 SIGMA+ 2 SIGMA+ RTN PRGM XEQ:C SUMX | X=3 %ROUNDED-X=E
+P2 | the same: n is a count, exact (abacus #24748; unit 114: a program's Σ+ by the key's rule) | STU PRGM CLPGM LBL:C 1 SIGMA+ 2 SIGMA+ RTN PRGM XEQ:C NSUM | X=2 %ROUNDED-X=E
 Q1 | an equation, sx×2 of 1, 2, 3: 2, exact | STU 1 SIGMA+ 2 SIGMA+ 3 SIGMA+ EQ:sx×2 XEQ | X=2 %ROUNDED-X=E
 Q2 | an equation, Σx of a rounded register: rounded | STU 1 SIGMA+ 2 SIGMA+ 3 INV INV SIGMA+ EQ:Σx XEQ | X=6 %ROUNDED-X=R
 Q3 | an equation, sx of 1, 2, 4: rounded | STU 1 SIGMA+ 2 SIGMA+ 4 SIGMA+ EQ:sx XEQ | %ROUNDED-X=R

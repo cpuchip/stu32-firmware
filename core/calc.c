@@ -100,9 +100,19 @@ static void init_fields(ab_calc *c, bool keep_hist)
     }
 }
 
+/* Unit 114: a program line's mark (work/114-program-line-marks.md). line_tab[op]: 0, the long way; else LT_ON with the
+   levels it reads (bits 0-3: X Y Z T), the levels it makes (LT_X, LT_Y), RCL of a letter (LT_VAR) and whether the
+   mark tracks it (LT_TRACKED). Built once from ab_rows_op and mark_tracked, before any line runs (ab_init, and here) */
+enum { LT_X = 1u << 4, LT_Y = 1u << 5, LT_VAR = 1u << 8, LT_TRACKED = 1u << 9, LT_ON = 1u << 15 };
+static void line_tab_build(void);
+static bool line_tab_ready;
+static uint16_t line_tab[AB_KREG + 1];
+static abn_status line_mark_long(ab_calc *c, ab_op op, int arg);
+
 void ab_init(ab_calc *c)
 {
     init_fields(c, false);
+    if (!line_tab_ready) line_tab_build();      /* (unit 114) */
 }
 
 /* The stack lifts: T is lost, Z to T, Y to Z, X to Y; X keeps its value (UG p.2-5). */
@@ -1121,7 +1131,9 @@ abn_status ab_eqn_based(const char *digits, int n, int base, abn *out)
  * shows complex numbers in the lettered variables, UG p.9-2): INVALID DATA, nothing changed. */
 static abn_status store_val(ab_calc *c, const slot *sl, ab_val v)
 {
-    if (c->running || c->active) v.rounded = 1;    /* (096: a letter a program or a solver writes: an untracked path) */
+    if (c->active) v.rounded = 1;               /* (096: a letter a solver's evaluation writes: an untracked path. Unit
+                                                   114: a program's own lines mark their values, so a letter it stores
+                                                   carries its value's bit, as STO by keys) */
     if (sl->val) {
         *sl->val = v;
         return ABN_OK;
@@ -1695,6 +1707,8 @@ static abn_status loop_op(ab_calc *c, int op, int code, bool *skip)
     absn = abn_abs(&nw);
     if ((st = abn_add(&t, &absn, &frac)) != ABN_OK) return st;
     *p = abn_is_negative(&nw) ? abn_neg(&t) : t;
+    if (abn_round_seen()) v.rounded = 1;        /* unit 114: the counter keeps its bit (load_val's) unless the step
+                                                   rounded (the run loop clears the flag first) */
     return store_val(c, &sl, v);
 }
 
@@ -1827,6 +1841,7 @@ static void entry_pc(ab_calc *c)
 static abn_status prog_run_lines(ab_calc *c, long limit, bool sst)
 {
     long steps = 0;
+    if (!line_tab_ready) line_tab_build();      /* (unit 114: ab_init built it; an ab_calc made another way too) */
     c->stop = AB_STOP_NONE;     /* running: a stop reported earlier no longer applies */
     if (c->pc == AB_PC_TOP) {
         if (c->prog_len == 0) return ABN_OK;
@@ -1986,11 +2001,14 @@ static abn_status prog_run_lines(ab_calc *c, long limit, bool sst)
             }
             c->peq_ready = false;
             c->peq_line = -1;
+            abn_round_clear();                  /* (unit 114: the value's bit, its own evaluation's) */
             if ((st = eqn_eval(c, t, c->peqn_model[arg], false, false, &v, &pos)) != ABN_OK) {
                 c->eqn_errpos = pos;
                 break;
             }
             c->flags &= (uint16_t)~(1u << 11);
+            v.rounded = abn_round_seen() || c->active;  /* (unit 114: its arithmetic and the rounded letters it read note
+                                                           the flag, eqn.c; a solver's evaluation stays untracked) */
             place_val(c, v);
             c->lift = true;
             break;
@@ -2007,6 +2025,7 @@ static abn_status prog_run_lines(ab_calc *c, long limit, bool sst)
         }
         case AB_ISG:
         case AB_DSE:
+            abn_round_clear();                  /* (unit 114: loop_op's step alone) */
             st = loop_op(c, op, arg, &skip);
             if (st == ABN_OK) c->lift = true;
             break;
@@ -2026,9 +2045,30 @@ static abn_status prog_run_lines(ab_calc *c, long limit, bool sst)
                 skip = true;
             }
             break;
-        default:
+        default: {
+            /* Unit 114 (T396, work/114-program-line-marks.md): the line marks its result as its key does. An op in the
+               table (a plain op on the levels, or RCL of a letter) by the table's rule: rounded when a level it reads
+               (or the letter) is, its arithmetic rounded, it clamped, or the op is untracked. Any other op the long
+               way, by the key's own mark_end_key */
+            unsigned e = (unsigned)op <= AB_KREG ? line_tab[op] : 0;
+            if (e & LT_VAR && !(arg >= AB_VAR_A && arg < AB_VAR_A + 26)) e = 0;     /* (an indirect RCL: the long way) */
+            if (!e) {
+                st = line_mark_long(c, (ab_op)op, arg);
+                break;
+            }
+            const ab_val *lv[4] = {&c->x, &c->y, &c->z, &c->t};
+            bool in = e & LT_VAR && c->var[arg - AB_VAR_A].rounded;
+            for (int i = 0; i < 4; i++)
+                if (e >> i & 1) in = in || lv[i]->rounded;
+            abn_round_clear();
             st = do_key(c, (ab_op)op, arg);
+            if (st == ABN_OK || st == ABN_CLAMPED) {
+                bool r = in || abn_round_seen() || st == ABN_CLAMPED || !(e & LT_TRACKED);
+                if (e & LT_X) c->x.rounded = r;
+                if (e & LT_Y) c->y.rounded = r;
+            }
             break;
+        }
         }
         if (st != ABN_OK && st != ABN_CLAMPED) {
             if (st == ABN_OVERFLOW) note_overflow(c);   /* a complex or vector one (unit 026) */
@@ -3106,6 +3146,8 @@ static abn_status integ_op(ab_calc *c, int code)
 /* The search after the first evaluation (unit 015): SOLVE's or the integral's own, its later
  * evaluations silent (no prompts: each variable is asked once per SOLVE, UG p.15-2..15-4), then
  * the results; an error restores everything. The held return level is given back. */
+static void mark_run_end(ab_calc *c);
+
 static abn_status fn_finish(ab_calc *c)
 {
     abn_status st;
@@ -3134,6 +3176,10 @@ static abn_status fn_finish(ab_calc *c)
     c->solve_phase = 0;
     c->susp.kind = 0;
     c->ev_cached = false;
+    mark_run_end(c);                            /* unit 114: what a solver leaves is rounded, marked where it ends,
+                                                   whatever key ran it (a keyboard SOLVE, a program's line, R/S at its
+                                                   INPUT); lines after it mark themselves. 096 marked at the key's end,
+                                                   and a list SOLVE's Y and Z, a list integral's Y, not at all */
     return st;
 }
 
@@ -5830,6 +5876,69 @@ static bool same_val(const ab_val *a, const ab_val *b)
 
 static void mark_end_key(ab_calc *c, ab_op op, int arg, abn_status st, const mark_pre *m);
 
+/* Unit 114 (T396): the table a program line's mark reads (prog_run_lines). An op takes the table's rule when the key's
+   mark_end_key would do nothing more for it than the plain rule: a ROWK_OP whose inputs are levels (or a letter, for
+   RCL), making X or X and Y, the same for any argument, with none of mark_end_key's own checks (a back-check, a
+   statistic's registers, a part's own check, casim's view, a constant's definition). Every other op takes the long way */
+static bool line_tab_special(ab_op op)
+{
+    return op == AB_XROOT || op == AB_POW || op == AB_TOPOL || op == AB_TOREC || op == AB_ARG || op == AB_ERF ||
+           op == AB_ERFC || op == AB_CASSIMP || op == AB_CASEXP || op == AB_CONST || op == AB_SIGMAPLUS ||
+           op == AB_SIGMAMINUS || op == AB_CMPLX || stat_reads(op);
+}
+
+static unsigned line_tab_entry(ab_op op)
+{
+    static const int ARGS[] = {0, 1, 7, AB_VAR_A, AB_VAR_A + 9, AB_VAR_A + 25, AB_TGT_IND_I, AB_TGT_IND_J};
+    ab_rowop r = ab_rows_op(op, 0);
+    bool t = mark_tracked(op, 0);
+    if (r.kind != AB_ROWK_OP || (r.src != AB_ROWSRC_NONE && r.src != AB_ROWSRC_VAR) || !r.makes || (r.makes & ~3u) ||
+        line_tab_special(op))
+        return 0;
+    for (size_t i = 0; i < sizeof ARGS / sizeof ARGS[0]; i++) {     /* (the same for any argument; RCL's indirect
+                                                                       forms are sent the long way where it runs) */
+        ab_rowop q = ab_rows_op(op, ARGS[i]);
+        if (q.kind != r.kind || q.makes != r.makes || q.reads != r.reads || q.src != r.src || mark_tracked(op, ARGS[i]) != t)
+            return 0;
+    }
+    return LT_ON | (t ? LT_TRACKED : 0) | (r.src == AB_ROWSRC_VAR ? LT_VAR : 0) | (r.makes & 1 ? LT_X : 0) |
+           (r.makes & 2 ? LT_Y : 0) | (r.reads & 15u);
+}
+
+static void line_tab_build(void)
+{
+    for (int q = 0; q <= AB_KREG; q++) line_tab[q] = (uint16_t)line_tab_entry((ab_op)q);
+    line_tab_ready = true;
+}
+
+unsigned ab_line_mark_entry(ab_op op)
+{
+    if (!line_tab_ready) line_tab_build();
+    return (unsigned)op <= AB_KREG ? line_tab[op] : 0;
+}
+
+/* The long way: the key's own mark around the line, out of line so prog_run_lines' frame stays as it was (mark_pre
+   lives here, one line at a time). Only what mark_end_key reads for an op in a run is taken: no view, no prompt, no
+   typed text, a CAS verb's selection cleared as ab_do_arg clears it; the route is the plain op's */
+static __attribute__((noinline)) abn_status line_mark_long(ab_calc *c, ab_op op, int arg)
+{
+    mark_pre m;
+    int l = mark_letter(arg), route = c->rowctx.route;
+    m.lv[0] = c->x.rounded, m.lv[1] = c->y.rounded, m.lv[2] = c->z.rounded, m.lv[3] = c->t.rounded;
+    m.lastx = c->lastx.rounded, m.ans = c->ans.rounded;
+    memset(m.var, 0, sizeof m.var);
+    if (l >= 0) m.var[l] = c->var[l].rounded;
+    m.x = c->x, m.y = c->y;
+    m.view = m.rep_rnd = m.eqn_eval = m.prompt0 = false;
+    c->mark_sel = 0;
+    abn_round_clear();
+    abn_status st = do_key(c, op, arg);
+    c->rowctx.route = AB_ROUTE_DO;
+    mark_end_key(c, op, arg, st, &m);
+    c->rowctx.route = route;
+    return st;
+}
+
 /* Unit 109 (abacus #24685): a key that brings a prompt up (XEQ, ENTER or SOLVE on an equation, R/S to the next letter, a
    program stopping at INPUT) shows the prompted letter's value in X, and that value carries the letter's bit. The key's
    own mark (an evaluation's flag, a run's or a solver's end) said nothing about it, and R/S then stored the wrong bit
@@ -5912,13 +6021,11 @@ static void mark_end_key(ab_calc *c, ab_op op, int arg, abn_status st, const mar
         if (o.makes & 2) c->y.rounded = r;
         break;
     }
-    case AB_ROWK_RUN:                           /* a program or a solver: rounded when it stops (an untracked path) */
-        if (op == AB_RS && m->eqn_eval)
-            break;                              /* unit 109 (abacus #24647): R/S at an equation's prompt from the keyboard
-                                                   stores the letter (X's bit with it) and prompts again or evaluates;
-                                                   eqn_step marks the value by its own arithmetic and the letters it read,
-                                                   as an equation that never prompted. SOLVE's, ∫'s and a program's stay */
-        if (c->stop != AB_STOP_SLICE) mark_run_end(c);
+    case AB_ROWK_RUN:                           /* unit 114: nothing marks at a run's end. Each program line marked its
+                                                   own value (prog_run_lines) and a solver its results where it ended
+                                                   (fn_finish); 096 marked the stack rounded here, a program's exact
+                                                   answers with it. (Unit 109's R/S at an equation's prompt: eqn_step
+                                                   marks the value) */
         break;
     case AB_ROWK_LETTER:
         if (mark_letter(arg) >= 0) c->var[mark_letter(arg)].rounded = m->var[mark_letter(arg)] || m->lv[0] || seen;
@@ -6796,7 +6903,8 @@ abn_status ab_continue(ab_calc *c)
         err_note(c, AB_RS, 0, NULL);
         c->err_status = st;
     }
-    if ((st == ABN_OK || st == ABN_CLAMPED) && c->stop != AB_STOP_SLICE) mark_run_end(c);    /* (096) */
+    /* (unit 114: no mark at the end, as by a key; abacus #24893 found this path still marking: every run past one
+       slice, the board's and the app's normal path, came back rounded) */
     ab_rows_continue_end(c, st);                            /* unit 089: a run's one row, when it stops */
     return st;
 }
@@ -7117,9 +7225,9 @@ static abn_status do_key(ab_calc *c, ab_op op, int arg)
         if (was) abn_round_note();
         if (st != ABN_OK) return st;            /* (nothing changed: the bits neither) */
         /* unit 111 (T392, abacus #24742): each register's bit gains its own rounding or clamp, and a rounded x's or y's;
-           in a program or a solver every bit but n's (the values there carry none). Never cleared here: taking a pair
-           away can't prove an earlier rounding cancelled */
-        if (c->running || c->active) {
+           in a solver's evaluation every bit but n's (the values there carry none; unit 114: a program's Σ+ is the
+           key's). Never cleared here: taking a pair away can't prove an earlier rounding cancelled */
+        if (c->active) {                        /* (unit 114: a program's Σ+ by the key's rule below) */
             rb = 0x3F & ~(1u << ST_N);          /* (abacus #24748: n is a count, exact wherever Σ+ ran: its bit only by
                                                    its own add's rounding or a write through (I)/(J)) */
         } else {
