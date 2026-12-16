@@ -190,9 +190,10 @@ part is decided by its own check, which can only prove exactness:
 **Tests:** tests/110-soroban.txt, 35 lines. On 5545ec7, 21 lines fail (u110-fails-before.txt): every exact
 expectation, and no rounded one, so the old build gave no false exact here.
 
-**Mutants** (u110-falsify.txt), each making a rounded result read exact. Eight of nine are caught:
+**Mutants** (u110-falsify.txt), each making a rounded result read exact. All nine are caught:
 - a, LASTx's own bit: L2, L5;
 - b0, the radius check dropped whole: P2, P3;
+- b, only the radius's last compare dropped: P9-P12;
 - c, radians read as degrees: P3, A3;
 - d, →REC's half not read back: R13 (r = 9.999…9, 34 digits, whose half needs 35);
 - e, whole_of's back-multiply: R12;
@@ -200,10 +201,18 @@ expectation, and no rounded one, so the old build gave no false exact here.
 - g, →POL's and →REC's rounded input: P8;
 - h, ARG's rounded input: A4.
 
-**Mutant b survives.** It drops only the radius's last compare, sum = r·r. That compare is reached only when r·r, x·x,
-y·y and their sum are all exact. Then r has 17 digits or fewer, and a correctly rounded root of an exact sum other than
-r·r would differ from r by about half an ulp at 34 digits. I found no input that reaches it. It stays as a defence.
-d was first caught by nothing, and R13 was added for it.
+**Corrected (abacus #24742): b was first recorded here as a survivor, with the reasoning that no input reaches it. That
+was wrong.** Sides of 17 digits can make x·x + y·y = r·r plus one unit in the 34th digit. Then every square and the sum
+are exact and the root rounds to r, so the compare is load-bearing. abacus's four inputs are P9-P12. They read R on
+7c45910 and E with the compare dropped. My argument stopped at "about half an ulp" without trying an input; abacus
+tried one. d was also first caught by nothing, and R13 was added for it.
+
+**√ and the other roots, checked for the same gap:** S1-S4, on the same 17-digit r with a base one unit in the 34th
+digit above r·r.
+- √ has no back-check. It is marked by the engine's own rounding flag, and S1 reads R.
+- XROOT and POW 0.5 use root_exact. Its compare is already caught by 096's K08b (1.000…001 XROOT 2 rounds to 1). On
+  that mutant S2 and S3 read E too.
+- S4: the exact square gives an exact root both ways.
 
 **Checks:**
 - make test (u110-make-test.txt): rc 0, 23,235/23,235 vectors, 63,247/63,247 expectations.

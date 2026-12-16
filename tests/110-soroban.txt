@@ -20,6 +20,10 @@ P5 | the positive axis in radians: angle 0, exact | STU RAD 0 ENTER 5 TOPOL | Y=
 P6 | the y axis in degrees: 3 and 90, exact | STU 3 ENTER 0 TOPOL | X=3 Y=90 %ROUNDED-X=E %ROUNDED-Y=E
 P7 | grads, a diagonal: 50, exact | STU GRAD 1 ENTER 1 TOPOL | Y=50 %ROUNDED-Y=E
 P8 | a rounded input: both rounded, though 5 squares back | STU 4 ENTER 3 INV INV TOPOL | X=5 %ROUNDED-X=R %ROUNDED-Y=R
+P9 | 17-digit sides whose squares' sum is r·r plus one unit in the 34th digit (abacus #24742): every product exact, the root rounds to r, rounded | STU 0.77728786800030543 ENTER 0.93063264650138069 TOPOL | X=1.2125401240679106 %ROUNDED-X=R
+P10 | 17-digit sides whose squares' sum is r·r plus one unit in the 34th digit (abacus #24742): every product exact, the root rounds to r, rounded | STU 0.48099894878337847 ENTER 0.91540872719225501 TOPOL | X=1.0340856475894342 %ROUNDED-X=R
+P11 | 17-digit sides whose squares' sum is r·r plus one unit in the 34th digit (abacus #24742): every product exact, the root rounds to r, rounded | STU 0.80061996568887869 ENTER 0.72708127421524393 TOPOL | X=1.0814987326733786 %ROUNDED-X=R
+P12 | 17-digit sides whose squares' sum is r·r plus one unit in the 34th digit (abacus #24742): every product exact, the root rounds to r, rounded | STU 0.90303140693838387 ENTER 0.92614232190166129 TOPOL | X=1.2935243802628992 %ROUNDED-X=R
 R1 | 90° →REC: 0 and 5, exact | STU 90 ENTER 5 TOREC | X=0 Y=5 %ROUNDED-X=E %ROUNDED-Y=E
 R2 | 30° →REC: x rounded, y = 2 exact | STU 30 ENTER 4 TOREC | Y=2 %ROUNDED-X=R %ROUNDED-Y=E
 R3 | 60° →REC: x = 1.5 exact, y rounded | STU 60 ENTER 3 TOREC | X=1.5 %ROUNDED-X=E %ROUNDED-Y=R
@@ -41,3 +45,7 @@ E1 | 0 ERF: 0, exact | STU 0 ERF | X=0 %ROUNDED-X=E
 E2 | 0 ERFC: 1, exact | STU 0 ERFC | X=1 %ROUNDED-X=E
 E3 | 1 ERF: rounded | STU 1 ERF | %ROUNDED-X=R
 E4 | a rounded 0 (3 INV 3 INV -): its ERF stays rounded | STU 3 INV ENTER 3 INV - ERF | X=0 %ROUNDED-X=R
+S1 | √ of a 17-digit square plus one unit in the 34th digit: rounds to the 17-digit root, rounded (√ is marked by the engine's flag) | STU 1.470253552474624030694440649592361 SQRT | X=1.2125401240679106 %ROUNDED-X=R
+S2 | the same base, 2 XROOT: rounded (root_exact's compare) | STU 1.470253552474624030694440649592361 ENTER 2 XROOT | X=1.2125401240679106 %ROUNDED-X=R
+S3 | the same base to the 0.5: rounded | STU 1.470253552474624030694440649592361 ENTER 0.5 POW | X=1.2125401240679106 %ROUNDED-X=R
+S4 | the exact square: √ and 2 XROOT exact | STU 1.47025355247462403069444064959236 ENTER ENTER SQRT XY 2 XROOT | X=1.2125401240679106 Y=1.2125401240679106 %ROUNDED-X=E %ROUNDED-Y=E
