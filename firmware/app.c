@@ -516,7 +516,8 @@ static int eqn_bar(const app_state *a)
     if (a->c->mat_ed == 2) return menu_named("MAT EDIT");             /* T371: the matrix editor's grid (§3) */
     if (a->c->mat_ed) return -1;                                      /* (its size prompt: no bar) */
     if (ab_view_linear(a->c)) return menu_named("LIN VIEW");         /* x= y= (z=): unit 035 */
-    if (ab_steps_open(a->c)) return menu_named("CAS STEPS");        /* unit 095: the steps view, over the report */
+    if (ab_steps_open(a->c)) return menu_named(ab_eig_pages(a->c) ? "EIGVC PAGES" : "CAS STEPS");  /* unit 095: the
+                                                   steps view, over the report; T371: EIGVC's pages */
     if (ab_cas_report(a->c)) return menu_named("CAS REPORT");       /* SOLVE's exact roots: unit 048 */
     if (a->c->stu && !a->c->prgm && !a->c->alg && a->c->sel_row && ab_sel_menu(a->c))
         return menu_named(ab_sel_menu(a->c));   /* unit 093: the selected row's menu */

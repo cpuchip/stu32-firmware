@@ -1,0 +1,12 @@
+# step 7's falsify runs (each a mutation, then restored)
+# a: ▶ doesn't move the choice (core/calc.c eig_key)
+# b: ENTER copies the eigenvalue, as EVAL does, not the chosen vector
+# c: the chosen vector drawn without its box (firmware/screen.c draw_eig)
+## mutation a
+FAIL V05 FAIL V06 FAIL V08 tests/matrix-screen-soroban.txt: 166/169 vectors, 308/311 expectations
+## mutation b
+FAIL V03 FAIL V08 FAIL V19 tests/matrix-screen-soroban.txt: 166/169 vectors, 308/311 expectations
+## mutation c
+screen_test: frame 82-eigvc-vector-page differs from tests/frames/82-eigvc-vector-page.png
+screen_test: 9959/9959 checks, 81/82 frames match tests/frames
+## restored: matrix-screen-soroban 169/169, 311/311; screen_test 9959/9959, 82/82 frames

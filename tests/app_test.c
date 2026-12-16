@@ -1357,6 +1357,24 @@ int main(void)
             press(&a, "k:1 C");                 /* EDIT, then C */
             expect(!c.mat_ed && !strcmp(ab_expr_text(&c, &c.x), "[[3\xc3\xb7" "4,5],[0,0]]"), "T371 editor: EDIT then C: X as it was");
         }
+        {   /* T371 (§10): EIGVC's pages through the keys: MATRIX3's EIGVC, their bar, ▼, ENTER */
+            ab_val v;
+            ab_init(&c);
+            app_init(&a, &c, now);
+            ab_do_arg(&c, AB_MODEL, AB_MODEL_STU);
+            press(&a, "C");
+            expect(ab_expr_new(&c, "[[2,1],[1,2]]", &v) == ABN_OK, "T371 pages: a matrix made");
+            c.x = v;
+            c.lift = true;
+            press(&a, "k:5 k:5 k:3");           /* the bar's ▸ twice: MATRIX3, then EIGVC */
+            app_ui(&a, &ui);
+            expect(ab_eig_pages(&c) && ui.soft[2] && !strcmp(ui.soft[2], "\xe2\x97\x80") && ui.soft[4] &&
+                       !strcmp(ui.soft[4], "EVAL"), "T371 pages: MATRIX3's EIGVC opens them, their bar ▲ ▼ ◀ ▶ EVAL");
+            press(&a, "k:1 ENTER");
+            app_ui(&a, &ui);
+            expect(!ab_steps_open(&c) && !strcmp(ab_expr_text(&c, &c.x), "[[1],[-1]]") && c.y.kind == AB_EXPR &&
+                       ui.soft[0] && !strcmp(ui.soft[0], "NEW"), "T371 pages: ▼ ENTER: the vector in X, MATRIX's bar again");
+        }
         {   /* unit 088 (decision 95, abacus #13803 answer 1 (a)): the bar that follows X. With an expression in X (STU,
                outside Equation mode and program entry, no menu open, no number being typed) the soft keys are SIMP,
                EXPND, SOLVE, →EQN, (none), ▸; an open menu is shown instead and its keys act; when X is a number again

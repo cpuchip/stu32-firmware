@@ -4020,6 +4020,7 @@ static bool cas_mat_text(const char *t, char *first, size_t cap)
 }
 #endif
 
+static abn_status eig_open(ab_calc *c, const char *text);     /* T371 (§10, below) */
 #ifdef AB_CASIM
 static abn_status cas_refusal(ab_calc *c, int op, casim_status cs, const char *out, const char *repl, const char *repl2);
 
@@ -4071,11 +4072,8 @@ static abn_status cas_step(ab_calc *c, int op, int var, const char *repl, const 
                                                    the matrix call: SYNTAX elsewhere): UNSUPPORTED and the first name, or
                                                    [, as casim refused [ before the names (repin 1.18.0 U06) */
         op = CASIM_MATRIX;                      /* T371 (§6): a matrix text to the matrix call */
-        if (strstr(text, "EIGENVECTORS(")) {    /* its answer is pages (casim_step), which the pager shows (§10): until
-                                                   then refused, as no other key takes it */
-            snprintf(c->cas_bad, sizeof c->cas_bad, "EIGENVECTORS");
-            return ABN_CAS_UNSUPPORTED;
-        }
+        if (strstr(text, "EIGENVECTORS(")) return eig_open(c, text);  /* its answer is pages (casim_step): the pager's
+                                                   (§10), as EIGVC's */
     }
     casim_req rq = {(casim_op)op, text, model, var, repl, AB_MODEL_STU,
                     (int)c->angle | (c->cas_cplx ? CASIM_COMPLEX : 0), repl2};  /* repl2: ∫AB's upper bound (056); 076:
@@ -5089,7 +5087,7 @@ static abn_status mat_edit_x(ab_calc *c)
         if (cs == CASIM_DECIMAL_FORM) cs = CASIM_OK;
         if (cs != CASIM_OK) return cas_refusal(c, CASIM_SIMPLIFY, cs, out, NULL, NULL);
         if (strlen(out) >= AB_MAT_CELL) return ABN_CAS_TOO_LONG;
-        snprintf(cell[i], AB_MAT_CELL, "%s", out);
+        snprintf(cell[i], AB_MAT_CELL, "%.31s", out);
     }
     ab_mat_clear(c);
     memcpy(c->mat_cell, cell, sizeof cell);
@@ -5283,16 +5281,13 @@ static abn_status mat_key(ab_calc *c, ab_op op)
         return ABN_OK;
     }
     if (op == AB_MATEDIT) return mat_edit_x(c);
-    if (op == AB_MATEIGVC) {                    /* (its pages: step 7; until then refused, as the typed name is) */
-        snprintf(c->cas_bad, sizeof c->cas_bad, "EIGENVECTORS");
-        return ABN_CAS_UNSUPPORTED;
-    }
     if (!sym_text(c, &c->x, nx, sizeof nx, &b) || (two && !sym_text(c, &c->y, ny, sizeof ny, &a))) return ABN_NOT_NUMBER;
     int n = two ? snprintf(text, sizeof text, "%s(%.*s,%.*s)", NAME[op - AB_MATDET], a.n, a.s, b.n, b.s)
                 : snprintf(text, sizeof text, "%s(%.*s)", NAME[op - AB_MATDET], b.n, b.s);
     if (n < 0 || n >= (int)sizeof text) return ABN_CAS_TOO_LONG;
     c->step_op = 0;                             /* (unit 095: a new CAS op replaces the steps' request) */
     c->step_ans[0] = '\0';
+    if (op == AB_MATEIGVC) return eig_open(c, text);  /* §10: its pages, X kept */
     if (op == AB_MATEIGEN) {
         casim_req rq = {CASIM_MATRIX, text, AB_MODEL_STU, 0, NULL, AB_MODEL_STU,
                         (int)c->angle | (c->cas_cplx ? CASIM_COMPLEX : 0), NULL};
@@ -5849,20 +5844,140 @@ static abn_status step_page(ab_calc *c, int k)
         c->step_open = false;
         return ABN_INTERRUPTED;
     }
+    if (cs != CASIM_OK && cs != CASIM_PARTIAL && cs != CASIM_DECIMAL_FORM && c->step_op == CASIM_MATRIX + 1 &&
+        cs == CASIM_TOO_LONG && c->step_open && k > 0) {
+        c->step_k = (int16_t)k;                 /* T371 (§10): a vector page past 191 B is TOO_LONG for it alone: the
+                                                   pages stay open, that one blank, its message shown */
+        c->step_vec = 0;
+        c->step_page[0] = '\0';
+        return ABN_CAS_TOO_LONG;
+    }
     if (cs != CASIM_OK && cs != CASIM_PARTIAL && cs != CASIM_DECIMAL_FORM) {
         c->step_open = false;
+        if (c->step_op == CASIM_MATRIX + 1) return cas_refusal(c, CASIM_MATRIX, cs, out, NULL, NULL);  /* (T371) */
         return cs == CASIM_NO_ROOM ? ABN_CAS_NO_ROOM : cs == CASIM_TOO_LONG ? ABN_CAS_TOO_LONG : ABN_CAS_UNSUPPORTED;
     }
     c->step_n = (int16_t)in.count;
     c->step_k = (int16_t)k;
     c->step_rule = in.rule;
     c->step_depth = (int8_t)in.depth;
-    snprintf(c->step_page, sizeof c->step_page, "%s: %s", casim_rule_name(in.rule), out);
+    c->step_vec = 0;
+    if (c->step_op == CASIM_MATRIX + 1) snprintf(c->step_page, sizeof c->step_page, "%s", out);    /* T371: the page
+                                                   as casim prints it (no rule: every page is the answer's) */
+    else snprintf(c->step_page, sizeof c->step_page, "%s: %s", casim_rule_name(in.rule), out);
     return ABN_OK;
 #else
     (void)c, (void)k;
     return ABN_OK;
 #endif
+}
+
+/* ---- T371 (work/matrix-screen.md §10): EIGVC's pages, in the step pager ---- */
+
+bool ab_eig_pages(const ab_calc *c)
+{
+#ifdef AB_CASIM
+    return c->step_open && c->step_op == CASIM_MATRIX + 1;
+#else
+    (void)c;
+    return false;
+#endif
+}
+
+/* the end of a part of t starting at p: the first ", " (or end) at bracket depth 0 */
+static const char *eig_part(const char *p)
+{
+    int depth = 0;
+    for (; *p; p++) {
+        if (*p == '(' || *p == '[') depth++;
+        else if (*p == ')' || *p == ']') depth--;
+        else if (!depth && p[0] == ',' && p[1] == ' ') break;
+    }
+    return p;
+}
+
+int ab_eig_page(const ab_calc *c, char *lam, int lsz, char *head, int hsz)
+{
+    const char *t = c->step_page, *e, *colon;
+    if (!ab_eig_pages(c) || strncmp(t, "X=", 2) || !(e = eig_part(t + 2))[0] || !(colon = strstr(e, ": "))) return -1;
+    const char *m = strstr(t, " (MULT ");
+    int ln = (int)((m && m < e ? m : e) - (t + 2));
+    if (lam) snprintf(lam, (size_t)lsz, "%.*s", ln, t + 2);
+    if (head) {
+        if (m && m < e) snprintf(head, (size_t)hsz, "%.*s  %.*s", (int)(e - m - 1), m + 1, (int)(colon - e - 2), e + 2);
+        else snprintf(head, (size_t)hsz, "%.*s", (int)(colon - e - 2), e + 2);
+    }
+    if (strncmp(colon + 2, "[[", 2)) return 0;  /* NO VECTOR: its degree, no vector to pick */
+    int g = 0;
+    for (const char *p = colon + 2; *p; g++) {
+        p = eig_part(p);
+        if (*p) p += 2;
+    }
+    return g;
+}
+
+bool ab_eig_vec(const ab_calc *c, int i, char *out, int size)
+{
+    const char *colon;
+    if (i < 0 || ab_eig_page(c, NULL, 0, NULL, 0) <= i || !(colon = strstr(c->step_page, ": "))) return false;
+    const char *p = colon + 2;
+    for (int k = 0; k < i; k++) p = eig_part(p) + 2;
+    snprintf(out, (size_t)size, "%.*s", (int)(eig_part(p) - p), p);
+    return true;
+}
+
+/* EIGVC (and SIMP of a typed EIGENVECTORS( text): the request kept as the pager's, its pages opened on page 0; a
+   refusal on page 0 is the matrix call's (ENTRY NOT NUMERIC, SIZE MISMATCH, ...), nothing opened */
+static abn_status eig_open(ab_calc *c, const char *text)
+{
+#ifdef AB_CASIM
+    if (strlen(text) >= sizeof c->step_eqn) return ABN_CAS_TOO_LONG;
+    ab_steps_clear(c);
+    c->step_op = CASIM_MATRIX + 1;
+    c->step_var = 0;
+    c->step_model = AB_MODEL_STU;
+    c->step_angle = (int)c->angle | (c->cas_cplx ? CASIM_COMPLEX : 0);
+    snprintf(c->step_eqn, sizeof c->step_eqn, "%s", text);
+    c->step_open = true;
+    abn_status st = step_page(c, 0);
+    if (st != ABN_OK) ab_steps_clear(c);
+    return st;
+#else
+    (void)c, (void)text;
+    return ABN_DOMAIN;
+#endif
+}
+
+/* A key on EIGVC's pages, before steps_key's own: ◀ ▶ pick a vector on a vector page (kept inside its count); ENTER
+   copies the chosen vector into X as a matrix (a column), EVAL the page's eigenvalue (a number alone as a number), each
+   leaving the pages, the stack lifted as for a value arriving, Equation mode left (as the report's ENTER); on page 0 or
+   a page without a vector they do nothing. Returns whether it took the key */
+static bool eig_key(ab_calc *c, ab_op op, abn_status *st)
+{
+    char t[AB_EQN_LEN];
+    ab_val v;
+    int pos, g = ab_eig_page(c, t, sizeof t, NULL, 0);
+    *st = ABN_OK;
+    if (op == AB_KLEFT || op == AB_KRIGHT) {
+        if (op == AB_KLEFT && c->step_vec > 0) c->step_vec--;
+        if (op == AB_KRIGHT && c->step_vec + 1 < g) c->step_vec++;
+        return true;
+    }
+    if (op != AB_ENTER && op != AB_CASEVAL) return false;
+    if (g < 0 || (op == AB_ENTER && (g == 0 || !ab_eig_vec(c, c->step_vec, t, sizeof t)))) return true;
+#ifdef AB_CASIM
+    *st = op == AB_CASEVAL && cas_plain_number(t) ? eqn_eval(c, t, AB_MODEL_STU, false, false, &v, &pos)
+                                                   : ab_expr_new(c, t, &v);
+#else
+    (void)pos;
+    *st = ab_expr_new(c, t, &v);
+#endif
+    if (*st != ABN_OK) return true;             /* (MEMORY FULL: nothing changed, the pages stay) */
+    c->step_open = false;
+    place_val(c, v);
+    c->lift = true;
+    c->eqn_mode = false;
+    return true;
 }
 
 /* STEPS: the view opens on STEP 1 (revision 1: top-down, as the lessons read) */
@@ -5880,6 +5995,7 @@ static abn_status steps_open(ab_calc *c)
 static bool steps_key(ab_calc *c, ab_op op, abn_status *st)
 {
     *st = ABN_OK;
+    if (ab_eig_pages(c) && eig_key(c, op, st)) return true;    /* T371: EIGVC's pages' own keys */
     if (op == AB_SST || op == AB_BST) {
         int n = c->step_n > 0 ? c->step_n : 1;
         *st = step_page(c, (c->step_k + (op == AB_SST ? 1 : n - 1)) % n);

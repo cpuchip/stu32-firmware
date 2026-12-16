@@ -110,7 +110,7 @@ H09 | EIGEN opens SOLVE's report on X's matrix, X kept | STU EQ:[[1,2],[3,4]] EQ
 H10 | EIGEN with no real ones: MATRIX3's CPLX named | STU EQ:[[0,-1],[1,0]] EQDROP MATEIGEN | %CASREP=NO_REAL_ROOTS._MATRIX3_CPLX_ON
 H11 | EIGEN with CPLX on: the pair | STU CASCPLX EQ:[[0,-1],[1,0]] EQDROP MATEIGEN | %CASREP=SOLVED:_X=-0i1;_X=0i1
 H12 | ENTER on a root copies it, the matrix lifted to Y (094) | STU EQ:[[2,0],[0,3]] EQDROP MATEIGEN SST ENTER | X=2 %YEXPR=[[2,0],[0,3]] %CASREP=none
-H13 | EIGVC: refused by name until its pages (step 7), as the typed name is | STU EQ:[[1,2],[3,4]] EQDROP MATEIGVC | ERR %ERRMSG=UNSUPPORTED_EIGENVECTORS %XEXPR=[[1,2],[3,4]]
+H13 | EIGVC opens its pages, X kept. Amended at step 7 (its pages, §10): until then it expected ERR %ERRMSG=UNSUPPORTED_EIGENVECTORS | STU EQ:[[1,2],[3,4]] EQDROP MATEIGVC | %STEPK=1 %ERRMSG=none %XEXPR=[[1,2],[3,4]]
 H14 | NEW and EDIT change nothing until the editor (step 5) | STU EQ:[[1,2],[3,4]] EQDROP MATNEW MATEDIT | %XEXPR=[[1,2],[3,4]] %ERRMSG=none
 H15 | 35s mode: STU ONLY, nothing changed | MODE35 5 MATDET | ERR %ERR=STU_ONLY X=5
 H16 | 33s mode: the same | MODE33 5 ENTER 6 MATDOT | ERR %ERR=STU_ONLY X=6 Y=5
@@ -162,3 +162,26 @@ R07 | ...and ENTER on the polynomial's row puts it in the list, not its 0 into X
 R08 | the list's equation: the numeric SOLVE finds a root from a guess of 17 | STU EQ:[[1,2,3],[4,5,6],[7,8,10]] EQDROP MATEIGEN SST ENTER 17 STO:X EQN SOLVE:X | X~16.70749331612
 R09 | the typed EIGENVALUES( gives the same rows (its report from the list) | STU EQ:EIGENVALUES([[1,2,3],[4,5,6],[7,8,10]]) CASSIMP SST | %CASROW=X^3-16×X^2-12×X+3=0
 R10 | SOLVE's own PARTIAL line is one row, as before | STU EQ:X^5-3×X+1 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_5_LEFT %CASROW=PARTIAL,_DEGREE_5_LEFT
+# Step 7, EIGVC's pages (§10): casim_step's pages in the step pager; ▲ ▼ page, ◀ ▶ pick a vector, ENTER the vector,
+# EVAL the eigenvalue, C leaves (%EIGVEC: the chosen vector, from 1, and its text). The look is screen_test's 81 and 82
+V01 | EIGVC opens page 1 of 3, EIGENVALUES's line, X kept | STU EQ:[[2,1],[1,2]] EQDROP MATEIGVC | %STEPK=1 %STEPN=3 %STEP=SOLVED:_X=1;_X=3 %EIGVEC=- %XEXPR=[[2,1],[1,2]]
+V02 | ▼: an eigenvalue's page, its vector | STU EQ:[[2,1],[1,2]] EQDROP MATEIGVC SST | %STEPK=2 %STEP=X=1,_1_VECTOR:_[[1],[-1]] %EIGVEC=1:[[1],[-1]]
+V03 | ENTER copies the vector into X as a column, the matrix lifted, the pages left | STU EQ:[[2,1],[1,2]] EQDROP MATEIGVC SST ENTER | %XEXPR=[[1],[-1]] %YEXPR=[[2,1],[1,2]] %STEPK=-
+V04 | EVAL copies the eigenvalue | STU EQ:[[2,1],[1,2]] EQDROP MATEIGVC SST SST CASEVAL | X=3 %YEXPR=[[2,1],[1,2]] %STEPK=-
+V05 | two vectors: ▶ picks the second | STU EQ:[[1,2,0,0],[3,4,0,0],[0,0,1,2],[0,0,3,4]] EQDROP MATEIGVC SST > | %EIGVEC=2:[[0],[0],[1],[(3-SQRT(33))÷4]]
+V06 | ▶ stops at the last | STU EQ:[[1,2,0,0],[3,4,0,0],[0,0,1,2],[0,0,3,4]] EQDROP MATEIGVC SST > > > | %EIGVEC=2:[[0],[0],[1],[(3-SQRT(33))÷4]]
+V07 | ◀ back to the first, and stops there | STU EQ:[[1,2,0,0],[3,4,0,0],[0,0,1,2],[0,0,3,4]] EQDROP MATEIGVC SST > < < | %EIGVEC=1:[[1],[(3-SQRT(33))÷4],[0],[0]]
+V08 | ENTER copies the chosen one | STU EQ:[[1,2,0,0],[3,4,0,0],[0,0,1,2],[0,0,3,4]] EQDROP MATEIGVC SST > ENTER | %XEXPR=[[0],[0],[1],[(3-SQRT(33))÷4]]
+V09 | EVAL with a root: the eigenvalue as an expression | STU EQ:[[1,2,0,0],[3,4,0,0],[0,0,1,2],[0,0,3,4]] EQDROP MATEIGVC SST CASEVAL | %XEXPR=(5-SQRT(33))÷2
+V10 | a new page starts on its first vector | STU EQ:[[1,2,0,0],[3,4,0,0],[0,0,1,2],[0,0,3,4]] EQDROP MATEIGVC SST > SST | %STEPK=3 %EIGVEC=1:[[1],[(3+SQRT(33))÷4],[0],[0]]
+V11 | ENTER and EVAL on page 1 do nothing | STU EQ:[[2,1],[1,2]] EQDROP MATEIGVC ENTER CASEVAL | %STEPK=1 %XEXPR=[[2,1],[1,2]]
+V12 | ▲ from page 1 wraps to the last | STU EQ:[[2,1],[1,2]] EQDROP MATEIGVC BST | %STEPK=3 %EIGVEC=1:[[1],[1]]
+V13 | fewer vectors than the multiplicity: read off the page | STU EQ:[[1,1],[0,1]] EQDROP MATEIGVC SST | %STEP=X=1_(MULT_2),_1_VECTOR:_[[1],[0]]
+V14 | a polynomial left: page 1 only | STU EQ:[[1,2,3],[4,5,6],[7,8,10]] EQDROP MATEIGVC | %STEPN=1 %STEP=PARTIAL,_DEGREE_3_LEFT;_X^3-16×X^2-12×X+3=0
+V15 | with CPLX on, the complex pair's vectors | STU CASCPLX EQ:[[0,-1],[1,0]] EQDROP MATEIGVC SST | %STEPN=3 %EIGVEC=1:[[1],[0i1]]
+V16 | a letter where a matrix goes: ENTRY NOT NUMERIC, nothing opened | STU EQ:A+B EQDROP MATEIGVC | ERR %ERRMSG=ENTRY_NOT_NUMERIC %STEPK=- %STEPREQ=-
+V17 | not square: SIZE MISMATCH | STU EQ:[[1,2,3]] EQDROP MATEIGVC | ERR %ERRMSG=SIZE_MISMATCH %STEPK=-
+V18 | the typed EIGENVECTORS( opens the same pages from the list | STU EQ:EIGENVECTORS([[2,1],[1,2]]) CASSIMP | %STEPK=1 %STEPN=3 %EQN=1
+V19 | ...and ENTER there copies the vector, the list left | STU EQ:EIGENVECTORS([[2,1],[1,2]]) CASSIMP SST ENTER | %XEXPR=[[1],[-1]] %STEPK=-
+V20 | C leaves, nothing changed | STU EQ:[[2,1],[1,2]] EQDROP MATEIGVC SST C | %STEPK=- %XEXPR=[[2,1],[1,2]]
+V21 | STEPS doesn't reopen them (no steps of its own) | STU EQ:[[2,1],[1,2]] EQDROP MATEIGVC C CASSTEPS | %STEPK=-

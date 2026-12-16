@@ -65,6 +65,8 @@ int tb_parse(tb_tree *t, const char *s);
    scale, or 0 when it can't (t->err 3, or a term or a line too big). After it, t->n[t->root] is the answer's box (a
    ROWS chain when wrapped, whose lines together may be taller than maxh: they scroll). */
 int tb_fit(tb_tree *t, int maxw, int maxh);
+/* T371 (§10): the answer laid out whole at scale s (1 to 3), as tb_fit tries each; its width, or -1 when it can't be */
+int tb_layout_at(tb_tree *t, int s);
 /* The lines of the laid-out answer (1 unwrapped), and line i's height, for a scroll. */
 int tb_lines(const tb_tree *t);
 int tb_line_h(const tb_tree *t, int i);

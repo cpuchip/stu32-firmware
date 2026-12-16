@@ -304,6 +304,9 @@ MENUS = [
                   o("\u25bc", "AB_MATMOVE", 3), o("DONE", "AB_MATDONE"), ("\u25b8", "KM_MENU", "0", "MAT EDIT2", 0)]),
     ("MAT EDIT2", [o("+ROW", "AB_MATSIZE", 0), o("+COL", "AB_MATSIZE", 1), o("\u2212ROW", "AB_MATSIZE", 2),
                    o("\u2212COL", "AB_MATSIZE", 3), NONE, ("\u25b8", "KM_MENU", "0", "MAT EDIT", 0)]),
+    # T371 (§10): EIGVC's pages in the step pager: ▲ ▼ page, ◀ ▶ pick a vector, EVAL the eigenvalue (ENTER, the vector)
+    ("EIGVC PAGES", [o("\u25b2", "AB_BST"), o("\u25bc", "AB_SST"), o("\u25c0", "AB_KLEFT"), o("\u25b6", "AB_KRIGHT"),
+                     o("EVAL", "AB_CASEVAL"), NONE]),
 ]
 # Menu legends that act as plain ops until their menu is ruled (abacus #3867): the EQN menu's
 # first item will take this over.

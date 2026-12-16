@@ -336,3 +336,63 @@ vectors and 62,803/62,803 expectations (step6-make-test.txt).
 **Falsified (step6-falsify.txt):**
 - **Without the split,** R01-R05, R08 and R09 fail.
 - **Without the polynomial's rule,** R04, R05, R07 and R08 fail: ENTER copies its 0, and EVAL places it.
+
+### Step 7: EIGVC's pages
+
+**What it does (§10, mock-5):**
+- **EIGVC** (and SIMP of a typed `EIGENVECTORS(` text, from X or the list) keeps the request as the step pager's
+  (`step_op` the matrix call's, the text `EIGENVECTORS(A)`, the angle with CPLX's bit) and opens page 1, with X kept.
+  - Each page is casim_step's: page 1 is EIGENVALUES's line, then one page an eigenvalue,
+    `X=λ (MULT k), g VECTORS: v1, v2`.
+  - The page text is kept as casim prints it, with no rule name.
+  - A refusal on page 1 is the matrix call's (a letter: ENTRY NOT NUMERIC; not square: SIZE MISMATCH), and nothing
+    opens.
+- **The keys** (the bar EIGVC PAGES: ▲ ▼ ◀ ▶ EVAL, and ENTER):
+  - ▲ ▼ page, wrapping, as STEPS does.
+  - ◀ ▶ pick a vector, kept inside the page's count. A new page starts on its first vector.
+  - ENTER copies the chosen vector into X as a column; EVAL copies λ (a number alone as a number). Each leaves the
+    pages, lifts the stack as a value arriving does, and leaves Equation mode, as the report's ENTER does.
+  - On page 1, or a page without a vector, ENTER and EVAL do nothing.
+  - C leaves, nothing changed. STEPS doesn't reopen the pages, since they are no steps of their own.
+- **The look:**
+  - page 1, and any page that isn't a vector page, is drawn as the pager draws a long step, headed `PAGE k OF n`;
+  - a vector page is mock-5's (draw_eig): `λ=` and λ by tbook at 2 (1 when wider), `k/n` on the right,
+    `(MULT k)  g VECTORS`, then the vectors side by side by tbook at 2 (1 when they don't fit), the chosen one boxed
+    when there are two or more.
+  - tbook gains `tb_layout_at`, a layout at a chosen scale.
+- **A vector page past 191 B** is TOO_LONG for that page alone: the pages stay open, that page blank, its message
+  shown. No test reaches it (casim's 056 §7 measured such pages; I have no 4×4 that makes one at hand).
+
+**Where it differs from the blueprint:**
+1. **The page number** counts every page, page 1 included (`2/3`), where mock-5 counted the vector pages only (`1/2`).
+2. **No eigenvalue's NO VECTOR page appeared in my probes.** casim's PARTIAL answers carry vector pages for their
+   rational roots only, and none for the polynomial left. The parse reads `NO VECTOR: …` as a page with nothing to
+   pick, by A285's form, but no test reaches it.
+
+**Moved on purpose (each amended in place with its reason and its old expectation):**
+- **H13**, step 4's interim refusal: EIGVC now opens its pages.
+- **Y01, Y03 and Y04** in tests/repin-v1-22-0-soroban.txt, step 1's interim lines:
+  - `EIGENVECTORS(X)` is the matrix call's ENTRY NOT NUMERIC;
+  - `EIGENVECTORS(X,2)` is SYNTAX ERROR again, as before step 1;
+  - `EIGENVECTORS([[2,1],[1,2]])` opens its pages.
+
+**Tests:**
+- **V01-V21:**
+  - the pages and their texts; ▼ ▲ and the wrap; ◀ ▶ and their stops; the choice reset by a new page;
+  - ENTER of the first and of the second vector, from X and from the list; EVAL of a number and of a root;
+  - ENTER and EVAL on page 1;
+  - a defective matrix (1 vector, MULT 2); a polynomial left (page 1 only); the complex pair's vectors with CPLX;
+  - the refusals; C; STEPS.
+- **app_test:** MATRIX3's EIGVC through the keys, its bar, ▼ ENTER.
+- **screen_test frames:** 81 (page 1) and 82 (mock-5's page, the second vector chosen), each with a check of what it
+  holds.
+- **Also fixed:** EDIT's cell copy is bounded (`%.31s`), which an -O1 build of the core warned about.
+
+**Census** against step 6's: the 1.22.0 repin file's expectations (Y01, Y03, Y04 amended), the matrix file, and
+the new checks and frames. **Measured:** `make test` rc 0, 23,062/23,062 vectors and 62,851/62,851 expectations
+(step7-make-test.txt).
+
+**Falsified (step7-falsify.txt):**
+- **▶ not moving** failed V05, V06 and V08. V07 can't fail that way: it goes ▶ then ◀ ◀ and ends on the first.
+- **ENTER copying λ** failed V03, V08 and V19.
+- **The box not drawn** failed frame 82.

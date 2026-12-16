@@ -949,6 +949,7 @@ typedef struct {
     bool view;              /* SYS's view: four left lines at scale 2, no letters (unit 027) */
     bool steps;
     bool mated;                 /* T371: the matrix editor in the stack's place */             /* unit 095: the steps view: T the status, X the page's text wrapped at 2 below it */
+    bool eigp;                  /* T371: an EIGVC vector page (draw_eig) */
     bool table;             /* a table open (unit 032): four rows, x left and the value right, at scale 2 */
     bool show;              /* SHOW held (unit 030): each part's digits in two halves, left, no letters:
                                one part on Y and X, two on T and Z then Y and X */
@@ -1329,7 +1330,11 @@ static void compose(const ab_calc *c, const screen_ui *ui, composed *k)
     } else if (ab_steps_open(c) && !c->prgm) { /* unit 095: the steps view: STEP k OF n, then the page ("RULE: text",
                                                    a · for each level of depth before it), wrapped by the drawing */
         char st[24];
-        snprintf(st, sizeof st, "STEP %d OF %d", c->step_k + 1, c->step_n);
+        if (ab_eig_page(c, NULL, 0, NULL, 0) >= 0) {    /* T371 (§10, mock-5): a vector page, draw_eig's */
+            k->eigp = true;
+            return;
+        }
+        snprintf(st, sizeof st, ab_eig_pages(c) ? "PAGE %d OF %d" : "STEP %d OF %d", c->step_k + 1, c->step_n);
         line_add(&k->t, st);
         for (int d = 0; d < c->step_depth && d < 8; d++) line_add_cp(&k->x, 0x00B7);
         line_add(&k->x, c->step_page);
@@ -2044,6 +2049,55 @@ static void me_cell(const char *t, char *out, int size)
     else snprintf(out, (size_t)size, "%.*s\xe2\x80\xa6", cut, t);
 }
 
+/* T371 (§10, mock-5): an EIGVC vector page. Line 1: λ= and the eigenvalue by tbook at 2 (1 when wider), the page
+   k/n on the right; line 2: (MULT k)  g VECTORS; below, the vectors side by side, each a column by tbook at 2 (1 when
+   they don't fit side by side), the chosen one boxed when there are two or more */
+static void draw_eig(ls027_frame *f, const ab_calc *c)
+{
+    char lam[AB_EQN_LEN], head[64], t[24], v[AB_EQN_LEN];
+    int g = ab_eig_page(c, lam, sizeof lam, head, sizeof head), top = 24, x = 2 + 12 * 2, y;
+    snprintf(t, sizeof t, "%d/%d", c->step_k + 1, c->step_n);
+    screen_text(f, NUM_R - cells_in(t, (int)strlen(t), false) * 12, 28, 2, t, true);
+    int s = 2, w = -1;
+    if (tb_parse(&tb_screen, lam) == 0 && ((w = tb_layout_at(&tb_screen, 2)) < 0 || x + w > NUM_R - 60))
+        s = 1, w = tb_layout_at(&tb_screen, 1);
+    if (w >= 0) {
+        int axis = tb_screen.n[tb_screen.root].axis, h = tb_screen.n[tb_screen.root].h;
+        screen_text(f, 2, top + axis - 7, 2, "\xce\xbb=", true);
+        tb_draw(&tb_screen, f, x, top, SOFT_Y, 0);
+        y = top + (h > 14 ? h : 14) + 4;
+    } else {
+        snprintf(v, sizeof v, "\xce\xbb=%.40s", lam);
+        screen_text(f, 2, top, 2, v, true);
+        y = top + 18;
+    }
+    (void)s;
+    screen_text(f, 2, y, 2, head, true);
+    y += 20;
+    int ws[8], hs[8], sum = 0, n = g < 8 ? g : 8;
+    for (int sc = 2; sc >= 1; sc--) {
+        sum = 0;
+        bool ok = true;
+        for (int i = 0; i < n && ok; i++) {
+            ok = ab_eig_vec(c, i, v, sizeof v) && tb_parse(&tb_screen, v) == 0 && (ws[i] = tb_layout_at(&tb_screen, sc)) >= 0;
+            hs[i] = ok ? tb_screen.n[tb_screen.root].h : 0;
+            sum += ws[i] + 16;
+            ok = ok && y + hs[i] + 4 <= SOFT_Y;
+        }
+        if (ok && 2 + sum <= NUM_R) {
+            for (int i = 0, vx = 6; i < n; vx += ws[i] + 16, i++) {
+                ab_eig_vec(c, i, v, sizeof v);
+                tb_parse(&tb_screen, v);
+                tb_layout_at(&tb_screen, sc);
+                tb_draw(&tb_screen, f, vx, y + 2, SOFT_Y, 0);
+                if (n > 1 && i == c->step_vec) frame_box(f, vx - 4, y - 1, ws[i] + 8, hs[i] + 6);
+            }
+            return;
+        }
+    }
+    if (ab_eig_vec(c, c->step_vec, v, sizeof v)) screen_text(f, 2, y, 2, v, true);  /* (none fits: the chosen one's text) */
+}
+
 static void draw_mated(ls027_frame *f, const ab_calc *c)
 {
     char t[AB_MAT_CELL + 24], cell[16][AB_MAT_CELL + 4];
@@ -2117,6 +2171,11 @@ void screen_render(const ab_calc *c, const screen_ui *ui, ls027_frame *f)
         draw_line(f, BOT_Z, 2, &k->z, true);
         draw_line(f, BOT_Y, 3, &k->y, true);
         draw_line(f, BOT_X, 3, &k->x, true);
+        soft_band(f, ui);
+        return;
+    }
+    if (k->eigp) {                              /* T371: an EIGVC vector page */
+        draw_eig(f, c);
         soft_band(f, ui);
         return;
     }

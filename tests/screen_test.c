@@ -1227,6 +1227,29 @@ int main(int argc, char **argv)
                        strlen(c.mat_cell[11]) == 12, "T371 80: a 3×4, the last cell 12 digits long");
             frame("80-mat-editor-long-cell", &c, &ui);
         }
+        {   /* T371 (§10, mock-5): EIGVC's pages. 81 page 1, EIGENVALUES's line as the pager shows a long step; 82 mock-5's
+               vector page (the 4×4 of two 2×2 blocks, λ=(5-√33)/2 with two vectors), the second chosen */
+            static const char *const BAR[6] = {"\xe2\x96\xb2", "\xe2\x96\xbc", "\xe2\x97\x80", "\xe2\x96\xb6", "EVAL", NULL};
+            ab_val v;
+            screen_ui_default(&ui);
+            for (int i = 0; i < 6; i++) ui.soft[i] = BAR[i];
+            ab_init(&c);
+            ab_do_arg(&c, AB_MODEL, AB_MODEL_STU);
+            expect(ab_expr_new(&c, "[[1,2,0,0],[3,4,0,0],[0,0,1,2],[0,0,3,4]]", &v) == ABN_OK, "T371 81: a matrix made");
+            c.x = v;
+            expect(ab_do(&c, AB_MATEIGVC) == ABN_OK && ab_steps_open(&c) && c.step_k == 0 && c.step_n == 3,
+                   "T371 81: EIGVC opens page 1 of 3");
+            frame("81-eigvc-first-page", &c, &ui);
+            screen_lines(&c, &ui, &pg);
+            expect(!strcmp(pg.t.text, "PAGE 1 OF 3"), "T371 81: its header PAGE 1 OF 3");
+            ab_do(&c, AB_SST);
+            ab_do(&c, AB_KRIGHT);
+            char lam[AB_EQN_LEN], head[64];
+            expect(ab_eig_page(&c, lam, sizeof lam, head, sizeof head) == 2 && c.step_vec == 1 &&
+                       !strcmp(lam, "(5-SQRT(33))\xc3\xb7" "2") && !strcmp(head, "(MULT 2)  2 VECTORS"),
+                   "T371 82: page 2, λ=(5-SQRT(33))÷2, (MULT 2)  2 VECTORS, the second chosen");
+            frame("82-eigvc-vector-page", &c, &ui);
+        }
         ab_val v;
         screen_ui_default(&ui);
         ab_init(&c);

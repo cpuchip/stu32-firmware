@@ -530,6 +530,7 @@ typedef struct {
     int16_t step_k, step_n;
     int step_model, step_angle, step_rule;
     char step_eqn[AB_EQN_LEN], step_ans[AB_EQN_LEN], step_page[256];
+    int8_t step_vec;        /* T371 (§10): on EIGVC's vector page, the vector chosen (◀ ▶), from 0 */
     /* T371 (work/matrix-screen.md §3, A2): the matrix editor, RAM only (power off in it loses the draft, the stack as it
        was; an image's load, MEMORY CLEAR and CLEAR ALL close it). mat_ed: 0 closed, 1 asking the size (mat_nsz of its
        two digits in mat_sz), 2 the grid. mat_edit: EDIT's (DONE replaces X, LASTx the old X), else NEW's (DONE lifts
@@ -576,6 +577,13 @@ bool ab_is_matrix(const ab_calc *c, const ab_val *v);
 /* T371: the matrix editor closed, its draft dropped (C, DONE, an image's load, MEMORY CLEAR, CLEAR ALL) */
 void ab_mat_clear(ab_calc *c);
 bool ab_steps_req(const ab_calc *c, char *out, int size);
+/* T371 (§10): whether the steps view shows EIGVC's pages (EIGENVECTORS(A), casim_step's: page 0 EIGENVALUES's line,
+   then one page an eigenvalue). On a vector page ("X=λ (MULT k), g VECTORS: v1, v2" or "..., NO VECTOR: ..."): λ's text,
+   the page's second line ("(MULT k)  g VECTORS"), and the count of vectors (0 none), -1 on any other page; and vector
+   i's text, false past them */
+bool ab_eig_pages(const ab_calc *c);
+int ab_eig_page(const ab_calc *c, char *lam, int lsz, char *head, int hsz);
+bool ab_eig_vec(const ab_calc *c, int i, char *out, int size);
 
 /* Performs one operation. On an arithmetic error (divide by zero, out of range) the four
    registers and LAST X are left as they were and the error is returned; a number being

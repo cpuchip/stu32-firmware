@@ -1229,6 +1229,11 @@ int vectors_run(const char *name, FILE *f)
 #else
                     snprintf(got, sizeof got, "(no screen on the device runner)");
 #endif
+                } else if (strcmp(ex, "%EIGVEC") == 0) {
+                    /* T371 (§10): on EIGVC's vector page, the chosen vector's index (from 1) and its text; - elsewhere */
+                    char v[AB_EQN_LEN];
+                    if (ab_eig_vec(&c, c.step_vec, v, sizeof v)) snprintf(got, sizeof got, "%d:%s", c.step_vec + 1, v);
+                    else snprintf(got, sizeof got, "-");
                 } else if (strcmp(ex, "%MATED") == 0) {
                     /* T371: the matrix editor: none closed; SIZE: and the digits typed while it asks; else rows x cols
                        @ row,col (from 0), * while the cursor's cell is typed, then the cells, | between, / between rows,

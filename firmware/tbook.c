@@ -577,6 +577,12 @@ static bool has_mat(const tb_tree *t)
     return false;
 }
 
+int tb_layout_at(tb_tree *t, int s)
+{
+    int w = layout(t, t->root, s, 1);
+    return t->err ? -1 : w;
+}
+
 int tb_fit(tb_tree *t, int maxw, int maxh)
 {
     for (int s = 3; s >= (has_mat(t) ? 1 : 2); s--) {     /* T371 (A3): 1 for a matrix only, so no other answer moves */
