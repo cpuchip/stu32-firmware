@@ -158,3 +158,9 @@ At 0.110 (5545ec7), device/standin/run.sh built, flashed and ran cas088.txt on t
 - **The script's version line** still read unit 088's `expect ver=0.88`. On the board that's a substring check, so it
   would have failed against ver=0.110. The run used a copy with that one line made 0.110, and the script now reads
   0.110 too. The host replay ignores the line.
+- **matrix371.txt on the board at 0.110** (abacus #24706; u109-board-run-matrix371.txt). The matrix screen last ran
+  on a board at 7c28c86. Built from 788b2b4, whose firmware sources are 5545ec7's.
+  - **18 of 18 checks pass, and the control fails, as it must.**
+  - **All five frame CRCs are unchanged from 7c28c86:** BE9F37E1, FD53EF9E, A37B8CD8, BC7550E3 and B43A69B3. The
+    script has no `expect ver=` line.
+  - **The lowest stack-free is 26,404 B** (26,212 at 7c28c86), over 9 readings.
