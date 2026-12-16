@@ -19,7 +19,7 @@ S3 | the same with R/S, for comparison | MODE35 EQ:X+A XEQ 2 RS 3 RS | X=5 Y=3
 S4 | the same in 33s mode | MODE33 EQ:X+A XEQ 2 SST 3 SST | X=5 Y=3
 B1 | abacus's B: the 2x2 built-in's prompt, 33s mode, EQN: the list's top ends the prompt; it loads, and R/S is Equation mode's (no equation evaluated) | MODE35 EQN SST SOLVE:X MODE33 EQN SAVE LOAD RS | ERR %ERR=NOT_IN_EQN X=0 %DROPPED=0
 B2 | the same without the save: R/S evaluates nothing (it evaluated equation -1) | MODE35 EQN SST SOLVE:X MODE33 EQN RS | ERR %ERR=NOT_IN_EQN X=0
-B3 | a prompt, then SST in Equation mode moves the list: the prompt ends, R/S evaluates nothing | MODE35 EQ:X+A XEQ 2 EQN SST RS | X=2
+B3 | a prompt, EQN, then SST: at a prompt SST answers it as R/S does (X stored, then A's prompt); the list stays, and R/S answers A, so the prompt ends because it was answered (X+A with A's 0: 2). Wording corrected after abacus #24796; before, it said SST moved the list | MODE35 EQ:X+A XEQ 2 EQN SST RS | X=2
 B4 | a prompt, then a new equation typed (ab_eqn_add): the prompt ends, R/S is Equation mode's (on 0.112 it went on with the old prompt's letters) | MODE35 EQ:X+A XEQ 2 EQ:B+1 RS | ERR %ERR=NOT_IN_EQN X=2
 L1 | ALG at a prompt in Equation mode is refused, as Equation mode's keys refuse it (it came on, and the load refused that) | STU EQN SST SOLVE:X EQN ALG SAVE LOAD | ERR %ERR=NOT_IN_EQN %DROPPED=0
 P1 | a line inserted before a waiting return keeps the return on its line: LBL A, XEQ B, 7, RTN, LBL B, R/S, RTN; XEQ A stops in B; BST to XEQ B, 1 inserted after it; R/S runs 1, 7, then returns to the 7 (on 0.112: to the 1, 7 1 7) | MODE35 PRGM CLPGM LBL:A XEQ:B001 7 RTN LBL:B RS RTN PRGM XEQ:A PRGM BST BST BST BST BST 1 PRGM RS | X=7 Y=7 Z=1

@@ -567,3 +567,11 @@ c-pend-xeq, c-pend-solve, r-pend-load, and 16 for ruling (a) (a-*).
   - Rev A is over the 3 KB that was abacus's figure for unit 111. I quoted that figure for unit 112's first round too,
     though #24765 set none. Reported to abacus as it is.
   - Round 1 (e6f1845) was +2,224 and +2,288. Ruling (a)'s repairs cost about 700 B on the stand-in and 1,250 on Rev A.
+
+**abacus's read (#24796):** accepted at 7c35f43, with no code change. The docker replay of 110, 111 and 112 is asked
+for.
+- **Ruled:** Rev A's +3,536 B flash is accepted ("the 3 KB was mine for unit 111, and saved memory is worth it. Don't
+  cut"). The old refusal pins rewritten under ruling (a) are right.
+- **Words only:** tests/112-soroban.txt's B3 said SST in Equation mode moved the list. It doesn't. At a prompt, SST
+  answers it as R/S does, the list stays, and the prompt ends because it was answered. The description is corrected;
+  its keys and expectation are unchanged.
