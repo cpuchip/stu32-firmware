@@ -1,0 +1,40 @@
+# T395: the stand-in's script on Rev A board 0001: device/reva/state.sh boot writes the image (in place of run.sh's
+# BOOT_IMAGE), then state.sh talk runs this. Its control is an X no key made: Rev A has no FRAMECRC.
+# Unit 112 (abacus #24803, #24821): a SOLVE waiting at a program's INPUT, the program then cleared, saved at 0.112
+# (ee8f284): tests/golden-v29-0112-solve-clpgm.img, made by MODE35 5 STO:C PRGM CLPGM LBL:A INPUT:B RCL:X + RTN PRGM
+# FN=:A 1 SOLVE:X PRGM CLPGM PRGM SAVE. Run with BOOT_IMAGE= that image. 0.113 loads it, the waiting SOLVE dropped and
+# C kept: stop NONE, no program lines, C 5; then a SAVE and a RESTART load it again. Control: boot112-solve-control.txt
+# at 0.110. Ends with a control that must FAIL.
+reset 30
+expect-since-reset load: 855 bytes ok 5
+expect-since-reset ver=0.113 5
+sleep 2
+send X
+expect stop=NONE lines=0 5
+send K27
+sleep 0.25
+send X
+expect state: X=9 stop 5
+send K13
+sleep 0.25
+send K8
+sleep 0.25
+send X
+expect state: X=5 stop 5
+send SAVE
+expect save: 10
+send RESTART
+expect bytes ok 30
+expect ver=0.113 30
+sleep 2
+send K27
+sleep 0.25
+send K13
+sleep 0.25
+send K8
+sleep 0.25
+send X
+expect state: X=5 stop 5
+say CONTROL (must FAIL): an X no key made
+send X
+expect state: X=12345 stop 3

@@ -1,0 +1,47 @@
+# T395: the stand-in's script on Rev A board 0001: device/reva/state.sh boot writes the image (in place of run.sh's
+# BOOT_IMAGE), then state.sh talk runs this. Its control is an X no key made: Rev A has no FRAMECRC.
+# Unit 112 (abacus #24810, #24821): T393's path on a board. Run with BOOT_IMAGE=tests/golden-v28-0110-staleline.img, the
+# image 0.110 (5545ec7) wrote and its own build refused: a program error on line 2, C, CLEAR ALL, then 5 in A, 2 in B,
+# LBL B, RTN, A+B listed. run.sh writes it alone into abstate and leaves the chip unreset; this script's reset boots it.
+# 0.113 loads it (the stale line dropped, the memory kept): A 5, B 2, the program's two lines; then a SAVE and a RESTART
+# load it again. 9 is typed before each RCL, so a key the board ignored can't pass for the value. The control at 0.110 is
+# boot112-control.txt. Ends with a control that must FAIL.
+reset 30
+expect-since-reset load: 837 bytes ok 5
+expect-since-reset ver=0.113 5
+sleep 2
+send X
+expect lines=2 5
+send K27
+sleep 0.25
+send X
+expect state: X=9 stop 5
+send K13
+sleep 0.25
+send K6
+sleep 0.25
+send X
+expect state: X=5 stop 5
+send K13
+sleep 0.25
+send K7
+sleep 0.25
+send X
+expect state: X=2 stop 5
+send SAVE
+expect save: 10
+send RESTART
+expect bytes ok 30
+expect ver=0.113 30
+sleep 2
+send K27
+sleep 0.25
+send K13
+sleep 0.25
+send K6
+sleep 0.25
+send X
+expect state: X=5 stop 5
+say CONTROL (must FAIL): an X no key made
+send X
+expect state: X=12345 stop 3

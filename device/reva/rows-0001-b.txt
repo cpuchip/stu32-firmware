@@ -1,0 +1,36 @@
+# T395 (abacus #24834): the rows of 385ca62's run (build/reva-image-385ca62/rows-0001-b.txt) as they were, plus the lowest free stack: every X prints stack-free=.
+# board 0001 on 55c7cf6, talk.py with the last-send fix: the same rows (the reset leaves an unread X reply), then
+# expect-step across a reset, then two controls that must FAIL: no growth with no time between, and no step with no reset
+say Rows (b): reset by id twice, ulp-edges, expect-step across a reset; then 2 controls that must fail
+say the free stack, first: every state line prints stack-free= (here, not before the controls: their two X must come
+say with no time between, and a step here moved one edge in, T395's first run)
+send X
+expect-min stack-free 8188
+reset
+send X
+expect flash: io=QIO chip=16MB header=DIO/16MB
+send X
+reset
+send X
+send X
+expect ulp-edges=
+sleep 5
+send X
+expect-grows ulp-edges
+send X
+expect off=
+remember boots
+reset
+sleep 2
+send X
+expect-step boots 1
+say CONTROL (must FAIL): expect-grows with no time between the two X
+send X
+send X
+expect-grows ulp-edges
+say CONTROL (must FAIL): expect-step with no reset
+send X
+expect off=
+remember boots
+send X
+expect-step boots 1
