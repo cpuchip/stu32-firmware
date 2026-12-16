@@ -460,6 +460,10 @@ void ab_rows_key_begin(ab_calc *c, ab_op op, int arg)
     }
     r->nread = 0;
     r->more = false;
+    if (c->step_open && ab_eig_pages(c))        /* unit 108: EIGVC's pages, over any report */
+        r->rep_op = AB_MATEIGVC, r->rep_row = c->step_row;
+    else
+        r->rep_op = (uint16_t)(c->cas_rep_eig ? AB_MATEIGEN : AB_CASSOLVE), r->rep_row = c->cas_rep_row;
 }
 
 void ab_rows_num(ab_calc *c)
@@ -583,9 +587,11 @@ void ab_rows_key_end(ab_calc *c, ab_op op, int arg, abn_status st)
                    !same_val(c, &c->x, &r->lv0[0])) {
             /* 048's report: ENTER (the answer copied, 094) or EVAL (its value) placed it in X: a SOLVE row linked to
                the row the solve read (088's X, which Y now keeps; none from the list: 094 fixed 089's link to Y,
-               which on the list's path was whatever X had held) */
-            uint32_t link[1] = {c->cas_rep_row};
-            c->x.row = append(c, AB_CASSOLVE, 0, 0, link, c->cas_rep_row ? 1 : 0, NULL, 0, &c->x);
+               which on the list's path was whatever X had held). Unit 108 (abacus #24603): EIGEN's report makes an
+               EIGEN row and EIGVC's pages an EIGVC row, linked to the row X's matrix came from (they read SOLVE, and
+               the pages linked to the last SOLVE's row) */
+            uint32_t link[1] = {r->rep_row};
+            c->x.row = append(c, r->rep_op, 0, 0, link, r->rep_row ? 1 : 0, NULL, 0, &c->x);
         } else if (r->route == AB_ROUTE_EQN && op == AB_EQDROP) {
             c->x.row = append(c, AB_EQDROP, 0, 0, NULL, 0, NULL, 0, &c->x);     /* the list's equation on the stack */
         }

@@ -1893,6 +1893,8 @@ void screen_lines(const ab_calc *c, const screen_ui *ui, screen_page *out)
     screen_status *st = &out->status;
     compose(c, ui, k);
     memset(out, 0, sizeof *out);
+    out->mated_on = k->mated;                   /* unit 108: compose wrote no line for either (abacus #24603) */
+    out->eigpage_on = k->eigp;
     /* unit 106 (found by its drawn check): a line no branch below fills (T, Z and Y beside STU's area) has no cursor,
        -1 as screen.h says, not the memset's 0, which told a host its cursor was at cell 0 of an empty line */
     out->t.cursor = out->z.cursor = out->y.cursor = out->x.cursor = -1;

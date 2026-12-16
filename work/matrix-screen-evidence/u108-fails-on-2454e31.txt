@@ -41,3 +41,36 @@ build/core/core/calc.c:3997:20: error: ‘nd_name_in’ defined but not used [-W
 cc1: all warnings being treated as errors
 make: *** [Makefile:221: build/libcore.a] Error 1
 rc=2
+
+## abacus #24603 items 3 and 4: 2454e31's vectors binary on tests/108-soroban.txt (all 29 lines; R00-R05 are items 1-2's)
+bad expectation '%MATEDON'
+FAIL R01: expected %SEL=2, got -
+FAIL R01: expected %ROWS=3, got 4
+FAIL R01: expected X=12, got +4E+0
+FAIL R01: expected Y=0, got +12E+0
+FAIL R01: expected %LBL:X=3, got 4
+FAIL R02: expected %SEL=2, got -
+FAIL R02: expected %ROWS=3, got 4
+FAIL R02: expected X=12, got +4E+0
+FAIL R02: expected Y=0, got +12E+0
+FAIL R02: expected %LBL:X=3, got 4
+FAIL R03: expected %SEL=2, got -
+FAIL R03: expected %ROWS=3, got 4
+FAIL R03: expected X=12, got +4E+0
+FAIL R03: expected Y=0, got +12E+0
+FAIL R03: expected %LBL:X=3, got 4
+FAIL R05: expected %SEL=2, got -
+FAIL R10: expected %ROW-1=3:MATEIGVC:2:E:[[1],[-1]], got 3:CASSOLVE:1:E:[[1],[-1]]
+FAIL R11: expected %ROW-1=3:MATEIGVC:2:1, got 3:CASSOLVE:1:1
+FAIL R12: expected %ROW-1=2:MATEIGVC:1:E:[[1],[-1]], got 2:CASSOLVE:-:E:[[1],[-1]]
+FAIL R13: expected %ROW-1=1:MATEIGVC:-:E:[[1],[-1]], got 1:CASSOLVE:-:E:[[1],[-1]]
+FAIL R14: expected %ROW-1=3:MATEIGVC:1:E:[[1],[-1]], got 3:CASSOLVE:-:E:[[1],[-1]]
+FAIL R15: expected %ROW-1=2:MATEIGEN:1:1, got 2:CASSOLVE:1:1
+FAIL R16: expected %ROW-1=2:MATEIGEN:-:1, got 2:CASSOLVE:-:1
+FAIL R17: expected %ROW-1=3:MATEIGEN:1:1, got 3:CASSOLVE:1:1
+FAIL R20: expected %PAGE-2=EIGVC|'[[1],[-1]]', got SOLVE|'[[1],[-1]]'
+FAIL R21: expected %PAGE-2=EIGEN|1.0000, got SOLVE|1.0000
+FAIL R22: expected %ROW-1=2:MATEIGVC:1:E:[[1],[-1]], got 2:CASSOLVE:-:E:[[1],[-1]]
+FAIL R23: expected %ROW-1=2:MATEIGEN:1:1, got 2:CASSOLVE:1:1
+FAIL R24: expected %ROW-2=2:MATEIGVC:1:E:[[1],[-1]], got 2:CASSOLVE:-:E:[[1],[-1]]
+## (the runner stopped at its first %MATEDON, which 2454e31's runner doesn't know: the S lines can't run there, and screen_test's 108 checks name fields 2454e31's screen_page lacks)

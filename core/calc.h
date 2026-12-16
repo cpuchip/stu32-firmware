@@ -323,6 +323,10 @@ typedef struct {
     uint16_t run_op;
     int32_t run_arg;
     uint32_t run_x;         /* X's row when the run started */
+    uint16_t rep_op;        /* unit 108 (abacus #24603): the row ENTER or EVAL makes from a report or EIGVC's pages, as
+                               the key began: its name (CASSOLVE for SOLVE's report, MATEIGEN for EIGEN's, MATEIGVC for
+                               the pages) and its link (the row the request's text came from, 0 from the list) */
+    uint32_t rep_row;
 } ab_rowctx;
 
 typedef struct {
@@ -533,6 +537,8 @@ typedef struct {
     int step_model, step_angle, step_rule;
     char step_eqn[AB_MAT_REQ], step_ans[AB_EQN_LEN], step_page[256];   /* (T371: step_eqn holds EIGVC's request too) */
     int8_t step_vec;        /* T371 (§10): on EIGVC's vector page, the vector chosen (◀ ▶), from 0 */
+    uint32_t step_row;      /* unit 108 (abacus #24603): the row EIGVC's matrix came from (X's), 0 from the list; what a
+                               row ENTER or EVAL makes from its pages links to */
     /* T371 (work/matrix-screen.md §3, A2): the matrix editor, RAM only (power off in it loses the draft, the stack as it
        was; an image's load, MEMORY CLEAR and CLEAR ALL close it). mat_ed: 0 closed, 1 asking the size (mat_nsz of its
        two digits in mat_sz), 2 the grid. mat_edit: EDIT's (DONE replaces X, LASTx the old X), else NEW's (DONE lifts

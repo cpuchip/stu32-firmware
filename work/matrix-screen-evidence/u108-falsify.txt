@@ -1,0 +1,12 @@
+# Unit 108 (abacus #24603 items 3 and 4): mutations, each then restored
+## a: EIGVC's pages back to SOLVE's name and link (rows.c key_begin)
+FAIL R10 FAIL R11 FAIL R12 FAIL R13 FAIL R14 FAIL R20 FAIL R22 FAIL R24 
+tests/108-soroban.txt: 21/29 vectors, 76/84 expectations
+## b: mated_on never set (screen.c screen_lines)
+FAIL S01: expected %MATEDON=1, got 0
+FAIL S02: expected %MATEDON=1, got 0
+tests/108-soroban.txt: 27/29 vectors, 82/84 expectations
+screen_test: 9974/9975 checks, 89/89 frames match tests/frames
+## restored
+tests/108-soroban.txt: 29/29 vectors, 84/84 expectations
+screen_test: 9975/9975 checks, 89/89 frames match tests/frames

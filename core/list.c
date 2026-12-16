@@ -64,6 +64,8 @@ static const char *const NAMES[AB_OP_LAST + 1] = {
     [AB_MATDET] = "DET", [AB_MATTRN] = "TRN", [AB_MATINV] = "INV", [AB_MATRANK] = "RANK", [AB_MATRREF] = "RREF",  /* T371:
        a worksheet row's (the menu's legends) */
     [AB_MATLSOLVE] = "LSOLV", [AB_MATDOT] = "DOT", [AB_MATCROSS] = "CROSS", [AB_MATNORM] = "NORM", [AB_MATPROJ] = "PROJ",
+    [AB_MATEIGEN] = "EIGEN", [AB_MATEIGVC] = "EIGVC",     /* (unit 108, abacus #24603: the rows ENTER or EVAL makes from
+                                                   EIGEN's report and EIGVC's pages, which read SOLVE) */
     [AB_EQDROP] = "\xe2\x86\x92X", [AB_CASSIMP] = "SIMP", [AB_CASEXP] = "EXPND", [AB_CASSOLVE] = "SOLVE", [AB_SST] = "SST",
     [AB_ERF] = "ERF", [AB_ERFC] = "ERFC", [AB_NCDF] = "\xce\xa6", [AB_NCDFC] = "1\xe2\x88\x92\xce\xa6",     /* (097: the keys' labels) */
     [AB_NCDFINV] = "\xce\xa6\xe2\x81\xbb\xc2\xb9",

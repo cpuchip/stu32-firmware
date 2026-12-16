@@ -11,3 +11,34 @@ R02 | EXPND: the same | STU 3 ENTER 4 * SEL CASEXP | ERR %ERR=NO_EQN %SEL=2 %ROW
 R03 | SOLVE: the same | STU 3 ENTER 4 * SEL CASSOLVE:X | ERR %ERR=NO_EQN %SEL=2 %ROWS=3 %EQN=0 X=12 Y=0 %LBL:LASTX=2 %LBL:X=3
 R04 | an expression row is still copied and worked, as 093 made it | STU EQ:X^2+2×X^2 EQDROP SEL CASSIMP | %XEXPR=3×X^2 %SEL=- %ERR=OK
 R05 | a number row beside an expression: refused, the selection kept | STU EQ:X^2+2×X^2 EQDROP 5 SEL CASSIMP | ERR %ERR=NO_EQN %SEL=2 X=5
+# abacus #24603 item 3: the row ENTER or EVAL makes from EIGVC's pages or EIGEN's report. It read SOLVE (CASSOLVE),
+# and linked to cas_rep_row, which only cas_step sets: EIGVC's pages linked to the last SOLVE's row, or to none. Now it
+# is named by its key (EIGVC, EIGEN), linked to the row X's matrix (or typed text) came from, none from the list.
+# SOLVE's own rows are unchanged (R18, R19). The names are drawn on the page (R20, R21) and kept by the device's save
+# (R22, R23). Nothing recalculates a row: copying the matrix's row leaves the EIGVC row as it was (R24).
+R10 | EIGVC after a SOLVE (abacus's case): EIGVC, linked to the matrix's row 2, not the SOLVE's row 1 | STU EQ:X^2-5×X+6=0 EQDROP CASSOLVE:X ENTER EQ:[[2,1],[1,2]] EQDROP MATEIGVC SST ENTER | %ROWS=3 %ROW-1=3:MATEIGVC:2:E:[[1],[-1]]
+R11 | EVAL in place of ENTER: the same name and link | STU EQ:X^2-5×X+6=0 EQDROP CASSOLVE:X ENTER EQ:[[2,1],[1,2]] EQDROP MATEIGVC SST CASEVAL | %ROW-1=3:MATEIGVC:2:1
+R12 | EIGVC with no SOLVE before it: linked to the matrix's row | STU EQ:[[2,1],[1,2]] EQDROP MATEIGVC SST ENTER | %ROWS=2 %ROW-1=2:MATEIGVC:1:E:[[1],[-1]]
+R13 | EIGENVECTORS( typed in the list, worked by SIMP: EIGVC, no link | STU EQ:EIGENVECTORS([[2,1],[1,2]]) CASSIMP SST ENTER | %ROWS=1 %ROW-1=1:MATEIGVC:-:E:[[1],[-1]]
+R14 | EIGENVECTORS( from X by SIMP: EIGVC, linked to the text's row 1 | STU EQ:EIGENVECTORS([[2,1],[1,2]]) EQDROP CASSIMP SST ENTER | %ROW-1=3:MATEIGVC:1:E:[[1],[-1]]
+R15 | EIGEN's report: EIGEN, linked to the matrix's row | STU EQ:[[2,1],[1,2]] EQDROP MATEIGEN SST ENTER | %ROWS=2 %ROW-1=2:MATEIGEN:1:1
+R16 | EIGENVALUES( typed in the list, by SIMP: EIGEN, no link | STU 7 ENTER EQ:EIGENVALUES([[2,1],[1,2]]) CASSIMP SST ENTER | %ROWS=2 %ROW-1=2:MATEIGEN:-:1
+R17 | EIGENVALUES( from X by SIMP: EIGEN, linked to the text's row 1 | STU EQ:EIGENVALUES([[2,1],[1,2]]) EQDROP CASSIMP SST ENTER | %ROW-1=3:MATEIGEN:1:1
+R18 | SOLVE's own row from X, unchanged: SOLVE, linked to the equation's row | STU EQ:X^2-5×X+6=0 EQDROP CASSOLVE:X SST ENTER | %ROWS=2 %ROW-1=2:CASSOLVE:1:2
+R19 | SOLVE's own row from the list, unchanged: no link (094's K01) | STU 7 ENTER EQ:X^2-5×X+6=0 CASSOLVE:X SST ENTER | %ROWS=2 %ROW-1=2:CASSOLVE:-:2
+R20 | the page draws EIGVC's name | STU EQ:[[2,1],[1,2]] EQDROP MATEIGVC SST ENTER 2 * | %PAGE-2=EIGVC|'[[1],[-1]]'
+R21 | the page draws EIGEN's name, beside SOLVE's (R21b) | STU EQ:[[2,1],[1,2]] EQDROP MATEIGEN SST ENTER 0 + | %PAGE-2=EIGEN|1.0000
+R21b | SOLVE's drawn name, unchanged | STU EQ:X^2-5×X+6=0 EQDROP CASSOLVE:X SST ENTER 0 + | %PAGE-2=SOLVE|2.0000
+R22 | EIGVC's row kept by the device's save and a load: name, link, value | STU EQ:[[2,1],[1,2]] EQDROP MATEIGVC SST ENTER SAVEROWS CLALL LOAD | %ROWS=2 %ROW-1=2:MATEIGVC:1:E:[[1],[-1]]
+R23 | EIGEN's row the same | STU EQ:[[2,1],[1,2]] EQDROP MATEIGEN SST ENTER SAVEROWS CLALL LOAD | %ROWS=2 %ROW-1=2:MATEIGEN:1:1
+R24 | nothing recalculates: the matrix's row copied, the EIGVC row unchanged | STU EQ:[[2,1],[1,2]] EQDROP MATEIGVC SST ENTER SEL 8 ROWCOPY | %ROWS=3 %ROW-1=3:COPY:1:E:[[2,1],[1,2]] %ROW-2=2:MATEIGVC:1:E:[[1],[-1]]
+# abacus #24603 item 4: screen_page's mated_on and eigpage_on (%MATEDON, %EIGPAGEON), as steps_on (%STEPSON). compose
+# writes no line for the matrix editor or a vector page, so a host had four empty lines and nothing to say why.
+# tests/screen_test.c checks the lines are empty with each flag set.
+S01 | the editor from NEW: mated_on | STU MATNEW | %MATEDON=1 %EIGPAGEON=0 %STEPSON=0
+S02 | the editor from EDIT: mated_on | STU EQ:[[2,1],[1,2]] EQDROP MATEDIT | %MATEDON=1 %EIGPAGEON=0
+S03 | EIGVC's first page, its eigenvalues: the steps view, no vector page | STU EQ:[[2,1],[1,2]] EQDROP MATEIGVC | %STEPK=1 %MATEDON=0 %EIGPAGEON=0 %STEPSON=1
+S04 | a vector page: eigpage_on | STU EQ:[[2,1],[1,2]] EQDROP MATEIGVC SST | %STEPK=2 %MATEDON=0 %EIGPAGEON=1 %STEPSON=0
+S05 | the stack: neither | STU EQ:[[2,1],[1,2]] EQDROP | %MATEDON=0 %EIGPAGEON=0 %STEPSON=0
+S06 | DONE closes the editor: neither | STU EQ:[[2,1],[1,2]] EQDROP MATEDIT MATDONE | %MATEDON=0 %EIGPAGEON=0
+S07 | ENTER from a vector page closes the pages: neither | STU EQ:[[2,1],[1,2]] EQDROP MATEIGVC SST ENTER | %EIGPAGEON=0 %STEPSON=0

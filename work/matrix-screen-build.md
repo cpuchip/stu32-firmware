@@ -687,3 +687,30 @@ selected: the selection goes and the key acts, NO EQUATION on a number, nothing 
   2454e31 (u108-fails-on-2454e31.txt); R04 is 093's expression row, still copied and worked.
 
 **make test** (u108-make-test.txt): rc 0, 23,096/23,096 vectors and 62,967/62,967 expectations; 0 ignored errors.
+
+**3. The row from EIGVC's pages and EIGEN's report (abacus #24603; a T371 fault, accepted past).** ENTER or EVAL on
+either made the row as 048's SOLVE report does. It read SOLVE (CASSOLVE) and linked to cas_rep_row, which only cas_step
+sets. So EIGVC's pages linked to the last SOLVE's row, or to none (R10 on 2454e31: `3:CASSOLVE:1`, the quadratic's).
+- Now ab_rows_key_begin notes the row's name and link before the key. EIGVC's pages give MATEIGVC and the new
+  step_row, the row the matrix or typed text came from (set by eig_open: X's, or 0 from the list). A report gives
+  MATEIGEN when it is EIGENVALUES's (cas_rep_eig) and CASSOLVE otherwise, with cas_rep_row as before.
+- core/list.c names MATEIGEN and MATEIGVC (EIGEN, EIGVC, their keys' labels) for the page, as unit 100 named T371's
+  other row ops. SOLVE's own rows are unchanged (R18, R19, R21b pass on 2454e31 too).
+- **Recalculating:** nothing in core/ or firmware/ recalculates a row; a row is a record. Copying the matrix's row
+  leaves the EIGVC row as it was (R24). Editing the copy in the matrix editor changes X, and DONE makes no row (probed;
+  T371's own, unchanged here).
+- **An image:** the device's save (SAVEROWS) and a load keep the names, links and values (R22, R23). A row's op is
+  stored as its number and ab_rows_parse checks no op, so an older build would load these rows too.
+- **Found, not changed:** SIMP of a typed EIGENVECTORS( or EIGENVALUES( from X also makes a SIMP row whose value is the
+  unworked text, before the pages' row (R14's and R17's row 2). EIGVC and EIGEN from their keys make none. Reported to
+  abacus.
+
+**4. screen_page's mated_on and eigpage_on.** compose returns before it writes a line for the matrix editor (k->mated)
+or a vector page (k->eigp), so screen_lines gave four empty lines and nothing to say why. Now each sets its flag, as
+steps_on does for the steps view. The runner reads them as %MATEDON and %EIGPAGEON (S01-S07). screen_test checks the
+lines are empty with each flag set, and that EIGVC's first page, the eigenvalues, is the steps view and no vector page.
+
+**Shown failing:** R10-R17 and R20-R24 fail on 2454e31 (u108-fails-on-2454e31.txt). The S lines and screen_test's
+checks can't run there: 2454e31's runner stops at %MATEDON, and its screen_page has no such fields.
+**Falsified** (u108-falsify.txt): EIGVC's pages given SOLVE's name and link fails R10-R14, R20, R22 and R24. mated_on
+never set fails S01, S02 and one screen_test check. Each restored to green.

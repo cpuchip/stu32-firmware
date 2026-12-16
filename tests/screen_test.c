@@ -1513,6 +1513,26 @@ int main(int argc, char **argv)
         frame("69-eqn-indirect", &c, &ui);
         screen_lines(&c, &ui, &pg);
         expect(!pg.steps_on, "103: the equation list is no steps view");
+        /* unit 108 (abacus #24603): the matrix editor and an EIGVC vector page each say so; compose writes no line for
+           either, so the four lines are empty and the flag is what tells a host to draw the frame */
+        STU0();
+        ab_do(&c, AB_MATNEW);
+        screen_lines(&c, &ui, &pg);
+        expect(pg.mated_on && !pg.eigpage_on && !pg.view && !pg.t.text[0] && !pg.z.text[0] && !pg.y.text[0] &&
+               !pg.x.text[0], "108: the matrix editor sets mated_on, its lines empty");
+        STU0();
+        ab_eqn_add(&c, "[[2,1],[1,2]]");
+        ab_do(&c, AB_EQDROP);
+        ab_do(&c, AB_MATEIGVC);
+        screen_lines(&c, &ui, &pg);
+        expect(!pg.eigpage_on && pg.steps_on, "108: EIGVC's first page (its eigenvalues) is the steps view, not a vector page");
+        ab_do(&c, AB_SST);
+        screen_lines(&c, &ui, &pg);
+        expect(pg.eigpage_on && !pg.mated_on && !pg.steps_on && !pg.t.text[0] && !pg.z.text[0] && !pg.y.text[0] &&
+               !pg.x.text[0], "108: a vector page sets eigpage_on, its lines empty");
+        ab_do(&c, AB_CANCEL);
+        screen_lines(&c, &ui, &pg);
+        expect(!pg.eigpage_on && !pg.mated_on, "108: the pages closed, neither flag");
         STU0();
         ab_eqn_add(&c, "\xc5\xb7(2)+\xc8\xb3");
         frame("70-eqn-yhat-ybar", &c, &ui);

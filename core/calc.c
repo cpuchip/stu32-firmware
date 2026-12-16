@@ -4023,7 +4023,7 @@ static bool cas_mat_text(const char *t, char *first, size_t cap)
 #endif
 
 #ifdef AB_CASIM
-static abn_status eig_open(ab_calc *c, const char *text, bool *bad_arg);     /* T371 (§10, below) */
+static abn_status eig_open(ab_calc *c, const char *text, uint32_t src, bool *bad_arg);    /* T371 (§10, below) */
 static abn_status cas_refusal(ab_calc *c, int op, casim_status cs, const char *out, const char *repl, const char *repl2);
 
 /* SOLVE's report opened on casim's line out (unit 048; T371: EIGENVALUES's, eig, from cas_step or EIGEN's key) */
@@ -4079,7 +4079,7 @@ static abn_status cas_step(ab_calc *c, int op, int var, const char *repl, const 
                                                    around it are); its BAD_ARG, anything else, falls to casim_run below,
                                                    which names the refusal: UNSUPPORTED EIGENVECTORS (#24544 item 5) */
             bool bad = false;
-            abn_status st = eig_open(c, text, &bad);
+            abn_status st = eig_open(c, text, onx ? c->x.row : 0, &bad);  /* (unit 108: its rows' link) */
             if (!bad) return st;
         }
     }
@@ -5311,7 +5311,7 @@ static abn_status mat_key(ab_calc *c, ab_op op)
     if (n < 0 || n >= AB_MAT_REQ) return ABN_CAS_TOO_LONG;
     c->step_op = 0;                             /* (unit 095: a new CAS op replaces the steps' request) */
     c->step_ans[0] = '\0';
-    if (op == AB_MATEIGVC) return eig_open(c, text, NULL);    /* §10: its pages, X kept */
+    if (op == AB_MATEIGVC) return eig_open(c, text, c->x.row, NULL);  /* §10: its pages, X kept */
     if (op == AB_MATEIGEN) {
         casim_req rq = {CASIM_MATRIX, text, AB_MODEL_STU, 0, NULL, AB_MODEL_STU,
                         (int)c->angle | (c->cas_cplx ? CASIM_COMPLEX : 0), NULL};
@@ -5971,7 +5971,7 @@ bool ab_eig_vec(const ab_calc *c, int i, char *out, int size)
 /* EIGVC (and SIMP of a typed EIGENVECTORS( text): the request kept as the pager's, its pages opened on page 0; a
    refusal on page 0 is the matrix call's (ENTRY NOT NUMERIC, SIZE MISMATCH, ...), nothing opened */
 #ifdef AB_CASIM   /* (unit 108: called only from AB_CASIM code) */
-static abn_status eig_open(ab_calc *c, const char *text, bool *bad_arg)
+static abn_status eig_open(ab_calc *c, const char *text, uint32_t src, bool *bad_arg)
 {
     int why = CASIM_OK;
     if (strlen(text) >= sizeof c->step_eqn) return ABN_CAS_TOO_LONG;
@@ -5981,6 +5981,7 @@ static abn_status eig_open(ab_calc *c, const char *text, bool *bad_arg)
     c->step_model = AB_MODEL_STU;
     c->step_angle = (int)c->angle | (c->cas_cplx ? CASIM_COMPLEX : 0);
     snprintf(c->step_eqn, sizeof c->step_eqn, "%s", text);
+    c->step_row = src;                          /* (unit 108: what a row from its pages links to) */
     c->step_open = true;
     abn_status st = step_page_cs(c, 0, &why);
     if (st != ABN_OK) ab_steps_clear(c);

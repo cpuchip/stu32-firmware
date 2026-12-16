@@ -1175,7 +1175,9 @@ int vectors_run(const char *name, FILE *f)
                     snprintf(got, sizeof got, "%s", e ? e : "none");
                     for (char *q = got; *q; q++)
                         if (*q == ' ') *q = '_';
-                } else if (strcmp(ex, "%STEPSON") == 0 || strcmp(ex, "%BOXES") == 0) {
+                } else if (strcmp(ex, "%STEPSON") == 0 || strcmp(ex, "%BOXES") == 0 || strcmp(ex, "%MATEDON") == 0 ||
+                           strcmp(ex, "%EIGPAGEON") == 0) {
+                    /* (unit 108, abacus #24603: %MATEDON, %EIGPAGEON 1 when screen_page's mated_on, eigpage_on) */
                     /* unit 103 (work/glyphs-steps.md, abacus #17497): %STEPSON 1 when the steps view is drawn (screen_page's
                        steps_on), else 0; %BOXES the hollow boxes screen_render draws in the frame after the keys (the
                        face lacking a character), with the default ui. The on-chip runner has no screen */
@@ -1187,6 +1189,9 @@ int vectors_run(const char *name, FILE *f)
                     if (ex[1] == 'S') {
                         screen_lines(&c, &sui, &spg);
                         snprintf(got, sizeof got, "%d", spg.steps_on ? 1 : 0);
+                    } else if (ex[1] == 'M' || ex[1] == 'E') {
+                        screen_lines(&c, &sui, &spg);
+                        snprintf(got, sizeof got, "%d", (ex[1] == 'M' ? spg.mated_on : spg.eigpage_on) ? 1 : 0);
                     } else {
                         screen_missed = 0;
                         screen_render(&c, &sui, &bf);
