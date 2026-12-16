@@ -425,8 +425,8 @@ host):
 - INV of the 4×4, LASTx, EIGEN of the 4×4;
 - EDIT of the 4×4.
 - Its 4×4 vector page's CRC (BC7550E3) is screen_test's frame 82, computed from the PNG apart from the replay.
-- **New on the stand-in's console:** `KEYTIME` (each key's time printed after it: the app's and the core's work, not the
-  draw). The host replay skips it, as it does X and BENCH, and now FRAMEBENCH too.
+- **New on the stand-in's console:** `KEYTIME` (each key's time printed after it: the app's and the core's work, with the busy
+  frame on_busy draws before an op, not the frame after; a shift key, which draws none, reads 44 µs). The host replay skips it, as it does X and BENCH, and now FRAMEBENCH too.
 
 **Census** against step 7's (step8-make-test.txt):
 - the matrix file, 169 -> 175 vectors (Q01-Q06), and oracle.py's new eigenvector line (10/10);
@@ -436,3 +436,103 @@ host):
   help_test gives 903,068 again; put back, 903,008. Its 339 entries are all still reached.
 - Nothing else moved; 0 ignored errors. **Measured:** `make test` rc 0, 23,068/23,068 vectors and 62,866/62,866
   expectations.
+
+**The board run** (board-run.txt; the stand-in under a chillacks lease, released; built, flashed and run by
+device/standin/run.sh through my shim):
+- **18 of 18 checks pass; the control fails, as it must.**
+  - All five frames match the host's CRCs. One is BC7550E3, frame 82's.
+  - INV of the 4×4 is `[[-4,2,0,0],[3,-1,0,0],[0,0,-4,2],[0,0,3,-1]]÷2`, each block [[1,2],[3,4]]'s inverse by hand.
+  - EIGEN of the 4×4 is `SOLVED: X=(5-SQRT(33))÷2 (MULT 2); X=(5+SQRT(33))÷2 (MULT 2)`.
+  - The calc task's stack is never below 26,212 B free.
+- **The first run** (board-run-first.txt) found two faults of mine, both fixed before the second:
+  - The console read `KEYTIME` as key 0, since every line starting `K` is a key number. KEYTIME is now tested first.
+  - expect-min was placed after the dump it needed. It now sends X first, as 095 does.
+  - Every frame and answer was the same in both runs.
+
+**What the keys cost on the stand-in** (KEYTIME: app_key's time, with the busy frame drawn before an op):
+
+| key | µs |
+|---|---:|
+| a shift key (no op, no frame) | 44 |
+| a key that opens a menu (▸, CAS, MODE; no op) | 93 to 193 |
+| a digit, ENTER, C, NEW or STU (53 keys: the floor, about one busy frame) | 1,937 to 2,418 |
+| DONE of the 2×2 (the matrix call) | 3,260 |
+| DONE of the 4×4 | 3,676 |
+| EDIT of the 4×4 (the editor opened, 16 cells) | 3,533 |
+| INV of the 4×4, end to end | 7,776 |
+| EIGEN of the 4×4 (its report) | 42,252 |
+| EIGVC of the 2×2: page 1 / ▼ to page 2 | 4,517 / 24,619 |
+| EIGVC of the 4×4: page 1 | 42,265 |
+| EIGVC of the 4×4: ▼ to page 2, page 3, page 1 (wrap), page 2 | 100,475 / 100,674 / 60,892 / 100,706 |
+| ▶ on a vector page | 2,431 |
+| ENTER on the 2×2's vector page (the vector into X) | 2,590 |
+
+| frame drawn (FRAMEBENCH, 50 full frames: the draw and the blit) | ms a frame |
+|---|---:|
+| X's 2×2 matrix, MATRIX's bar | 1.76 |
+| a vector page (the 2×2's page 2) | 1.32 |
+| the editor on the 4×4, 16 cells | 1.34 |
+
+- **§11 said "under a key's feel"** from casim's 13.8 ms for the slowest matrix line on the chip. That holds for the
+  call and its answer: DONE, EDIT and INV stay under 8 ms, and the editor draws in 1.34 ms.
+- **EIGVC's pages do not hold it.** Each vector page of the 4×4 takes about 100 ms on the stand-in, as each page works
+  the whole answer again (casim 056 §8, the blueprint's §10). Page 1 and EIGEN take about 42 ms.
+  - Unit 059 measured Rev A's 32 KB icache at about 40% faster than the stand-in. I didn't run Rev A here.
+  - Whether 100 ms a page is acceptable is for abacus and Michael. If not, the fix is casim's: a page from the work
+    already done. I'd want a measurement before proposing it.
+
+**make clang-check** (clang-check.txt): rc 0, 76 files, 0 failing, the control refused.
+- **The first run failed one file** (kept in my scratch): tests/tbook_test.c:305, my step 3 table. Its
+  `"%s\xc3\xb7" "7"` is split on purpose, so the hex escape doesn't take the 7, and clang's -Wstring-concatenation
+  read it as a missing comma. Parenthesized, as clang suggests: the same bytes, tbook_test 44/44.
+- **This was step 3's miss:** clang-check runs only at step 8, so steps 3 to 7 shipped with it.
+
+**D68,** `scripts/resources.py static d86dba4 45a0d27` (d68.txt):
+
+| board | flash (.bin) | internal RAM | IRAM code | calc_task's frame |
+|---|---|---|---|---|
+| stand-in | 2,468,224 -> 2,482,240 (+14,016) | +0 | +0 | +0 |
+| Rev A | 2,397,152 -> 2,411,440 (+14,288) | +0 | +0 | +0 |
+
+- **Inside §11's estimate of 9 to 16 KB.** libmain.a +12,587 (stand-in) and +12,916 (Rev A).
+- **The stand-in's one internal-RAM symbol is `keytime`, 1 B** (+1). D68 was taken at 45a0d27, before KEYTIME moved
+  ahead of the key branch: a few instructions, not measured again.
+- **The rest that moved** is the merged-strings section filed under esp_app_desc.c (+1,428 stand-in, +1,380 Rev A;
+  its object identical, as at the repin, where it was +104), and code and literal pools whose objects are identical.
+
+**Those moves are the linker's relaxation** (relax.txt):
+- **D68 prints 40 sections a board,** and Rev A had 74. d68-moved-full.txt lists them all, from resources.py's own
+  `obj_section.moved` on the same two build trees and changed-file set. Its first 40 are D68's 40 exactly, and the
+  stand-in's 33 are D68's 33.
+- **relax.py:** the size before relaxing is the same in both maps, stand-in 32 of 32 and Rev A 73 of 73. No toolchain
+  library pool moved (relax-lib.py: 0 on either board).
+- **The control** (relax-plant.txt): in a copy of Rev A's new map, a size before relaxing of 0xee planted under
+  `.text.to_rad_pair` (0xea) reads NOT relaxation, 72 of 73. Only it does.
+  - My first plant changed nothing: that section's map prints no size before relaxing when relaxing didn't shrink it.
+    So I inserted the line.
+
+**The containers** (container-peak.txt; soroban-t371-* through my shim, 4 GB cap, --rm, timeout):
+- **What they ran:** clang-check twice, the stand-in's two builds, flashes and talks, and D68's four builds.
+- **Samples:** 71 over 10 containers. The summed peak was **1,080.5 MiB**, and one container's most 948.4 MiB.
+- **Afterwards:** none of mine was left.
+
+## For abacus
+
+- **The build:** steps 1 to 8, each committed green.
+  - 1: ee706a3; 2: 1572162; 3: a15b6de; 4: 7063071; 5: 68f7458; 6: ccb704f; 7: 434a341;
+  - 8: 45a0d27 and the commit holding this section.
+- **make test** at the last commit (step8b-make-test.txt): rc 0, 23,068/23,068 vectors and 62,866/62,866
+  expectations, 0 FAIL lines. Its census against step 8's first run differs only in DEVICE PASS's wall time (1.3 s ->
+  1.2 s), after the board's fixes and the clang-check fix.
+- **D68:** +14,016 B flash on the stand-in and +14,288 on Rev A, inside §11's 9 to 16 KB; internal RAM, IRAM and
+  calc_task's frame +0. Every moved section outside the changed sources is relaxation, its control flipping alone.
+- **clang-check:** 76 files, 0 failing, after one fix to my step 3 test table.
+- **The board:** 18 of 18 on the stand-in; its frames are the host's, frame 82 included.
+- **Three things for you to judge:**
+  1. **EIGVC's vector pages take about 100 ms each on the stand-in's 4×4** (EIGEN and page 1 about 42 ms). §11's "under
+     a key's feel" holds for the call, the editor and INV (under 8 ms), not for the pages. Rev A isn't measured.
+  2. **The list's matrix keys (step 8's fix)** weren't in the blueprint's words. §5.1 reaches MATRIX from the list's
+     ring, and without the fix that ring's NEW said NOT IN EQN, so a number in X left no way to NEW. Q01-Q06 pin what
+     I chose: act on the stack, leave the list on success.
+  3. **VER stays 0.107.** T371 has no unit number, so check-version doesn't move it, as at the repins. A number is
+     yours to give.

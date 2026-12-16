@@ -1129,18 +1129,18 @@ static void console_task(void *arg)
         line[n] = 0;
         n = 0;
         event e = {-1, 0, 0};
-        if (line[0] == 'K') {
+        if (!strcmp(line, "KEYTIME")) {        /* T371: each key's time printed after it, on or off (before K<n>, which
+                                                   would read it as key 0) */
+            keytime = !keytime;
+            printf("keytime: %s\n", keytime ? "on" : "off");
+            continue;
+        } else if (line[0] == 'K') {
             key_pressed(atoi(line + 1));
             continue;
         } else if (line[0] == 'U' && line[1] >= '0' && line[1] <= '9') {   /* U<n>: key n released (unit 030) */
             e = (event){EV_KEYUP, atoi(line + 1), 0};
         } else if (!strcmp(line, "PRGM")) e = (event){EV_OP, AB_PRGM, 0};   /* until the menus: #3866 */
         else if (!strcmp(line, "X")) e.kind = EV_DUMP;
-        else if (!strcmp(line, "KEYTIME")) {    /* T371: each key's time printed after it, on or off */
-            keytime = !keytime;
-            printf("keytime: %s\n", keytime ? "on" : "off");
-            continue;
-        }
         else if (!strcmp(line, "SAVE")) e.kind = EV_SAVE;
         else if (!strcmp(line, "WIPE")) e.kind = EV_WIPE;
         else if (!strcmp(line, "RESTART")) e.kind = EV_RESTART;
@@ -1192,7 +1192,8 @@ static void calc_task(void *arg)
             memory_clear_msg = false;
             int64_t k0 = esp_timer_get_time();
             app_key(&app, ev.a, now);
-            if (keytime)                        /* T371 (§10, §11): each key's own time, the app's and the core's (no draw) */
+            if (keytime)                        /* T371 (§10, §11): each key's time: the app's and the core's work,
+                                                   with the busy frame on_busy draws before an op, not the one after */
                 printf("keytime %d: %lld us\n", ev.a, (long long)(esp_timer_get_time() - k0));
         } else if (got && ev.kind == EV_KEYUP) {
             printf("key %d up\n", ev.a);

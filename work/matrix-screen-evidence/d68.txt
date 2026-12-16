@@ -1,0 +1,128 @@
+HEAD is now at d86dba4 Matrix screen: A286 answered "All as recommended"; the build's order (T371)
+gen_games: 9 game(s): BABAL (babal at bca20f0, staged: not checked as pushed), AIM (aim at 5fe8cea, staged: not checked as pushed), LAND (land at bca20f0, staged: not checked as pushed), SNAKE (snake at 5947c16, staged: not checked as pushed), MINES (mines at 7344045, staged: not checked as pushed), SALVO (salvo at bca20f0, staged: not checked as pushed), 3720 (rocks at 7686766, staged: not checked as pushed), MOLES (moles at 7686766, staged: not checked as pushed), CATCH (catch at 7686766, staged: not checked as pushed)
+casim 21de0a59bfaf6542bd6f378e7e99dfcd9cf2923e
+HEAD is now at 45a0d27 Matrix screen step 8, part 1: the list's matrix keys, the eigenvector oracle, the board script (T371, §12)
+gen_games: 9 game(s): BABAL (babal at bca20f0, staged: not checked as pushed), AIM (aim at 5fe8cea, staged: not checked as pushed), LAND (land at bca20f0, staged: not checked as pushed), SNAKE (snake at 5947c16, staged: not checked as pushed), MINES (mines at 7344045, staged: not checked as pushed), SALVO (salvo at bca20f0, staged: not checked as pushed), 3720 (rocks at 7686766, staged: not checked as pushed), MOLES (moles at 7686766, staged: not checked as pushed), CATCH (catch at 7686766, staged: not checked as pushed)
+casim 21de0a59bfaf6542bd6f378e7e99dfcd9cf2923e
+
+### standin: d86dba4 -> 45a0d27
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,468,224 | 2,482,240 | +14,016 |
+| internal RAM static (DIRAM, of 341,760) | 207,739 | 207,739 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 59,074 | 59,074 | +0 |
+| calc_task's frame (under every deep path's stack), B | 144 | 144 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 904,398 -> 916,985 (+12,587)
+- libesp_app_format.a: 76,970 -> 78,398 (+1,428)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 160,681 -> 160,682 (+1)
+- keytime: 0 -> 1
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- .literal.__bid128_hypot /project/build/intel-esp32s3/libbid.a(bid128_hypot.o): 52 -> 56 (+4): object identical
+- .literal.__bid128_log1p /project/build/intel-esp32s3/libbid.a(bid128_log1p.o): 28 -> 24 (-4): object identical
+- .literal.app_draw_cb esp-idf/main/libmain.a(moles_app.c.obj): 48 -> 44 (-4): object identical
+- .literal.as_power esp-idf/main/libmain.a(casim.c.obj): 0 -> 4 (+4): object identical
+- .literal.expand_ esp-idf/main/libmain.a(casim.c.obj): 0 -> 4 (+4): object identical
+- .literal.expand_mul esp-idf/main/libmain.a(casim.c.obj): 0 -> 4 (+4): object identical
+- .literal.fn esp-idf/main/libmain.a(casim.c.obj): 28 -> 32 (+4): object identical
+- .literal.help_find esp-idf/main/libmain.a(help.c.obj): 12 -> 8 (-4): object identical
+- .literal.hp_lgamma_big esp-idf/main/libmain.a(hp.c.obj): 72 -> 76 (+4): object identical
+- .literal.hp_sincos esp-idf/main/libmain.a(hp.c.obj): 76 -> 80 (+4): object identical
+- .literal.ib_keeps esp-idf/main/libmain.a(casim.c.obj): 4 -> 0 (-4): object identical
+- .literal.integ_poly esp-idf/main/libmain.a(casim.c.obj): 0 -> 8 (+8): object identical
+- .literal.integ_poly_r esp-idf/main/libmain.a(casim.c.obj): 8 -> 12 (+4): object identical
+- .literal.ir_term esp-idf/main/libmain.a(casim.c.obj): 28 -> 12 (-16): object identical
+- .literal.irs_answer esp-idf/main/libmain.a(casim.c.obj): 4 -> 0 (-4): object identical
+- .literal.irs_quad esp-idf/main/libmain.a(casim.c.obj): 44 -> 40 (-4): object identical
+- .literal.lq_witness esp-idf/main/libmain.a(casim.c.obj): 8 -> 16 (+8): object identical
+- .literal.mat_ev esp-idf/main/libmain.a(casim.c.obj): 32 -> 28 (-4): object identical
+- .literal.pf_work esp-idf/main/libmain.a(casim.c.obj): 44 -> 40 (-4): object identical
+- .literal.poly_of esp-idf/main/libmain.a(casim.c.obj): 4 -> 0 (-4): object identical
+- .literal.put_istep esp-idf/main/libmain.a(casim.c.obj): 4 -> 0 (-4): object identical
+- .literal.put_solution esp-idf/main/libmain.a(casim.c.obj): 40 -> 20 (-20): object identical
+- .literal.put_step esp-idf/main/libmain.a(casim.c.obj): 0 -> 4 (+4): object identical
+- .literal.put_template esp-idf/main/libmain.a(casim.c.obj): 16 -> 56 (+40): object identical
+- .literal.sb_divmod_u32 esp-idf/main/libmain.a(sbig.c.obj): 4 -> 8 (+4): object identical
+- .literal.sb_mul_pow10 esp-idf/main/libmain.a(sbig.c.obj): 4 -> 12 (+8): object identical
+- .literal.sb_set esp-idf/main/libmain.a(sbig.c.obj): 4 -> 12 (+8): object identical
+- .literal.sm_bound esp-idf/main/libmain.a(casim.c.obj): 0 -> 4 (+4): object identical
+- .literal.taylor_hole esp-idf/main/libmain.a(casim.c.obj): 16 -> 12 (-4): object identical
+- .literal.tn_form esp-idf/main/libmain.a(casim.c.obj): 4 -> 0 (-4): object identical
+- .literal.tn_integ esp-idf/main/libmain.a(casim.c.obj): 0 -> 20 (+20): object identical
+- .rodata.__esp_system_init_fn_init_show_app_info.str1.4 esp-idf/esp_app_format/libesp_app_format.a(esp_app_desc.c.obj): 76,338 -> 77,766 (+1,428): object identical
+- .text.ls_zero esp-idf/main/libmain.a(casim.c.obj): 509 -> 513 (+4): object identical
+
+(202 moved lines of the changed sources, 056-soroban.txt, 74-mat-x-2x2.png, 75-mat-x-inverse-y-matrix.png, 76-mat-x-3x3-fractions.png, 77-mat-x-4x4-inverse.png, 78-mat-editor-2x3.png, 79-mat-size-prompt.png, 80-mat-editor-long-cell.png, 81-eigvc-first-page.png, 82-eigvc-vector-page.png, Makefile, abn.h, app.c, app_test.c, calc.c, calc.h, eqn.c, eqn_depth.py, eqn_depth_fuzz.py, expr_test.c, gen_keymap.py, golden-v29-4c.img, help.txt, help_test.c, help_text.c, keymap.c, list.c, load_fuzz.c, matrix-screen-build.md, matrix-screen-soroban.txt, matrix371.txt, mk_golden_newer.py, msg.c, opnames.h, oracle.py, repin-v1-18-0-soroban.txt, repin-v1-19-0-soroban.txt, repin-v1-20-0-soroban.txt, repin-v1-21-0-soroban.txt, repin-v1-22-0-soroban.txt, rows.c, screen.c, screen_test.c, standin_main.c, standin_replay.c, state.c, state.h, step1-falsify.txt, step1-make-test.txt, step2-falsify.txt, step2-make-test.txt, step3-falsify.txt, step3-make-test.txt, step4-falsify.txt, step4-make-test.txt, step5-falsify.txt, step5-make-test.txt, step6-falsify.txt, step6-make-test.txt, step7-falsify.txt, step7-make-test.txt, step8-falsify.txt, step8-make-test.txt, tbook.c, tbook.h, tbook_test.c, vectors.c, not listed)
+
+### reva: d86dba4 -> 45a0d27
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,397,152 | 2,411,440 | +14,288 |
+| internal RAM static (DIRAM, of 341,760) | 215,374 | 215,374 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 78,086 | 78,086 | +0 |
+| calc_task's frame (under every deep path's stack), B | 128 | 128 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 846,669 -> 859,585 (+12,916)
+- libesp_app_format.a: 75,054 -> 76,434 (+1,380)
+- libbid.a: 1,393,441 -> 1,393,425 (-16)
+- libesp_partition.a: 1,602 -> 1,598 (-4)
+- libesp_driver_i2c.a: 10,128 -> 10,124 (-4)
+- libhal.a: 20,432 -> 20,428 (-4)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 133,343 -> 133,343 (+0), none changed
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- .literal.__bid128_div /project/build/intel-esp32s3/libbid.a(bid128_div.o): 96 -> 100 (+4): object identical
+- .literal.app_draw_cb esp-idf/main/libmain.a(moles_app.c.obj): 52 -> 48 (-4): object identical
+- .literal.bid128_ext_fma /project/build/intel-esp32s3/libbid.a(bid128_fma.o): 40 -> 32 (-8): object identical
+- .literal.bid_add_and_round$constprop$0 /project/build/intel-esp32s3/libbid.a(bid128_fma.o): 24 -> 12 (-12): object identical
+- .literal.bid_handle_UF_128_rem$isra$0 /project/build/intel-esp32s3/libbid.a(bid128_div.o): 0 -> 4 (+4): object identical
+- .literal.bid_rounding_correction /project/build/intel-esp32s3/libbid.a(bid128_fma.o): 16 -> 12 (-4): object identical
+- .literal.canon_ofn esp-idf/main/libmain.a(casim.c.obj): 8 -> 4 (-4): object identical
+- .literal.clk_hal_cpu_get_freq_hz esp-idf/hal/libhal.a(clk_tree_hal.c.obj): 28 -> 24 (-4): object identical
+- .literal.cx_fix esp-idf/main/libmain.a(casim.c.obj): 40 -> 20 (-20): object identical
+- .literal.do_factor esp-idf/main/libmain.a(casim.c.obj): 16 -> 48 (+32): object identical
+- .literal.do_irational esp-idf/main/libmain.a(casim.c.obj): 16 -> 12 (-4): object identical
+- .literal.do_partfrac esp-idf/main/libmain.a(casim.c.obj): 8 -> 4 (-4): object identical
+- .literal.do_poly esp-idf/main/libmain.a(casim.c.obj): 20 -> 8 (-12): object identical
+- .literal.do_psteps esp-idf/main/libmain.a(casim.c.obj): 20 -> 8 (-12): object identical
+- .literal.do_subst esp-idf/main/libmain.a(casim.c.obj): 4 -> 16 (+12): object identical
+- .literal.ensure_partitions_loaded$part$0 esp-idf/esp_partition/libesp_partition.a(partition.c.obj): 92 -> 88 (-4): object identical
+- .literal.fn_idiv esp-idf/main/libmain.a(fn.c.obj): 0 -> 4 (+4): object identical
+- .literal.fn_ln esp-idf/main/libmain.a(fn.c.obj): 0 -> 4 (+4): object identical
+- .literal.fn_log esp-idf/main/libmain.a(fn.c.obj): 0 -> 4 (+4): object identical
+- .literal.fn_pow esp-idf/main/libmain.a(fn.c.obj): 36 -> 40 (+4): object identical
+- .literal.fn_tan esp-idf/main/libmain.a(fn.c.obj): 16 -> 20 (+4): object identical
+- .literal.fn_tenx esp-idf/main/libmain.a(fn.c.obj): 0 -> 4 (+4): object identical
+- .literal.help_find esp-idf/main/libmain.a(help.c.obj): 16 -> 12 (-4): object identical
+- .literal.integ_factor esp-idf/main/libmain.a(casim.c.obj): 12 -> 4 (-8): object identical
+- .literal.irs_answer esp-idf/main/libmain.a(casim.c.obj): 12 -> 8 (-4): object identical
+- .literal.irs_lin esp-idf/main/libmain.a(casim.c.obj): 8 -> 4 (-4): object identical
+- .literal.lq_out$constprop$0 esp-idf/main/libmain.a(casim.c.obj): 4 -> 12 (+8): object identical
+- .literal.lq_put esp-idf/main/libmain.a(casim.c.obj): 28 -> 20 (-8): object identical
+- .literal.lq_witness esp-idf/main/libmain.a(casim.c.obj): 4 -> 8 (+4): object identical
+- .literal.mat_eig esp-idf/main/libmain.a(casim.c.obj): 8 -> 4 (-4): object identical
+- .literal.mat_eigv esp-idf/main/libmain.a(casim.c.obj): 52 -> 44 (-8): object identical
+- .literal.mat_ev esp-idf/main/libmain.a(casim.c.obj): 8 -> 16 (+8): object identical
+- .literal.mono_pow esp-idf/main/libmain.a(casim.c.obj): 0 -> 16 (+16): object identical
+- .literal.pf_work esp-idf/main/libmain.a(casim.c.obj): 28 -> 64 (+36): object identical
+- .literal.poly_of esp-idf/main/libmain.a(casim.c.obj): 4 -> 0 (-4): object identical
+- .literal.pp_fix esp-idf/main/libmain.a(casim.c.obj): 24 -> 44 (+20): object identical
+- .literal.put_ineq esp-idf/main/libmain.a(casim.c.obj): 8 -> 32 (+24): object identical
+- .literal.put_solution esp-idf/main/libmain.a(casim.c.obj): 4 -> 40 (+36): object identical
+- .literal.pw esp-idf/main/libmain.a(casim.c.obj): 8 -> 0 (-8): object identical
+- .literal.raw_print$isra$0 esp-idf/main/libmain.a(casim.c.obj): 20 -> 12 (-8): object identical
+- and 34 more
+
+(190 moved lines of the changed sources, 056-soroban.txt, 74-mat-x-2x2.png, 75-mat-x-inverse-y-matrix.png, 76-mat-x-3x3-fractions.png, 77-mat-x-4x4-inverse.png, 78-mat-editor-2x3.png, 79-mat-size-prompt.png, 80-mat-editor-long-cell.png, 81-eigvc-first-page.png, 82-eigvc-vector-page.png, Makefile, abn.h, app.c, app_test.c, calc.c, calc.h, eqn.c, eqn_depth.py, eqn_depth_fuzz.py, expr_test.c, gen_keymap.py, golden-v29-4c.img, help.txt, help_test.c, help_text.c, keymap.c, list.c, load_fuzz.c, matrix-screen-build.md, matrix-screen-soroban.txt, matrix371.txt, mk_golden_newer.py, msg.c, opnames.h, oracle.py, repin-v1-18-0-soroban.txt, repin-v1-19-0-soroban.txt, repin-v1-20-0-soroban.txt, repin-v1-21-0-soroban.txt, repin-v1-22-0-soroban.txt, rows.c, screen.c, screen_test.c, standin_main.c, standin_replay.c, state.c, state.h, step1-falsify.txt, step1-make-test.txt, step2-falsify.txt, step2-make-test.txt, step3-falsify.txt, step3-make-test.txt, step4-falsify.txt, step4-make-test.txt, step5-falsify.txt, step5-make-test.txt, step6-falsify.txt, step6-make-test.txt, step7-falsify.txt, step7-make-test.txt, step8-falsify.txt, step8-make-test.txt, tbook.c, tbook.h, tbook_test.c, vectors.c, not listed)
+rc=0

@@ -302,7 +302,8 @@ static int mat_call(const char *text, char *out, int size)
 
 static void matrices(void)
 {
-    static const char *const OPS[] = {"INVERSE(%s)", "%s\xc3\x97%s", "RREF(%s)", "LINSOLVE(%s,%s)", "TRANSPOSE(%s)", "%s\xc3\xb7" "7"};
+    static const char *const OPS[] = {"INVERSE(%s)", "%s\xc3\x97%s", "RREF(%s)", "LINSOLVE(%s,%s)", "TRANSPOSE(%s)",
+                                      ("%s\xc3\xb7" "7")};   /* (split: \xb7 would take the 7; clang-check) */
     int n = 0, parsed = 0, same = 0, fit[4] = {0};
     char a[200], b[200], text[420], ans[200], rb[600], back1[200], back2[1000], what[3000];
     for (int k = 0; k < 1800; k++) {

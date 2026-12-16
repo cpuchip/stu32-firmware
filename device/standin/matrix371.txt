@@ -1,6 +1,6 @@
 # T371 on the stand-in (work/matrix-screen.md §12, its build's step 8): the matrix screen through the keys, and its
 # times. From MEMORY CLEAR, STU set (C C, MODE, STU, C, as 095), KEYTIME on (each key's time after it: the app's and
-# the core's work, without the draw; FRAMEBENCH times 50 full frames, the draw and the blit):
+# the core's work, with the busy frame drawn before an op; FRAMEBENCH times 50 full frames, the draw and the blit):
 # - EQN, the list's CAS, ▸ ▸ ▸ to MATRIX, NEW (the list left), 2 2, the cells 2 1 1 2 with ENTER: [[2,1],[1,2]] on X,
 #   MATRIX's bar (soft1=NEW), the frame; FRAMEBENCH (X's matrix drawn);
 # - X's bar ▸ ▸ EIGVC: page 1 (soft1=▲), its frame; ▼ to page 2, its frame; FRAMEBENCH (a vector page); ENTER: the
@@ -217,6 +217,7 @@ send K42
 sleep 0.25
 send X
 expect state: X='[[1,2,0,0],[3,4,0,0],[0,0,1,2],[0,0,3,4]]' 10
+send X
 expect-min stack-free 8188 10
 # CONTROL: must FAIL
 expect framecrc: rows 21-205 00000000 3
