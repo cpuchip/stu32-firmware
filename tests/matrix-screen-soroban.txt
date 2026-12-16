@@ -76,3 +76,10 @@ K17 | a number plus a matrix is SIZE MISMATCH (casim: a number plus a matrix) | 
 K18 | in 35s mode a matrix is still NOT A NUMBER (084's rule) | STU EQ:[[1,2],[3,4]] EQDROP MODE35 2 * | ERR %ERRMSG=NOT_A_NUMBER
 K19 | an expression with letters still builds as typed (084): the matrix rule is only for matrices | STU EQ:X+1 EQDROP 2 * | %XEXPR=(X+1)×2
 K20 | the product's dot: [[1,2]]·[[3],[4]] as DET is a number | STU EQ:[[1,2]] EQDROP EQ:[[3],[4]] EQDROP * EQ:DET([[11]]) EQDROP CASSIMP | %XLINE=11.0000
+# Step 3, the drawing (A3, A4): X's matrix by tbook's grid (the frames are screen_test's 74 to 77; its readback and fit
+# census over 1,798 of casim's matrix answers are tbook_test's)
+D01 | a matrix on X is drawn in 2D, not as a line | STU 5 ENTER EQ:[[1,2],[3,4]] EQDROP | %XDRAW=none %XDRAWN=[[1,2],[3,4]]
+D02 | INVERSE's ÷d is part of what is drawn | STU EQ:[[1,2],[3,4]] EQDROP INV | %XDRAW=none %XDRAWN=[[-4,2],[3,-1]]÷2
+D03 | a 3×3 of sevenths: drawn (at scale 1, screen_test's 76) | STU 5 ENTER EQ:[[1,2,3],[4,5,6],[7,8,10]] EQDROP 7 / | %XDRAWN=[[1÷7,2÷7,3÷7],[4÷7,5÷7,6÷7],[1,8÷7,10÷7]]
+D04 | a typed name with a matrix is drawn as its function | STU EQ:DET([[1,2],[3,4]]) EQDROP | %XDRAWN=DET([[1,2],[3,4]])
+D05 | a 35s vector is no matrix: its text, as before | STU EQ:[1,2] EQDROP | %XDRAWN=none

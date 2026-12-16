@@ -112,3 +112,40 @@ the stack unchanged, 35s mode, an expression with letters as typed.
 **Measured:** `make test` rc 0, 22,962/22,962 vectors and 62,676/62,676 expectations (step2-make-test.txt).
 **Falsified (step2-falsify.txt):** four planted expectations failed exactly those
 four; 1/x built as `1÷A` (the INVERSE( line taken out) failed the four 1/x lines, K05, K10, K11 and K16, and no other.
+
+### Step 3: the drawing
+
+**What it does (A3, A4, §4):**
+- **tbook's matrix node (TB_MAT).** `[[…],[…]]`, 1 to 4 rows of 1 to 4 cells, every row as long as the first (else
+  the text, as tbook draws anything it can't parse). Each cell is any term (a stacked fraction, a root, a minus),
+  centred in its column and on its row's axis; columns 12s apart, rows 3s apart, brackets 2s past the cells with 4s
+  serifs: the mockups' geometry (mockup.py), now the firmware's.
+- **INVERSE's and LINSOLVE's ÷d** is drawn as a stacked 1 over d before the brackets (½[…]).
+- **The sizes:** scale 3, then 2, then 1 (new to tbook, and only for an answer holding a matrix, so no other answer's
+  look moves), in X's 378 × 92 px.
+- **Y, Z and T:** a matrix casim prints, `[[…]]` or `[[…]]÷d`, shows on one line as its size and first row,
+  `[2×2] [1,2]…`, the ÷d after it (`[4×4] [-6,2,-2,12]…÷36`). Any other text keeps 082's quoted form.
+- **The readback** (tb_text, the oracle's): a matrix as typed, each cell's own readback; × written beside a matrix,
+  as STU writes none there.
+
+**Where it differs from the blueprint and the mockups:**
+1. **X's grid sits at the left,** at NUM_X, where every expression on X is drawn (082), not right-aligned as the
+   mockups drew it. Placement wasn't one of the asks; frames 74 to 77 show it.
+2. **Past scale 1 there is no read-only grid yet.** A3's last fallback is the editor's grid (step 5). Until then such
+   an answer is X's quoted text. None of the 1,798 answers below needs it.
+
+**Measured:**
+- **tbook_test** sends 1,798 seeded random matrix calls through casim's matrix call (INVERSE, ×, RREF, LINSOLVE,
+  TRANSPOSE, ÷7; 2×2 to 4×4; entries −9..9 and −99..99). Every answer parses, and every readback is the same
+  matrix: casim works `(readback)-(answer)` to a zero matrix. Each alone can pass 191 B, which is how the first form
+  of this check, comparing the two answers, failed on 44 large inverses; the difference is short.
+- **On X:** 487 at scale 3, 1,052 at 2, 259 at 1, none past it. The blueprint's fit-x.py counted 480, 1,018, 300 and
+  0 on its own sample by its model of the box rules; these are tbook's.
+- **screen_test frames 74 to 77** (a 2×2; an inverse with Y a matrix; a 3×3 of sevenths at scale 1; a 4×4 inverse at
+  2), each with a check of its scale, Y's line and the drawn text.
+- **The census** moved nothing: only the new lines, frames and checks.
+- **`make test`** rc 0, 22,967/22,967 vectors and 62,683/62,683 expectations (step3-make-test.txt).
+
+**Falsified (step3-falsify.txt):**
+- the readback's separators swapped (a transposed shape) failed all 1,798;
+- the second column's cells drawn 1 px lower failed the four frames.

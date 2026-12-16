@@ -111,6 +111,41 @@ static int closing(parser *ps, int a)
     return a;
 }
 
+/* T371 (work/matrix-screen.md §4): a matrix, [[a,b],[c,d]], after its outer "[": 1 to 4 rows of 1 to 4 cells, every row as
+   long as the first (else it doesn't parse, and is drawn as text); each cell a term one level deeper, chained as ITEMs
+   in reading order under the MAT */
+static int matrix(parser *ps)
+{
+    int rows = 0, cols = 0, first = -1, last = -1;
+    do {
+        int k = 0;
+        if (rows == 4 || peek(ps) != '[') break;
+        take(ps);
+        do {
+            int a = deeper(ps, expr), it = a < 0 ? -1 : node(ps->t, TB_ITEM, a, -1);
+            if (it < 0) return -1;
+            if (last >= 0) ps->t->n[last].b = (int16_t)it;
+            else first = it;
+            last = it, k++;
+            if (peek(ps) != ',') break;
+            take(ps);
+        } while (k < 4);
+        if (peek(ps) != ']' || (rows && k != cols)) break;
+        take(ps);
+        cols = k, rows++;
+        if (peek(ps) != ',') {
+            if (peek(ps) != ']') break;
+            take(ps);
+            int n = node(ps->t, TB_MAT, first, -1);
+            if (n >= 0) ps->t->n[n].op = (uint8_t)(rows << 4 | cols);
+            return n;
+        }
+        take(ps);
+    } while (1);
+    ps->t->err = ps->t->err ? ps->t->err : 1;
+    return -1;
+}
+
 static int primary(parser *ps)
 {
     uint32_t c = peek(ps);
@@ -140,6 +175,10 @@ static int primary(parser *ps)
     if (c == '(') {
         take(ps);
         return closing(ps, deeper(ps, expr));
+    }
+    if (c == '[' && q[1] == '[') {              /* T371: a matrix (a 35s vector, one "[", is drawn as text) */
+        take(ps);
+        return matrix(ps);
     }
     ps->t->err = 1;
     return -1;
@@ -304,6 +343,7 @@ static int lead(const tb_tree *t, int n)
     }
     case TB_POW: return bracketed(t, TB_POW, x->a) ? '(' : lead(t, x->a);
     case TB_NEG: return '-';
+    case TB_MAT: return '[';                    /* T371: drawn side by side as a bracket is, read back with its × */
     default: return '(';
     }
 }
@@ -322,6 +362,7 @@ static int trail(const tb_tree *t, int n)
     case TB_POW: return '^';
     case TB_NEG: return trail(t, x->a);
     case TB_FN: return is_fn(t, n, "EXP") ? '^' : '(';
+    case TB_MAT: return '[';
     default: return '(';
     }
 }
@@ -338,6 +379,7 @@ static int sep(const tb_tree *t, int l, int r, int rn)
     if (r == 'd' || r == '-') return SEP_DOT;
     if (l == 'd' && (r == 'E' || t->n[rn].kind == TB_DIV)) return SEP_DOT;
     if (r == 'w' || r == 'E') return l == 'd' ? SEP_NONE : SEP_WORD;
+    if (l == '[' && r == '[') return SEP_DOT;   /* T371: a product of two matrices keeps its dot, as AB is no name */
     return SEP_NONE;
 }
 
@@ -383,6 +425,30 @@ static void child_row(tb_tree *t, rowbox *r, int c, int s, int d, bool br, int g
 static int sep_w(int k, int s)
 {
     return k == SEP_DOT ? 2 * s + text_w(1, s) : k == SEP_WORD ? 3 * s : !tb_looks.letter_touch;
+}
+
+/* T371 (§4, A3; work/matrix-screen-evidence/mockup.py's look): a matrix's cells laid out at s, each column as wide as
+   its widest cell and 12s apart, each row as tall as its cells on one axis and 3s apart, inside brackets 2s past the
+   cells on each side and 2s above and below (a 1 px rule s wide, with 4s serifs). Its axis is its middle. */
+#define MCOLGAP(s) (12 * (s))
+#define MROWGAP(s) (3 * (s))
+static void mat_dims(const tb_tree *t, int n, int cw[4], int ra[4], int rb[4])
+{
+    int cols = t->n[n].op & 15, i = 0;
+    for (int k = 0; k < 4; k++) cw[k] = ra[k] = rb[k] = 0;
+    for (int it = t->n[n].a; it >= 0; it = t->n[it].b, i++) {
+        const tb_node *c = &t->n[t->n[it].a];
+        int r = i / cols, k = i % cols;
+        if (c->w > cw[k]) cw[k] = c->w;
+        if (c->axis > ra[r]) ra[r] = c->axis;
+        if (c->h - c->axis > rb[r]) rb[r] = c->h - c->axis;
+    }
+}
+
+/* INVERSE's and LINSOLVE's answer, [[…]]÷d: d as a prefactor, a stacked 1 over d before the brackets (§4) */
+static bool prefactor(const tb_tree *t, const tb_node *x)
+{
+    return x->kind == TB_DIV && t->n[x->a].kind == TB_MAT && t->n[x->b].kind == TB_NUM;
 }
 
 static bool beside_fraction(const tb_tree *t, int it)
@@ -438,7 +504,23 @@ static int layout(tb_tree *t, int n, int s, int d)
     case TB_DIV: {
         const tb_node *a = &t->n[x->a], *b = &t->n[x->b];
         layout(t, x->a, s, d + 1), layout(t, x->b, s, d + 1);
+        if (prefactor(t, x)) {                  /* T371: 1 over d, 2s, then the matrix, on one axis */
+            int pw = (b->w > text_w(1, s) ? b->w : text_w(1, s)) + 2 * s;
+            row_add(&r, pw, 7 * s + 3 * s + b->h, 7 * s + s, 0);
+            row_add(&r, a->w, a->h, a->axis, 2 * s);
+            box(x, r.w, r.ax + r.below, r.ax);
+            break;
+        }
         box(x, (a->w > b->w ? a->w : b->w) + 2 * s, a->h + 3 * s + b->h, a->h + s);
+        break;
+    }
+    case TB_MAT: {
+        int cw[4], ra[4], rb[4], rows = x->op >> 4, cols = x->op & 15, w = 8 * s, h = 4 * s;
+        for (int it = x->a; it >= 0; it = t->n[it].b) layout(t, t->n[it].a, s, d + 1);
+        mat_dims(t, n, cw, ra, rb);
+        for (int k = 0; k < cols; k++) w += cw[k] + (k ? MCOLGAP(s) : 0);
+        for (int k = 0; k < rows; k++) h += ra[k] + rb[k] + (k ? MROWGAP(s) : 0);
+        box(x, w, h, h / 2);
         break;
     }
     case TB_POW:
@@ -488,9 +570,16 @@ static int layout(tb_tree *t, int n, int s, int d)
     return t->n[n].w;
 }
 
+static bool has_mat(const tb_tree *t)
+{
+    for (int k = 0; k < t->count; k++)
+        if (t->n[k].kind == TB_MAT) return true;
+    return false;
+}
+
 int tb_fit(tb_tree *t, int maxw, int maxh)
 {
-    for (int s = 3; s >= 2; s--) {
+    for (int s = 3; s >= (has_mat(t) ? 1 : 2); s--) {     /* T371 (A3): 1 for a matrix only, so no other answer moves */
         int w = layout(t, t->root, s, 1);
         if (t->err) return 0;
         if (w <= maxw && t->n[t->root].h <= maxh) return s;
@@ -628,6 +717,14 @@ static void draw(tb_tree *t, int n, ls027_frame *f, int x, int top)
         return;
     case TB_DIV: {
         const tb_node *a = &t->n[nd->a], *b = &t->n[nd->b];
+        if (prefactor(t, nd)) {                 /* T371: 1 over d, then the matrix */
+            int pw = (b->w > text_w(1, s) ? b->w : text_w(1, s)) + 2 * s, ptop = top + ax - (7 * s + s);
+            screen_text(f, x + (pw - text_w(1, s)) / 2, ptop, s, "1", true);
+            screen_fill(f, x + s / 2, ptop + 8 * s, pw - 2 * (s / 2), s, true);
+            draw(t, nd->b, f, x + (pw - b->w) / 2, ptop + 10 * s);
+            draw(t, nd->a, f, x + pw + 2 * s, top + ax - a->axis);
+            return;
+        }
         draw(t, nd->a, f, x + (nd->w - a->w) / 2, top);
         screen_fill(f, x + s / 2, top + ax, nd->w - 2 * (s / 2), s, true);
         draw(t, nd->b, f, x + (nd->w - b->w) / 2, top + ax + 2 * s);
@@ -639,6 +736,25 @@ static void draw(tb_tree *t, int n, ls027_frame *f, int x, int top)
             top += t->n[t->n[k].a].h + LGAP(s);
         }
         return;
+    case TB_MAT: {                              /* T371: the brackets, then each cell centred in its column on its row's
+                                                   axis */
+        int cw[4], ra[4], rb[4], cols = nd->op & 15, i = 0, cx = x + 4 * s, cy = top + 2 * s, h = nd->h;
+        mat_dims(t, n, cw, ra, rb);
+        for (int side = 0; side < 2; side++) {
+            int bx = side ? x + nd->w - s : x, sx = side ? bx - 3 * s : bx;
+            screen_fill(f, bx, top, s, h, true);
+            screen_fill(f, sx, top, 4 * s, s, true);
+            screen_fill(f, sx, top + h - s, 4 * s, s, true);
+        }
+        for (int it = nd->a; it >= 0; it = t->n[it].b, i++) {
+            int r = i / cols, k = i % cols;
+            const tb_node *c = &t->n[t->n[it].a];
+            if (k == 0 && i) cx = x + 4 * s, cy += ra[r - 1] + rb[r - 1] + MROWGAP(s);
+            draw(t, t->n[it].a, f, cx + (cw[k] - c->w) / 2, cy + ra[r] - c->axis);
+            cx += cw[k] + MCOLGAP(s);
+        }
+        return;
+    }
     }
     if (nd->kind == TB_FN && is_fn(t, n, "SQRT")) {
         const tb_node *a = &t->n[nd->a];
@@ -733,7 +849,7 @@ static void put(out_t *w, const char *s, int len)
 static bool atomic(const tb_tree *t, int n)
 {
     int k = t->n[n].kind;
-    return k == TB_NUM || k == TB_SYM || (k == TB_FN && !is_fn(t, n, "EXP"));
+    return k == TB_NUM || k == TB_SYM || k == TB_MAT || (k == TB_FN && !is_fn(t, n, "EXP"));
 }
 
 static bool part(const tb_tree *t, int n)
@@ -750,7 +866,7 @@ static void text(const tb_tree *t, int n, bool rb, out_t *w);
    or a letter, and SQRT or ABS read back after a letter (rule E's longest name could swallow it) */
 static bool rb_times(const tb_tree *t, int k, int l, int r, int fc, bool br)
 {
-    if (k != SEP_NONE || l == '^') return true;
+    if (k != SEP_NONE || l == '^' || l == '[' || r == '[') return true;     /* (T371: STU writes no × beside a matrix) */
     if (l == '(') return false;
     if (r == 'e') return true;
     if (l == 'a') return !(r == 'a' || br || t->n[fc].kind == TB_DIV);
@@ -810,6 +926,16 @@ static void text(const tb_tree *t, int n, bool rb, out_t *w)
     case TB_ROWS:
         for (int k = n; k >= 0; k = t->n[k].b) text(t, t->n[k].a, rb, w);
         return;
+    case TB_MAT: {                              /* T371: as typed, each cell's text (read back, its own) */
+        int cols = x->op & 15, i = 0;
+        put(w, "[[", 2);
+        for (int it = x->a; it >= 0; it = t->n[it].b, i++) {
+            if (i) put(w, i % cols ? "," : "],[", -1);
+            text(t, t->n[it].a, rb, w);
+        }
+        put(w, "]]", 2);
+        return;
+    }
     }
     if (is_fn(t, n, "EXP") && !rb) {
         put(w, "e^", 2);

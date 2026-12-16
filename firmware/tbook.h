@@ -28,7 +28,8 @@ extern int tb_depth_seen;       /* the deepest layout level reached since it was
 #endif
 #define TB_CONDS 4
 
-enum tb_kind { TB_NUM, TB_SYM, TB_SUM, TB_PROD, TB_ITEM, TB_DIV, TB_POW, TB_NEG, TB_FN, TB_REL, TB_ROWS };
+enum tb_kind { TB_NUM, TB_SYM, TB_SUM, TB_PROD, TB_ITEM, TB_DIV, TB_POW, TB_NEG, TB_FN, TB_REL, TB_ROWS,
+               TB_MAT };                   /* T371: a matrix, its cells an ITEM chain in reading order (a), op rows << 4 | cols */
 
 typedef struct {
     uint8_t kind, scale, op;    /* op: an ITEM's sign in a SUM ('+', '-', 0 the first); a REL's relation */
@@ -59,8 +60,8 @@ extern tb_tree tb_screen;        /* the screen's, rebuilt at each draw (PSRAM on
 
 /* Parse "answer; cond; cond" into t. 0, or -1 with t->err why. The text must outlive t. */
 int tb_parse(tb_tree *t, const char *s);
-/* Lay the answer out by the card's rule (stu-textbook-size): scale 3 whole, else 2 whole, else wrapped at its
-   top-level + and − at 2, no line wider than maxw nor taller than maxh (a line can't scroll inside itself). Returns the
+/* Lay the answer out by the card's rule (stu-textbook-size): scale 3 whole, else 2 whole, else (T371, A3: an answer
+   holding a matrix only) 1 whole, else wrapped at its top-level + and − at 2, no line wider than maxw nor taller than maxh (a line can't scroll inside itself). Returns the
    scale, or 0 when it can't (t->err 3, or a term or a line too big). After it, t->n[t->root] is the answer's box (a
    ROWS chain when wrapped, whose lines together may be taller than maxh: they scroll). */
 int tb_fit(tb_tree *t, int maxw, int maxh);

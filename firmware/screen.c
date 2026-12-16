@@ -476,6 +476,44 @@ static void val_line(const ab_val *v, const ab_calc *c, const screen_ui *ui, lin
     line_add(l, buf);
 }
 
+/* T371 (A4, work/matrix-screen.md §4): a level's matrix on one line, its size and its first row, "[2×3] [1,2,3]…", the
+   ellipsis where rows follow and INVERSE's ÷d after it ("[2×2] [-4,2]…÷2"). Only a matrix casim prints, [[…]] or [[…]]÷d;
+   any other text (a name, a sum typed) is its text in quotes, as 082's. False when text isn't one. */
+static bool mat_level(const char *t, char *out, int size)
+{
+    int rows = 1, cols = 1, depth = 0;
+    const char *end = NULL, *row1 = NULL;
+    if (strncmp(t, "[[", 2)) return false;
+    for (const char *p = t; *p; p++) {
+        if (*p == '[' || *p == '(') depth++;
+        else if (*p == ']' || *p == ')') {
+            if (--depth == 0) {
+                end = p + 1;
+                break;
+            }
+            if (depth == 1 && !row1) row1 = p + 1;
+        } else if (*p == ',' && depth == 1) rows++;
+        else if (*p == ',' && depth == 2 && !row1) cols++;
+    }
+    if (!end || !row1 || (*end && (strncmp(end, "\xc3\xb7", 2) || !end[2]))) return false;
+    for (const char *q = *end ? end + 2 : end; *q; q++)
+        if (*q < '0' || *q > '9') return false;     /* (÷ a whole number only: INVERSE's and LINSOLVE's) */
+    snprintf(out, (size_t)size, "[%d\xc3\x97%d] %.*s%s%s", rows, cols, (int)(row1 - t - 1), t + 1, rows > 1 ? "\xe2\x80\xa6" : "", end);
+    return true;
+}
+
+/* A level's value as a line (Y, Z, T): T371's one-line matrix, else val_line's */
+static void lvl_line(const ab_val *v, const ab_calc *c, const screen_ui *ui, line *l, int *ind)
+{
+    char buf[AB_EQN_LEN + 16];
+    if (ab_is_sym(v) && mat_level(ab_expr_text(c, v), buf, sizeof buf)) {
+        *ind = 0;
+        line_add(l, buf);
+        return;
+    }
+    val_line(v, c, ui, l, ind);
+}
+
 /* Unit 096: whether text, as d writes a number, is exactly v: the radix read as the point, the grouping mark dropped,
    digits, signs and E kept; any other character (an ellipsis, a fraction's slash) can't be read back, so it isn't */
 static bool text_is(const char *t, const abn *v, const ab_display *d)
@@ -1391,7 +1429,7 @@ static void compose(const ab_calc *c, const screen_ui *ui, composed *k)
         val_line(&c->var[c->stop_var], c, ui, &k->y, &unused);
         k->prompt = true;
     } else {
-        val_line(&c->y, c, ui, &k->y, &unused);
+        lvl_line(&c->y, c, ui, &k->y, &unused);
     }
     if (k->prompt) k->yk = SCREEN_PROMPT;
     if (eqn_shown && !k->prompt && (m = ab_cas_note(c)) != NULL && m[0] != '+') {
@@ -1409,8 +1447,8 @@ static void compose(const ab_calc *c, const screen_ui *ui, composed *k)
         k->prompt = true;
         k->yk = SCREEN_PROMPT;
     }
-    val_line(&c->z, c, ui, &k->z, &unused);
-    val_line(&c->t, c, ui, &k->t, &unused);
+    lvl_line(&c->z, c, ui, &k->z, &unused);
+    lvl_line(&c->t, c, ui, &k->t, &unused);
     if (c->eqn_mode && !c->prgm && !c->alg && !c->tbl_on && !c->gr_on) {   /* (TABLE and GRAPH: their views, as 080) */
         /* unit 083 (Michael's eqn-screen, option 1): Equation mode has its own screen in every mode, list and typing
            alike, and in a prompt or menu opened there (SOLVE's and ∫'s letter, RCL while typing, REG): the stack hidden

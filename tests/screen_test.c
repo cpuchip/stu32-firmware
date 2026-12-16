@@ -1158,6 +1158,35 @@ int main(int argc, char **argv)
                 expect(!pg.textbook_on && !strcmp(pg.y.text, "'2'"),
                        "082: X too tall for the rows under Y: its text; an expression 2 in quotes, not the number");
         }
+        /* T371 (work/matrix-screen.md §4, Michael's A286: A3 and A4 as recommended): a matrix on X by tbook's grid, at 3, 2
+           or 1 as it fits X's rows, INVERSE's ÷d a stacked 1 over d before it; a matrix on Y, Z or T on one line, its size
+           and first row. These frames replace the blueprint's mockups (work/matrix-screen-evidence/mockups/) */
+        static const struct { const char *name, *x, *y, *ytext, *drawn; int s; } MX[] = {
+            {"74-mat-x-2x2", "[[1,2],[3,4]]", NULL, "5.0000", "[[1,2],[3,4]]", 3},
+            {"75-mat-x-inverse-y-matrix", "[[-4,2],[3,-1]]\xc3\xb7" "2", "[[1,2],[3,4]]", "[2\xc3\x97" "2] [1,2]\xe2\x80\xa6",
+             "[[-4,2],[3,-1]]\xc3\xb7" "2", 3},
+            {"76-mat-x-3x3-fractions", "[[1\xc3\xb7" "7,2\xc3\xb7" "7,3\xc3\xb7" "7],[4\xc3\xb7" "7,5\xc3\xb7" "7,6\xc3\xb7" "7],[1,8\xc3\xb7" "7,10\xc3\xb7" "7]]",
+             NULL, "5.0000", "[[1\xc3\xb7" "7,2\xc3\xb7" "7,3\xc3\xb7" "7],[4\xc3\xb7" "7,5\xc3\xb7" "7,6\xc3\xb7" "7],[1,8\xc3\xb7" "7,10\xc3\xb7" "7]]", 1},
+            {"77-mat-x-4x4-inverse", "[[-6,2,-2,12],[-30,10,8,-12],[6,10,-10,-12],[21,-13,4,12]]\xc3\xb7" "36", "[[1,2,3,4],[5,6,7,8],[2,6,4,8],[3,1,1,2]]",
+             "[4\xc3\x97" "4] [1,2,3,4]\xe2\x80\xa6", "[[-6,2,-2,12],[-30,10,8,-12],[6,10,-10,-12],[21,-13,4,12]]\xc3\xb7" "36", 2},
+        };
+        for (unsigned i = 0; i < sizeof MX / sizeof MX[0]; i++) {
+            ab_val v;
+            char what[1400];
+            screen_ui_default(&ui);
+            ab_init(&c);
+            ab_do_arg(&c, AB_MODEL, AB_MODEL_STU);
+            keys(&c, "5 ENTER");
+            c.entry.active = false;
+            if (MX[i].y && ab_expr_new(&c, MX[i].y, &v) == ABN_OK) c.y = v;
+            if (ab_expr_new(&c, MX[i].x, &v) == ABN_OK) c.x = v;
+            frame(MX[i].name, &c, &ui);
+            screen_lines(&c, &ui, &pg);
+            int s = tb_parse(&tb_screen, MX[i].x) == 0 ? tb_fit(&tb_screen, 378, 92) : 0;
+            snprintf(what, sizeof what, "T371 %s: X drawn as a grid at scale %d (%d), Y's line %s (%s), the drawn text %s (%s)",
+                     MX[i].name, MX[i].s, s, MX[i].ytext, pg.y.text, MX[i].drawn, pg.drawn);
+            expect(pg.textbook_on && s == MX[i].s && !strcmp(pg.y.text, MX[i].ytext) && !strcmp(pg.drawn, MX[i].drawn), what);
+        }
         ab_val v;
         screen_ui_default(&ui);
         ab_init(&c);

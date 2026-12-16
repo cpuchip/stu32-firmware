@@ -1,0 +1,11 @@
+# step 3's falsify runs (each a mutation of firmware/tbook.c, then restored)
+## tb_text's matrix separators swapped ("," and "],["), so a readback is the transposed shape: tbook_test
+tbook matrices: 1798 of casim's matrix answers, 1798 parsed, 0 read back as the same matrix; on X at 3 487, at 2 1052, at 1 259, none 0
+tbook_test: 39/53 checks
+## the second column's cells drawn 1 px lower: screen_test
+screen_test: frame 74-mat-x-2x2 differs from tests/frames/74-mat-x-2x2.png
+screen_test: frame 75-mat-x-inverse-y-matrix differs from tests/frames/75-mat-x-inverse-y-matrix.png
+screen_test: frame 76-mat-x-3x3-fractions differs from tests/frames/76-mat-x-3x3-fractions.png
+screen_test: frame 77-mat-x-4x4-inverse differs from tests/frames/77-mat-x-4x4-inverse.png
+screen_test: 9952/9952 checks, 73/77 frames match tests/frames
+## restored: screen_test 9952/9952, 77/77 frames; tbook_test 44/44

@@ -15,6 +15,8 @@
 #include "calc.h"
 #include "eqn.h"
 #include "tbook.h"
+#include "arena.h"
+#include "casim.h"
 
 static ab_calc c;
 static tb_tree t;
@@ -271,6 +273,70 @@ static void sweep(void)
     expect(fails == 0, what);
 }
 
+/* T371 (work/matrix-screen-build.md step 3): tbook's matrix over casim's own matrix answers. Seeded random matrices,
+   2×2 to 4×4, entries -9..9 and -99..99, through INVERSE, the product, RREF, LINSOLVE, TRANSPOSE and ÷7 at casim's matrix
+   call; every matrix answer must parse, and its readback (tb_text's, each cell's own readback) must be the same matrix:
+   the call answers the readback as it answers the answer itself. The census: how they fit X's rows (378 × 92 px, tbook's
+   scale 3, then 2, then 1) */
+static unsigned long rnd_state = 12345;
+static int rnd(int n)
+{
+    rnd_state = rnd_state * 6364136223846793005ULL % 0xFFFFFFFFFFFFULL + 1442695040888963407ULL % 0xFFFFFFFFFFFFULL;
+    return (int)((rnd_state >> 17) % (unsigned long)n);
+}
+
+static void mat_text(char *o, int size, int rows, int cols, int big)
+{
+    int n = snprintf(o, (size_t)size, "[[");
+    for (int i = 0; i < rows; i++)
+        for (int j = 0; j < cols; j++)
+            n += snprintf(o + n, (size_t)(size - n), "%s%d%s", j ? "," : i ? "],[" : "", rnd(big ? 199 : 19) - (big ? 99 : 9),
+                          i == rows - 1 && j == cols - 1 ? "]]" : "");
+}
+
+static int mat_call(const char *text, char *out, int size)
+{
+    casim_req rq = {CASIM_MATRIX, text, AB_MODEL_STU, 0, NULL, AB_MODEL_STU, CASIM_RAD, NULL};
+    return casim_run(&rq, out, (size_t)size, ab_cas_arena, sizeof ab_cas_arena);
+}
+
+static void matrices(void)
+{
+    static const char *const OPS[] = {"INVERSE(%s)", "%s\xc3\x97%s", "RREF(%s)", "LINSOLVE(%s,%s)", "TRANSPOSE(%s)", "%s\xc3\xb7" "7"};
+    int n = 0, parsed = 0, same = 0, fit[4] = {0};
+    char a[200], b[200], text[420], ans[200], rb[600], back1[200], back2[1000], what[3000];
+    for (int k = 0; k < 1800; k++) {
+        int op = k % 6, rows = 2 + rnd(3), big = rnd(2), cols = op == 3 ? 1 + rnd(2) : op == 1 || op == 2 || op == 4 ? 1 + rnd(4) : rows;
+        mat_text(a, sizeof a, rows, op == 1 || op == 3 || op == 0 ? rows : cols, big);
+        mat_text(b, sizeof b, rows, cols, big);
+        snprintf(text, sizeof text, OPS[op], a, b);
+        if (mat_call(text, ans, sizeof ans) != CASIM_OK || strncmp(ans, "[[", 2)) continue;
+        n++;
+        if (tb_parse(&t, ans) != 0) {
+            snprintf(what, sizeof what, "T371: casim's matrix answer %s (of %s) parses", ans, text);
+            expect(0, what);
+            continue;
+        }
+        parsed++;
+        /* the same matrix: (readback)-(answer) is zero, every entry (a short line, where either alone may pass 191 B) */
+        int r1 = tb_text(&t, true, rb, sizeof rb), c1 = -1, zero = 1;
+        if (r1 >= 0) {
+            snprintf(back2, sizeof back2, "(%s)-(%s)", rb, ans);
+            c1 = strlen(rb) + strlen(ans) + 5 < sizeof back2 ? mat_call(back2, back1, sizeof back1) : -1;
+            for (const char *q = back1; c1 == CASIM_OK && *q; q++) zero &= *q == '0' || *q == ',' || *q == '[' || *q == ']';
+        }
+        if (r1 >= 0 && c1 == CASIM_OK && zero && !strncmp(back1, "[[", 2)) same++;
+        else if (same + 10 > parsed) {
+            snprintf(what, sizeof what, "T371: the readback %s of %s is the same matrix (difference %s, %d)", rb, ans, back1, c1);
+            expect(0, what);
+        }
+        if (tb_parse(&t, ans) == 0) fit[tb_fit(&t, 378, 92)]++;
+    }
+    printf("tbook matrices: %d of casim's matrix answers, %d parsed, %d read back as the same matrix; on X at 3 %d, at 2 %d, "
+           "at 1 %d, none %d\n", n, parsed, same, fit[3], fit[2], fit[1], fit[0]);
+    expect(n > 1000 && parsed == n && same == n, "T371: every matrix answer parses and reads back as itself");
+}
+
 int main(int argc, char **argv)
 {
     ab_init(&c);
@@ -298,6 +364,11 @@ int main(int argc, char **argv)
     drawn("A+(-B-C)", "A+(-B-C)");
     drawn("12\xc3\x97X^2+(12\xc3\x97Y+8)\xc3\x97X+(-43\xc3\x97Y-192)", "12X^2+(12Y+8)X+(-43Y-192)");
     drawn("(A+B)+C", "A+B+C");                  /* the first term needs none */
+    drawn("[[1,-2],[3\xc3\xb7" "4,SQRT(2)]]", "[[1,-2],[3\xc3\xb7" "4,\xe2\x88\x9a" "2]]");     /* T371: a matrix */
+    drawn("[[-4,2],[3,-1]]\xc3\xb7" "2", "[[-4,2],[3,-1]]\xc3\xb7" "2");
+    drawn("2\xc3\x97[[1,2]]", "2[[1,2]]");
+    drawn("[[1,2]]\xc3\x97[[3],[4]]", "[[1,2]]\xc2\xb7[[3],[4]]");
+    matrices();
     {
         static const char *const TYPED[] = {"A-(B+C)", "A-(B-C)", "A+(-B-C)", "A-(-B)", "A-(B+C)-(D-E)", "-(A+B)-C"};
         char rb[128], what[160];
