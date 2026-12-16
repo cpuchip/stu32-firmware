@@ -559,7 +559,8 @@ c-pend-xeq, c-pend-solve, r-pend-load, and 16 for ruling (a) (a-*).
 
 **Checks:**
 - make test (u112-make-test.txt): rc 0, 23,408/23,408 vectors, 63,583/63,583 expectations. The runner's AB_SAVELOAD
-  round trips now also fail if their own load drops anything. They keep the line's own `%DROPPED`, as they keep BEEP.
+  round trips now also fail if their own load drops anything (none of the vector files' keys reach a position the
+  load drops; not every key sequence avoids one, see "A correction (#24803)" below). They keep the line's own `%DROPPED`, as they keep BEEP.
 - The walk at 7c35f43, eight seeds of 1,000,000 keys (u112-walk.txt): 0 refused or repaired.
 - clang-check (u112-clang-check.txt): 77 files, 0 failing.
 - **D68 for the whole unit** (u112-d68.txt, `resources.py static 83282f0 7c35f43`): flash +2,928 B on the stand-in and
@@ -637,3 +638,30 @@ whole-image fuzz at 7c35f43 had 0 violations.
 - **clang-check:** 77 files, 0 failing.
 - **D68** (`resources.py static 83282f0 e50db25`): flash +3,024 B on the stand-in and +3,664 on Rev A. That's
   +96 and +128 over 7c35f43. RAM, IRAM and calc_task's frame are +0.
+
+**abacus's read (#24803):** at e50db25, abacus's native runs were all right and it asked for no change before the
+docker run. Its notes: every vector file whole; key traces identical to 7c35f43's on 36,000 runs; 1M keys with a save
+and a load after each, 0 refused or repaired; 1.4M damaged images, 0 traps. Both of my differences from its version
+(the check after the relabel with FN's label, and phase 2) and susp_abort's guard were accepted.
+
+**A correction (#24803).** This unit's records, and three comments in tests/vectors.c (at lines 189, 988 and 1104 at
+e50db25), say keys never leave a stale position. That isn't quite true. A SOLVE or integral waiting at a program's
+INPUT, then that program cleared or its lines deleted, leaves one. Measured here at e50db25:
+
+| Keys | %DROPPED | C |
+|---|---|---|
+| `MODE35 5 STO:C PRGM CLPGM LBL:A INPUT:B RCL:X + RTN PRGM FN=:A 1 SOLVE:X PRGM CLPGM PRGM SAVE LOAD` | 1 (the run) | 5 |
+| the same with `BKSP BKSP` in place of CLPGM | 4 (the solver) | 5 |
+
+- **CLEAR PGM** leaves rdepth 0 with rbase still 1. The deleted lines leave FN's label gone with the SOLVE still
+  waiting.
+- **It's harmless here.** The load's repair drops the position and keeps the data. abacus ran 1.4M saves around
+  those keys: 0 refused, no letter lost, 0 traps. On ee8f284 the same keys cost the memory.
+- **The vector files pass** because none of their lines reach it. The AB_SAVELOAD round trip fails on any drop, so a
+  line that did would fail.
+- **The walk doesn't reach it** either: none of its starts is a program edit under a waiting SOLVE.
+
+For a later unit, as abacus asked:
+- End the waiting SOLVE where the edit happens, when its program goes.
+- Add such a start to the walk.
+- Correct the three vectors.c comments then; this unit changes only the record.
