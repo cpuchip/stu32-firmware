@@ -1,0 +1,43 @@
+# Unit 110 (T392; tutor #24717, abacus #24720; VER 0.111). ≈ before X only when it is not exact.
+# LASTx was missing from the mark's tracked ops, so the value it brought back always read rounded (since 096); it now
+# carries LASTx's own bit. →POL, →REC and ARG make each part with one rounding flag for both, so each part is decided by
+# its own check: →POL's radius exact only when r·r = x·x + y·y exactly; an angle exact only where it is an exact
+# constant (0 on the positive axis in any mode; in degrees and grads an axis or a diagonal, the rule ATAN follows);
+# →REC's part exact only on an angle of 0, a whole number of quarter turns (degrees, grads), or in degrees a whole
+# number of 30s where the factor is ±1/2 and twice the part is ±r. A rounded input makes both parts rounded. ERF 0 and
+# ERFC 0 are exact; any other ERF stays rounded. Which lines fail on 5545ec7: work/t391-build.md's unit 110 section.
+L1 | LASTx of a typed 3: exact | STU 2 ENTER 3 + LASTX | X=3 %ROUNDED-X=E
+L2 | LASTx of a rounded 1/3 stays rounded | STU 2 ENTER 3 INV + LASTX | %ROUNDED-X=R
+L3 | DET, LASTx, DET: -2, exact | STU EQ:[[1,2],[3,4]] EQDROP MATDET LASTX MATDET | X=-2 %ROUNDED-X=E
+L4 | LASTx of a typed 2 after a rounded product: exact | STU 3 INV 2 * LASTX | X=2 %ROUNDED-X=E
+L5 | LASTx twice of a rounded value: both rounded | STU 2 ENTER 3 INV + LASTX LASTX | %ROUNDED-X=R %ROUNDED-Y=R
+L6 | LASTx of a matrix: exact | STU EQ:[[1,2],[3,4]] EQDROP 2 * LASTX | X=2 %ROUNDED-X=E
+P1 | 4 ENTER 3 →POL: radius 5 exact, angle rounded | STU 4 ENTER 3 TOPOL | X=5 %ROUNDED-X=E %ROUNDED-Y=R
+P2 | 1 ENTER 1 →POL: radius √2 rounded, 45° exact | STU 1 ENTER 1 TOPOL | Y=45 %ROUNDED-X=R %ROUNDED-Y=E
+P3 | in radians 1 ENTER 1 →POL: both rounded | STU RAD 1 ENTER 1 TOPOL | %ROUNDED-X=R %ROUNDED-Y=R
+P4 | the positive axis: 5 and 0, exact | STU 0 ENTER 5 TOPOL | X=5 Y=0 %ROUNDED-X=E %ROUNDED-Y=E
+P5 | the positive axis in radians: angle 0, exact | STU RAD 0 ENTER 5 TOPOL | Y=0 %ROUNDED-Y=E
+P6 | the y axis in degrees: 3 and 90, exact | STU 3 ENTER 0 TOPOL | X=3 Y=90 %ROUNDED-X=E %ROUNDED-Y=E
+P7 | grads, a diagonal: 50, exact | STU GRAD 1 ENTER 1 TOPOL | Y=50 %ROUNDED-Y=E
+P8 | a rounded input: both rounded, though 5 squares back | STU 4 ENTER 3 INV INV TOPOL | X=5 %ROUNDED-X=R %ROUNDED-Y=R
+R1 | 90° →REC: 0 and 5, exact | STU 90 ENTER 5 TOREC | X=0 Y=5 %ROUNDED-X=E %ROUNDED-Y=E
+R2 | 30° →REC: x rounded, y = 2 exact | STU 30 ENTER 4 TOREC | Y=2 %ROUNDED-X=R %ROUNDED-Y=E
+R3 | 60° →REC: x = 1.5 exact, y rounded | STU 60 ENTER 3 TOREC | X=1.5 %ROUNDED-X=E %ROUNDED-Y=R
+R4 | 45° →REC: both rounded | STU 45 ENTER 4 TOREC | %ROUNDED-X=R %ROUNDED-Y=R
+R5 | 0 →REC: 4 and 0, exact | STU 0 ENTER 4 TOREC | X=4 Y=0 %ROUNDED-X=E %ROUNDED-Y=E
+R6 | radians 1 →REC: both rounded | STU RAD 1 ENTER 4 TOREC | %ROUNDED-X=R %ROUNDED-Y=R
+R7 | an angle near 30: both rounded | STU 30.0000000000001 ENTER 4 TOREC | %ROUNDED-X=R %ROUNDED-Y=R
+R8 | 210° →REC: y = -2 exact | STU 210 ENTER 4 TOREC | Y=-2 %ROUNDED-X=R %ROUNDED-Y=E
+R9 | -450° →REC: 0 and -4, exact | STU 450 CHS ENTER 4 TOREC | X=0 Y=-4 %ROUNDED-X=E %ROUNDED-Y=E
+R10 | grads 100 →REC: 0 and 7, exact | STU GRAD 100 ENTER 7 TOREC | X=0 Y=7 %ROUNDED-X=E %ROUNDED-Y=E
+R11 | a rounded r: both rounded | STU 90 ENTER 3 INV INV TOREC | %ROUNDED-X=R %ROUNDED-Y=R
+R12 | an angle 4E-32 over 90 (its quotient by 90 rounds to 1): y reads 4, rounded | STU 90.00000000000000000000000000000004 ENTER 4 TOREC | Y=4 %ROUNDED-X=R %ROUNDED-Y=R
+R13 | 30° with a 34-digit r whose half needs 35 digits: y rounded | STU 30 ENTER 9.999999999999999999999999999999999 TOREC | %ROUNDED-X=R %ROUNDED-Y=R
+A1 | ARG of 5: 0, exact | STU 5 ARG | X=0 %ROUNDED-X=E
+A2 | ARG of -5 in degrees: 180, exact | STU 5 CHS ARG | X=180 %ROUNDED-X=E
+A3 | ARG of -5 in radians: π, rounded | STU RAD 5 CHS ARG | %ROUNDED-X=R
+A4 | ARG of a rounded 1/3: rounded, as any rounded input | STU 3 INV ARG | X=0 %ROUNDED-X=R
+E1 | 0 ERF: 0, exact | STU 0 ERF | X=0 %ROUNDED-X=E
+E2 | 0 ERFC: 1, exact | STU 0 ERFC | X=1 %ROUNDED-X=E
+E3 | 1 ERF: rounded | STU 1 ERF | %ROUNDED-X=R
+E4 | a rounded 0 (3 INV 3 INV -): its ERF stays rounded | STU 3 INV ENTER 3 INV - ERF | X=0 %ROUNDED-X=R

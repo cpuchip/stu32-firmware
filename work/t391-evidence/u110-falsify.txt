@@ -1,0 +1,35 @@
+# Unit 110's mutants (T392), each alone on core/calc.c, then tests/110-soroban.txt; each makes a rounded result read exact.
+# Mutant b survives: see work/t391-build.md's unit 110 section (the compare is reached only when r, x², y² and the sum are all exact)
+== mutation a: LASTx's own bit dropped (o.src LASTX ignored)
+FAIL L2: expected %ROUNDED-X=R, got E
+FAIL L5: expected %ROUNDED-X=R, got E
+FAIL L5: expected %ROUNDED-Y=R, got E
+tests/110-soroban.txt: 33/35 vectors, 83/86 expectations
+== mutation b0: →POL's radius check dropped whole (any r exact)
+FAIL P2: expected %ROUNDED-X=R, got E
+FAIL P3: expected %ROUNDED-X=R, got E
+tests/110-soroban.txt: 33/35 vectors, 84/86 expectations
+== mutation b: →POL's radius: only the last compare dropped (the guards before it kept)
+tests/110-soroban.txt: 35/35 vectors, 86/86 expectations
+== mutation c: radians' angles treated as degrees' (an axis or diagonal exact)
+FAIL P3: expected %ROUNDED-Y=R, got E
+FAIL A3: expected %ROUNDED-X=R, got E
+tests/110-soroban.txt: 33/35 vectors, 84/86 expectations
+== mutation d: →REC's half read-back dropped (every 30s part exact)
+FAIL R13: expected %ROUNDED-Y=R, got E
+tests/110-soroban.txt: 34/35 vectors, 85/86 expectations
+== mutation e: whole_of's back-multiply dropped (a quotient that rounds to whole counts)
+FAIL R12: expected %ROUNDED-X=R, got E
+FAIL R12: expected %ROUNDED-Y=R, got E
+tests/110-soroban.txt: 34/35 vectors, 84/86 expectations
+== mutation f: ERF's zero test dropped (every ERF exact)
+FAIL E3: expected %ROUNDED-X=R, got E
+tests/110-soroban.txt: 34/35 vectors, 85/86 expectations
+== mutation g: →POL's and →REC's rounded input ignored
+FAIL P8: expected %ROUNDED-X=R, got E
+tests/110-soroban.txt: 34/35 vectors, 85/86 expectations
+== mutation h: ARG's rounded input ignored
+FAIL A4: expected %ROUNDED-X=R, got E
+tests/110-soroban.txt: 34/35 vectors, 85/86 expectations
+== restored
+tests/110-soroban.txt: 35/35 vectors, 86/86 expectations

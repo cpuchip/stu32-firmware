@@ -5544,6 +5544,8 @@ static bool mark_tracked(ab_op op, int arg)
     case AB_PCT: case AB_PCTCHG: case AB_NCR: case AB_NPR: case AB_AND: case AB_XOR: case AB_OR: case AB_NAND:
     case AB_NOR:
     case AB_RCL: case AB_RCLADD: case AB_RCLSUB: case AB_RCLMUL: case AB_RCLDIV:
+    case AB_LASTX:                              /* unit 110 (T392, tutor #24717): LASTx's own bit (mark_end's o.src);
+                                                   untracked, it marked every value it brought back rounded */
     case AB_NSUM: case AB_SIGMAPLUS: case AB_SIGMAMINUS:   /* (n: a count) */
     case AB_CASSIMP: case AB_CASEXP:            /* unit 109 (T391, abacus #24638): casim's answer is exact unless an */
     case AB_MATDET: case AB_MATTRN: case AB_MATINV: case AB_MATRANK: case AB_MATRREF: case AB_MATNORM:  /* operand was */
@@ -5574,6 +5576,62 @@ static bool root_exact(const abn *r, const abn *base, const abn *index, bool pow
     for (int i = 1; i < k; i++)
         if (abn_mul_exact(&acc, &acc, r) != ABN_OK) return false;
     return abn_cmp(&acc, base) == 0;
+}
+
+/* Unit 110 (T392, abacus #24720): →POL, →REC and ARG make two values (or one) in one call, whose one rounding flag
+   can't say which part rounded; each part is decided by its own check, which can only prove exactness.
+   The angle of (x, y): exact only where fn_topol answers an exact constant (the rule ATAN's exact angles follow): 0 on
+   the positive axis (or at the origin) in any mode; in degrees and grads an axis or a diagonal too */
+static bool angle_exact(const abn *x, const abn *y, fn_angle u)
+{
+    abn ax = abn_abs(x), ay = abn_abs(y);
+    if (abn_is_zero(y) && !abn_is_negative(x)) return true;
+    return u != FN_RAD && (abn_is_zero(y) || abn_is_zero(x) || abn_cmp(&ax, &ay) == 0);
+}
+
+/* →POL's radius r: exact only when r·r = x·x + y·y exactly (the back-check a root uses) */
+static bool radius_exact(const abn *r, const abn *x, const abn *y)
+{
+    abn r2, x2, y2, s;
+    if (abn_mul_exact(&r2, r, r) != ABN_OK || abn_mul_exact(&x2, x, x) != ABN_OK || abn_mul_exact(&y2, y, y) != ABN_OK)
+        return false;
+    bool was = abn_round_seen();
+    abn_round_clear();
+    bool ok = abn_add(&s, &x2, &y2) == ABN_OK && !abn_round_seen() && abn_cmp(&s, &r2) == 0;
+    abn_round_clear();
+    if (was) abn_round_note();
+    return ok;
+}
+
+/* a / d as a whole number k, exactly (k·d = a), or false */
+static bool whole_of(const abn *a, int32_t d, int32_t *k)
+{
+    abn dd = abn_from_int(d), q, t;
+    bool was = abn_round_seen();
+    bool ok = abn_div(&q, a, &dd) == ABN_OK && abn_small_int(&q, k) && abn_mul_exact(&t, &q, &dd) == ABN_OK &&
+              abn_cmp(&t, a) == 0;
+    abn_round_clear();
+    if (was) abn_round_note();
+    return ok;
+}
+
+/* →REC's part (r cos θ, or r sin θ when y): exact only on an angle of exactly 0, a whole number of quarter turns in
+   degrees or grads (the factor 0 or ±1), or in degrees a whole number of 30s whose sine or cosine is ±1/2, when twice
+   the part is ±r exactly. The angle decides; the part is read back where the factor is a half */
+static bool rec_part_exact(const abn *part, const abn *r, const abn *theta, fn_angle u, bool y)
+{
+    int32_t k;
+    if (abn_is_zero(theta) || abn_is_zero(r)) return true;
+    if (u == FN_RAD) return false;
+    if (whole_of(theta, u == FN_DEG ? 90 : 100, &k)) return true;
+    if (u != FN_DEG || !whole_of(theta, 30, &k)) return false;
+    k %= 6;
+    if (k < 0) k += 6;
+    bool half = y ? (k == 1 || k == 5) : (k == 2 || k == 4);   /* sin 30k = ±1/2, cos 30k = ±1/2 */
+    abn two = abn_from_int(2), t, ar = abn_abs(r), at;
+    if (!half || abn_mul_exact(&t, part, &two) != ABN_OK) return false;
+    at = abn_abs(&t);
+    return abn_cmp(&at, &ar) == 0;
 }
 
 /* A run stopped (a program, SOLVE, an integral): the stack and LASTx it leaves are untracked, so rounded; the letters it
@@ -5656,6 +5714,23 @@ static void mark_end_key(ab_calc *c, ab_op op, int arg, abn_status st, const mar
         if (r && !in && tracked && (op == AB_XROOT || op == AB_POW) && c->x.kind == AB_REAL && m->x.kind == AB_REAL &&
             m->y.kind == AB_REAL && root_exact(&c->x.re, &m->y.re, &m->x.re, op == AB_POW))
             r = false;
+        if (r && !in && (op == AB_ERF || op == AB_ERFC) && m->x.kind == AB_REAL && abn_is_zero(&m->x.re))
+            r = false;                          /* unit 110 (abacus #24720): ERF 0 is 0, ERFC 0 is 1, exactly; any other
+                                                   ERF stays untracked (the library's flags aren't trusted there) */
+        if ((op == AB_TOPOL || op == AB_TOREC) && m->x.kind == AB_REAL && m->y.kind == AB_REAL &&
+            c->x.kind == AB_REAL && c->y.kind == AB_REAL) {     /* unit 110: each part its own check */
+            fn_angle u = angle_of(c);
+            if (op == AB_TOPOL) {
+                c->x.rounded = in || !radius_exact(&c->x.re, &m->x.re, &m->y.re);
+                c->y.rounded = in || !angle_exact(&m->x.re, &m->y.re, u);
+            } else {
+                c->x.rounded = in || !rec_part_exact(&c->x.re, &m->x.re, &m->y.re, u, false);
+                c->y.rounded = in || !rec_part_exact(&c->y.re, &m->x.re, &m->y.re, u, true);
+            }
+            break;
+        }
+        if (op == AB_ARG && (m->x.kind == AB_REAL || m->x.kind == AB_COMPLEX) && c->x.kind == AB_REAL)
+            r = in || !angle_exact(&m->x.re, &m->x.im, angle_of(c));    /* unit 110: →POL's angle, for x i y */
         if (o.makes & 1) c->x.rounded = r;
         if (o.makes & 2) c->y.rounded = r;
         break;
