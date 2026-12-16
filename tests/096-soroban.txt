@@ -48,7 +48,7 @@ U01 | a program's stack when it stops | STU PRGM CLPGM LBL:P 1 ENTER 3 / ENTER R
 U02 | a letter a program stores | STU PRGM CLPGM LBL:P 4 STO:B RTN PRGM XEQ:P CLX RCL:B | X=4 %ROUNDED-X=R
 U03 | SOLVE's root | STU PRGM CLPGM LBL:Q RCL:X SQ RCL:X + 6 - RTN PRGM 0 STO:X 10 FN=:Q SOLVE:X | X=2 %ROUNDED-X=R
 U04 | the letter SOLVE stores | STU PRGM CLPGM LBL:Q RCL:X SQ RCL:X + 6 - RTN PRGM 0 STO:X 10 FN=:Q SOLVE:X CLX RCL:X | %ROUNDED-X=R
-U05 | CAS's number in X (2+3×4 to 14) | STU EQ:2+3×4 EQDROP CASSIMP | X=14 %ROUNDED-X=R
+U05 | CAS's number in X (2+3×4 to 14): exact (unit 109, T391: casim's exact answer from exact X, abacus #24638; was R, an untracked path) | STU EQ:2+3×4 EQDROP CASSIMP | X=14 %ROUNDED-X=E
 # Underflows flushed to 0 are rounded. These don't close R3 (settle's own note): with that note removed each still
 # reaches the library's flag on the way (measured after 097, abacus #14303); the note stays as the second guard
 U06 | 10^x of -7000 | STU 7000 CHS TENX | X=0 %ROUNDED-X=R
@@ -71,8 +71,8 @@ Q02 | EQN 1÷3 rounded | STU EQ:1÷3 XEQ | %ROUNDED-X=R
 Q03 | EQN a rounded letter | STU 2 SQRT STO:A EQ:A+1 XEQ | %ROUNDED-X=R
 Q04 | EQN π | STU EQ:π XEQ | %ROUNDED-X=R
 # 094's report: a number copied out is rounded (ruling (b))
-R01 | ENTER on SOLVE's report copies a root out: rounded, an untracked path (ruling (b)) | STU EQ:X^2-4 CASSOLVE:X SST ENTER | %ROUNDED-X=R %XEXPR=none
-R02 | EVAL on a root row evaluates it out: rounded | STU EQ:0.5×X^2-0.25×X-0.125 CASSOLVE:X SST SST CASEVAL | %ROUNDED-X=R %XEXPR=none
+R01 | ENTER on SOLVE's report copies a root out: exact (unit 109, T391: #24638 withdrew ruling (b); the root -2 is exact, from the list) | STU EQ:X^2-4 CASSOLVE:X SST ENTER | %ROUNDED-X=E %XEXPR=none
+R02 | EVAL on a root row evaluates it out: rounded (unit 109: still, the root (1+√5)÷4's square root rounds) | STU EQ:0.5×X^2-0.25×X-0.125 CASSOLVE:X SST SST CASEVAL | %ROUNDED-X=R %XEXPR=none
 # The drawn mark (look A) and INFO (ruling (a))
 D01 | 1÷8 at FIX 4 is shown whole: no mark | STU 1 ENTER 8 / | %XMARK=_ %XLINE=0.1250
 D02 | 1÷8 at FIX 2 shows 0.13: the mark, the value still exact | STU FIX2 1 ENTER 8 / | %XMARK=≈ %ROUNDED-X=E

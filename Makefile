@@ -21,7 +21,7 @@ LIBS := -lm
 # make accuracy needs a python with mpmath: make all-checks PYTHON=...
 PYTHON ?= python3
 KEYV := $(filter-out work/002-vectors.txt work/016-vectors.txt work/017-vectors.txt work/018-vectors.txt,$(filter-out %-fmt-vectors.txt,$(wildcard work/*-vectors.txt))) tests/021-soroban.txt tests/019-soroban.txt tests/003-soroban.txt tests/018-soroban.txt tests/029-soroban.txt tests/034-soroban.txt tests/harness-soroban.txt tests/046-soroban.txt tests/047-soroban.txt tests/050-soroban.txt tests/054-soroban.txt tests/fc-soroban.txt tests/067-soroban.txt tests/082-soroban.txt tests/084-soroban.txt tests/085-soroban.txt tests/086-soroban.txt
-all: build/device_host build/rows_test build/standin_test build/app_test build/standin_replay build/keymap_test build/help_test build/power_test build/offscreen_test build/screen_test build/tbook_test build/keys_test build/ls027_test build/draw_test build/store_test build/store_sim build/steps_test build/mark_drive build/load_fuzz build/expr_test build/eqn_say_test build/vectors build/fmt_vectors build/fmt_drive build/fn_drive build/cx_drive build/xnum_test build/abn_test build/diff_test build/bi_drive build/hp_drive build/deep_test build/eqn_depth build/eqn_stack build/stackkeys build/namedrive
+all: build/vectors-dec build/device_host build/rows_test build/standin_test build/app_test build/standin_replay build/keymap_test build/help_test build/power_test build/offscreen_test build/screen_test build/tbook_test build/keys_test build/ls027_test build/draw_test build/store_test build/store_sim build/steps_test build/mark_drive build/load_fuzz build/expr_test build/eqn_say_test build/vectors build/fmt_vectors build/fmt_drive build/fn_drive build/cx_drive build/xnum_test build/abn_test build/diff_test build/bi_drive build/hp_drive build/deep_test build/eqn_depth build/eqn_stack build/stackkeys build/namedrive
 
 # every build/ target is order-only on the directory: a fresh clone has none (abacus #3803)
 build:
@@ -143,6 +143,11 @@ build/load_fuzz: $(CORE) $(HDRS) $(ENGINE) tests/load_fuzz.c | build
 
 build/vectors: $(CORE) $(HDRS) $(ENGINE) $(SCREEN) firmware/screen.h tests/vectors.c tests/norm.h tests/opnames.h firmware/store.c firmware/store.h firmware/keymap.c firmware/keymap.h | build
 	$(CC) $(CFLAGS) -Icore -Ifirmware -Itests -o $@ $(CORE) $(SCREEN) firmware/store.c firmware/keymap.c tests/vectors.c $(ENGINE) $(LIBS)
+
+# unit 109 (T391, abacus #24642): the vectors with every OK casim answer taken as DECIMAL_FORM (cas_decimal), for
+# condition 2 of the exact mark, which no short key sequence reaches; tests/109-decimal.txt runs on it
+build/vectors-dec: $(CORE) $(HDRS) $(ENGINE) $(SCREEN) firmware/screen.h tests/vectors.c tests/norm.h tests/opnames.h firmware/store.c firmware/store.h firmware/keymap.c firmware/keymap.h | build
+	$(CC) $(CFLAGS) -DAB_TEST_DECIMAL -Icore -Ifirmware -Itests -o $@ $(CORE) $(SCREEN) firmware/store.c firmware/keymap.c tests/vectors.c $(ENGINE) $(LIBS)
 
 # unit 047: the parser's depth guard at the deepest site, on a guarded thread stack; the units the parser reaches
 # (tests/eqn_depth.py's rule); the stack a check parse uses, painted
@@ -296,7 +301,7 @@ test: all
 	./build/vectors tests/094-soroban.txt    # (unit 094: the report's ENTER and EVAL; no save/load pass: the report isn't in the image)
 	./build/vectors tests/095-soroban.txt    # (unit 095: STEPS; no save/load pass: the steps are RAM only)
 	./build/vectors tests/096-soroban.txt    # (unit 096: the mark; no save/load pass: INFO's row view is RAM, and the image cases SAVE and LOAD themselves)
-	./build/vectors tests/hmark-abacus.txt   # (abacus #14295: hmark as frozen, sha256 e6c9ee96...6ff3)
+	./build/vectors tests/hmark-abacus.txt   # (abacus #14295: hmark as frozen, sha256 e6c9ee96...6ff3; M13 amended for unit 109 on abacus #24638)
 	./build/vectors tests/hmark-A-abacus.txt   # (abacus #14459: hmark-A, Michael's look A, decision 99, sha256 c500320f...51b2)
 	./build/vectors tests/097-soroban.txt    # (unit 097: erf and the normal distribution)
 	AB_SAVELOAD=1 AB_STORE=1 ./build/vectors tests/097-soroban.txt
@@ -351,6 +356,8 @@ test: all
 	python3 work/matrix-screen-evidence/oracle.py --eigen tests/107-soroban.txt    # (unit 107: its vectors are A's)
 	./build/vectors tests/107-soroban.txt    # (unit 107, abacus #24544: T371's fixes; each L line says whether it fails on 7c28c86)
 	./build/vectors tests/108-soroban.txt    # (unit 108: CAS verbs on a selected number row refuse before the copy; R01-R03 fail on 2454e31)
+	./build/vectors tests/109-soroban.txt    # (unit 109, T391: the exact mark on CAS answers, prompts, DONE's row; A1-A12 fail on 2454e31)
+	./build/vectors-dec tests/109-decimal.txt    # (unit 109: condition 2, every casim answer forced to DECIMAL_FORM)
 	$(MAKE) -s casim-config    # (unit 108, abacus #24580: the core as casim builds it, no AB_CASIM, in every make test; fails on 2454e31)
 	./build/rows_test
 	./build/eqn_say_test tests/086-corpus.txt    # (unit 086: the round trip over every equation the vectors type)

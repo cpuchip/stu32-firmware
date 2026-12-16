@@ -26,7 +26,8 @@ rounded), #14280 (ruled A: T_ROUNDED always in STU).
       and hp's 1 − 5E-71 rounds to 1 exactly. 10^x and LOG are left to the flag: they're exact at integers and powers
       of ten.
   - **An untracked op is rounded** (revision 1's rule): mark_tracked names the ops whose path the flag covers; every
-    other op's result is rounded. That covers π, the statistics, RAND, CAS on X, and a constant off the exact list.
+    other op's result is rounded. That covers π, the statistics, RAND, ~~CAS on X~~ (tracked since unit 109, T391: its operands, casim's
+    DECIMAL_FORM and the read decide), and a constant off the exact list.
   - **The back-checks** prove exact:
     - a root of index 1 to 99, and POW with exponent 1/n: rⁿ by abn_mul_exact equals the base;
     - inverse trig in DEG or GRAD answered from its exact angles (0, ±0.5, ±1 only). The angle restores an
@@ -43,7 +44,8 @@ rounded), #14280 (ruled A: T_ROUNDED always in STU).
   - **Runs and solvers:** the stack and LASTx a program, SOLVE or ∫ leave are rounded; a letter written during a run
     or a solve is rounded (store_val); SOLVE's root in its letter is rounded, the interrupted estimate too; the linear
     solver's X, Y, Z are rounded.
-  - **094's report (ruling (b)):** ENTER's copy and EVAL's value out of it are rounded.
+  - **094's report (ruling (b)):** ~~ENTER's copy and EVAL's value out of it are rounded.~~ Withdrawn by abacus #24638
+    (unit 109, T391, work/t391-build.md): they're exact when casim's answer is, from an exact X.
 - **Constants (revision 1's list).**
   - Exact, stored whole by definition: c, g, NA, qe, k, h, R (NA·k), F (NA·qe), t, atm.
   - Rounded: π, e, the measured ones (G, Rinf, me, mp, mn, mmu, a0, eps0, u, mu0, muB, muN, mup, mue, mun, mumu, re,

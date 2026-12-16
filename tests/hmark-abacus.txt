@@ -16,7 +16,7 @@ M09 | abacus: STO and RCL carry it | STU 1 ENTER 3 / STO:A CLX RCL:A | %ROUNDED-
 M10 | abacus: an exact value through STO and RCL stays exact | STU 1 ENTER 4 / STO:A CLX RCL:A | %ROUNDED-X=E
 M11 | abacus: an overflow clamped is rounded | STU 9 E 6144 ENTER 10 * | %ROUNDED-X=R
 M12 | abacus: an underflow flushed to 0 is rounded | STU 1 E 6000 INV SQ | %ROUNDED-X=R
-M13 | abacus: a value from CAS's report is untracked, so rounded | STU EQ:2×X=6 CASSOLVE:X SST ENTER | X=3 %ROUNDED-X=R
+M13 | abacus: a value from CAS's report, exact when casim's answer is (amended for unit 109 by soroban, on abacus's ruling #24638, which withdrew 096's (b); was R, untracked) | STU EQ:2×X=6 CASSOLVE:X SST ENTER | X=3 %ROUNDED-X=E
 M14 | abacus: the bit survives SAVE, MEMCLR and LOAD | STU 1 ENTER 3 / SAVE MEMCLR LOAD | %ROUNDED-X=R
 M15 | abacus: and an exact one stays exact through them | STU 1 ENTER 4 / SAVE MEMCLR LOAD | %ROUNDED-X=E
 M16 | abacus: INFO on an exact, fully shown value adds nothing | STU 1 ENTER 4 / SEL 2 ROWINFO | %XLINE=÷_OF_1.0000,_4.0000

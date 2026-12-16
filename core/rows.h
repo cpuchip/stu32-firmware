@@ -113,6 +113,7 @@ uint32_t ab_rows_page_prev(const ab_calc *c, uint32_t before);    /* the newest 
 uint32_t ab_rows_page_next(const ab_calc *c, uint32_t after);     /* the oldest page row newer than after, 0 none */
 /* COPY's row: X's value (just placed, the stack lifted) linked to the row src, X holding it */
 void ab_rows_copy(ab_calc *c, uint32_t src);
+void ab_rows_matrix(ab_calc *c, bool edit, uint32_t src, bool lifted);    /* unit 109: DONE's row (abacus #24667) */
 /* The screen's window over the page, as drawn now: its top and bottom rows' serials (0 0 with no page line). The screen
    registers it (app_init, the host's runners); the selection asks it whether a move leaves the window */
 typedef void (*ab_rows_window_fn)(const ab_calc *c, uint32_t *top, uint32_t *bottom);

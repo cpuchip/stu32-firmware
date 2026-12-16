@@ -323,6 +323,7 @@ typedef struct {
     uint16_t run_op;
     int32_t run_arg;
     uint32_t run_x;         /* X's row when the run started */
+    bool view0;             /* unit 109: a report or the steps view was open when the key began */
     uint16_t rep_op;        /* unit 108 (abacus #24603): the row ENTER or EVAL makes from a report or EIGVC's pages, as
                                the key began: its name (CASSOLVE for SOLVE's report, MATEIGEN for EIGEN's, MATEIGVC for
                                the pages) and its link (the row the request's text came from, 0 from the list) */
@@ -429,6 +430,8 @@ typedef struct {
     int8_t cas_row;         /* unit 048: the report's row under the cursor: 0 the status, then a root each */
     bool cas_rep_eig;       /* T371 (§9): the report is EIGENVALUES's (its rows are roots, or the characteristic
                                polynomial, which ENTER puts in the list); set as each report opens */
+    bool cas_rep_rnd;       /* unit 109 (T391): the report's answers are rounded: the X it was worked from was, or casim
+                               answered DECIMAL_FORM (abacus #24638 rules 1, 2) */
     uint32_t cas_rep_row;   /* unit 094: the row the report's SOLVE read (X's on the stack, 0 from the list), which the
                                answer's row links to; with the report, not in the image */
     uint8_t eqn_note[AB_EQN_MAX + 2];   /* unit 057 (#5670 rule 1): each equation's label (AB_NOTE_*, 0 none), moved
@@ -539,6 +542,8 @@ typedef struct {
     int8_t step_vec;        /* T371 (§10): on EIGVC's vector page, the vector chosen (◀ ▶), from 0 */
     uint32_t step_row;      /* unit 108 (abacus #24603): the row EIGVC's matrix came from (X's), 0 from the list; what a
                                row ENTER or EVAL makes from its pages links to */
+    bool step_src_rnd, step_dec;    /* unit 109 (T391): the X EIGVC's pages were worked from was rounded; the page shown
+                               came back DECIMAL_FORM. Either makes what ENTER or EVAL takes from the page rounded */
     /* T371 (work/matrix-screen.md §3, A2): the matrix editor, RAM only (power off in it loses the draft, the stack as it
        was; an image's load, MEMORY CLEAR and CLEAR ALL close it). mat_ed: 0 closed, 1 asking the size (mat_nsz of its
        two digits in mat_sz), 2 the grid. mat_edit: EDIT's (DONE replaces X, LASTx the old X), else NEW's (DONE lifts
@@ -547,6 +552,10 @@ typedef struct {
        starts anew). Cell (r, k) is mat_cell[r * 4 + k], its text as typed ("" never typed: 0) */
     uint8_t mat_ed, mat_rows, mat_cols, mat_r, mat_k, mat_nsz, mat_sz[2];
     bool mat_edit, mat_typing;
+    bool mat_rnd;           /* unit 109 (T391): EDIT opened a rounded matrix (or casim's DECIMAL_FORM of it): DONE's is too */
+    uint32_t mat_src;       /* unit 109 (abacus #24667): the row of the matrix EDIT opened, which DONE's row links to */
+    int8_t mark_sel;        /* unit 109: a CAS verb on a selected row (093's COPY, then the verb): 1 + the copy's bit, which
+                               the verb read in place of X's before the key; 0 none */
     char mat_cell[16][AB_MAT_CELL];
     char mat_req[AB_MAT_REQ];   /* T371 (#24544 item 1): the matrix call's request as the stack keys build it, here and not
                                    on the calc task's stack, which casim's deepest call sits on */

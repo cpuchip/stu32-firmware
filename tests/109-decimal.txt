@@ -1,0 +1,19 @@
+# Unit 109 (T391, abacus #24642): condition 2, casim's DECIMAL_FORM, which no short key sequence reaches. This file runs
+# only on build/vectors-dec, built with -DAB_TEST_DECIMAL: cas_decimal and step_page_cs take every OK casim answer as
+# DECIMAL_FORM. Each line is one that tests/109-soroban.txt reads exact on the real build; here each must read rounded.
+# The values are unchanged (DECIMAL_FORM is an answer as before, CAS 019 rule 5). N01's line is the control: no casim.
+N01 | no casim: a typed 5 stays exact on this build | STU 5 | %ROUNDED-X=E
+F01 | DET: rounded | STU EQ:[[1,2],[3,4]] EQDROP MATDET | X=-2 %ROUNDED-X=R
+F02 | RANK: rounded | STU EQ:[[1,1],[2,2]] EQDROP MATRANK | X=1 %ROUNDED-X=R
+F03 | TRN's matrix: rounded | STU EQ:[[1,2],[3,4]] EQDROP MATTRN | %XEXPR=[[1,3],[2,4]] %ROUNDED-X=R
+F04 | INV's matrix (1/x through mat_work): rounded | STU EQ:[[1,2],[3,4]] EQDROP INV | %ROUNDED-X=R
+F05 | SIMP of 2+3: rounded | STU EQ:2+3 EQDROP CASSIMP | X=5 %ROUNDED-X=R
+F06 | EXPND: rounded | STU EQ:(X+1)^2 EQDROP CASEXP | %ROUNDED-X=R
+F07 | SOLVE's ENTER: rounded (the report's DECIMAL_FORM) | STU EQ:X^2-5×X+6=0 EQDROP CASSOLVE:X SST ENTER | X=2 %ROUNDED-X=R
+F08 | SOLVE's EVAL: rounded | STU EQ:2×X=3 EQDROP CASSOLVE:X SST CASEVAL | X=1.5 %ROUNDED-X=R
+F09 | EIGEN's ENTER: rounded | STU EQ:[[2,1],[1,2]] EQDROP MATEIGEN SST ENTER | X=1 %ROUNDED-X=R
+F10 | EIGVC's EVAL: rounded (the page's DECIMAL_FORM) | STU EQ:[[2,1],[1,2]] EQDROP MATEIGVC SST CASEVAL | X=1 %ROUNDED-X=R
+F11 | EIGVC's ENTER: rounded | STU EQ:[[2,1],[1,2]] EQDROP MATEIGVC SST ENTER | %ROUNDED-X=R
+F12 | NEW's matrix at DONE (casim reads the grid): rounded | STU MATNEW 1 1 5 MATDONE | %ROUNDED-X=R
+F13 | EDIT's matrix at DONE: rounded | STU EQ:[[1,2],[3,4]] EQDROP MATEDIT MATDONE | %ROUNDED-X=R
+F14 | the list's SIMP, inserted in the list: X untouched, exact | STU 5 EQ:2+3 CASSIMP | X=5 %ROUNDED-X=E

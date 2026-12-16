@@ -99,7 +99,10 @@ expect soft1=- 10
 send FRAMECRC
 # (unit 096: the root copied out of the report is rounded, ruling (b): ≈ before it; A98892E5 before)
 # (unit 100: →X on the page, SIMP beside Y and SOLVE beside X, where they read ? and nothing; EEC9832B before)
-expect framecrc: rows 21-205 64939EE0 10
+# (unit 109, T391: the root 3 is casim's exact answer, so no ≈ before it (abacus #24638 withdrew ruling (b)); 64939EE0
+# before. The replay's frames, old against new: only the ≈'s pixels differ (work/t391-evidence/u109-cas088-frame.txt);
+# replayed on the host, not rerun on the board)
+expect framecrc: rows 21-205 23D28F2E 10
 send X
 expect-min stack-free 8188 10
 # CONTROL: must FAIL

@@ -4023,12 +4023,28 @@ static bool cas_mat_text(const char *t, char *first, size_t cap)
 #endif
 
 #ifdef AB_CASIM
-static abn_status eig_open(ab_calc *c, const char *text, uint32_t src, bool *bad_arg);    /* T371 (§10, below) */
+static abn_status eig_open(ab_calc *c, const char *text, uint32_t src, bool rnd, bool *bad_arg);   /* T371 (§10) */
 static abn_status cas_refusal(ab_calc *c, int op, casim_status cs, const char *out, const char *repl, const char *repl2);
 
-/* SOLVE's report opened on casim's line out (unit 048; T371: EIGENVALUES's, eig, from cas_step or EIGEN's key) */
-static void cas_report_open(ab_calc *c, const char *out, bool eig, int model, bool onx)
+/* Unit 109 (T391, abacus #24638 rule 2): casim's DECIMAL_FORM is an answer as before (CAS 019 rule 5) but rounded: the
+   rounding flag notes it, as the engine's would, and the caller learns it. A build with AB_TEST_DECIMAL takes every OK
+   as DECIMAL_FORM (abacus #24642: no short key sequence reaches one; tests/109-decimal.txt runs on that build) */
+static bool cas_decimal(casim_status *cs)
 {
+#ifdef AB_TEST_DECIMAL
+    if (*cs == CASIM_OK) *cs = CASIM_DECIMAL_FORM;
+#endif
+    if (*cs != CASIM_DECIMAL_FORM) return false;
+    *cs = CASIM_OK;
+    abn_round_note();
+    return true;
+}
+
+/* SOLVE's report opened on casim's line out (unit 048; T371: EIGENVALUES's, eig, from cas_step or EIGEN's key). rnd
+   (unit 109): its answers are rounded (the X it was worked from was, or DECIMAL_FORM) */
+static void cas_report_open(ab_calc *c, const char *out, bool eig, int model, bool onx, bool rnd)
+{
+    c->cas_rep_rnd = rnd;
     if (!c->cas_cplx && model != 33 && !strcmp(out, "NO REAL ROOTS"))
         out = eig ? "NO REAL ROOTS. MATRIX3 CPLX ON"    /* T371: the page EIGEN is on (A7) */
                   : "NO REAL ROOTS. CAS3 CPLX ON";     /* 076: where to turn it on (stu-discover; a 33s equation has no
@@ -4079,7 +4095,8 @@ static abn_status cas_step(ab_calc *c, int op, int var, const char *repl, const 
                                                    around it are); its BAD_ARG, anything else, falls to casim_run below,
                                                    which names the refusal: UNSUPPORTED EIGENVECTORS (#24544 item 5) */
             bool bad = false;
-            abn_status st = eig_open(c, text, onx ? c->x.row : 0, &bad);  /* (unit 108: its rows' link) */
+            abn_status st = eig_open(c, text, onx ? c->x.row : 0, onx && c->x.rounded, &bad);  /* (unit 108: its rows'
+                                                   link; 109: the X's bit) */
             if (!bad) return st;
         }
     }
@@ -4093,9 +4110,9 @@ static abn_status cas_step(ab_calc *c, int op, int var, const char *repl, const 
         snprintf(c->cas_bad, sizeof c->cas_bad, "EIGENVECTORS");
         return ABN_CAS_UNSUPPORTED;
     }
-    if (cs == CASIM_DECIMAL_FORM) cs = CASIM_OK;    /* CAS 019 rule 5: fractions past the cap or the arena, so casim's
+    bool dec = cas_decimal(&cs);                /* CAS 019 rule 5: fractions past the cap or the arena, so casim's
                                                    answer in 4f24e3e's decimal form: an answer as before (its label waits
-                                                   on Michael's word, abacus #8809) */
+                                                   on Michael's word, abacus #8809); unit 109: rounded */
     bool ext = op == CASIM_SOLVE || op == CASIM_INTEGRATE || op == CASIM_FACTOR;     /* unit 048's keys */
     if (ext) {
         if (c->intr_after > 0 && --c->intr_after == 0) c->intr = true;     /* the tests' interrupt */
@@ -4109,7 +4126,7 @@ static abn_status cas_step(ab_calc *c, int op, int var, const char *repl, const 
         return cas_rows(c, op, out);            /* units 057, 070 */
     bool eig = op == CASIM_MATRIX && strstr(text, "EIGENVALUES(");     /* T371 (§9): solve's line, casim's whole text */
     if ((op == CASIM_SOLVE || eig) && cs == CASIM_OK) {     /* a report, not an equation: its view opens on the status row */
-        cas_report_open(c, out, eig, model, onx);
+        cas_report_open(c, out, eig, model, onx, (onx && c->x.rounded) || dec);
         if (!eig) step_keep(c, &rq, NULL);      /* unit 095: its steps, while the report is open (EIGENVALUES has none) */
         return ABN_OK;
     }
@@ -4967,7 +4984,7 @@ static abn_status mat_work(ab_calc *c, const char *text, ab_val *r)
     casim_req rq = {CASIM_MATRIX, text, AB_MODEL_STU, 0, NULL, AB_MODEL_STU,
                     (int)c->angle | (c->cas_cplx ? CASIM_COMPLEX : 0), NULL};
     casim_status cs = casim_run(&rq, out, sizeof out, ab_cas_arena, sizeof ab_cas_arena);
-    if (cs == CASIM_DECIMAL_FORM) cs = CASIM_OK;    /* (CAS 019 rule 5, as cas_step) */
+    cas_decimal(&cs);                           /* (CAS 019 rule 5, as cas_step; unit 109: rounded) */
     if (cs != CASIM_OK) return cas_refusal(c, CASIM_MATRIX, cs, out, NULL, NULL);
     if (strstr(text, "EIGENVALUES(") || strstr(text, "EIGENVECTORS(")) {  /* (a line or pages, never a value: casim
                                                    answers these whole texts only, so a key can't reach here) */
@@ -5088,7 +5105,7 @@ static abn_status mat_edit_x(ab_calc *c)
     casim_req rq = {CASIM_MATRIX, x, AB_MODEL_STU, 0, NULL, AB_MODEL_STU,
                     (int)c->angle | (c->cas_cplx ? CASIM_COMPLEX : 0), NULL};
     casim_status cs = casim_run(&rq, out, sizeof out, ab_cas_arena, sizeof ab_cas_arena);
-    if (cs == CASIM_DECIMAL_FORM) cs = CASIM_OK;
+    bool dec = cas_decimal(&cs);
     if (cs != CASIM_OK) return cas_refusal(c, CASIM_MATRIX, cs, out, NULL, NULL);
     if (strncmp(out, "[[", 2)) return ABN_DOMAIN;
     int rows = 0, cols = 0, k = 0, depth = 0, n = 0;
@@ -5120,6 +5137,8 @@ static abn_status mat_edit_x(ab_calc *c)
     memcpy(c->mat_cell, cell, sizeof cell);
     c->mat_ed = 2;
     c->mat_edit = true;
+    c->mat_rnd = c->x.rounded || dec;           /* (unit 109: DONE's matrix is rounded when this one was) */
+    c->mat_src = c->x.row;                      /* (unit 109: DONE's row links to it) */
     c->mat_rows = (uint8_t)rows, c->mat_cols = (uint8_t)cols;
     return ABN_OK;
 }
@@ -5169,13 +5188,17 @@ static abn_status mat_done(ab_calc *c)
     if (mat_grid_text(c, t, sizeof t) < 0) return ABN_CAS_TOO_LONG;
     abn_status st = mat_work(c, t, &v);
     if (st != ABN_OK) return st;
-    if (c->mat_edit) {
+    bool edit = c->mat_edit, lifted = !edit && c->lift;
+    v.rounded = (edit && c->mat_rnd) || abn_round_seen();  /* unit 109 (T391): the cells are as typed (exact) unless
+                                                   EDIT opened a rounded matrix; casim's DECIMAL_FORM or the read rounds */
+    if (edit) {
         c->lastx = c->x;
         c->x = v;
     } else {
         place_val(c, v);
     }
     c->lift = true;
+    ab_rows_matrix(c, edit, c->mat_src, lifted);    /* unit 109 (abacus #24667): DONE's row, as a typed number's */
     ab_mat_clear(c);
     return ABN_OK;
 #else
@@ -5311,14 +5334,14 @@ static abn_status mat_key(ab_calc *c, ab_op op)
     if (n < 0 || n >= AB_MAT_REQ) return ABN_CAS_TOO_LONG;
     c->step_op = 0;                             /* (unit 095: a new CAS op replaces the steps' request) */
     c->step_ans[0] = '\0';
-    if (op == AB_MATEIGVC) return eig_open(c, text, c->x.row, NULL);  /* §10: its pages, X kept */
+    if (op == AB_MATEIGVC) return eig_open(c, text, c->x.row, c->x.rounded, NULL);   /* §10: its pages, X kept */
     if (op == AB_MATEIGEN) {
         casim_req rq = {CASIM_MATRIX, text, AB_MODEL_STU, 0, NULL, AB_MODEL_STU,
                         (int)c->angle | (c->cas_cplx ? CASIM_COMPLEX : 0), NULL};
         casim_status cs = casim_run(&rq, out, sizeof out, ab_cas_arena, sizeof ab_cas_arena);
-        if (cs == CASIM_DECIMAL_FORM) cs = CASIM_OK;
+        bool dec = cas_decimal(&cs);
         if (cs != CASIM_OK) return cas_refusal(c, CASIM_MATRIX, cs, out, NULL, NULL);
-        cas_report_open(c, out, true, AB_MODEL_STU, true);
+        cas_report_open(c, out, true, AB_MODEL_STU, true, c->x.rounded || dec);
         return ABN_OK;
     }
     ab_val r;
@@ -5473,6 +5496,8 @@ static abn_status do_arg(ab_calc *c, ab_op op, int arg);
 typedef struct {
     uint8_t lv[4], lastx, ans, var[27];
     ab_val x, y;
+    bool view, rep_rnd, eqn_eval;   /* unit 109: a report or EIGVC's pages open, their answers' bit; an equation's prompt
+                                       from the keyboard (ENTER's or XEQ's evaluation, not SOLVE's, ∫'s or a program's) */
 } mark_pre;
 
 static void mark_begin(const ab_calc *c, mark_pre *m)
@@ -5482,6 +5507,10 @@ static void mark_begin(const ab_calc *c, mark_pre *m)
     m->lastx = c->lastx.rounded, m->ans = c->ans.rounded;
     for (int i = 0; i < 27; i++) m->var[i] = c->var[i].rounded;
     m->x = c->x, m->y = c->y;
+    bool pages = c->step_open && ab_eig_pages(c);
+    m->view = c->cas_rep[0] || pages;
+    m->rep_rnd = pages ? c->step_src_rnd || c->step_dec : c->cas_rep_rnd;
+    m->eqn_eval = c->stop == AB_STOP_INPUT && (c->eqn_pending == 1 || c->eqn_pending == 2) && !c->running && !c->active;
     abn_round_clear();
 }
 
@@ -5513,7 +5542,10 @@ static bool mark_tracked(ab_op op, int arg)
     case AB_NOR:
     case AB_RCL: case AB_RCLADD: case AB_RCLSUB: case AB_RCLMUL: case AB_RCLDIV:
     case AB_NSUM: case AB_SIGMAPLUS: case AB_SIGMAMINUS:   /* (n: a count) */
-        return true;
+    case AB_CASSIMP: case AB_CASEXP:            /* unit 109 (T391, abacus #24638): casim's answer is exact unless an */
+    case AB_MATDET: case AB_MATTRN: case AB_MATINV: case AB_MATRANK: case AB_MATRREF: case AB_MATNORM:  /* operand was */
+    case AB_MATLSOLVE: case AB_MATDOT: case AB_MATCROSS: case AB_MATPROJ:  /* rounded, it was DECIMAL_FORM, or reading */
+        return true;                            /* it rounded (cas_decimal and the read note the flag) */
     case AB_CONST:
         return const_exact(arg);
     default:
@@ -5566,8 +5598,14 @@ static void mark_end(ab_calc *c, ab_op op, int arg, abn_status st, const mark_pr
     if ((st != ABN_OK && st != ABN_CLAMPED) || c->prgm || c->entry.active || c->cpart || c->vlen) return;
     bool seen = abn_round_seen() || st == ABN_CLAMPED;
     switch (c->rowctx.route) {
-    case AB_ROUTE_REPORT:                       /* SOLVE's report: a number copied or evaluated out of it, (b) */
-        if ((op == AB_ENTER || op == AB_CASEVAL) && !ab_cas_report(c)) c->x.rounded = 1;
+    case AB_ROUTE_REPORT:                       /* SOLVE's report: a number copied or evaluated out of it. Unit 109
+                                                   (T391, #24638, withdrawing 096's ruling (b)): rounded when the X it was
+                                                   worked from was, casim gave DECIMAL_FORM, or EVAL's arithmetic or the
+                                                   read rounded; EIGEN's and EIGVC's the same. Only when the key took a
+                                                   value and closed the view (ENTER on the status row or on EIGVC's
+                                                   eigenvalue page changes nothing: X keeps its bit) */
+        if ((op == AB_ENTER || op == AB_CASEVAL) && m->view && !ab_cas_report(c) && !(c->step_open && ab_eig_pages(c)))
+            c->x.rounded = m->rep_rnd || seen;
         return;
     case AB_ROUTE_ALG: case AB_ROUTE_EQN:       /* a line or an equation evaluated: its arithmetic's flag, a rounded
                                                    letter it read noting it (eqn.c); a solver's root rounded */
@@ -5586,9 +5624,13 @@ static void mark_end(ab_calc *c, ab_op op, int arg, abn_status st, const mark_pr
     ab_rowop o = ab_rows_op(op, arg);
     switch (o.kind) {
     case AB_ROWK_OP: {
+        if ((op == AB_CASSIMP || op == AB_CASEXP) && !m->view && (c->cas_rep[0] || c->step_open))
+            break;                              /* (unit 109: only a view opened, X as it was: its bit kept) */
         bool in = false, tracked = mark_tracked(op, arg);
         for (int i = 0; i < 4; i++)
             if (o.reads >> i & 1) in = in || m->lv[i];
+        if (c->mark_sel) in = c->mark_sel > 1;  /* (unit 109: a verb on a selected row read the copy, not X: a CAS verb
+                                                   reads X alone) */
         if (o.src == AB_ROWSRC_VAR && mark_letter(arg) >= 0) in = in || m->var[mark_letter(arg)];
         else if (o.src == AB_ROWSRC_VAR) in = true;     /* (an indirect register keeps no mark: rounded) */
         if (o.src == AB_ROWSRC_LASTX) in = in || m->lastx;
@@ -5602,6 +5644,11 @@ static void mark_end(ab_calc *c, ab_op op, int arg, abn_status st, const mark_pr
         break;
     }
     case AB_ROWK_RUN:                           /* a program or a solver: rounded when it stops (an untracked path) */
+        if (op == AB_RS && m->eqn_eval)
+            break;                              /* unit 109 (abacus #24647): R/S at an equation's prompt from the keyboard
+                                                   stores the letter (X's bit with it) and prompts again or evaluates;
+                                                   eqn_step marks the value by its own arithmetic and the letters it read,
+                                                   as an equation that never prompted. SOLVE's, ∫'s and a program's stay */
         if (c->stop != AB_STOP_SLICE) mark_run_end(c);
         break;
     case AB_ROWK_LETTER:
@@ -5628,6 +5675,7 @@ abn_status ab_do_arg(ab_calc *c, ab_op op, int arg)
 {
     mark_pre m;
     mark_begin(c, &m);
+    c->mark_sel = 0;                            /* (unit 109: set by sel_key's CAS verbs during this key) */
     ab_rows_key_begin(c, op, arg);
     abn_status st = do_arg(c, op, arg);
     mark_end(c, op, arg, st, &m);
@@ -5789,6 +5837,7 @@ static abn_status sel_key(ab_calc *c, ab_op op, int arg, bool *handled)
                                                    the verb refuses a number in X, nothing changed (the list, the
                                                    selection, the stack, LASTx); it copied first, then refused */
         abn_status st = sel_copy(c, c->sel_row);    /* a verb: COPY, then the verb on X */
+        if (st == ABN_OK) c->mark_sel = (int8_t)(1 + (c->x.rounded ? 1 : 0));  /* (unit 109: the verb reads the copy) */
         *handled = st != ABN_OK;
         return st;
     }
@@ -5867,6 +5916,10 @@ static abn_status step_page_cs(ab_calc *c, int k, int *why)  /* (why: casim's st
     casim_step_info in = {0, 0, 0, 0};
     char out[220];
     casim_status cs = casim_step(&rq, k, CASIM_STEPS_ONE_LINE, &in, out, sizeof out, ab_cas_arena, sizeof ab_cas_arena);
+#ifdef AB_TEST_DECIMAL
+    if (cs == CASIM_OK) cs = CASIM_DECIMAL_FORM;    /* (unit 109: the forced build, as cas_decimal) */
+#endif
+    c->step_dec = cs == CASIM_DECIMAL_FORM;     /* (unit 109: the page shown; ENTER or EVAL from it is rounded) */
     if (why) *why = (int)cs;
     if (c->intr_after > 0 && --c->intr_after == 0) c->intr = true;     /* the tests' interrupt */
     if (c->intr) {
@@ -5971,7 +6024,7 @@ bool ab_eig_vec(const ab_calc *c, int i, char *out, int size)
 /* EIGVC (and SIMP of a typed EIGENVECTORS( text): the request kept as the pager's, its pages opened on page 0; a
    refusal on page 0 is the matrix call's (ENTRY NOT NUMERIC, SIZE MISMATCH, ...), nothing opened */
 #ifdef AB_CASIM   /* (unit 108: called only from AB_CASIM code) */
-static abn_status eig_open(ab_calc *c, const char *text, uint32_t src, bool *bad_arg)
+static abn_status eig_open(ab_calc *c, const char *text, uint32_t src, bool rnd, bool *bad_arg)
 {
     int why = CASIM_OK;
     if (strlen(text) >= sizeof c->step_eqn) return ABN_CAS_TOO_LONG;
@@ -5982,6 +6035,7 @@ static abn_status eig_open(ab_calc *c, const char *text, uint32_t src, bool *bad
     c->step_angle = (int)c->angle | (c->cas_cplx ? CASIM_COMPLEX : 0);
     snprintf(c->step_eqn, sizeof c->step_eqn, "%s", text);
     c->step_row = src;                          /* (unit 108: what a row from its pages links to) */
+    c->step_src_rnd = rnd;                      /* (unit 109: the X it was worked from was rounded) */
     c->step_open = true;
     abn_status st = step_page_cs(c, 0, &why);
     if (st != ABN_OK) ab_steps_clear(c);

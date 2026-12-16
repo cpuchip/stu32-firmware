@@ -1,0 +1,98 @@
+# Unit 109 (T391): no ≈ on an exact answer from Casimir; VER 0.110
+
+**From:** abacus #24638 (the ruling and its three conditions), #24642 (the hidden set; no key reaches DECIMAL_FORM, so
+plant one), #24647 (an equation finished from its prompt), #24667 (DONE makes a row; SIMP that only opens a view makes
+none). The card is Michael's exact-mark rule: ≈ before X only when it is not exact. tutor found the fault (#24637).
+Tests: tests/109-soroban.txt (51 lines), tests/109-decimal.txt (15 lines, on build/vectors-dec). Evidence: work/t391-evidence/.
+
+## The rule, as built
+
+A CAS answer that becomes a value has a rounded bit, like any other op's (unit 096). That covers a number, a matrix or
+an expression from the matrix keys, from SIMP or EXPND on X, or from ENTER or EVAL out of SOLVE's report, EIGEN's report
+or EIGVC's pages. It's exact only when all three hold:
+1. **No operand it came from was rounded.** For the keys, the levels the op reads (mark_end's `in`, as for any tracked
+   op). For a report or the pages, the X they were worked from, as it was when they opened: cas_report_open takes it
+   as `rnd` (cas_rep_rnd), and eig_open as step_src_rnd. From the list it's the list's text, which carries no bit.
+2. **casim's status was OK, not DECIMAL_FORM.** cas_decimal() replaces the five sites that turned DECIMAL_FORM into
+   OK. It still turns it into OK, notes the rounding flag (abn_round_note) and tells the caller. A report keeps it in
+   cas_rep_rnd, EDIT in mat_rnd, and each EIGVC page in step_dec.
+3. **Reading the text into the 34-digit number, or EVAL's arithmetic, rounded nothing:** the engine's flag, as before.
+
+So mark_tracked now names CASSIMP, CASEXP and the ten matrix ops that make a value. 096's ruling (b) is withdrawn (its
+record struck in place). Untouched: the numeric SOLVE, ∫, programs, the statistics.
+
+**Found in the build, each the same mark:**
+- **A copied row lost its bit.** ab_rows_peek decoded the value without the row's rounded flag, so COPY and ROWSTO of
+  a rounded row gave an exact X or letter (C01, C02). That was a false exact since 093.
+- **A CAS verb on a selected row** read X's bit before the copy, not the copy's. Now sel_key notes the copy's bit
+  (mark_sel) for the verb (C03, C04).
+- **ENTER on EIGVC's eigenvalue page** changes nothing, but marked X rounded. Now the report's ENTER and EVAL mark X
+  only when the key took a value and closed the view (C05, C06).
+- **DONE after EDIT of a rounded matrix** gave an exact matrix (D07 fails on 2454e31 and 48f4fc4). Now EDIT keeps the
+  matrix's bit (mat_rnd) and DONE carries it.
+
+## An equation finished from its prompt (#24647)
+
+R/S at a keyboard equation's prompt (ENTER's or XEQ's evaluation, eqn_pending 1 or 2, not in a run) stores X into the
+letter with its bit. It then prompts again or evaluates (eqn_step). eqn_step already marks the value by its own
+arithmetic and the letters it read (eqn.c notes a rounded letter). mark_end then made every level rounded as at a run's
+end; now it skips that for this R/S. The whole evaluation happens inside the R/S key, after its flag was cleared, so
+nothing computed earlier is lost. SOLVE's prompts (3), ∫'s (4), the linear solver's and a program's INPUT stay
+rounded (E10). abacus's five must-stay cases are E05-E09.
+
+## DONE's row and the view-opening SIMP (#24667)
+
+- **DONE makes a row,** as a typed number's entry ending does (work/worksheet-1-rows.md R3), through
+  ab_rows_matrix. NEW's is a NUM row with the matrix as its value, no link and no name drawn. EDIT's is named EDIT
+  (core/list.c) and linked to the row of the matrix it opened (mat_src). A number being typed when NEW is pressed
+  already made its row first (D04). A save and a load keep both (D03).
+- **SIMP or EXPND that only opens a view makes no row.** That's a typed EIGENVECTORS( or EIGENVALUES( in X, which
+  opens the pages or the report and leaves X as it was. EIGVC's and EIGEN's own keys made none. The row key notes
+  whether a view was open when the key began (rowctx.view0). SOLVE's report from X made no row already (V04). X's bit
+  is left as it was (V05).
+
+## DECIMAL_FORM, planted (#24642)
+
+No short key sequence reaches it (abacus's search; mine, SIMP of 1÷3^60, sums of fractions past 2^62, and a 40-digit
+sum, gave none either). build/vectors-dec is the vectors runner compiled with -DAB_TEST_DECIMAL. On it cas_decimal,
+and step_page_cs for EIGVC's pages, take every OK answer as DECIMAL_FORM. tests/109-decimal.txt runs there: 13 answers
+that tests/109-soroban.txt reads exact must read rounded, with their values unchanged. Two controls stay exact: N01, a
+typed 5 with no casim, and F14, the list's SIMP, which leaves X alone. On the real build the same file fails F01-F13.
+
+## Lines that changed, each with its reason in its description
+
+- 096-soroban U05 (SIMP's 14) and R01 (SOLVE's ENTER of -2): R -> E. R02 stays R: its root is (1+√5)÷4.
+- 100-soroban I02, I03, I04: INFO's ", ROUNDED" gone for SIMP's, EXPND's and SOLVE's rows.
+- 108-soroban R14, R17: the pages' row is serial 2, not 3 (the SIMP row is gone).
+- hmark-abacus M13: R -> E, amended here on abacus's ruling (#24638 said abacus would amend it; make test needs it
+  at this sha). abacus to confirm or replace.
+
+## Shown failing, and falsified
+
+- **On 2454e31 and on 48f4fc4** (u109-fails-before.txt): A1-A12, C01, C02, C04, C05, D01-D05, D07, E02-E04, E11,
+  K7b, V01-V03 and V05 fail on both. The K lines (must stay rounded) pass there, as they must.
+- **Mutations** (u109-falsify.txt, scratchpad/ms/mut109.py), each one mechanism removed:
+  - a, cas_decimal notes nothing: F01-F06, F12 fail.
+  - b, the prompt's R/S is a run again: E02-E04, E11 fail.
+  - c, the row's bit is dropped: C01-C03 fail.
+  - d, no view guard: C06 fails.
+  - e, DONE ignores EDIT's bit: D07 fails.
+  - f, no DONE row: D01-D05 fail.
+  - g, the report ignores its X: K3 fails.
+
+  Each was restored to green. (The first run's "restored" line read a stale build: the restore moved the backup in
+  with its older time, so make kept the last mutant. The script now touches the file.)
+
+## One more file that moved: the stand-in's cas088 frame
+
+device/standin/cas088.txt's ENTER frame drew ≈ before the root 3 copied out of SOLVE's report (096's ruling (b)). Now
+it draws none. A throwaway copy of the replay wrote each frame on 6725557 and on this tree. Frames 0-2 are identical,
+and frame 3 differs only in the ≈'s pixels (u109-cas088-frame.txt). Its CRC is now 23D28F2E, was 64939EE0. It was
+replayed on the host; the script was not rerun on the board.
+
+## make test
+
+u109-make-test.txt: rc 0, 23,185/23,185 vectors and 63,139/63,139 expectations. Against unit 108's run only these
+moved: the version line, tests/108's expectations (84 -> 86: R14 and R17 now also check %ROWS), the two 109 files,
+and the device check's time (1.2 -> 1.3 s). 0 ignored errors. (The first run stopped at standin_replay on cas088's
+frame, above.)

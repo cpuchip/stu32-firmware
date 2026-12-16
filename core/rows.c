@@ -303,6 +303,8 @@ bool ab_rows_peek(const ab_calc *c, uint32_t serial, ab_val *out, char *text, si
 {
     ab_row r;
     if (!ab_rows_find(c, serial, &r) || !ab_val_decode(r.val, r.vlen, out, text, tcap)) return false;
+    if (out) out->rounded = (r.flags & AB_ROWF_ROUNDED) ? 1 : 0;   /* unit 109 (T391): the row's bit with its value; COPY
+                                                   and ROWSTO of a rounded row made an exact X or letter */
     out->row = serial;
     return true;
 }
@@ -313,9 +315,11 @@ abn_status ab_rows_value(ab_calc *c, uint32_t serial, ab_val *out)
     ab_val v;
     if (!ab_rows_peek(c, serial, &v, t, sizeof t)) return ABN_DOMAIN;
     if (v.kind == AB_EXPR) {
+        uint8_t rd = v.rounded;
         abn_status st = ab_expr_new(c, t, &v);
         if (st != ABN_OK) return st;
         v.row = serial;
+        v.rounded = rd;                         /* (unit 109: kept through the new text) */
     }
     *out = v;
     return ABN_OK;
@@ -460,6 +464,7 @@ void ab_rows_key_begin(ab_calc *c, ab_op op, int arg)
     }
     r->nread = 0;
     r->more = false;
+    r->view0 = c->cas_rep[0] || c->step_open;   /* (unit 109: a view open before the key) */
     if (c->step_open && ab_eig_pages(c))        /* unit 108: EIGVC's pages, over any report */
         r->rep_op = AB_MATEIGVC, r->rep_row = c->step_row;
     else
@@ -578,6 +583,10 @@ void ab_rows_key_end(ab_calc *c, ab_op op, int arg, abn_status st)
                 r->run_arg = arg;
                 r->run_x = r->pre[0];
                 if (c->stop != AB_STOP_SLICE) end_run(c);
+            } else if (o.kind == AB_ROWK_OP && (op == AB_CASSIMP || op == AB_CASEXP) && !r->view0 &&
+                       (c->cas_rep[0] || c->step_open)) {
+                /* unit 109 (abacus #24667): SIMP or EXPND that only opened pages or a report (a typed EIGENVECTORS( or
+                   EIGENVALUES(), X as it was: no row, as EIGVC's and EIGEN's own keys make none */
             } else if (o.kind == AB_ROWK_OP) {
                 make_op(c, op, arg, &o);
             } else if (o.kind == AB_ROWK_LETTER) {
@@ -670,6 +679,24 @@ uint32_t ab_rows_page_next(const ab_calc *c, uint32_t after)
         if (s > after && page_row(c, s)) return s;
     }
     return 0;
+}
+
+/* Unit 109 (abacus #24667, work/worksheet-1-rows.md R3): the matrix editor's DONE, as a typed number's entry ending.
+   NEW's: a row with the matrix as its value, no link, no name drawn (a typed number's, NUM). EDIT's: a row named EDIT,
+   linked to the row of the matrix it opened. lifted: DONE pushed the stack (NEW's), so the levels' rows moved up */
+void ab_rows_matrix(ab_calc *c, bool edit, uint32_t src, bool lifted)
+{
+    ab_rowctx *r = &c->rowctx;
+    uint32_t link[1] = {src};
+    c->x.bare = 0;
+    if (!r->on) return;
+    uint32_t s = append(c, edit ? AB_MATEDIT : AB_ROW_OP_NUM, 0, 0, link, edit && src ? 1 : 0, NULL, 0, &c->x);
+    if (!s) return;
+    c->x.row = s;
+    if (lifted)
+        for (int i = 3; i > 0; i--) r->pre[i] = r->pre[i - 1], r->lv0[i] = r->lv0[i - 1];
+    r->pre[0] = s;
+    r->lv0[0] = c->x;
 }
 
 void ab_rows_copy(ab_calc *c, uint32_t src)

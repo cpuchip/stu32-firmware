@@ -1,0 +1,64 @@
+# Unit 109 (T391; abacus #24638, #24642, #24647, #24667; VER 0.110). Michael's rule (card exact-mark): ≈ before X only
+# when it is not exact. A CAS answer that becomes a number or a matrix (the matrix keys, SIMP, EXPND, and ENTER or EVAL
+# out of SOLVE's, EIGEN's and EIGVC's pages) is exact only when no operand it came from was rounded (for a report or a
+# page, the X it was worked from, as it was then), casim's status was OK and not DECIMAL_FORM, and reading its text (or
+# EVAL's arithmetic) rounded nothing. 096's ruling (b) is withdrawn. A1-A12 fail on 2454e31 (they read R there).
+A1 | DET of [[1,2],[3,4]]: -2, exact | STU EQ:[[1,2],[3,4]] EQDROP MATDET | X=-2 %ROUNDED-X=E
+A2 | RANK: 1, exact | STU EQ:[[1,1],[2,2]] EQDROP MATRANK | X=1 %ROUNDED-X=E
+A3 | DOT: 32, exact | STU EQ:[[1],[2],[3]] EQDROP EQ:[[4],[5],[6]] EQDROP MATDOT | X=32 %ROUNDED-X=E
+A4 | NORM of [[3],[4]]: 5, exact | STU EQ:[[3],[4]] EQDROP MATNORM | X=5 %ROUNDED-X=E
+A5 | DET of [[0.5,0],[0,0.25]]: 0.125, exact | STU EQ:[[0.5,0],[0,0.25]] EQDROP MATDET | X=0.125 %ROUNDED-X=E
+A6 | EIGEN's ENTER: 1, exact | STU EQ:[[2,1],[1,2]] EQDROP MATEIGEN SST ENTER | X=1 %ROUNDED-X=E
+A7 | EIGVC's EVAL: 1, exact | STU EQ:[[2,1],[1,2]] EQDROP MATEIGVC SST CASEVAL | X=1 %ROUNDED-X=E
+A8 | SOLVE's ENTER on X^2-5×X+6=0: 2, exact | STU EQ:X^2-5×X+6=0 EQDROP CASSOLVE:X SST ENTER | X=2 %ROUNDED-X=E
+A9 | SOLVE's EVAL on 2×X=3: 1.5, exact | STU EQ:2×X=3 EQDROP CASSOLVE:X SST CASEVAL | X=1.5 %ROUNDED-X=E
+A10 | SIMP of 2+3: 5, exact | STU EQ:2+3 EQDROP CASSIMP | X=5 %ROUNDED-X=E
+A11 | TRN's matrix carries no bit, as INV's | STU EQ:[[1,2],[3,4]] EQDROP MATTRN | %XEXPR=[[1,3],[2,4]] %ROUNDED-X=E
+A12 | DET of 0 from the list's matrix: no ≈ before 0 | STU EQ:[[1,2],[2,4]] EQDROP MATDET | X=0 %ROUNDED-X=E %XMARK=_
+A13 | INV's matrix, exact (as on 2454e31) | STU EQ:[[1,2],[3,4]] EQDROP INV | %XEXPR=[[-4,2],[3,-1]]÷2 %ROUNDED-X=E
+# Must stay ≈ (a false exact is the hard fail)
+K1 | DET from a rounded 1 (3 INV IP 1 +, times [[1,0],[0,3]]): 3, rounded | STU 3 INV IP 1 + EQ:[[1,0],[0,3]] EQDROP * MATDET | X=3 %ROUNDED-X=R
+K2 | SOLVE X^2=2, EVAL: √2, rounded | STU EQ:X^2=2 EQDROP CASSOLVE:X SST CASEVAL | %ROUNDED-X=R
+K3 | a report worked from a rounded X: its root rounded (rule 1, X as it was then) | STU 3 INV IP 1 + EQ:X^2-4 EQDROP * CASSOLVE:X SST ENTER | %ROUNDED-X=R
+K4 | EIGVC's pages from a rounded matrix: EVAL rounded | STU 3 INV IP 1 + EQ:[[2,1],[1,2]] EQDROP * MATEIGVC SST CASEVAL | X=1 %ROUNDED-X=R
+K5 | EIGEN's report from a rounded matrix: ENTER rounded | STU 3 INV IP 1 + EQ:[[2,1],[1,2]] EQDROP * MATEIGEN SST ENTER | X=1 %ROUNDED-X=R
+K6 | SIMP of a rounded X: rounded | STU 3 INV IP 1 + EQ:X+X EQDROP * CASSIMP | %ROUNDED-X=R
+K7 | LSOLV with a rounded X: rounded (rule 1, either operand); K7b the same exact | STU EQ:[[1,0],[0,1]] EQDROP 3 INV IP 1 + EQ:[[1],[2]] EQDROP * MATLSOLVE | %XEXPR=[[1],[2]] %ROUNDED-X=R
+K7b | LSOLV, both exact: exact | STU EQ:[[1,0],[0,1]] EQDROP EQ:[[1],[2]] EQDROP MATLSOLVE | %XEXPR=[[1],[2]] %ROUNDED-X=E
+K8 | a sum past 34 digits: rounded | STU EQ:1234567890123456789012345678901234567890+1 EQDROP CASSIMP | %ROUNDED-X=R
+# An equation finished from its prompt (abacus #24647): marked as one that never prompted, by its own arithmetic and the
+# letters it read. SOLVE's prompts, ∫'s and a program's INPUT stay rounded. E02-E03 fail on 2454e31.
+E01 | 4×2 by XEQ, no prompt: exact (as before) | STU EQ:4×2 XEQ | X=8 %ROUNDED-X=E
+E02 | 4×X at the prompt's 2: exact | STU EQ:4×X XEQ 2 RS | X=8 %ROUNDED-X=E
+E03 | 2 STO X, then 4×X's prompt answered: exact | STU 2 STO:X EQ:4×X XEQ RS | X=8 %ROUNDED-X=E
+E04 | ENTER's evaluation of A=B×2 at 3: exact, and A | STU EQ:A=B×2 ENTER 3 RS RCL:A | X=6 %ROUNDED-X=E %ROUNDED-Y=E
+E05 | 1÷3+X at 1: rounded | STU EQ:1÷3+X XEQ 1 RS | %ROUNDED-X=R
+E06 | 1÷A+B at 3 and 1: rounded | STU EQ:1÷A+B XEQ 3 RS 1 RS | %ROUNDED-X=R
+E07 | 4×X at a rounded 2 (3 INV IP 2 +): rounded | STU EQ:4×X XEQ 3 INV IP 2 + RS | %ROUNDED-X=R
+E08 | 1÷X at 3: rounded | STU EQ:1÷X XEQ 3 RS | %ROUNDED-X=R
+E09 | π×X at 2: rounded | STU EQ:π×X XEQ 2 RS | %ROUNDED-X=R
+E10 | SOLVE's prompt answered: rounded (a solver) | STU EQ:A×X=6 SOLVE:X 2 RS | %ROUNDED-X=R
+E11 | the next prompt shows its letter's value and bit (A+B at 1, B's prompt) | STU EQ:A+B XEQ 1 RS | %ROUNDED-X=E
+# DONE makes a row (abacus #24667, work/worksheet-1-rows.md R3): NEW's has the matrix as its value, no link, no name
+# drawn (a typed number's); EDIT's is named EDIT, linked to the row of the matrix it opened. D01-D05 fail on 48f4fc4.
+D01 | two NEWs, then +: two rows, + linked to both | STU MATNEW 1 1 5 MATDONE MATNEW 1 1 7 MATDONE + | %XEXPR=[[12]] %ROWS=3 %ROW-1=3:ADD:1,2:E:[[12]] %ROW-2=2:NUM:-:E:[[7]] %ROW-3=1:NUM:-:E:[[5]]
+D02 | EDIT, then DET: EDIT's row linked to the matrix, DET's to EDIT's | STU EQ:[[1,2],[3,4]] EQDROP MATEDIT 9 MATDONE MATDET | X=30 %ROWS=3 %ROW-1=3:MATDET:2:30 %ROW-2=2:MATEDIT:1:E:[[9,2],[3,4]] %ROW-3=1:EQDROP:-:E:[[1,2],[3,4]]
+D03 | the device's save and a load keep both | STU MATNEW 1 1 5 MATDONE EQ:[[1,2],[3,4]] EQDROP MATEDIT MATDONE SAVEROWS CLALL LOAD | %ROWS=3 %ROW-1=3:MATEDIT:2:E:[[1,2],[3,4]] %ROW-3=1:NUM:-:E:[[5]]
+D04 | a number being typed when NEW is pressed makes its row first | STU 4 MATNEW 1 1 5 MATDONE * | %ROWS=3 %ROW-1=3:MUL:1,2:E:[[20]] %ROW-2=2:NUM:-:E:[[5]] %ROW-3=1:NUM:-:4
+D05 | the page: NEW's row has no name drawn, EDIT's reads EDIT | STU MATNEW 1 1 5 MATDONE EQ:[[1,2],[3,4]] EQDROP MATEDIT MATDONE 1 ENTER 2 ENTER 3 ENTER 4 | %PAGEN=3 %PAGE-1=EDIT|'[[1,2],[3,4]]' %PAGE-3=_|'[[5]]'
+D06 | NEW's matrix is exact | STU MATNEW 1 1 5 MATDONE | %ROUNDED-X=E
+D07 | EDIT of a rounded matrix: DONE's stays rounded | STU 3 INV IP 1 + EQ:[[1,0],[0,3]] EQDROP * MATEDIT MATDONE | %XEXPR=[[1,0],[0,3]] %ROUNDED-X=R
+# SIMP or EXPND that only opens pages or a report, X as it was, makes no row, as EIGVC's and EIGEN's keys make none
+# (abacus #24667). SOLVE's report from X made none already. V01-V03 fail on 48f4fc4.
+V01 | SIMP of a typed EIGENVECTORS( in X: the pages, no row | STU EQ:EIGENVECTORS([[2,1],[1,2]]) EQDROP CASSIMP | %STEPK=1 %ROWS=1
+V02 | SIMP of a typed EIGENVALUES( in X: the report, no row | STU EQ:EIGENVALUES([[2,1],[1,2]]) EQDROP CASSIMP | %CASROW=SOLVED %ROWS=1
+V03 | EXPND of EIGENVALUES( in X: the same | STU EQ:EIGENVALUES([[2,1],[1,2]]) EQDROP CASEXP | %CASROW=SOLVED %ROWS=1
+V04 | SOLVE's report from X: no row (as before) | STU EQ:X^2=4 EQDROP CASSOLVE:X | %CASROW=SOLVED %ROWS=1
+V05 | the pages opened by SIMP leave X's bit as it was | STU EQ:EIGENVECTORS([[2,1],[1,2]]) EQDROP CASSIMP | %ROUNDED-X=E
+# Found in the build (not in the ruling's list; each a false exact or a false ≈ on the same mark):
+C01 | COPY of a rounded row keeps its bit (it was exact: ab_rows_peek dropped the row's flag) | STU 3 INV 5 SEL 2 ROWCOPY | %ROUNDED-X=R %ROWROUNDED-1=R
+C02 | ROWSTO of a rounded row, then RCL: rounded | STU 3 INV 5 SEL 2 ROWSTO:A RCL:A | %ROUNDED-X=R
+C03 | SIMP on a selected rounded row reads the copy's bit | STU 3 INV IP 1 + EQ:X+X EQDROP * 5 SEL 2 CASSIMP | %ROUNDED-X=R
+C04 | SIMP on a selected exact row, with a rounded X: exact | STU EQ:X+X EQDROP 3 INV SEL 2 CASSIMP | %XEXPR=2×X %ROUNDED-X=E
+C05 | ENTER on EIGVC's eigenvalue page changes nothing: X keeps its bit (it became R) | STU EQ:[[2,1],[1,2]] EQDROP MATEIGVC ENTER | %STEPK=1 %ROUNDED-X=E
+C06 | the same with a rounded X and pages opened from the list: X keeps R (the guard; without it the page's exact origin made X exact) | STU 3 INV EQ:EIGENVECTORS([[2,1],[1,2]]) CASSIMP ENTER | %STEPK=1 %ROUNDED-X=R
