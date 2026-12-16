@@ -443,6 +443,8 @@ clang-check: build/casim/.pin build/games/games.h
 # casim-config compiles the working tree's core as casim's libcore.a rule does; casim-build runs casim's own build
 # (an archive of casim at CASIM_PIN, in build/casim-build, never casim's checkout) against this repo's HEAD: it checks
 # the committed core, and says so when core/ has changes not committed.
+# (unit 108: casim-build makes build/libcore.a and the developer tests too; build/casim alone never compiles the
+# core, so it passed on 2454e31, whose core casim's libcore.a rule refused. casim-config runs in make test.)
 CASIM_CFLAGS := -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror
 casim-config:
 	@n=0; for f in $(CORE); do n=$$((n + 1)); $(CC) $(CASIM_CFLAGS) -Icore -c -o /dev/null $$f || exit 1; done; \
@@ -453,8 +455,11 @@ casim-build:
 	  git diff --quiet HEAD -- core Makefile || echo "casim-build: core/ or the Makefile has changes not committed; HEAD $$head is what casim builds"; \
 	  rm -rf build/casim-build && mkdir -p build/casim-build && \
 	  git -C "$$casim" archive "$$(cat CASIM_PIN)" | tar -x -C build/casim-build && \
-	  $(MAKE) -s -C build/casim-build CORE_REPO="$$repo" CORE_PIN=$$head build/casim >/dev/null && \
-	  echo "casim-build: casim $$(cut -c1-7 CASIM_PIN) built against core $$(git rev-parse --short HEAD)"
+	  $(MAKE) -s -C build/casim-build CORE_REPO="$$repo" CORE_PIN=$$head build/casim build/libcore.a >/dev/null && \
+	  tests=$$(cd build/casim-build && ls tests/*_test.c | sed 's#^tests/#build/#; s#\.c$$##') && \
+	  $(MAKE) -s -C build/casim-build CORE_REPO="$$repo" CORE_PIN=$$head $$tests >/dev/null && \
+	  echo "casim-build: casim $$(cut -c1-7 CASIM_PIN) built against core $$(git rev-parse --short HEAD):" \
+	    "build/casim, build/libcore.a (the core without AB_CASIM) and $$(echo $$tests | wc -w) developer test binaries"
 
 all-checks:
 	@$(PYTHON) -c "import mpmath" 2>/dev/null || { echo "all-checks: $(PYTHON) has no mpmath (make all-checks PYTHON=...)"; exit 1; }
