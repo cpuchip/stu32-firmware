@@ -707,3 +707,50 @@ do it. It can't, so I'm reporting what it would take, as asked, without building
      - Then RESTART again, after a SAVE, to show the repaired state saves and loads clean.
      - The control is the same script at 0.110 (5545ec7), whose own build refused this image: `load: image refused:
        MEMORY CLEAR`.
+
+### The boot test on the stand-in (abacus #24821): an old image in flash at boot
+
+T393's path, on a board for the first time. The tools and scripts are in c601f58; the firmware stays e50db25's.
+- **tests/store_img.c** (`build/store_img IMAGE OUT.bin`, in make test): the image saved once through
+  firmware/store.c into an erased 0x80000 partition, as the board's own save writes it. The store's load must give it
+  back byte for byte, and anything without ABSI is refused, or nothing is written.
+- **device/standin/run.sh BOOT_IMAGE=path:**
+  - Writes that partition alone to abstate, with offset and size from partitions.csv, using `esptool write_flash
+    --after no_reset`. It requires "Hash of data verified".
+  - Refuses unless the port resolves to the stand-in's by-id link (device/standin/port-id). It refused /dev/null, an
+    absent ttyACM9, and the stand-in's own port under a wrong id, writing nothing each time.
+- **talk.py `expect-since-reset`:** a boot prints its load line before its boot line, behind where `reset` leaves the
+  scan.
+- **The second image, tests/golden-v29-0112-solve-clpgm.img:** made at 0.112 (ee8f284) by abacus's keys, a SOLVE
+  waiting at INPUT with its program cleared, then SAVE. On the host, 0.110 and 0.112 refuse it; 0.113 loads it with
+  dropped 5 (run and solver) and C=5 (tests/112-soroban.txt G1).
+
+**The runs** (u112-boot-*.txt), under a chillacks lease, since released. Builds: 0.113 from c601f58 (`core=c601f58`)
+and 0.110 from 5545ec7 (`core=5545ec7`, its own run.sh in a worktree, u112-boot-c0-flash-0110.txt). Every script typed
+9 before each RCL and checked it in X, so a key the board ignored can't pass for a value. Each script ends with a
+control that must FAIL, and each did.
+
+| Run | Firmware | Image | The boot's load line | Then |
+|---|---|---|---|---|
+| a | 0.113 | v28, the stale line (0.110's) | `load: 837 bytes ok` | 2 program lines, A 5, B 2; SAVE (915 B), RESTART: `load: 915 bytes ok`, A 5. 11 PASS |
+| b | 0.113 | v29, a SOLVE under CLEAR PGM (0.112's) | `load: 855 bytes ok` | stop NONE, 0 lines, C 5; SAVE (930 B), RESTART: `load: 930 bytes ok`, C 5. 10 PASS |
+| c (the control) | 0.110 | v28 | `load: image refused: MEMORY CLEAR` | 0 lines; 9 typed, then RCL A: 0. 6 PASS |
+| d | 0.110 | v29 | `load: image refused: MEMORY CLEAR` | 9 typed, then RCL C: 0. 5 PASS |
+| e | 0.113, flashed back | v28 | `load: 837 bytes ok` | a, repeated: 11 PASS. The board is left on 0.113 |
+
+- **Two boots per run.** Each run shows a boot before the script's own reset, probably esptool closing the port
+  through the auto-reset lines; not traced. Both boots print the same verdict. The second still loads the image as
+  written (837 and 855 bytes, not a 0.113 resave), and the control's second boot still refuses it. So nothing was
+  saved between the two boots.
+- **No Rev A** was flashed.
+- **The scripts' first line** (`# retired at 112: board-only ...`), added after the runs: make test's standin_replay
+  requires a script that sends FRAMECRC to say whether the host replays it. These can't be replayed: their state is the
+  boot image's. talk.py skips comment lines, so the scripts that ran are these, less that line.
+
+**make test** (u112-make-test.txt), with store_img in it: rc 0, 23,410/23,410 vectors and 63,591/63,591
+expectations, FAIL lines 0; standin_replay lists the four board-only scripts as retired.
+
+**The 608 B of free stack** (abacus #24821: one line if a -fstack-usage diff names the function): a host -fstack-usage
+diff of the core, 5545ec7 against e50db25 (x86 gcc -O2, not the device's), changes 21 frames. They're in the
+statistics code (110, 111), ENG, the loader's sec_alg, cancel_key and ab_indirect, with inlining moves; none is on
+cas088's or matrix371's keys. So it names no function. The device's own wasn't run, and per abacus, not chased further.

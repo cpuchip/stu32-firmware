@@ -1,3 +1,4 @@
+# retired at 112: board-only. Its state is BOOT_IMAGE's, loaded at boot, which the host replay doesn't do; its one FRAMECRC is the control, which must fail
 # Unit 112 (abacus #24810, #24821): T393's path on a board. Run with BOOT_IMAGE=tests/golden-v28-0110-staleline.img, the
 # image 0.110 (5545ec7) wrote and its own build refused: a program error on line 2, C, CLEAR ALL, then 5 in A, 2 in B,
 # LBL B, RTN, A+B listed. run.sh writes it alone into abstate and leaves the chip unreset; this script's reset boots it.

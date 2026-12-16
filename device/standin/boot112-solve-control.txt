@@ -1,3 +1,4 @@
+# retired at 112: board-only. Its state is BOOT_IMAGE's, loaded at boot, which the host replay doesn't do; its one FRAMECRC is the control, which must fail
 # boot112-solve.txt's image, tests/golden-v29-0112-solve-clpgm.img, on the 0.110 firmware (5545ec7): refused (the host's
 # 0.110 and 0.112 builds both refuse it), MEMORY CLEAR, C empty. 9 typed first. Ends with a control that must FAIL.
 reset 30

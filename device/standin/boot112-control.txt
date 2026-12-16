@@ -1,3 +1,4 @@
+# retired at 112: board-only. Its state is BOOT_IMAGE's, loaded at boot, which the host replay doesn't do; its one FRAMECRC is the control, which must fail
 # Unit 112's boot test's control (abacus #24821): boot112.txt's image, tests/golden-v28-0110-staleline.img, on the
 # 0.110 firmware (5545ec7), the build that wrote it. Run with that firmware flashed and BOOT_IMAGE as boot112.txt's. Its
 # own build refuses it: the boot prints "load: image refused: MEMORY CLEAR", and A is empty (0) after it, the program

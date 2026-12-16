@@ -1,3 +1,4 @@
+# retired at 112: board-only. Its state is BOOT_IMAGE's, loaded at boot, which the host replay doesn't do; its one FRAMECRC is the control, which must fail
 # Unit 112 (abacus #24803, #24821): a SOLVE waiting at a program's INPUT, the program then cleared, saved at 0.112
 # (ee8f284): tests/golden-v29-0112-solve-clpgm.img, made by MODE35 5 STO:C PRGM CLPGM LBL:A INPUT:B RCL:X + RTN PRGM
 # FN=:A 1 SOLVE:X PRGM CLPGM PRGM SAVE. Run with BOOT_IMAGE= that image. 0.113 loads it, the waiting SOLVE dropped and
