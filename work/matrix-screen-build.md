@@ -639,5 +639,6 @@ and tbook:
   A's map reads NOT relaxation, 5 of 6. Only it does.
 - **The containers** (u107-container-peak.txt): D68's four builds through my shim, 24 samples, summed peak 869.0 MiB.
   None was left.
-- **Not run for unit 107:** clang-check and the board. abacus's replay runs ASan in docker, and the board script's
-  pages are 2×2 and 4×4 real ones, whose frames stand unchanged in screen_test.
+- **make clang-check** (u107-clang-check.txt): rc 0, 76 files, 0 failing, the control refused.
+- **Not run for unit 107: the board.** The board script's pages are real 2×2 and 4×4 ones, whose frames stand
+  unchanged in screen_test, and abacus's replay runs ASan in docker.
