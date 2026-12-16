@@ -132,7 +132,7 @@ P13 | E alone types 1E (as X's entry) | STU MATNEW 1 1 E 2 MATDONE | %XEXPR=[[10
 P14 | ÷ before a digit does nothing | STU MATNEW 1 1 / 3 MATDONE | %XEXPR=[[3]]
 P15 | a tail no number ends with is dropped at DONE (1E, 4÷) | STU MATNEW 1 2 1 E ENTER 4 / MATDONE | %XEXPR=[[1,4]]
 P16 | EDIT: X's matrix in the grid, each entry a cell | STU EQ:[[1,2],[3,4]] EQDROP MATEDIT | %MATED=2x2@0,0:1|2/3|4
-P17 | EDIT of INVERSE's answer: its ÷d in each cell | STU EQ:[[1,2],[3,4]] EQDROP INV MATEDIT | %MATED=2x2@0,0:-2|1/3÷2|-1÷2
+P17 | EDIT of INVERSE's answer: casim's entries, each a cell (its ÷d over the brackets worked into them; #24544 item 8) | STU EQ:[[1,2],[3,4]] EQDROP INV MATEDIT | %MATED=2x2@0,0:-2|1/3÷2|-1÷2
 P18 | EDIT's DONE replaces X, LASTx the old X | STU 5 EQ:[[1,2],[3,4]] EQDROP MATEDIT 9 MATDONE LASTX | %XEXPR=[[1,2],[3,4]] %YEXPR=[[9,2],[3,4]]
 P19 | the first key in a cell replaces it; ENTER on a cell not typed keeps it | STU EQ:[[1,2],[3,4]] EQDROP MATEDIT ENTER 7 ENTER ENTER ENTER | %XEXPR=[[1,7],[3,4]]
 P20 | ← on a cell not typed clears it (0) | STU EQ:[[1,2]] EQDROP MATEDIT MATRIGHT BKSP MATDONE | %XEXPR=[[1,0]]

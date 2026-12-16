@@ -373,7 +373,7 @@ abacus's form (#24219): the eight in a note, each with its recommendation and it
 
 The answers go back into this file's §3 to §9, with the struck forms kept, before any build.
 
-**Answered (A286, T371 seq 19, by michael, 2026-12-16 02:26Z): "All as recommended", with no note.** Each ask below is ruled as its recommended column says: A1 MATRIX as the CAS ring's fourth page, and the bar that follows X; A2 SIZE first, then reading order; A3 tbook's grid at scale 3, then 2, then 1, then the grid read-only; A4 `[2×2]` and the first row on Y, Z, T; A5 `+ − ×` at once, 1/x INVERSE, x² X×X; A6 the five texts, ENTRY NOT NUMERIC and RESULT TOO LONG; A7 CAS3's CPLX, shown on MATRIX3 too; A8 ENTER puts the polynomial in the equation list. The asks' text in §3 to §9 stays as written: it is now the spec.
+**Answered (A286, T371 seq 19, by michael, 2026-12-16 02:26Z): "All as recommended", with no note.** Each ask below is ruled as its recommended column says: A1 MATRIX as the CAS ring's fourth page, and the bar that follows X; A2 SIZE first, then reading order; A3 tbook's grid at scale 3, then 2, then 1, ~~then the grid read-only~~ (struck, abacus #24544 item 10: not needed; X keeps the cut text and EDIT shows every cell whole); A4 `[2×2]` and the first row on Y, Z, T; A5 `+ − ×` at once, 1/x INVERSE, x² X×X; A6 the five texts, ENTRY NOT NUMERIC and RESULT TOO LONG; A7 CAS3's CPLX, shown on MATRIX3 too; A8 ENTER puts the polynomial in the equation list. The asks' text in §3 to §9 stays as written: it is now the spec.
 
 The table it summarizes (as sent to abacus, #24216):
 
@@ -381,7 +381,7 @@ The table it summarizes (as sent to abacus, #24216):
 |---|---|---|---|
 | A1 | Where the matrix screen opens | a fourth page in the CAS ring (CAS → CAS2 → CAS3 → MATRIX) | STACK's free sixth item `MATRX`; a printed legend (a layout change) |
 | A2 | How a matrix is typed | SIZE first (`SIZE _×_`), then cells in reading order with ENTER; the draft is RAM only | the 50g's way: grow as you type, ENTER moving right or down by a toggle |
-| A3 | How a matrix looks on X | tbook's grid: brackets as tall as the grid, fractions stacked, INVERSE's ÷d as a ½-style prefactor; scale 3, then 2, then 1 (new to tbook), then the grid read-only | the text as typed; the ÷d kept after the brackets; past 2, X's one-line form and SHOW's full view at 2 |
+| A3 | How a matrix looks on X | tbook's grid: brackets as tall as the grid, fractions stacked, INVERSE's ÷d as a ½-style prefactor; scale 3, then 2, then 1 (new to tbook), ~~then the grid read-only~~ (struck, abacus #24544 item 10: not needed; X keeps the cut text and EDIT shows every cell whole) | the text as typed; the ÷d kept after the brackets; past 2, X's one-line form and SHOW's full view at 2 |
 | A4 | How a matrix shows on Y, Z, T | one line: `[2×2]` and as much of the first row as fits | the text cut with an ellipsis |
 | A5 | What the stack keys do to matrices | `+ − ×` work at once (a matrix is a value); 1/x is INVERSE (as the 50g's INV), x² is X×X | as typed, then SIMP (084's rule for expressions); 1/x NOT A NUMBER |
 | A6 | The status texts | SIZE MISMATCH, SINGULAR, NO SOLUTION, MULT SOLUTION, UNLIKE ROOTS; ENTRY NOT NUMERIC on the matrix path; RESULT TOO LONG for the editor's 191-byte edge | his words |

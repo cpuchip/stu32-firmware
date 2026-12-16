@@ -2049,35 +2049,58 @@ static void me_cell(const char *t, char *out, int size)
     else snprintf(out, (size_t)size, "%.*s\xe2\x80\xa6", cut, t);
 }
 
+/* s cut to at most cells cells, its last a … when cut (T371, #24544 items 2 and 3) */
+static void eig_cut(const char *s, int cells, char *out, int size)
+{
+    int n = (int)strlen(s);
+    if (cells_in(s, n, false) <= cells) {
+        snprintf(out, (size_t)size, "%s", s);
+        return;
+    }
+    int k = 0;
+    for (int i = 1; i <= n; i++)
+        if (i == n || ((unsigned char)s[i] & 0xC0) != 0x80) {
+            if (cells_in(s, i, false) + 1 > cells) break;
+            k = i;
+        }
+    snprintf(out, (size_t)size, "%.*s\xe2\x80\xa6", k, s);
+}
+
 /* T371 (§10, mock-5): an EIGVC vector page. Line 1: λ= and the eigenvalue by tbook at 2 (1 when wider), the page
-   k/n on the right; line 2: (MULT k)  g VECTORS; below, the vectors side by side, each a column by tbook at 2 (1 when
-   they don't fit side by side), the chosen one boxed when there are two or more */
+   k/n on the right; line 2: (MULT k)  g VECTORS (or NO VECTOR: DEGREE n); below, the vectors side by side, each a
+   column by tbook at 2 (1 when they don't fit side by side), the chosen one boxed when there are two or more.
+   abacus #24544: tbook reads casim's aib (0i1) here, so complex vectors are columns too (item 2); λ stays clear of k/n,
+   as text cut with a … when even scale 1 is too wide (item 3); vectors that don't fit side by side at 1 are a window
+   holding the chosen one, a … on the side where more are (item 2) */
 static void draw_eig(ls027_frame *f, const ab_calc *c)
 {
     char lam[AB_EQN_LEN], head[64], t[24], v[AB_EQN_LEN];
     int g = ab_eig_page(c, lam, sizeof lam, head, sizeof head), top = 24, x = 2 + 12 * 2, y;
     snprintf(t, sizeof t, "%d/%d", c->step_k + 1, c->step_n);
-    screen_text(f, NUM_R - cells_in(t, (int)strlen(t), false) * 12, 28, 2, t, true);
-    int s = 2, w = -1;
+    int pw = cells_in(t, (int)strlen(t), false) * 12, room = NUM_R - pw - 12;     /* (λ's right edge, clear of k/n) */
+    screen_text(f, NUM_R - pw, 28, 2, t, true);
+    tb_screen.aib = true;
+    int w = -1;
     if (tb_parse(&tb_screen, lam) == 0 && ((w = tb_layout_at(&tb_screen, 2)) < 0 || x + w > NUM_R - 60))
-        s = 1, w = tb_layout_at(&tb_screen, 1);
-    if (w >= 0) {
+        w = tb_layout_at(&tb_screen, 1);
+    if (w >= 0 && x + w <= room) {
         int axis = tb_screen.n[tb_screen.root].axis, h = tb_screen.n[tb_screen.root].h;
         screen_text(f, 2, top + axis - 7, 2, "\xce\xbb=", true);
         tb_draw(&tb_screen, f, x, top, SOFT_Y, 0);
         y = top + (h > 14 ? h : 14) + 4;
-    } else {
-        snprintf(v, sizeof v, "\xce\xbb=%.40s", lam);
-        screen_text(f, 2, top, 2, v, true);
+    } else {                                    /* (λ's text at 1, cut clear of k/n) */
+        screen_text(f, 2, top, 2, "\xce\xbb=", true);
+        eig_cut(lam, (room - x) / 6, v, sizeof v);
+        screen_text(f, x, top + 4, 1, v, true);
         y = top + 18;
     }
-    (void)s;
     screen_text(f, 2, y, 2, head, true);
     y += 20;
     int ws[8], hs[8], sum = 0, n = g < 8 ? g : 8;
+    bool ok = true;
     for (int sc = 2; sc >= 1; sc--) {
         sum = 0;
-        bool ok = true;
+        ok = true;
         for (int i = 0; i < n && ok; i++) {
             ok = ab_eig_vec(c, i, v, sizeof v) && tb_parse(&tb_screen, v) == 0 && (ws[i] = tb_layout_at(&tb_screen, sc)) >= 0;
             hs[i] = ok ? tb_screen.n[tb_screen.root].h : 0;
@@ -2092,10 +2115,30 @@ static void draw_eig(ls027_frame *f, const ab_calc *c)
                 tb_draw(&tb_screen, f, vx, y + 2, SOFT_Y, 0);
                 if (n > 1 && i == c->step_vec) frame_box(f, vx - 4, y - 1, ws[i] + 8, hs[i] + 6);
             }
+            tb_screen.aib = false;
             return;
         }
     }
-    if (ab_eig_vec(c, c->step_vec, v, sizeof v)) screen_text(f, 2, y, 2, v, true);  /* (none fits: the chosen one's text) */
+    int ch = c->step_vec;                       /* (none fits side by side: a window at 1 holding the chosen one) */
+    if (n > 0 && ok && ch < n && 6 + ws[ch] + 18 <= NUM_R) {
+        int lo = ch, hi = ch, span = ws[ch] + 16;   /* (from the chosen one, leftward first, then rightward) */
+        while (lo > 0 && 18 + span + ws[lo - 1] + 16 <= NUM_R - 18) span += ws[--lo] + 16;
+        while (hi + 1 < n && 18 + span + ws[hi + 1] + 16 <= NUM_R - 18) span += ws[++hi] + 16;
+        if (lo > 0) screen_text(f, 2, y + 2, 1, "\xe2\x80\xa6", true);
+        for (int i = lo, vx = 18; i <= hi; vx += ws[i] + 16, i++) {
+            ab_eig_vec(c, i, v, sizeof v);
+            tb_parse(&tb_screen, v);
+            tb_layout_at(&tb_screen, 1);
+            tb_draw(&tb_screen, f, vx, y + 2, SOFT_Y, 0);
+            if (n > 1 && i == ch) frame_box(f, vx - 4, y - 1, ws[i] + 8, hs[i] + 6);
+            if (i == hi && hi + 1 < n) screen_text(f, vx + ws[i] + 8, y + 2, 1, "\xe2\x80\xa6", true);
+        }
+    } else if (ab_eig_vec(c, ch, v, sizeof v)) {    /* (it alone is too wide or too tall: its text at 1, cut) */
+        char cut[AB_EQN_LEN + 4];
+        eig_cut(v, (NUM_R - 2) / 6, cut, sizeof cut);
+        screen_text(f, 2, y, 1, cut, true);
+    }
+    tb_screen.aib = false;
 }
 
 static void draw_mated(ls027_frame *f, const ab_calc *c)

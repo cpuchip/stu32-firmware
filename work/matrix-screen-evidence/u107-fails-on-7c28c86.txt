@@ -1,0 +1,28 @@
+## the new tests run on 7c28c86 (a scratch worktree; vectors 7c28c86's own; screen_test and help_test the new sources built on 7c28c86's core and firmware)
+FAIL L01: 1 operation(s) returned an error
+FAIL L01: expected %XEXPR=[[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]], got [[-145830,-45941,118178,177390],[242464,-20662,-256837,-296345],[42711,-118739,124753,15621],[-442033,62111,314667,398322]]÷6843413
+FAIL L02: 1 operation(s) returned an error
+FAIL L02: expected %XEXPR=[[3288,11534,5088,5749],[5467,11577,2403,5878],[-657,5601,2612,4718],[4518,5161,2332,482]], got [[-1,-93,-19,-68],[-71,-60,-26,-12],[-76,-15,43,21],[70,-82,-51,-73]]
+FAIL L04: 1 operation(s) returned an error
+FAIL L04: expected %STEPK=1, got -
+FAIL L04: expected %STEPN=5, got -
+FAIL L06: expected %ERRMSG=UNSUPPORTED_EIGENVECTORS, got INVALID_DATA
+FAIL L07: expected %ERRMSG=UNSUPPORTED_EIGENVECTORS, got INVALID_DATA
+FAIL L09: expected %STEP=NO_REAL_ROOTS._MATRIX3_CPLX_ON, got NO_REAL_ROOTS
+FAIL L12: expected %STEP=RESULT_TOO_LONG, got 
+FAIL L13: expected %STEP=RESULT_TOO_LONG, got 
+tests/107-soroban.txt: 7/15 vectors, 30/39 expectations
+help_test: T371 item 9: EDIT's help says an entry opens worked out (1÷2), not as typed
+help_test: 903009/903010 checks, 339 entries
+## screen_test (the new source on 7c28c86), with its frames folder:
+screen_test: frame 83-eigvc-complex-columns differs from tests/frames/83-eigvc-complex-columns.png
+screen_test: T371 #24544 84-eigvc-long-lambda: its page's header
+screen_test: frame 84-eigvc-long-lambda differs from tests/frames/84-eigvc-long-lambda.png
+screen_test: T371 #24544 85-eigvc-no-vector: its page's header
+screen_test: frame 85-eigvc-no-vector differs from tests/frames/85-eigvc-no-vector.png
+screen_test: frame 86-eigvc-too-long-page differs from tests/frames/86-eigvc-too-long-page.png
+screen_test: frame 87-eigvc-no-real-roots differs from tests/frames/87-eigvc-no-real-roots.png
+screen_test: frame 88-eigvc-window differs from tests/frames/88-eigvc-window.png
+screen_test: frame 89-eigvc-lambda-cut differs from tests/frames/89-eigvc-lambda-cut.png
+screen_test: 9968/9971 checks, 82/89 frames match tests/frames
+## (the third failing check on 7c28c86: "a frame drew a character the face lacks", the old fallback's raw text)

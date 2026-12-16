@@ -1,0 +1,12 @@
+# unit 107's falsify runs: two mutations of the new drawing, each then restored (the fixes themselves are falsified by u107-fails-on-7c28c86.txt)
+## a: tbook ignores the aib flag (firmware/tbook.c primary)
+screen_test: frame 83-eigvc-complex-columns differs from tests/frames/83-eigvc-complex-columns.png
+screen_test: frame 84-eigvc-long-lambda differs from tests/frames/84-eigvc-long-lambda.png
+screen_test: 9971/9971 checks, 87/89 frames match tests/frames
+## b: λ's room check removed (firmware/screen.c draw_eig)
+screen_test: frame 89-eigvc-lambda-cut differs from tests/frames/89-eigvc-lambda-cut.png
+screen_test: 9971/9971 checks, 88/89 frames match tests/frames
+## restored:
+screen_test: 9971/9971 checks, 89/89 frames match tests/frames
+## the eigenvector oracle on tests/107-soroban.txt:
+oracle --eigen: 1/1 expected eigenvectors are A's (A×v = λ×v, v not 0)

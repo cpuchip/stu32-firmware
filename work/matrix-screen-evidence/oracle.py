@@ -10,6 +10,7 @@ INVERSE's and LINSOLVE's answer as integers over one positive number (no ÷1), a
     python3 oracle.py           the test lines (tests/matrix-screen-soroban.txt's M lines), one per case
     python3 oracle.py --check FILE   each M line's expectation in FILE is this oracle's answer for its text, and each
                                      eigenvector the file expects is one: A×v = λ×v exactly, v not 0 (step 8, §12)
+    python3 oracle.py --eigen FILE   the eigenvector check alone (tests/107-soroban.txt, abacus #24544)
 """
 import sys
 from fractions import Fraction as F
@@ -285,9 +286,13 @@ def entry(t):
     m = re.fullmatch(r"(-?\d+)i(-?\d+)", t)
     if m:
         return Q(int(m.group(1)), int(m.group(2)), -1)
+    t = t.replace("\u00d7", "*")
     roots = set(re.findall(r"SQRT\((\d+)\)", t))
     assert len(roots) <= 1, t
     d = int(roots.pop()) if roots else None
+    if d is not None and re.search(r"SQRT\(\d+\)\*0i1", t):    # (#24544: SQRT(k)×0i1 is √-k, u² = -k)
+        assert not re.search(r"SQRT\(\d+\)(?!\*0i1)", t), t
+        t, d = re.sub(r"SQRT\(\d+\)\*0i1", "R", t), -d
     e = re.sub(r"SQRT\(\d+\)", "R", t).replace("\u00f7", "/")
     assert re.fullmatch(r"[-+*/()R0-9]*", e), t
     e = re.sub(r"\d+", lambda m: f"F({m.group(0)})", e)
@@ -336,6 +341,12 @@ def line(cid, what, name, a, b):
 
 
 def main():
+    if len(sys.argv) > 2 and sys.argv[1] == "--eigen":
+        eig = eigen_lines(sys.argv[2])
+        ebad = [cid for cid, a, v in eig if eigen_ok(a, column(v)) is None]
+        print(f"oracle --eigen: {len(eig) - len(ebad)}/{len(eig)} expected eigenvectors are A's (A×v = λ×v, v not 0)" +
+              (": not " + " ".join(ebad) if ebad else ""))
+        return 1 if ebad or not eig else 0
     if len(sys.argv) > 2 and sys.argv[1] == "--check":
         want = {c[0]: line(*c) for c in CASES}
         want.update({c[0]: stack_line(*c) for c in STACK})

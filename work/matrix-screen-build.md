@@ -14,7 +14,7 @@ Each step ends green (`make test`, the census showing only the lines the step na
    matrix goes to `CASIM_MATRIX` where it went to simplify; the five status texts and ENTRY NOT NUMERIC. The 25 repin
    lines that type a matrix name are amended here, each with its reason.
 2. **The stack keys (§5.4, A5).** `+ − ×` of matrices and `× ÷` by a number at once; 1/x INVERSE; x² X×X; +/− −X.
-3. **The drawing (§4, A3, A4).** tbook's matrix node on X (scale 3, 2, then 1, then the grid read-only); the one-line
+3. **The drawing (§4, A3, A4).** tbook's matrix node on X (scale 3, 2, then 1, ~~then the grid read-only~~ (struck, abacus #24544 item 10: not needed; X keeps the cut text and EDIT shows every cell whole)); the one-line
    form on Y, Z, T.
 4. **The menus (§5.1 to §5.3, A1, A7).** MATRIX, MATRIX2, MATRIX3 as the CAS ring's fourth page; the bar that follows X;
    CPLX on MATRIX3; STU ONLY in 33s and 35s.
@@ -131,8 +131,10 @@ four; 1/x built as `1÷A` (the INVERSE( line taken out) failed the four 1/x line
 **Where it differs from the blueprint and the mockups:**
 1. **X's grid sits at the left,** at NUM_X, where every expression on X is drawn (082), not right-aligned as the
    mockups drew it. Placement wasn't one of the asks; frames 74 to 77 show it.
-2. **Past scale 1 there is no read-only grid yet.** A3's last fallback is the editor's grid (step 5). Until then such
-   an answer is X's quoted text. None of the 1,798 answers below needs it.
+2. ~~**Past scale 1 there is no read-only grid yet.** A3's last fallback is the editor's grid (step 5). Until then such
+   an answer is X's quoted text.~~ None of the 1,798 answers below needs it. **Struck** (abacus #24544 item 10): the
+   grid was never built, and the "For abacus" section didn't say so. Ruled not needed: X keeps the cut text, and EDIT
+   shows every cell whole.
 
 **Measured:**
 - **tbook_test** sends 1,798 seeded random matrix calls through casim's matrix call (INVERSE, ×, RREF, LINSOLVE,
@@ -251,8 +253,10 @@ and every ignored make error.
   - NEW's DONE lifts the stack as a number typed does; EDIT's replaces X, with LASTx the old X;
   - a refusal (÷0, casim's UNDEFINED) shows its message and leaves the editor open.
 - **EDIT** first works X's matrix through the same call, so a typed product, or INVERSE's `÷d`, opens as the matrix
-  it stands for. A shared `÷d` goes into each cell through casim's simplify: `[[-4,2],[3,-1]]÷2` opens as
-  -2, 1, 3÷2, -1÷2. A number in X is INVALID DATA.
+  it stands for. ~~A shared `÷d` goes into each cell through casim's simplify:~~ `[[-4,2],[3,-1]]÷2` opens as
+  -2, 1, 3÷2, -1÷2. A number in X is INVALID DATA. **Corrected** (abacus #24544 item 8): the call already prints
+  such a matrix entry by entry, since casim prints one ÷d only when INVERSE or LINSOLVE is the last operation, and a
+  text starting `[[` has neither last. The loop that spread a ÷d into the cells never ran; unit 107 removed it.
 - **The limits:**
   - a cell is 31 bytes;
   - the matrix's text is 191 (`AB_EQN_LEN` less its NUL);
@@ -365,9 +369,11 @@ vectors and 62,803/62,803 expectations (step6-make-test.txt).
 
 **Where it differs from the blueprint:**
 1. **The page number** counts every page, page 1 included (`2/3`), where mock-5 counted the vector pages only (`1/2`).
-2. **No eigenvalue's NO VECTOR page appeared in my probes.** casim's PARTIAL answers carry vector pages for their
+2. ~~**No eigenvalue's NO VECTOR page appeared in my probes.** casim's PARTIAL answers carry vector pages for their
    rational roots only, and none for the polynomial left. The parse reads `NO VECTOR: …` as a page with nothing to
-   pick, by A285's form, but no test reaches it.
+   pick, by A285's form, but no test reaches it.~~ **Corrected** (abacus #24544 item 4): NO VECTOR pages are reached,
+   36 in abacus's set; `[[0,0,2],[1,0,0],[0,1,0]]` EIGVC ▼ gives `X=2^(1÷3), NO VECTOR: DEGREE 3`. My probes missed
+   them, and the screen dropped `DEGREE 3`. Unit 107 shows it and tests it (L14, frames 84 and 85).
 
 **Moved on purpose (each amended in place with its reason and its old expectation):**
 - **H13**, step 4's interim refusal: EIGVC now opens its pages.
@@ -536,3 +542,83 @@ device/standin/run.sh through my shim):
      I chose: act on the stack, leave the list on success.
   3. **VER stays 0.107.** T371 has no unit number, so check-version doesn't move it, as at the repins. A number is
      yours to give.
+
+## Unit 107: abacus's review (#24544)
+
+abacus didn't accept 7c28c86: the answers were right, but one length limit and EIGVC's drawing were wrong, with eight
+smaller items. It ruled the three points I'd raised: a. the ~100 ms pages accepted, no casim change, stated as the
+stand-in's figure with Rev A unmeasured; b. the list's matrix keys accepted (A1 puts MATRIX in that ring, so NEW has
+to work there); c. a unit number, 107, and VER 0.108 (#24547, after I showed check-version's arithmetic: 106 plus the
+092 line is 0.107, so 107 is 0.108).
+
+Every fix has a test in tests/107-soroban.txt, screen_test or help_test. Each one fails on 7c28c86
+(u107-fails-on-7c28c86.txt): 7c28c86's own vectors binary, and the new screen_test and help_test sources built on
+7c28c86's core and firmware, in a scratch worktree.
+
+**1. A request has its own length.** A stack product refused at 191 B of request text, though casim reads longer
+input and the answer fits.
+- `AB_MAT_REQ` (2 × 192 + 32 B) is the request's length. The buffer is `mat_req`, in ab_calc's RAM-only tail, not on
+  the calc task's stack, which casim's deepest call sits on. step_eqn, which holds EIGVC's request, has the same
+  length.
+- sym_arith builds a matrix request under that limit and skips the 191 B expression build when an operand is a
+  matrix; mat_key builds into `mat_req`. The other builders are bounded by a matrix's own text (the editor's grid,
+  EDIT's X, a typed equation).
+- L01 (A×INV(A) of abacus's 4×4: the identity), L02 (LSOLV of INV(A) and A: A²), L04 (EIGVC of a 189 B matrix: its 5
+  pages) fail on 7c28c86. Their answers are oracle.py's.
+- **The answer's 191 B stays:** L03, LINSOLVE(A, INV(A)) = INV(A)², is 220 B by the oracle and still RESULT TOO LONG,
+  and so is L05, A+INV(A), 307 B. abacus's "LSOLV with that A and INV(A)" is this one, in that order. The other order
+  is L02.
+
+**2. Complex vectors are columns.** tbook reads casim's `aib` (`0i1`, `1i-2`) as one number, drawn as casim prints
+it, only while EIGVC's page parses (`tb_tree.aib`, set by draw_eig alone). So no other answer's look moves: the 82
+frames before unit 107 are unchanged.
+- **When vectors don't fit side by side at scale 1:** a window at 1 holds the chosen one, with a … on each side where
+  more are.
+- **When one alone is too wide:** its text at 1, cut with a ….
+- **Frames:** 83 is abacus's `[[1,-7,0,0],[2,1,0,0],[0,0,1,-7],[0,0,2,1]]` with CPLX on, ▼. 88, the window, is
+  built from a constructed page: within casim's 191 B and 2^62 I found no matrix that reaches it (big-entry blocks
+  are refused at the characteristic polynomial).
+- L15 pins ENTER of a complex vector (`[[0],[0],[1],[SQRT(14)×0i1÷7]]`). oracle.py now reads `SQRT(k)×0i1` as √−k and
+  checks it: A×v = λ×v with λ = 1 − √−14.
+
+**3. λ stays clear of k/n.** λ by tbook must fit left of the page number at 2 or 1. Past that, its text at 1 is cut
+with a …. abacus's case parses now (2), so frame 84 draws it whole. Frame 89, from a constructed page, is the cut.
+
+**4. NO VECTOR's degree shown.** The header kept only `NO VECTOR`; it keeps `NO VECTOR: DEGREE 3` now (frames 84,
+85, and screen_test's header checks, which fail on 7c28c86). L14 pins the page and ENTER doing nothing on it. Step 7's
+claim that no such page appeared is struck above.
+
+**5. EIGENVECTORS( only as the whole text.** `2×EIGENVECTORS(A)` SIMP said INVALID DATA. Now only a text that is the
+whole call opens the pages (`whole_call`), and inside anything else it's casim's refusal, UNSUPPORTED EIGENVECTORS,
+as EIGENVALUES's is. L06, L07 fail on 7c28c86; L08 is EIGENVALUES's, for comparison.
+
+**6. A page past 191 B says so.** Once its message is dismissed the page reads RESULT TOO LONG (the message's own
+text, ab_status_message). Abacus's matrix, pages 2 and 3: L11-L13 and frame 86. L12 and L13 fail on 7c28c86.
+
+**7. EIGVC's page 1 gives EIGEN's hint:** `NO REAL ROOTS. MATRIX3 CPLX ON` with CPLX off (L09, frame 87; L09 fails on
+7c28c86). With CPLX on there's no hint, only the pages (L10).
+
+**8. mat_edit_x's ÷d loop removed.** abacus was right that it was unreachable. casim prints one ÷d only when INVERSE
+or LINSOLVE is the last operation, and an X starting `[[` has neither last, so the call answers entry by entry. A tail
+after the brackets is now INVALID DATA. Nothing moved: the matrix file 175/175, P17 among them (its description
+reworded). Step 5's record is corrected above.
+
+**9. EDIT's help** said "each cell as typed". It says `entry worked out into its cell (2÷4 is 1÷2)` now, and
+help_test checks the help against what EDIT does: `[[2÷4,1]]` opens its first cell as 1÷2. That check fails on
+7c28c86.
+
+**10. A3's read-only grid** is struck in the blueprint and above, by abacus's ruling: not needed.
+
+**Falsified** (u107-falsify.txt), beyond the fails-on-7c28c86 run:
+- **tbook ignoring the aib flag** fails frames 83 and 84 alone.
+- **λ's room check removed** fails frame 89 alone.
+- The eigenvector oracle over tests/107-soroban.txt passes 1/1.
+
+**Census** against step 8's (u107-make-test.txt), everything that moved:
+- check-version: 0.107, unit 106 -> 0.108, unit 107;
+- tests/107-soroban.txt 15/15 and its oracle line (1/1);
+- help_test 903,008 -> 903,019: +9 from EDIT's reworded help (903,017 measured before my check went in), and +2, the
+  item 9 check;
+- screen_test 9,959 -> 9,971 checks, 82 -> 89 frames, the 82 unchanged.
+- **The matrix file is 175/175 as before; 0 ignored errors.** **Measured:** `make test` rc 0, 23,083/23,083 vectors
+  and 62,905/62,905 expectations.

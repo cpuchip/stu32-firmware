@@ -546,6 +546,20 @@ int main(int argc, char **argv)
                  help_table[i].kind, help_table[i].op, help_table[i].arg, help_table[i].text);
         expect(used[i], w);
     }
+    {   /* T371 (abacus #24544 item 9): EDIT's help says what EDIT does, each entry worked out (2÷4 opens as 1÷2),
+           not "as typed" */
+        static ab_calc ec;
+        ab_val v;
+        const help_entry *e = help_find(HELP_OP, AB_MATEDIT, -1, NULL);
+        ab_init(&ec);
+        ab_do_arg(&ec, AB_MODEL, AB_MODEL_STU);
+        bool made = ab_expr_new(&ec, "[[2\xc3\xb7" "4,1]]", &v) == ABN_OK;
+        ec.x = v;
+        expect(made && ab_do(&ec, AB_MATEDIT) == ABN_OK && !strcmp(ec.mat_cell[0], "1\xc3\xb7" "2"),
+               "T371 item 9: EDIT of [[2÷4,1]] opens its first cell as 1÷2");
+        expect(e && strstr(e->text, "1\xc3\xb7" "2") && !strstr(e->text, "as typed"),
+               "T371 item 9: EDIT's help says an entry opens worked out (1÷2), not as typed");
+    }
     refusals();
     sweep();
     printf("help_test: %d/%d checks, %d entries\n", checks - bad, checks, help_table_n);

@@ -156,6 +156,13 @@ static int primary(parser *ps)
             q += 2;
             while (*q >= '0' && *q <= '9') q++;
         }
+        if (ps->t->aib && *q == 'i') {          /* T371 (#24544 item 2): casim's aib, on EIGVC's page only */
+            const char *b = q + 1 + (q[1] == '-');
+            if ((*b >= '0' && *b <= '9') || *b == '.') {
+                q = b;
+                while ((*q >= '0' && *q <= '9') || *q == '.') q++;
+            }
+        }
         return leaf(ps, TB_NUM, at, q);
     }
     if (c == 0x03C0 || c == 0x221E) {           /* π, ∞ */

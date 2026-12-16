@@ -17,6 +17,7 @@
 #include "tbook.h"
 #include "state.h"
 #include "rows.h"
+#include "casim.h"              /* (T371: CASIM_MATRIX, frames 88-89's constructed pages) */
 
 static int bad, checks;
 
@@ -1249,6 +1250,65 @@ int main(int argc, char **argv)
                        !strcmp(lam, "(5-SQRT(33))\xc3\xb7" "2") && !strcmp(head, "(MULT 2)  2 VECTORS"),
                    "T371 82: page 2, λ=(5-SQRT(33))÷2, (MULT 2)  2 VECTORS, the second chosen");
             frame("82-eigvc-vector-page", &c, &ui);
+        }
+        {   /* T371, abacus #24544: 83 a complex 4×4's vector page, its vectors columns with casim's 0i1 (item 2); 84 a long
+               complex λ clear of k/n, on a NO VECTOR page (items 3, 4); 85 a real NO VECTOR page, its degree shown (item
+               4); 86 a vector page past 191 B once its message is dismissed (item 6); 87 page 1 with no real root and
+               CPLX off, EIGEN's hint (item 7) */
+            static const char *const BAR[6] = {"\xe2\x96\xb2", "\xe2\x96\xbc", "\xe2\x97\x80", "\xe2\x96\xb6", "EVAL", NULL};
+            static const struct { const char *name, *m; bool cplx; int down; const char *head; } P[] = {
+                {"83-eigvc-complex-columns", "[[1,-7,0,0],[2,1,0,0],[0,0,1,-7],[0,0,2,1]]", true, 1, "(MULT 2)  2 VECTORS"},
+                {"84-eigvc-long-lambda", "[[0,0,2],[1,0,0],[0,1,0]]", true, 2, "NO VECTOR: DEGREE 3"},
+                {"85-eigvc-no-vector", "[[0,0,2],[1,0,0],[0,1,0]]", false, 1, "NO VECTOR: DEGREE 3"},
+                {"86-eigvc-too-long-page", "[[7524,278,19967,6],[-432,-28,-1144,-19],[-2819,-104,-7481,-2],[-88,31,-240,39]]",
+                 false, 2, NULL},
+                {"87-eigvc-no-real-roots", "[[0,-1],[1,0]]", false, 0, NULL},
+            };
+            for (int i = 0; i < (int)(sizeof P / sizeof P[0]); i++) {
+                ab_val v;
+                char lam[AB_EQN_LEN], head[64], w[96];
+                screen_ui_default(&ui);
+                for (int k = 0; k < 6; k++) ui.soft[k] = BAR[k];
+                ab_init(&c);
+                ab_do_arg(&c, AB_MODEL, AB_MODEL_STU);
+                if (P[i].cplx) ab_do(&c, AB_CASCPLX);
+                expect(ab_expr_new(&c, P[i].m, &v) == ABN_OK, "T371 #24544: a matrix made");
+                c.x = v;
+                ab_do(&c, AB_MATEIGVC);
+                for (int k = 0; k < P[i].down; k++) ab_do(&c, AB_SST);
+                snprintf(w, sizeof w, "T371 #24544 %s: its page's header", P[i].name);
+                int g = ab_eig_page(&c, lam, sizeof lam, head, sizeof head);
+                expect(P[i].head ? g >= 0 && !strcmp(head, P[i].head) : g < 0, w);
+                frame(P[i].name, &c, &ui);
+            }
+        }
+        {   /* T371, abacus #24544 items 2, 3: draw_eig's two safety nets, on page texts made here (no casim answer within
+               its 191 B and 2^62 reaches them, so these are constructed, not casim's): 88 four vectors too wide side by
+               side even at 1, a window holding the chosen one (the third) with a … each side where more are; 89 a λ too wide even
+               at 1, its text cut clear of k/n with a … */
+            static const char *const BAR[6] = {"\xe2\x96\xb2", "\xe2\x96\xbc", "\xe2\x97\x80", "\xe2\x96\xb6", "EVAL", NULL};
+            static const struct { const char *name, *page; int vec; } P[] = {
+                {"88-eigvc-window", "X=1 (MULT 4), 4 VECTORS: [[123456789012345678],[1],[0],[0]], "
+                                    "[[0],[123456789012345678],[1],[0]], [[0],[0],[123456789012345678],[1]], "
+                                    "[[1],[0],[0],[123456789012345678]]", 2},
+                {"89-eigvc-lambda-cut", "X=1234567890123456789-1234567890123456789\xc3\x97" "0i1+1234567890123456789"
+                                        "\xc3\x97" "0i1, 1 VECTOR: [[1],[0]]", 0},
+            };
+            for (int i = 0; i < 2; i++) {
+                screen_ui_default(&ui);
+                for (int k = 0; k < 6; k++) ui.soft[k] = BAR[k];
+                ab_init(&c);
+                ab_do_arg(&c, AB_MODEL, AB_MODEL_STU);
+                c.step_op = CASIM_MATRIX + 1;
+                c.step_open = true;
+                c.step_k = 1, c.step_n = 3;
+                c.step_vec = (int8_t)P[i].vec;
+                snprintf(c.step_page, sizeof c.step_page, "%s", P[i].page);
+                char w[96];
+                snprintf(w, sizeof w, "T371 #24544 %s: a vector page", P[i].name);
+                expect(ab_eig_page(&c, NULL, 0, NULL, 0) >= 1, w);
+                frame(P[i].name, &c, &ui);
+            }
         }
         ab_val v;
         screen_ui_default(&ui);

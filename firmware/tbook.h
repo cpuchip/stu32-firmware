@@ -44,6 +44,9 @@ typedef struct {
     tb_node n[TB_NODES];
     int count, root, conds[TB_CONDS], ncond;
     int err;                    /* nonzero: 1 it doesn't parse, 2 the pool is full, 3 it nests past TB_DEPTH */
+    bool aib;                   /* T371 (abacus #24544 item 2): read casim's complex number aib (0i1, 1i-2) as one number,
+                                   drawn as casim prints it; set only by EIGVC's page (draw_eig), so no other answer's
+                                   look moves */
 } tb_tree;
 
 /* The look the glass check decides (abacus's card (b)): a binary minus beside a fraction on the bars' row or 1 px

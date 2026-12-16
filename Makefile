@@ -348,6 +348,8 @@ test: all
 	./build/vectors tests/repin-v1-22-0-soroban.txt    # (amended by T371, each line saying so; the Casimir 1.22.0 repin: CAS 056's EIGENVECTORS( and its step rule are not reached; the name, a two-argument closer, a refused SOLVE that leaves no steps, and SOLVE's root list (fac_roots, sort_roots), through the CAS keys; every line passes on 929f272 too)
 	python3 work/matrix-screen-evidence/oracle.py --check tests/matrix-screen-soroban.txt    # (T371: the M lines are the fractions oracle's)
 	./build/vectors tests/matrix-screen-soroban.txt    # (T371, the matrix screen: work/matrix-screen-build.md)
+	python3 work/matrix-screen-evidence/oracle.py --eigen tests/107-soroban.txt    # (unit 107: its vectors are A's)
+	./build/vectors tests/107-soroban.txt    # (unit 107, abacus #24544: T371's fixes; each L line says whether it fails on 7c28c86)
 	./build/rows_test
 	./build/eqn_say_test tests/086-corpus.txt    # (unit 086: the round trip over every equation the vectors type)
 	./build/eqn_say_test tests/101-alg-corpus.txt    # (unit 101: the ALG lines the vectors state, said by ab_alg_words)

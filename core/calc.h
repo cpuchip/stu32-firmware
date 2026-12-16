@@ -250,6 +250,8 @@ enum { AB_F_ROOT, AB_F_SLOPE, AB_F_EXTR, AB_F_AREA, AB_F_FX, AB_F_TANL, AB_F_N }
 #define AB_GRAPH_CROW 92            /* the cursor's home row, the plot's middle (184 / 2) */
 #define AB_EQN_MAX 64               /* equations in the list (ours, unit 014 rule 5) */
 #define AB_EQN_LEN 192              /* bytes of one equation's text (UTF-8, as the guide shows it) */
+#define AB_MAT_REQ (2 * AB_EQN_LEN + 32)   /* T371 (abacus #24544 item 1): a matrix call's request text, two operands of
+                                       191 B and the call's name; casim reads it whole, the 191 B limit is its answer's */
 #define AB_MAT_CELL 32     /* T371: a matrix editor cell's text, its NUL included (the whole matrix's text is
                                at most AB_EQN_LEN - 1, which binds first in a 4×4) */
 #define AB_MODEL_STU 1              /* AB_MODEL's arg for STU (unit 029); a label stamped STU runs as 35 */
@@ -529,7 +531,7 @@ typedef struct {
     bool step_open;
     int16_t step_k, step_n;
     int step_model, step_angle, step_rule;
-    char step_eqn[AB_EQN_LEN], step_ans[AB_EQN_LEN], step_page[256];
+    char step_eqn[AB_MAT_REQ], step_ans[AB_EQN_LEN], step_page[256];   /* (T371: step_eqn holds EIGVC's request too) */
     int8_t step_vec;        /* T371 (§10): on EIGVC's vector page, the vector chosen (◀ ▶), from 0 */
     /* T371 (work/matrix-screen.md §3, A2): the matrix editor, RAM only (power off in it loses the draft, the stack as it
        was; an image's load, MEMORY CLEAR and CLEAR ALL close it). mat_ed: 0 closed, 1 asking the size (mat_nsz of its
@@ -540,6 +542,8 @@ typedef struct {
     uint8_t mat_ed, mat_rows, mat_cols, mat_r, mat_k, mat_nsz, mat_sz[2];
     bool mat_edit, mat_typing;
     char mat_cell[16][AB_MAT_CELL];
+    char mat_req[AB_MAT_REQ];   /* T371 (#24544 item 1): the matrix call's request as the stack keys build it, here and not
+                                   on the calc task's stack, which casim's deepest call sits on */
     char exprs[AB_EXPR_SLOTS][AB_EQN_LEN];  /* unit 082: the expressions values hold, by slot; a slot no live value names is
                                                free (ab_expr_new sweeps). In the image by content, never by slot */
     /* unit 089 (work/worksheet-1-rows.md): the worksheet's rows, in RAM (the tail, so UNDO's image loaded keeps them;

@@ -317,7 +317,7 @@ const help_entry help_table[] = {
     {HELP_OP, AB_CASEVAL, -1, "On SOLVE's report: the answer's\nvalue at the stored letters,\nits rows checked first."},
     {HELP_OP, AB_CASSTEPS, -1, "How the last D/DX, \342\210\253DX or SOLVE\nanswer was reached, a step a\npage. \342\226\262\342\226\274 pages, C leaves."},
     {HELP_OP, AB_MATNEW, -1, "Types a new matrix: its size,\nthen each cell. DONE puts it\nin X."},
-    {HELP_OP, AB_MATEDIT, -1, "X's matrix in the editor, each\ncell as typed. DONE replaces X."},
+    {HELP_OP, AB_MATEDIT, -1, "X's matrix in the editor, each\nentry worked out into its cell\n(2\303\2674 is 1\303\2672). DONE replaces X."},
     {HELP_OP, AB_MATDET, -1, "The determinant of X's matrix,\nexact."},
     {HELP_OP, AB_MATTRN, -1, "The transpose of X's matrix:\nrows become columns."},
     {HELP_OP, AB_MATINV, -1, "The inverse of X's matrix, as\n1/x gives. SINGULAR when none."},

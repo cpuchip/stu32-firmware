@@ -1308,7 +1308,8 @@ then each cell. DONE puts it
 in X.
 [AB_MATEDIT]
 X's matrix in the editor, each
-cell as typed. DONE replaces X.
+entry worked out into its cell
+(2÷4 is 1÷2). DONE replaces X.
 [AB_MATDET]
 The determinant of X's matrix,
 exact.

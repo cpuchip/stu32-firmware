@@ -4021,6 +4021,19 @@ static bool cas_mat_text(const char *t, char *first, size_t cap)
 #endif
 
 static abn_status eig_open(ab_calc *c, const char *text);     /* T371 (§10, below) */
+
+/* T371 (#24544 item 5): whether text is name's call and nothing else, NAME( ... ) with its ) the last character */
+static bool whole_call(const char *text, const char *name)
+{
+    size_t n = strlen(name);
+    if (strncmp(text, name, n)) return false;
+    int depth = 1;
+    for (const char *p = text + n; *p; p++) {
+        if (*p == '(') depth++;
+        else if (*p == ')' && --depth == 0) return p[1] == 0;
+    }
+    return false;
+}
 #ifdef AB_CASIM
 static abn_status cas_refusal(ab_calc *c, int op, casim_status cs, const char *out, const char *repl, const char *repl2);
 
@@ -4072,8 +4085,10 @@ static abn_status cas_step(ab_calc *c, int op, int var, const char *repl, const 
                                                    the matrix call: SYNTAX elsewhere): UNSUPPORTED and the first name, or
                                                    [, as casim refused [ before the names (repin 1.18.0 U06) */
         op = CASIM_MATRIX;                      /* T371 (§6): a matrix text to the matrix call */
-        if (strstr(text, "EIGENVECTORS(")) return eig_open(c, text);  /* its answer is pages (casim_step): the pager's
-                                                   (§10), as EIGVC's */
+        if (whole_call(text, "EIGENVECTORS(")) return eig_open(c, text);  /* its answer is pages (casim_step): the
+                                                   pager's (§10), as EIGVC's. Only the whole text (#24544 item 5): inside
+                                                   anything else it is casim's refusal, UNSUPPORTED EIGENVECTORS, as
+                                                   EIGENVALUES' is */
     }
     casim_req rq = {(casim_op)op, text, model, var, repl, AB_MODEL_STU,
                     (int)c->angle | (c->cas_cplx ? CASIM_COMPLEX : 0), repl2};  /* repl2: ∫AB's upper bound (056); 076:
@@ -4844,10 +4859,14 @@ static int sym_top(sym_span t, bool *lead)
     return low;
 }
 
-/* out += s[0..n), false when the text would pass 191 bytes */
+/* sym_put's limit: an expression's 191 bytes; T371 (#24544 item 1) raises it while a matrix request is built, the
+   answer keeping casim's own 191 */
+static int sym_cap = AB_EQN_LEN - 1;
+
+/* out += s[0..n), false when the text would pass sym_cap bytes */
 static bool sym_put(char *out, int *len, const char *s, int n)
 {
-    if (*len + n > AB_EQN_LEN - 1) return false;
+    if (*len + n > sym_cap) return false;
     memcpy(out + *len, s, (size_t)n);
     *len += n;
     out[*len] = 0;
@@ -4971,8 +4990,25 @@ static abn_status sym_arith(ab_calc *c, ab_op op)
     bool ok;
     out[0] = 0;
     if (!sym_text(c, &c->x, nx, sizeof nx, &b)) return ABN_NOT_NUMBER;
+    if (k < 5 && !sym_text(c, &c->y, ny, sizeof ny, &a)) return ABN_NOT_NUMBER;
+    ab_val r;
+    abn_status st;
+#ifdef AB_CASIM
+    if (cas_mat_text(b.s, NULL, 0) || (k < 5 && cas_mat_text(a.s, NULL, 0))) {
+        char *req = c->mat_req;                 /* (#24544 item 1: the request's own length, not the 191 of an
+                                                   expression: A×INV(A) of two 4×4s passes 191 and its answer fits) */
+        req[0] = 0;
+        sym_cap = AB_MAT_REQ - 1;
+        if (op == AB_INV) ok = sym_put(req, &len, "INVERSE(", 8) && sym_put(req, &len, b.s, b.n) && sym_put(req, &len, ")", 1);
+        else if (op == AB_SQ) ok = sym_two(req, &len, b, 2, b);
+        else ok = k < 5 ? sym_two(req, &len, a, k, b) : sym_one(req, &len, b, op);
+        sym_cap = AB_EQN_LEN - 1;
+        if (!ok) return ABN_CAS_TOO_LONG;
+        st = mat_work(c, req, &r);
+        goto done;
+    }
+#endif
     if (k < 5) {
-        if (!sym_text(c, &c->y, ny, sizeof ny, &a)) return ABN_NOT_NUMBER;
         bool ea = sym_sides(a, &al, &ar), eb = sym_sides(b, &bl, &br);
         if (!ea) al = ar = a;
         if (!eb) bl = br = b;
@@ -4983,20 +5019,10 @@ static abn_status sym_arith(ab_calc *c, ab_op op)
                                     : sym_one(out, &len, b, op);
     }
     if (!ok) return ABN_CAS_TOO_LONG;
-    ab_val r;
-    abn_status st;
+    st = ab_expr_new(c, out, &r);
 #ifdef AB_CASIM
-    if (cas_mat_text(b.s, NULL, 0) || (k < 5 && cas_mat_text(a.s, NULL, 0))) {
-        len = 0;
-        out[0] = 0;
-        if (op == AB_INV) ok = sym_put(out, &len, "INVERSE(", 8) && sym_put(out, &len, b.s, b.n) && sym_put(out, &len, ")", 1);
-        else if (op == AB_SQ) ok = sym_two(out, &len, b, 2, b);
-        else ok = k < 5 ? sym_two(out, &len, a, k, b) : sym_one(out, &len, b, op);
-        if (!ok) return ABN_CAS_TOO_LONG;
-        st = mat_work(c, out, &r);
-    } else
+done:
 #endif
-        st = ab_expr_new(c, out, &r);
     if (st != ABN_OK) return st;                /* MEMORY FULL: asked before the stack moves (T371: or the matrix call's
                                                    refusal, nothing changed) */
     c->lastx = c->x;
@@ -5049,12 +5075,15 @@ static int mat_grid_text(const ab_calc *c, char *out, int size)
     return n < size && n <= AB_EQN_LEN - 1 ? n : -1;
 }
 
-/* EDIT: X's matrix worked by the matrix call first (so a typed product, or INVERSE's ÷d, is the matrix it stands for),
-   then each entry a cell; a ÷d shared by every entry goes into each, casim's own simplify making it one number */
+/* EDIT: X's matrix worked by the matrix call first (so a typed product, or a ÷d over the brackets, is the matrix it
+   stands for, casim's entries), then each entry a cell. casim prints one ÷d over the brackets only when INVERSE or
+   LINSOLVE is the text's last operation, and a text starting [[ has neither last, so its answer is entry by entry; a
+   tail after the brackets is INVALID DATA (#24544 item 8: the loop that spread such a ÷d into the cells was unreachable,
+   removed) */
 static abn_status mat_edit_x(ab_calc *c)
 {
 #ifdef AB_CASIM
-    char out[AB_EQN_LEN], t[AB_EQN_LEN + AB_MAT_CELL + 4];
+    char out[AB_EQN_LEN];
     const char *x = ab_expr_text(c, &c->x);
     if (!ab_is_matrix(c, &c->x) || !x) return ABN_DOMAIN;      /* (no matrix in X: INVALID DATA, as →EQN's number) */
     casim_req rq = {CASIM_MATRIX, x, AB_MODEL_STU, 0, NULL, AB_MODEL_STU,
@@ -5063,7 +5092,6 @@ static abn_status mat_edit_x(ab_calc *c)
     if (cs == CASIM_DECIMAL_FORM) cs = CASIM_OK;
     if (cs != CASIM_OK) return cas_refusal(c, CASIM_MATRIX, cs, out, NULL, NULL);
     if (strncmp(out, "[[", 2)) return ABN_DOMAIN;
-    const char *d = NULL;                       /* the ÷d after the brackets, if any */
     int rows = 0, cols = 0, k = 0, depth = 0, n = 0;
     char cell[16][AB_MAT_CELL];
     memset(cell, 0, sizeof cell);
@@ -5078,7 +5106,7 @@ static abn_status mat_edit_x(ab_calc *c)
                 if (cols && k != cols) return ABN_DOMAIN;
                 cols = k, k = 0, rows++;
                 if (p[1] == ']') {
-                    d = p[2] ? p + 2 : NULL;
+                    if (p[2]) return ABN_DOMAIN;        /* (a tail: see above) */
                     break;
                 }
                 p += 2;                         /* past "],[" */
@@ -5088,17 +5116,6 @@ static abn_status mat_edit_x(ab_calc *c)
         if (!*p) return ABN_DOMAIN;
         if (n < AB_MAT_CELL - 1) cell[rows * 4 + k][n++] = *p;
         else return ABN_CAS_TOO_LONG;
-    }
-    if (d && strncmp(d, "\xc3\xb7", 2)) return ABN_DOMAIN;
-    for (int i = 0; d && i < rows * 4; i++) {
-        if (i % 4 >= cols) continue;
-        snprintf(t, sizeof t, "(%.31s)%.191s", cell[i], d);
-        casim_req r2 = {CASIM_SIMPLIFY, t, AB_MODEL_STU, 0, NULL, AB_MODEL_STU, (int)c->angle, NULL};
-        cs = casim_run(&r2, out, sizeof out, ab_cas_arena, sizeof ab_cas_arena);
-        if (cs == CASIM_DECIMAL_FORM) cs = CASIM_OK;
-        if (cs != CASIM_OK) return cas_refusal(c, CASIM_SIMPLIFY, cs, out, NULL, NULL);
-        if (strlen(out) >= AB_MAT_CELL) return ABN_CAS_TOO_LONG;
-        snprintf(cell[i], AB_MAT_CELL, "%.31s", out);
     }
     ab_mat_clear(c);
     memcpy(c->mat_cell, cell, sizeof cell);
@@ -5282,7 +5299,7 @@ static abn_status mat_key(ab_calc *c, ab_op op)
 #ifdef AB_CASIM
     static const char *const NAME[] = {"DET", "TRANSPOSE", "INVERSE", "RANK", "RREF", "LINSOLVE", "DOT", "CROSS", "NORM",
                                        "PROJ", "EIGENVALUES", "EIGENVECTORS"};    /* from AB_MATDET, casim's names */
-    char nx[64], ny[64], text[AB_EQN_LEN], out[AB_EQN_LEN];
+    char nx[64], ny[64], out[AB_EQN_LEN], *text = c->mat_req;  /* (#24544 item 1: the request's own length) */
     sym_span a = {"", 0}, b;
     bool two = op == AB_MATLSOLVE || op == AB_MATDOT || op == AB_MATCROSS || op == AB_MATPROJ;
     if (op == AB_MATMOVE || op == AB_MATDONE || op == AB_MATSIZE) return ABN_OK;    /* (the editor's bar: only in it) */
@@ -5293,9 +5310,9 @@ static abn_status mat_key(ab_calc *c, ab_op op)
     }
     if (op == AB_MATEDIT) return mat_edit_x(c);
     if (!sym_text(c, &c->x, nx, sizeof nx, &b) || (two && !sym_text(c, &c->y, ny, sizeof ny, &a))) return ABN_NOT_NUMBER;
-    int n = two ? snprintf(text, sizeof text, "%s(%.*s,%.*s)", NAME[op - AB_MATDET], a.n, a.s, b.n, b.s)
-                : snprintf(text, sizeof text, "%s(%.*s)", NAME[op - AB_MATDET], b.n, b.s);
-    if (n < 0 || n >= (int)sizeof text) return ABN_CAS_TOO_LONG;
+    int n = two ? snprintf(text, AB_MAT_REQ, "%s(%.*s,%.*s)", NAME[op - AB_MATDET], a.n, a.s, b.n, b.s)
+                : snprintf(text, AB_MAT_REQ, "%s(%.*s)", NAME[op - AB_MATDET], b.n, b.s);
+    if (n < 0 || n >= AB_MAT_REQ) return ABN_CAS_TOO_LONG;
     c->step_op = 0;                             /* (unit 095: a new CAS op replaces the steps' request) */
     c->step_ans[0] = '\0';
     if (op == AB_MATEIGVC) return eig_open(c, text);  /* §10: its pages, X kept */
@@ -5860,7 +5877,8 @@ static abn_status step_page(ab_calc *c, int k)
         c->step_k = (int16_t)k;                 /* T371 (§10): a vector page past 191 B is TOO_LONG for it alone: the
                                                    pages stay open, that one blank, its message shown */
         c->step_vec = 0;
-        c->step_page[0] = '\0';
+        snprintf(c->step_page, sizeof c->step_page, "%s", ab_status_message(ABN_CAS_TOO_LONG));  /* (#24544 item 6:
+                                                   its message on the page too, which stays once the message goes) */
         return ABN_CAS_TOO_LONG;
     }
     if (cs != CASIM_OK && cs != CASIM_PARTIAL && cs != CASIM_DECIMAL_FORM) {
@@ -5873,8 +5891,12 @@ static abn_status step_page(ab_calc *c, int k)
     c->step_rule = in.rule;
     c->step_depth = (int8_t)in.depth;
     c->step_vec = 0;
-    if (c->step_op == CASIM_MATRIX + 1) snprintf(c->step_page, sizeof c->step_page, "%s", out);    /* T371: the page
-                                                   as casim prints it (no rule: every page is the answer's) */
+    if (c->step_op == CASIM_MATRIX + 1)         /* T371: the page as casim prints it (no rule: every page is the
+                                                   answer's); NO REAL ROOTS with CPLX off says where to turn it on, as
+                                                   EIGEN's report does (#24544 item 7) */
+        snprintf(c->step_page, sizeof c->step_page, "%s",
+                 k == 0 && !(c->step_angle & CASIM_COMPLEX) && !strcmp(out, "NO REAL ROOTS") ? "NO REAL ROOTS. MATRIX3 CPLX ON"
+                                                                                          : out);
     else snprintf(c->step_page, sizeof c->step_page, "%s: %s", casim_rule_name(in.rule), out);
     return ABN_OK;
 #else
@@ -5914,11 +5936,13 @@ int ab_eig_page(const ab_calc *c, char *lam, int lsz, char *head, int hsz)
     const char *m = strstr(t, " (MULT ");
     int ln = (int)((m && m < e ? m : e) - (t + 2));
     if (lam) snprintf(lam, (size_t)lsz, "%.*s", ln, t + 2);
+    bool vec = !strncmp(colon + 2, "[[", 2);    /* (else NO VECTOR: DEGREE n, no vector to pick) */
+    int hn = vec ? (int)(colon - e - 2) : (int)strlen(e + 2);   /* (#24544 item 4: NO VECTOR's degree kept) */
     if (head) {
-        if (m && m < e) snprintf(head, (size_t)hsz, "%.*s  %.*s", (int)(e - m - 1), m + 1, (int)(colon - e - 2), e + 2);
-        else snprintf(head, (size_t)hsz, "%.*s", (int)(colon - e - 2), e + 2);
+        if (m && m < e) snprintf(head, (size_t)hsz, "%.*s  %.*s", (int)(e - m - 1), m + 1, hn, e + 2);
+        else snprintf(head, (size_t)hsz, "%.*s", hn, e + 2);
     }
-    if (strncmp(colon + 2, "[[", 2)) return 0;  /* NO VECTOR: its degree, no vector to pick */
+    if (!vec) return 0;
     int g = 0;
     for (const char *p = colon + 2; *p; g++) {
         p = eig_part(p);

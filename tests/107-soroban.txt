@@ -1,0 +1,29 @@
+# Unit 107 (T371's fixes after abacus's review, #24544; unit number and VER 0.108 #24547): the matrix screen's request
+# length, its EIGVC pages' texts, and the refusal of EIGENVECTORS( inside a text. Each L line says whether it fails on
+# 7c28c86. The record: work/matrix-screen-build.md, "Unit 107". Answers are oracle.py's (Python fractions);
+# `oracle.py --eigen` checks every vector this file expects (A×v = λ×v, in Q(√d)).
+# abacus #24544 item 1: a matrix request has its own length (two operands of 191 B and the call's name, AB_MAT_REQ);
+# the 191 B limit is the answer's. A is abacus's 4×4. Every answer here is oracle.py's (Python fractions), not casim's.
+# L01, L02 and L04 fail on 7c28c86 (RESULT TOO LONG); L03 and L05 pin that an answer past 191 B is still refused.
+L01 | A×INV(A) of a 4×4 whose two texts pass 191 B together: the identity | STU EQ:[[-1,-93,-19,-68],[-71,-60,-26,-12],[-76,-15,43,21],[70,-82,-51,-73]] EQDROP ENTER INV * | %XEXPR=[[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]]
+L02 | LSOLV of INV(A) and A (INV(A)×S = A, so S = A²) | STU EQ:[[-1,-93,-19,-68],[-71,-60,-26,-12],[-76,-15,43,21],[70,-82,-51,-73]] EQDROP INV EQ:[[-1,-93,-19,-68],[-71,-60,-26,-12],[-76,-15,43,21],[70,-82,-51,-73]] EQDROP MATLSOLVE | %XEXPR=[[3288,11534,5088,5749],[5467,11577,2403,5878],[-657,5601,2612,4718],[4518,5161,2332,482]]
+L03 | LSOLV of A and INV(A) is INV(A)², 220 B: RESULT TOO LONG, nothing changed | STU EQ:[[-1,-93,-19,-68],[-71,-60,-26,-12],[-76,-15,43,21],[70,-82,-51,-73]] EQDROP ENTER INV MATLSOLVE | ERR %ERRMSG=RESULT_TOO_LONG %XEXPR=[[-145830,-45941,118178,177390],[242464,-20662,-256837,-296345],[42711,-118739,124753,15621],[-442033,62111,314667,398322]]÷6843413 %YEXPR=[[-1,-93,-19,-68],[-71,-60,-26,-12],[-76,-15,43,21],[70,-82,-51,-73]]
+L04 | EIGVC of a 189 B diagonal matrix (EIGENVECTORS( and it pass 191 B): its 5 pages, X kept | STU EQ:[[100000000000000000÷100000000000000000,0,0,0],[0,200000000000000000÷100000000000000000,0,0],[0,0,300000000000000000÷100000000000000000,0],[0,0,0,400000000000000000÷100000000000000000]] EQDROP MATEIGVC | %STEPK=1 %STEPN=5 %XEXPR=[[100000000000000000÷100000000000000000,0,0,0],[0,200000000000000000÷100000000000000000,0,0],[0,0,300000000000000000÷100000000000000000,0],[0,0,0,400000000000000000÷100000000000000000]]
+L05 | A+INV(A) is 323 B entry by entry: RESULT TOO LONG, nothing changed | STU EQ:[[-1,-93,-19,-68],[-71,-60,-26,-12],[-76,-15,43,21],[70,-82,-51,-73]] EQDROP ENTER INV + | ERR %ERRMSG=RESULT_TOO_LONG %XEXPR=[[-145830,-45941,118178,177390],[242464,-20662,-256837,-296345],[42711,-118739,124753,15621],[-442033,62111,314667,398322]]÷6843413
+# item 5: only a whole EIGENVECTORS( text opens the pages; inside anything else it is casim's refusal, as EIGENVALUES's.
+# L06 and L07 fail on 7c28c86 (INVALID DATA); L08 is EIGENVALUES's, for the comparison
+L06 | 2×EIGENVECTORS(A) SIMP: UNSUPPORTED EIGENVECTORS, nothing opened | STU EQ:2×EIGENVECTORS([[2,1],[1,2]]) CASSIMP | ERR %ERRMSG=UNSUPPORTED_EIGENVECTORS %STEPK=- %EQN=1
+L07 | EIGENVECTORS(A)+1 SIMP: the same | STU EQ:EIGENVECTORS([[2,1],[1,2]])+1 CASSIMP | ERR %ERRMSG=UNSUPPORTED_EIGENVECTORS %STEPK=- %EQN=1
+L08 | 2×EIGENVALUES(A) SIMP: UNSUPPORTED EIGENVALUES, as before | STU EQ:2×EIGENVALUES([[2,1],[1,2]]) CASSIMP | ERR %ERRMSG=UNSUPPORTED_EIGENVALUES %EQN=1
+# item 7: EIGVC's page 1 says where CPLX is, as EIGEN's report does. L09 fails on 7c28c86 (NO REAL ROOTS alone)
+L09 | EIGVC with no real eigenvalue, CPLX off: page 1 of 1 with EIGEN's hint | STU EQ:[[0,-1],[1,0]] EQDROP MATEIGVC | %STEPK=1 %STEPN=1 %STEP=NO_REAL_ROOTS._MATRIX3_CPLX_ON
+L10 | ...and with CPLX on, no hint: its pages | STU CASCPLX EQ:[[0,-1],[1,0]] EQDROP MATEIGVC | %STEPN=3 %STEP=SOLVED:_X=-0i1;_X=0i1
+# item 6: a vector page past 191 B (abacus's matrix, its pages 2 and 3): its message, and once that is dismissed the page
+# still says RESULT TOO LONG. L12 and L13 fail on 7c28c86 (the page empty)
+L11 | page 2 past 191 B: its message, the pages kept open, no vector to pick | STU EQ:[[7524,278,19967,6],[-432,-28,-1144,-19],[-2819,-104,-7481,-2],[-88,31,-240,39]] EQDROP MATEIGVC SST | ERR %ERRMSG=RESULT_TOO_LONG %STEPK=2 %STEPN=3 %EIGVEC=-
+L12 | the message dismissed: the page says RESULT TOO LONG | STU EQ:[[7524,278,19967,6],[-432,-28,-1144,-19],[-2819,-104,-7481,-2],[-88,31,-240,39]] EQDROP MATEIGVC SST SST | ERR %ERRMSG=none %STEPK=2 %STEP=RESULT_TOO_LONG
+L13 | page 3 the same | STU EQ:[[7524,278,19967,6],[-432,-28,-1144,-19],[-2819,-104,-7481,-2],[-88,31,-240,39]] EQDROP MATEIGVC SST SST SST SST | ERR %ERRMSG=none %STEPK=3 %STEP=RESULT_TOO_LONG
+# items 2 and 4 are drawing fixes: screen_test's frames 83-89 and their header checks fail on 7c28c86. These pin the
+# pages' behaviour under them (they pass on 7c28c86 too)
+L14 | a NO VECTOR page (CPLX off): casim's text, no vector, ENTER does nothing | STU EQ:[[0,0,2],[1,0,0],[0,1,0]] EQDROP MATEIGVC SST ENTER | %STEPK=2 %STEP=X=2^(1÷3),_NO_VECTOR:_DEGREE_3 %EIGVEC=- %XEXPR=[[0,0,2],[1,0,0],[0,1,0]]
+L15 | a complex vector page: the second vector picked, ENTER copies it with casim's 0i1 | STU CASCPLX EQ:[[1,-7,0,0],[2,1,0,0],[0,0,1,-7],[0,0,2,1]] EQDROP MATEIGVC SST > ENTER | %XEXPR=[[0],[0],[1],[SQRT(14)×0i1÷7]] %STEPK=-
