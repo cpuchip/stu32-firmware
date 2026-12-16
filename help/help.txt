@@ -1302,6 +1302,47 @@ its rows checked first.
 How the last D/DX, ∫DX or SOLVE
 answer was reached, a step a
 page. ▲▼ pages, C leaves.
+[AB_MATNEW]
+Types a new matrix: its size,
+then each cell. DONE puts it
+in X.
+[AB_MATEDIT]
+X's matrix in the editor, each
+cell as typed. DONE replaces X.
+[AB_MATDET]
+The determinant of X's matrix,
+exact.
+[AB_MATTRN]
+The transpose of X's matrix:
+rows become columns.
+[AB_MATINV]
+The inverse of X's matrix, as
+1/x gives. SINGULAR when none.
+[AB_MATRANK]
+The rank of X's matrix: how
+many rows are independent.
+[AB_MATRREF]
+X's matrix in reduced row
+echelon form.
+[AB_MATLSOLVE]
+The A with Y×A = X: Y the
+coefficients, X the right side.
+[AB_MATDOT]
+The dot product of Y and X.
+[AB_MATCROSS]
+The cross product of Y and X,
+each three entries.
+[AB_MATNORM]
+X's length: the root of the sum
+of the squares of its entries.
+[AB_MATPROJ]
+The projection of Y onto X.
+[AB_MATEIGEN]
+X's eigenvalues, as SOLVE's
+report. CPLX for complex ones.
+[AB_MATEIGVC]
+Each eigenvalue of X with its
+vectors, a page each.
 [AB_COPY]
 The selected row's value into
 X, as a new row linked to it.

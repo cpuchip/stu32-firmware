@@ -195,6 +195,33 @@ STACK = [
 ]
 
 
+# Step 4 (§5.2): the MATRIX menu's keys, NAME(X) or NAME(Y,X) worked by the matrix call (id, what, the op's token, its
+# casim name, X's matrix, Y's or None). A number answer is X=, a matrix or a root %XEXPR=
+A2C = [[3], [5]]
+MENU = [
+    ("G01", "DET of a 2×2", "MATDET", "DET", A2, None),
+    ("G02", "DET of a 4×4", "MATDET", "DET", A4, None),
+    ("G03", "TRN of a 2×3", "MATTRN", "TRANSPOSE", [[1, 2, 3], [4, 5, 6]], None),
+    ("G04", "INV of a 2×2, over one number", "MATINV", "INVERSE", A2, None),
+    ("G05", "INV of the Hilbert 3×3", "MATINV", "INVERSE", H3, None),
+    ("G06", "RANK of a singular 3×3", "MATRANK", "RANK", S3, None),
+    ("G07", "RREF of a 2×4", "MATRREF", "RREF", [[2, 4, -2, 6], [1, 3, 1, 4]], None),
+    ("G08", "LSOLV: Y the coefficients, X the right side", "MATLSOLVE", "LINSOLVE", A3, [[1], [0], [1]]),
+    ("G09", "DOT of a row and a column", "MATDOT", "DOT", [[1, 2, 3]], [[4], [-5], [6]]),
+    ("G10", "CROSS of two rows", "MATCROSS", "CROSS", [[1, 2, 3]], [[4, 5, 6]]),
+    ("G11", "PROJ of Y onto X, shaped as X", "MATPROJ", "PROJ", [[3, 4, 0]], [[1], [1], [1]]),
+    ("G12", "NORM with a square factor", "MATNORM", "NORM", [[2, 4, 4, 6]], None),
+    ("G13", "NORM that is whole", "MATNORM", "NORM", [[3], [4]], None),
+]
+
+
+def menu_line(cid, what, tok, name, a, b):
+    ans = answer(name, a, b)
+    keys = f"EQ:{mat(a)} EQDROP" + (f" EQ:{mat(b)} EQDROP" if b is not None else "")
+    exp = f"%XEXPR={ans}" if "[" in ans or "SQRT" in ans else f"X={ans} %XEXPR=none"
+    return f"{cid} | {what} (oracle.py) | STU {keys} {tok} | {exp}"
+
+
 def stack_line(cid, what, keys, ans):
     k = keys.replace("{A}", "EQ:" + mat(A2)).replace("{B}", "EQ:" + mat(B2))
     return f"{cid} | {what} (oracle.py) | STU {k} | %XEXPR={ans()}"
@@ -209,15 +236,18 @@ def main():
     if len(sys.argv) > 2 and sys.argv[1] == "--check":
         want = {c[0]: line(*c) for c in CASES}
         want.update({c[0]: stack_line(*c) for c in STACK})
+        want.update({c[0]: menu_line(*c) for c in MENU})
         got = {l.split(" | ")[0]: l for l in open(sys.argv[2]).read().split("\n") if l.split(" | ")[0] in want}
         bad = [k for k in want if got.get(k) != want[k]]
-        print(f"oracle --check: {len(want) - len(bad)}/{len(want)} M and K lines are the oracle's" +
+        print(f"oracle --check: {len(want) - len(bad)}/{len(want)} M, K and G lines are the oracle's" +
               (": differ " + " ".join(bad) if bad else ""))
         return 1 if bad else 0
     for c in CASES:
         print(line(*c))
     for c in STACK:
         print(stack_line(*c))
+    for c in MENU:
+        print(menu_line(*c))
     return 0
 
 

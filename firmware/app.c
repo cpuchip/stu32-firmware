@@ -469,6 +469,7 @@ static bool menu_hidden(const ab_calc *c, const km_menu *mn)
 {
     if (mn && !strcmp(mn->name, "CAS")) return !c->stu;   /* CAS 004: STU's only (in 33s and 35s it doesn't exist) */
     if (mn && !strcmp(mn->name, "NORM")) return !c->stu;  /* unit 097: the same (PROB's sixth key stays empty there) */
+    if (mn && !strncmp(mn->name, "MATRIX", 6)) return !c->stu;     /* T371: the CAS ring's fourth page, the same */
     if (!mn || ab_rec35(c)) return false;      /* in program entry, the edited label's mode (041 C, #4850) */
     if (!strcmp(mn->name, "TABLE") || !strcmp(mn->name, "GRAPH")) return true;
     if (!strcmp(mn->name, "CMPLX") && c->base == 10 && !c->eqn_mode) return false;   /* where the prefix works */
@@ -486,7 +487,8 @@ static bool menu_hidden(const ab_calc *c, const km_menu *mn)
    GRAPH, which A14 had silent) */
 static bool stu_menu(const km_menu *mn)
 {
-    return mn && (!strcmp(mn->name, "CAS") || !strcmp(mn->name, "TABLE") || !strcmp(mn->name, "GRAPH"));
+    return mn && (!strcmp(mn->name, "CAS") || !strcmp(mn->name, "TABLE") || !strcmp(mn->name, "GRAPH") ||
+                  !strncmp(mn->name, "MATRIX", 6));    /* (T371) */
 }
 
 /* Whether an item is a 35s feature in 33s mode (unit 041 A): an op or a prompt for one, or such a menu. */
@@ -526,7 +528,8 @@ static int eqn_bar(const app_state *a)
         return m >= 0 ? m : menu_named(a->c->stu ? "EQN LIST" : "EQN LIST 35");     /* 082: STU's ▸, else EXIT */
     }
     if (a->c->stu && !a->c->prgm && ab_is_sym(&a->c->x))
-        return menu_named("X EXPR");            /* unit 088: the bar that follows X (an open menu is shown instead: the
+        return menu_named(ab_is_matrix(a->c, &a->c->x) ? "MATRIX" : "X EXPR");     /* T371 (§5.3): MATRIX for a matrix;
+                                                   unit 088: the bar that follows X (an open menu is shown instead: the
                                                    callers ask here only with none open); a number in X, none, and a
                                                    number being typed is X's (mutant M7: an entry check never decided) */
     return -1;

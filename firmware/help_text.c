@@ -316,6 +316,20 @@ const help_entry help_table[] = {
     {HELP_OP, AB_EQSTORE, -1, "X's expression or name into\nthe list, after the shown one.\nAlso on the stack's X bar."},
     {HELP_OP, AB_CASEVAL, -1, "On SOLVE's report: the answer's\nvalue at the stored letters,\nits rows checked first."},
     {HELP_OP, AB_CASSTEPS, -1, "How the last D/DX, \342\210\253DX or SOLVE\nanswer was reached, a step a\npage. \342\226\262\342\226\274 pages, C leaves."},
+    {HELP_OP, AB_MATNEW, -1, "Types a new matrix: its size,\nthen each cell. DONE puts it\nin X."},
+    {HELP_OP, AB_MATEDIT, -1, "X's matrix in the editor, each\ncell as typed. DONE replaces X."},
+    {HELP_OP, AB_MATDET, -1, "The determinant of X's matrix,\nexact."},
+    {HELP_OP, AB_MATTRN, -1, "The transpose of X's matrix:\nrows become columns."},
+    {HELP_OP, AB_MATINV, -1, "The inverse of X's matrix, as\n1/x gives. SINGULAR when none."},
+    {HELP_OP, AB_MATRANK, -1, "The rank of X's matrix: how\nmany rows are independent."},
+    {HELP_OP, AB_MATRREF, -1, "X's matrix in reduced row\nechelon form."},
+    {HELP_OP, AB_MATLSOLVE, -1, "The A with Y\303\227A = X: Y the\ncoefficients, X the right side."},
+    {HELP_OP, AB_MATDOT, -1, "The dot product of Y and X."},
+    {HELP_OP, AB_MATCROSS, -1, "The cross product of Y and X,\neach three entries."},
+    {HELP_OP, AB_MATNORM, -1, "X's length: the root of the sum\nof the squares of its entries."},
+    {HELP_OP, AB_MATPROJ, -1, "The projection of Y onto X."},
+    {HELP_OP, AB_MATEIGEN, -1, "X's eigenvalues, as SOLVE's\nreport. CPLX for complex ones."},
+    {HELP_OP, AB_MATEIGVC, -1, "Each eigenvalue of X with its\nvectors, a page each."},
     {HELP_OP, AB_COPY, -1, "The selected row's value into\nX, as a new row linked to it.\nENTER does the same."},
     {HELP_OP, AB_ROWSTO, -1, "Then a letter: the selected\nrow's value into it."},
     {HELP_OP, AB_ROWSHOW, -1, "The selected row's value with\nevery digit, in X's place."},
@@ -328,7 +342,7 @@ const help_entry help_table[] = {
     {HELP_GRAPHPAD, 0, -1, "Moves the graph's cursor: 8 up,\n2 down (TRACE off), 4 left, 6\nright, 5 home. GOLD: 10 pixels."},
     {HELP_CMPLXPAIR, 0, -1, "33s CMPLX: does it on complex\nnumbers held as stack pairs."},
 };
-const int help_table_n = 322;
+const int help_table_n = 336;
 
 /* the entries whose text must differ by mode (help.txt's MODE lines) */
 const int help_mode_list[] = {46, 54, 69, 98, 86, 95, 59, 62, 206, 92, 47, 99, 15, 11, 24, -1};

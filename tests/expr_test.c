@@ -694,6 +694,17 @@ static void sweep_base(ab_calc *c, int s, const ab_val *v)
    →EQN: one more entry, X as it was) or refused with the stack and letters as they were. */
 static bool cas_on_x(ab_calc *before, ab_calc *after, int op, abn_status st)
 {
+    if (op >= AB_MATNEW && op <= AB_MATEIGVC) {
+        /* T371 (work/matrix-screen.md §5.2): the MATRIX keys send X's text (or Y's and X's) to casim's matrix call by
+           design, so an expression where a matrix goes is casim's refusal (ENTRY NOT NUMERIC where a number is SIZE
+           MISMATCH): refused with everything as it was; EIGEN the report open, X as it was; NEW and EDIT nothing yet
+           (the build's step 5); any other the answer in X, LASTx the old X */
+        bool two = op == AB_MATLSOLVE || op == AB_MATDOT || op == AB_MATCROSS || op == AB_MATPROJ;
+        if (!ab_is_sym(&before->x) && !(two && ab_is_sym(&before->y))) return false;
+        if (st != ABN_OK || op == AB_MATNEW || op == AB_MATEDIT) return same_state(after, before);
+        if (op == AB_MATEIGEN) return ab_cas_report(after) && same_val(before, &before->x, after, &after->x);
+        return same_val(before, &before->x, after, &after->lastx);
+    }
     if ((op != AB_CASSIMP && op != AB_CASEXP && op != AB_CASSOLVE && op != AB_EQSTORE) || !ab_is_sym(&before->x)) return false;
     if (st != ABN_OK) return same_state(after, before);
     if (op == AB_CASSOLVE) return ab_cas_report(after) && same_val(before, &before->x, after, &after->x);

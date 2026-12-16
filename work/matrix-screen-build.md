@@ -149,3 +149,78 @@ four; 1/x built as `1÷A` (the INVERSE( line taken out) failed the four 1/x line
 **Falsified (step3-falsify.txt):**
 - the readback's separators swapped (a transposed shape) failed all 1,798;
 - the second column's cells drawn 1 px lower failed the four frames.
+
+### Step 4: the menus
+
+**What it does (§5.1 to §5.3, A1, A7):**
+- **Three pages, the CAS ring's fourth:** CAS → CAS2 → CAS3 → MATRIX → MATRIX2 → MATRIX3 → CAS.
+  - MATRIX: NEW EDIT DET TRN INV ▸
+  - MATRIX2: RANK RREF LSOLV DOT CROSS ▸
+  - MATRIX3: NORM PROJ EIGEN EIGVC CPLX ▸
+  - Appended last in gen_keymap.py, so no menu's index moves.
+- **The bar that follows X** is MATRIX when X holds a matrix (`[[`…, as casim prints one). Any other expression keeps
+  X EXPR (088). New core call: `ab_is_matrix`.
+- **Fourteen ops, AB_MATNEW to AB_MATEIGVC,** appended to the op list. They are nonprogrammable, as the CAS keys are,
+  so no program line or image holds one.
+  - DET, TRN, INV, RANK, RREF and NORM send `NAME(X)` to casim's matrix call. The answer goes in X, with LASTx the old
+    X; a number alone is a number.
+  - LSOLV, DOT, CROSS and PROJ send `NAME(Y,X)`, and the stack drops as for `+`.
+  - EIGEN opens SOLVE's report on `EIGENVALUES(X)` with X kept, as SOLVE on X does (088). ENTER on a root copies it,
+    lifting the matrix to Y (094).
+  - Every refusal is casim's, with nothing changed: a number where a matrix goes is SIZE MISMATCH, a letter is ENTRY
+    NOT NUMERIC. A complex number or a vector has no text: NOT A NUMBER.
+  - Worksheet rows: the one-matrix keys read X, the two-matrix keys Y and X. Each row is named by its legend.
+- **CPLX on MATRIX3** is CAS3's one setting. Its mark shows on both pages, and the menu stays open when it is pressed.
+- **STU ONLY:** outside STU the MATRIX pages never show (the ring's CAS doesn't). The ops themselves say STU ONLY.
+- **HELP:** an entry for each of the fourteen.
+- **Shared code:** SOLVE's report is opened by one helper, `cas_report_open`, used by cas_step and EIGEN.
+
+**Where it differs from the blueprint:**
+1. **NEW, EDIT and EIGVC are placeholders.** NEW and EDIT change nothing until the editor (step 5). EIGVC is refused
+   with UNSUPPORTED EIGENVECTORS until its pages (step 7), as the typed name is.
+2. **The matrix keys act on the stack only.** In ALG they say RPN ONLY, and in Equation mode NOT IN EQN, as the
+   unit's other stack-only keys do; the existing predicates decide this, with no new code. The blueprint said only
+   "each key works on X, or on Y and X". Typing `DET(` into ALG's line was not taken: ALG's line evaluates numbers, so
+   it would only give NOT A NUMBER.
+
+**Moved on purpose:**
+- **app_test's 057 ring check.** It expected D/DX after one ▸ from CAS3. It now walks MATRIX, MATRIX2 and MATRIX3
+  back to CAS, with each page's legends checked. The comment says what it expected until now.
+- **expr_test's every-op sweep.** Its rule is that an error only an expression gives is NOT A NUMBER's to give. The
+  matrix keys now join 088's class of keys that read X's text by design (cas_on_x), with the contract above:
+  - a refusal leaves everything as it was;
+  - EIGEN opens the report with X kept;
+  - NEW and EDIT change nothing;
+  - any other key leaves the old X in LASTx.
+
+**Tests:**
+- **G01-G13 from oracle.py.** One key each; its `--check` now covers the M, K and G lines, 45 in all.
+- **H01-H16 by hand:**
+  - the drop under LSOLV, and LASTx after DET;
+  - the refusals of a number, a typed number, a letter, a complex number, a singular INV, and a CROSS of 2-entry rows;
+  - EIGEN's report, its CPLX hint, its complex pair, and ENTER on a root;
+  - the interim EIGVC, NEW and EDIT;
+  - STU ONLY in 35s and 33s modes.
+- **app_test:** the ring's pages; MATRIX as X's bar and DET from it; ▸ to MATRIX2; MATRIX3's CPLX setting and keeping
+  the menu; CAS3's CPLX marked too; X EXPR for an expression; no bar in 35s mode.
+
+**Census:** against step 3's log, the only lines that moved:
+- the matrix file and oracle's counts;
+- help_test (336 entries, 14 more);
+- keymap_test (3,083 checks);
+- app_test (933);
+- expr_test, whose two failing sweeps the class above settles (430/430).
+
+**Missed, then fixed:** the first clean `make test` stopped at load_fuzz (rc 2, 5,277 vectors run). Its line rule
+says program entry records a line exactly when the loader accepts one, and the loader's `ab_line_ok` didn't yet list
+the fourteen as never lines, as it lists the CAS keys. They are listed now. My `make -i` census had compared only the
+count lines, so I read load_fuzz's `Error 1 (ignored)` as expr_test's. The census now also compares load_fuzz's lines
+and every ignored make error.
+
+**Measured:** `make test` rc 0, 22,996/22,996 vectors and 62,734/62,734 expectations (step4-make-test.txt).
+
+**Falsified (step4-falsify.txt):**
+- **NAME(X,Y) built in place of NAME(Y,X)** failed G08 (LSOLV), G10 (CROSS), G11 (PROJ) and H01. G09 (DOT) can't fail
+  that way, since DOT is symmetric, and neither can H08 (CROSS of the wrong size refuses either way).
+- **The bar showing X EXPR for a matrix** failed the six app_test checks after it.
+- **LASTx written before the matrix call** made every refusal change the state, and expr_test failed 199 checks.

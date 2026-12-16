@@ -3284,6 +3284,9 @@ static abn_status program_key(ab_calc *c, ab_op op, int arg)
     case AB_SEL: case AB_COPY: case AB_ROWSTO: case AB_ROWSHOW: case AB_ROWFRAC: case AB_ROWINFO: case AB_ROWEDIT:    /* 093 */
     case AB_CASEVAL:                        /* 094 */
     case AB_CASSTEPS:                       /* 095 */
+    case AB_MATNEW: case AB_MATEDIT: case AB_MATDET: case AB_MATTRN: case AB_MATINV: case AB_MATRANK:    /* T371 */
+    case AB_MATRREF: case AB_MATLSOLVE: case AB_MATDOT: case AB_MATCROSS: case AB_MATNORM: case AB_MATPROJ:
+    case AB_MATEIGEN: case AB_MATEIGVC:
         return ABN_NONPROGRAMMABLE;
     case AB_FDISP:
     case AB_CLALL:                          /* in program entry the menu offers CLPGM in its place
@@ -4018,6 +4021,18 @@ static bool cas_mat_text(const char *t, char *first, size_t cap)
 
 #ifdef AB_CASIM
 static abn_status cas_refusal(ab_calc *c, int op, casim_status cs, const char *out, const char *repl, const char *repl2);
+
+/* SOLVE's report opened on casim's line out (unit 048; T371: EIGENVALUES's, eig, from cas_step or EIGEN's key) */
+static void cas_report_open(ab_calc *c, const char *out, bool eig, int model, bool onx)
+{
+    if (!c->cas_cplx && model != 33 && !strcmp(out, "NO REAL ROOTS"))
+        out = eig ? "NO REAL ROOTS. MATRIX3 CPLX ON"    /* T371: the page EIGEN is on (A7) */
+                  : "NO REAL ROOTS. CAS3 CPLX ON";     /* 076: where to turn it on (stu-discover; a 33s equation has no
+                                                   complex numbers, so not there) */
+    snprintf(c->cas_rep, sizeof c->cas_rep, "%s", out);
+    c->cas_row = 0;
+    c->cas_rep_row = onx ? c->x.row : 0;       /* unit 094: what the answer's row links to (none from the list) */
+}
 #endif
 
 static abn_status cas_step(ab_calc *c, int op, int var, const char *repl, const char *repl2)
@@ -4080,14 +4095,8 @@ static abn_status cas_step(ab_calc *c, int op, int var, const char *repl, const 
         return cas_rows(c, op, out);            /* units 057, 070 */
     bool eig = op == CASIM_MATRIX && strstr(text, "EIGENVALUES(");     /* T371 (§9): solve's line, casim's whole text */
     if ((op == CASIM_SOLVE || eig) && cs == CASIM_OK) {     /* a report, not an equation: its view opens on the status row */
-        if (!c->cas_cplx && model != 33 && !strcmp(out, "NO REAL ROOTS"))
-            snprintf(out, sizeof out, eig ? "NO REAL ROOTS. MATRIX3 CPLX ON"   /* T371: the page EIGEN is on (A7) */
-                                          : "NO REAL ROOTS. CAS3 CPLX ON");   /* 076: where to turn it on (stu-discover; a 33s
-                                                   equation has no complex numbers, so not there) */
-        snprintf(c->cas_rep, sizeof c->cas_rep, "%s", out);
-        c->cas_row = 0;
+        cas_report_open(c, out, eig, model, onx);
         if (!eig) step_keep(c, &rq, NULL);      /* unit 095: its steps, while the report is open (EIGENVALUES has none) */
-        c->cas_rep_row = onx ? c->x.row : 0;   /* unit 094: what the answer's row links to (none from the list) */
         return ABN_OK;
     }
     switch (cs) {
@@ -4986,6 +4995,52 @@ static abn_status sym_arith(ab_calc *c, ab_op op)
     return ABN_OK;
 }
 
+/* T371 (§5.2): the MATRIX menu's keys. The text NAME(X) or NAME(Y,X) goes to casim's matrix call, which decides every
+   refusal: a number or a letter where a matrix goes is its SIZE MISMATCH or ENTRY NOT NUMERIC (a complex number or a
+   vector has no text: NOT A NUMBER). EIGEN opens SOLVE's report with X kept. Nothing changes on a refusal */
+static abn_status mat_key(ab_calc *c, ab_op op)
+{
+    if (!c->stu) return ABN_STU_ONLY;
+#ifdef AB_CASIM
+    static const char *const NAME[] = {"DET", "TRANSPOSE", "INVERSE", "RANK", "RREF", "LINSOLVE", "DOT", "CROSS", "NORM",
+                                       "PROJ", "EIGENVALUES", "EIGENVECTORS"};    /* from AB_MATDET, casim's names */
+    char nx[64], ny[64], text[AB_EQN_LEN], out[AB_EQN_LEN];
+    sym_span a = {"", 0}, b;
+    bool two = op == AB_MATLSOLVE || op == AB_MATDOT || op == AB_MATCROSS || op == AB_MATPROJ;
+    if (op == AB_MATNEW || op == AB_MATEDIT) return ABN_OK;     /* (the editor: the build's step 5) */
+    if (op == AB_MATEIGVC) {                    /* (its pages: step 7; until then refused, as the typed name is) */
+        snprintf(c->cas_bad, sizeof c->cas_bad, "EIGENVECTORS");
+        return ABN_CAS_UNSUPPORTED;
+    }
+    if (!sym_text(c, &c->x, nx, sizeof nx, &b) || (two && !sym_text(c, &c->y, ny, sizeof ny, &a))) return ABN_NOT_NUMBER;
+    int n = two ? snprintf(text, sizeof text, "%s(%.*s,%.*s)", NAME[op - AB_MATDET], a.n, a.s, b.n, b.s)
+                : snprintf(text, sizeof text, "%s(%.*s)", NAME[op - AB_MATDET], b.n, b.s);
+    if (n < 0 || n >= (int)sizeof text) return ABN_CAS_TOO_LONG;
+    c->step_op = 0;                             /* (unit 095: a new CAS op replaces the steps' request) */
+    c->step_ans[0] = '\0';
+    if (op == AB_MATEIGEN) {
+        casim_req rq = {CASIM_MATRIX, text, AB_MODEL_STU, 0, NULL, AB_MODEL_STU,
+                        (int)c->angle | (c->cas_cplx ? CASIM_COMPLEX : 0), NULL};
+        casim_status cs = casim_run(&rq, out, sizeof out, ab_cas_arena, sizeof ab_cas_arena);
+        if (cs == CASIM_DECIMAL_FORM) cs = CASIM_OK;
+        if (cs != CASIM_OK) return cas_refusal(c, CASIM_MATRIX, cs, out, NULL, NULL);
+        cas_report_open(c, out, true, AB_MODEL_STU, true);
+        return ABN_OK;
+    }
+    ab_val r;
+    abn_status st = mat_work(c, text, &r);
+    if (st != ABN_OK) return st;
+    c->lastx = c->x;
+    c->x = r;
+    if (two) stack_drop(c);
+    c->lift = true;
+    return ABN_OK;
+#else
+    (void)op;
+    return ABN_DOMAIN;                          /* (a core built without Casimir) */
+#endif
+}
+
 static bool reads_x(ab_op op)
 {
     return (op >= AB_ADD && op <= AB_PCTCHG && op != AB_PI && op != AB_DEG && op != AB_RAD &&
@@ -5624,6 +5679,12 @@ bool ab_is_sym(const ab_val *v)
     return v->kind == AB_EXPR || v->kind == AB_NAME;
 }
 
+bool ab_is_matrix(const ab_calc *c, const ab_val *v)
+{
+    const char *t = ab_expr_text(c, v);
+    return v->kind == AB_EXPR && t && !strncmp(t, "[[", 2);
+}
+
 const char *ab_expr_text(const ab_calc *c, const ab_val *v)
 {
     static const char NAMES[27][2] = {"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q",
@@ -6096,6 +6157,7 @@ static abn_status do_key(ab_calc *c, ab_op op, int arg)
     if (sym_kind(op) >= 0 && ab_rec_model(c) == AB_MODEL_STU &&
         (ab_is_sym(&c->x) || (sym_kind(op) < 5 && ab_is_sym(&c->y))))
         return sym_arith(c, op);
+    if (op >= AB_MATNEW && op <= AB_MATEIGVC) return mat_key(c, op);     /* T371: the MATRIX menu */
     /* Unit 097: the normal distribution and erf are STU's (the 33s and 35s have neither): STU ONLY first, whatever X holds */
     if (op >= AB_ERF && op <= AB_NCDFINV && !c->stu) return ABN_STU_ONLY;
     /* Unit 082: an expression or a name where a number is read is NOT A NUMBER, nothing changed (is_cx and is_vec

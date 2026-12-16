@@ -256,7 +256,7 @@ MENUS = [
               p("CANCL", "AB_CASCANCL", "KM_ARG_VAR"),
               o("CPLX", "AB_CASCPLX"),             # 076: SOLVE's complex roots on or off (decision 88), marked when on
               o("STEPS", "AB_CASSTEPS"),           # 095: the D/DX or ∫DX answer shown, its steps
-              ("\u25b8", "KM_MENU", "0", "CAS", 0)]),                      # back to CAS (082's CAS4 gone)
+              ("\u25b8", "KM_MENU", "0", "MATRIX", 0)]),           # T371 (A1): on to MATRIX, the ring's fourth page
     # unit 070 (abacus #8545): typing's bar while Σ's upper bound is typed, last in this list so no menu's index moves;
     # = has no meaning in a bound, so its key types ∞ there (the label shows it while it is live)
     ("EQN TYPE SUM", [o("\u25c0", "AB_KLEFT"), o("\u25b6", "AB_KRIGHT"), o("( )", "AB_KPAREN"), o("\u221e", "AB_KINF"),
@@ -290,6 +290,15 @@ MENUS = [
     # unit 095: the steps view open (work/cas-steps-device.md): up and down page, wrapping; C leaves. Last in this list so
     # no menu's index moves
     ("CAS STEPS", [o("\u25b2", "AB_BST"), o("\u25bc", "AB_SST"), NONE, NONE, NONE, NONE]),
+    # T371 (work/matrix-screen.md §5.2, A1, A7): the CAS ring's fourth page, CAS3's ▸ to it, MATRIX3's back to CAS; also
+    # the bar that follows X when X holds a matrix (app.c's eqn_bar). STU's only, as CAS. Last, so no menu's index moves
+    ("MATRIX", [o("NEW", "AB_MATNEW"), o("EDIT", "AB_MATEDIT"), o("DET", "AB_MATDET"), o("TRN", "AB_MATTRN"),
+                o("INV", "AB_MATINV"), ("\u25b8", "KM_MENU", "0", "MATRIX2", 0)]),
+    ("MATRIX2", [o("RANK", "AB_MATRANK"), o("RREF", "AB_MATRREF"), o("LSOLV", "AB_MATLSOLVE"), o("DOT", "AB_MATDOT"),
+                 o("CROSS", "AB_MATCROSS"), ("\u25b8", "KM_MENU", "0", "MATRIX3", 0)]),
+    ("MATRIX3", [o("NORM", "AB_MATNORM"), o("PROJ", "AB_MATPROJ"), o("EIGEN", "AB_MATEIGEN"), o("EIGVC", "AB_MATEIGVC"),
+                 o("CPLX", "AB_CASCPLX"),            # A7: CAS3's CPLX, one setting, marked on both pages
+                 ("\u25b8", "KM_MENU", "0", "CAS", 0)]),
 ]
 # Menu legends that act as plain ops until their menu is ruled (abacus #3867): the EQN menu's
 # first item will take this over.

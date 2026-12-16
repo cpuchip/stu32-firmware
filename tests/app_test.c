@@ -1282,6 +1282,47 @@ int main(void)
             expect(ui.view[3] && !strcmp(ui.view[3], "B='C'"), "082: VAR: down, B holds the name C");
             press(&a, "C");
         }
+        {   /* T371 (work/matrix-screen.md §5.3, A7): with a matrix in X the bar that follows X is MATRIX's first page
+               (an expression's stays X EXPR); its keys act on X; its ▸ turns to MATRIX2; MATRIX3's CPLX is CAS3's one
+               setting, marked on both; outside STU no MATRIX page shows */
+            ab_val v;
+            ab_init(&c);
+            app_init(&a, &c, now);
+            ab_do_arg(&c, AB_MODEL, AB_MODEL_STU);
+            press(&a, "C");
+            expect(ab_expr_new(&c, "[[1,2],[3,4]]", &v) == ABN_OK, "T371: a matrix made");
+            c.x = v;
+            app_ui(&a, &ui);
+            expect(a.menu < 0 && ui.soft[0] && !strcmp(ui.soft[0], "NEW") && ui.soft[2] && !strcmp(ui.soft[2], "DET") &&
+                       ui.soft[5] && !strcmp(ui.soft[5], "\xe2\x96\xb8"), "T371: a matrix in X: the bar is MATRIX (NEW EDIT DET TRN INV ▸)");
+            press(&a, "k:2");
+            app_ui(&a, &ui);
+            expect(x_of(&c) == -2 && c.lastx.kind == AB_EXPR && !ui.soft[0], "T371: the bar's DET: -2 in X, a number: no bar");
+            ab_do(&c, AB_LASTX);              /* (the matrix back in X, the bar again) */
+            press(&a, "k:5");
+            app_ui(&a, &ui);
+            expect(a.menu >= 0 && ui.soft[0] && !strcmp(ui.soft[0], "RANK"), "T371: the bar's ▸: MATRIX2");
+            press(&a, "k:5");
+            app_ui(&a, &ui);
+            expect(ui.soft[4] && !strcmp(ui.soft[4], "CPLX") && !ui.soft_on[4], "T371: MATRIX3's CPLX, off");
+            press(&a, "k:4");
+            app_ui(&a, &ui);
+            expect(c.cas_cplx && a.menu >= 0 && ui.soft[4] && !strcmp(ui.soft[4], "CPLX") && ui.soft_on[4],
+                   "T371: MATRIX3's CPLX turns CAS3's setting on, the menu kept, its mark shown");
+            press(&a, "k:5 k:5 k:5");           /* CAS, CAS2, CAS3 */
+            app_ui(&a, &ui);
+            expect(ui.soft[3] && !strcmp(ui.soft[3], "CPLX") && ui.soft_on[3], "T371: CAS3's CPLX marked too: one setting");
+            press(&a, "C");
+            expect(ab_expr_new(&c, "X^2+1", &v) == ABN_OK, "T371: an expression made");
+            c.x = v;
+            app_ui(&a, &ui);
+            expect(a.menu < 0 && ui.soft[0] && !strcmp(ui.soft[0], "SIMP"), "T371: an expression in X: X EXPR's bar, as 088");
+            expect(ab_expr_new(&c, "[[1,2],[3,4]]", &v) == ABN_OK, "T371: a matrix again");
+            c.x = v;
+            ab_do_arg(&c, AB_MODEL, 35);
+            app_ui(&a, &ui);
+            expect(!ui.soft[0] && !ui.soft[2], "T371: 35s mode: no bar, no MATRIX");
+        }
         {   /* unit 088 (decision 95, abacus #13803 answer 1 (a)): the bar that follows X. With an expression in X (STU,
                outside Equation mode and program entry, no menu open, no number being typed) the soft keys are SIMP,
                EXPND, SOLVE, →EQN, (none), ▸; an open menu is shown instead and its keys act; when X is a number again
@@ -5194,9 +5235,23 @@ int main(void)
         expect(ui.soft[0] && !strcmp(ui.soft[0], "QUOT") && ui.soft[1] && !strcmp(ui.soft[1], "GCD") && ui.soft[2] &&
                    !strcmp(ui.soft[2], "CANCL") && ui.soft[5] && !strcmp(ui.soft[5], "\xe2\x96\xb8"),
                "057: CAS2's sixth key: CAS3, QUOT GCD CANCL, its sixth key back");
-        press(&a, "k:5");                       /* (082's CAS4 gone with Michael's s3-keys: CAS3's ▸ to CAS again) */
+        press(&a, "k:5");                       /* (082's CAS4 gone with Michael's s3-keys: CAS3's ▸ to CAS again; amended
+                                                   by T371 (A1): CAS3's ▸ to MATRIX, the ring's fourth page, and MATRIX3's
+                                                   back to CAS. Until then it expected D/DX after this one press) */
         app_ui(&a, &ui);
-        expect(ui.soft[0] && !strcmp(ui.soft[0], "D/DX"), "057: CAS3's sixth key back to CAS");
+        expect(ui.soft[0] && !strcmp(ui.soft[0], "NEW") && ui.soft[4] && !strcmp(ui.soft[4], "INV"),
+               "T371: CAS3's sixth key on to MATRIX (NEW EDIT DET TRN INV)");
+        press(&a, "k:5");
+        app_ui(&a, &ui);
+        expect(ui.soft[0] && !strcmp(ui.soft[0], "RANK") && ui.soft[2] && !strcmp(ui.soft[2], "LSOLV"),
+               "T371: MATRIX's sixth key: MATRIX2 (RANK RREF LSOLV DOT CROSS)");
+        press(&a, "k:5");
+        app_ui(&a, &ui);
+        expect(ui.soft[2] && !strcmp(ui.soft[2], "EIGEN") && ui.soft[4] && !strcmp(ui.soft[4], "CPLX"),
+               "T371: MATRIX2's sixth key: MATRIX3 (NORM PROJ EIGEN EIGVC CPLX)");
+        press(&a, "k:5");
+        app_ui(&a, &ui);
+        expect(ui.soft[0] && !strcmp(ui.soft[0], "D/DX"), "057: CAS3's sixth key back to CAS (T371: through MATRIX's three)");
         press(&a, "k:5 k:5 k:0");
         app_ui(&a, &ui);
         expect(ui.prompt && !strcmp(ui.prompt, "QUOT _"), "057: QUOT prompts for the variable (CAS, CAS2, CAS3 again)");

@@ -998,6 +998,9 @@ bool ab_line_ok(ab_op op, int32_t arg)
     case AB_SEL: case AB_COPY: case AB_ROWSTO: case AB_ROWSHOW: case AB_ROWFRAC: case AB_ROWINFO: case AB_ROWEDIT:   /* (093) */
     case AB_CASEVAL:                                                                                                    /* (094) */
     case AB_CASSTEPS:                                                                                                   /* (095) */
+    case AB_MATNEW: case AB_MATEDIT: case AB_MATDET: case AB_MATTRN: case AB_MATINV: case AB_MATRANK:   /* (T371) */
+    case AB_MATRREF: case AB_MATLSOLVE: case AB_MATDOT: case AB_MATCROSS: case AB_MATNORM: case AB_MATPROJ:
+    case AB_MATEIGEN: case AB_MATEIGVC:
     case AB_ENGL: case AB_ENGR:                                                                       /* (041 C) */
     case AB_FRACFMT: case AB_CLEQN:     /* nonprogrammable since 019 and 021 (load_fuzz's line sweep) */
         return false;

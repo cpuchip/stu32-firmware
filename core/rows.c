@@ -47,12 +47,14 @@ ab_rowop ab_rows_op(ab_op op, int arg)
     case AB_ABS: case AB_SGN: case AB_NOT: case AB_ARG: case AB_XHAT: case AB_YHAT: case AB_EXPM1: case AB_LN1P:
     case AB_TWOX: case AB_LOG2: case AB_CUBE: case AB_CBRT: case AB_CASSIMP: case AB_CASEXP:
     case AB_ERF: case AB_ERFC: case AB_NCDF: case AB_NCDFC: case AB_NCDFINV:     /* (097) */
+    case AB_MATDET: case AB_MATTRN: case AB_MATINV: case AB_MATRANK: case AB_MATRREF: case AB_MATNORM:   /* (T371) */
         o.makes = 1, o.reads = 1, o.kind = AB_ROWK_OP;
         break;
     /* one value from Y and X */
     case AB_ADD: case AB_SUB: case AB_MUL: case AB_DIV: case AB_IDIV: case AB_RMDR: case AB_POW: case AB_XROOT:
     case AB_PCT: case AB_PCTCHG: case AB_NCR: case AB_NPR: case AB_AND: case AB_XOR: case AB_OR: case AB_NAND:
     case AB_NOR:
+    case AB_MATLSOLVE: case AB_MATDOT: case AB_MATCROSS: case AB_MATPROJ:                          /* (T371) */
         o.makes = 1, o.reads = 3, o.kind = AB_ROWK_OP;
         break;
     /* two values from Y and X */

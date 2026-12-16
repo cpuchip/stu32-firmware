@@ -1,0 +1,18 @@
+# step 4's falsify runs (each a mutation, then restored)
+## mat_key builds NAME(X,Y) where it builds NAME(Y,X): tests/matrix-screen-soroban.txt
+FAIL G08 FAIL G10 FAIL G11 FAIL H01 tests/matrix-screen-soroban.txt: 99/103 vectors, 193/198 expectations
+
+## app.c's eqn_bar shows X EXPR for a matrix too: app_test
+app_test: T371: a matrix in X: the bar is MATRIX (NEW EDIT DET TRN INV ▸)
+app_test: T371: the bar's DET: -2 in X, a number: no bar
+app_test: T371: the bar's ▸: MATRIX2
+app_test: T371: MATRIX3's CPLX, off
+app_test: T371: MATRIX3's CPLX turns CAS3's setting on, the menu kept, its mark shown
+app_test: T371: CAS3's CPLX marked too: one setting
+app_test: 927/933 checks
+## mat_key writes LASTx before the matrix call, so a refusal changes it: expr_test (the first 3 lines, then the FAIL count)
+FAIL: op 252 arg 0 (an expression on X): status 54 (0: 51, 7: 51); place -1 read as 0, an error only the expression gives, not NOT A NUMBER
+FAIL: op 252 arg 1 (an expression on X): status 54 (0: 51, 7: 51); place -1 read as 0, an error only the expression gives, not NOT A NUMBER
+FAIL: op 252 arg 1 (an expression on X): status 54 (0: 51, 7: 51); place -1 read as 0, an error only the expression gives, not NOT A NUMBER
+199
+## restored: matrix-screen-soroban 103/103, 198/198; app_test 933/933; expr_test 430/430

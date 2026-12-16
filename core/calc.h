@@ -179,10 +179,16 @@ typedef enum {
     /* unit 097 (work/normal-distribution.md, revision 1; STU only, programmable): erf and erfc of X, and the standard
        normal distribution of z in X: Phi(z) the lower tail, 1 - Phi(z) the upper (from erfc, never as 1 - Phi), Phi's
        inverse for 0 < p < 1. PROB's sixth key, NORM: Phi, 1-Phi, Phi^-1, ERF, ERFC */
-    AB_ERF, AB_ERFC, AB_NCDF, AB_NCDFC, AB_NCDFINV
+    AB_ERF, AB_ERFC, AB_NCDF, AB_NCDFC, AB_NCDFINV,
+    /* T371 (work/matrix-screen.md §5.2, A1, A7; STU only, nonprogrammable, as the CAS keys): the MATRIX menu's keys, on
+       the stack. DET TRN INV RANK RREF NORM send NAME(X) to casim's matrix call, the answer in X; LSOLV DOT CROSS PROJ
+       NAME(Y,X), the stack dropped as for + (LSOLV: the X with Y×X = X); EIGEN opens SOLVE's report on EIGENVALUES(X),
+       X kept; NEW and EDIT open the editor, EIGVC its pages (the build's steps 5 and 7) */
+    AB_MATNEW, AB_MATEDIT, AB_MATDET, AB_MATTRN, AB_MATINV, AB_MATRANK, AB_MATRREF, AB_MATLSOLVE, AB_MATDOT, AB_MATCROSS,
+    AB_MATNORM, AB_MATPROJ, AB_MATEIGEN, AB_MATEIGVC
 } ab_op;
 
-#define AB_OP_LAST AB_NCDFINV   /* the last op: loops over every op end here */
+#define AB_OP_LAST AB_MATEIGVC   /* the last op: loops over every op end here */
 
 /* Why the last run stopped (unit 012 rule 1): the device draws it; the core never waits. */
 typedef enum {
@@ -548,6 +554,9 @@ void ab_sel_clear(ab_calc *c);
    live request as "D:X", "I:X" or "S:R" into out (false, "-", when there is none) */
 void ab_steps_clear(ab_calc *c);
 bool ab_steps_open(const ab_calc *c);
+/* T371: whether v holds a matrix: an expression whose text is one, as casim prints it ([[...]] or [[...]]÷d); the bar
+   that follows X shows MATRIX for it */
+bool ab_is_matrix(const ab_calc *c, const ab_val *v);
 bool ab_steps_req(const ab_calc *c, char *out, int size);
 
 /* Performs one operation. On an arithmetic error (divide by zero, out of range) the four
