@@ -28,3 +28,16 @@ core/calc.c:5080:19: error: ‘mat_edit_x’ defined but not used [-Werror=unuse
 core/calc.c:3997:20: error: ‘nd_name_in’ defined but not used [-Werror=unused-function]
 cc1: all warnings being treated as errors
 make: *** [Makefile:446: casim-config] Error 1
+## the same casim build (casim 21de0a5, its build/libcore.a) against core 2454e31: casim's libcore.a rule refuses it
+build/core/core/calc.c:5858:51: error: unknown type name ‘casim_status’; did you mean ‘abn_status’?
+build/core/core/calc.c:5908:12: error: implicit declaration of function ‘step_page_cs’; did you mean ‘step_page’? [-Wimplicit-function-declaration]
+build/core/core/calc.c:6952:47: error: ‘CASIM_SIMPLIFY’ undeclared (first use in this function)
+build/core/core/calc.c:6952:82: error: ‘CASIM_EXPAND’ undeclared (first use in this function)
+build/core/core/calc.c:6952:97: error: ‘CASIM_SOLVE’ undeclared (first use in this function); did you mean ‘AB_SOLVE’?
+build/core/core/calc.c:6951:12: error: this statement may fall through [-Werror=implicit-fallthrough=]
+build/core/core/calc.c:5969:19: error: ‘eig_open’ defined but not used [-Werror=unused-function]
+build/core/core/calc.c:5080:19: error: ‘mat_edit_x’ defined but not used [-Werror=unused-function]
+build/core/core/calc.c:3997:20: error: ‘nd_name_in’ defined but not used [-Werror=unused-function]
+cc1: all warnings being treated as errors
+make: *** [Makefile:221: build/libcore.a] Error 1
+rc=2
