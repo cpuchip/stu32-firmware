@@ -1,0 +1,102 @@
+Preparing worktree (detached HEAD 5545ec7)
+HEAD is now at 5545ec7 Unit 109: a prompt's X carries the prompted letter's bit (abacus #24685)
+gen_games: 9 game(s): BABAL (babal at bca20f0, staged: not checked as pushed), AIM (aim at 5fe8cea, staged: not checked as pushed), LAND (land at bca20f0, staged: not checked as pushed), SNAKE (snake at 5947c16, staged: not checked as pushed), MINES (mines at 7344045, staged: not checked as pushed), SALVO (salvo at bca20f0, staged: not checked as pushed), 3720 (rocks at 7686766, staged: not checked as pushed), MOLES (moles at 7686766, staged: not checked as pushed), CATCH (catch at 7686766, staged: not checked as pushed)
+casim 21de0a59bfaf6542bd6f378e7e99dfcd9cf2923e
+Preparing worktree (detached HEAD 7c45910)
+HEAD is now at 7c45910 Unit 110 (T392, VER 0.111): LASTx's bit; →POL's, →REC's and ARG's parts each by its own check; ERF 0
+gen_games: 9 game(s): BABAL (babal at bca20f0, staged: not checked as pushed), AIM (aim at 5fe8cea, staged: not checked as pushed), LAND (land at bca20f0, staged: not checked as pushed), SNAKE (snake at 5947c16, staged: not checked as pushed), MINES (mines at 7344045, staged: not checked as pushed), SALVO (salvo at bca20f0, staged: not checked as pushed), 3720 (rocks at 7686766, staged: not checked as pushed), MOLES (moles at 7686766, staged: not checked as pushed), CATCH (catch at 7686766, staged: not checked as pushed)
+casim 21de0a59bfaf6542bd6f378e7e99dfcd9cf2923e
+
+### standin: 5545ec7 -> 7c45910
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,484,704 | 2,486,480 | +1,776 |
+| internal RAM static (DIRAM, of 341,760) | 207,739 | 207,739 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 59,074 | 59,074 | +0 |
+| calc_task's frame (under every deep path's stack), B | 144 | 144 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 919,447 -> 921,215 (+1,768)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 160,686 -> 160,686 (+0), none changed
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- .literal.ab_rows_key_begin esp-idf/main/libmain.a(rows.c.obj): 16 -> 28 (+12): object identical
+- .literal.ab_rows_key_end esp-idf/main/libmain.a(rows.c.obj): 8 -> 12 (+4): object identical
+- .literal.ab_rows_visible_len esp-idf/main/libmain.a(rows.c.obj): 12 -> 16 (+4): object identical
+- .literal.ab_state_label_bytes esp-idf/main/libmain.a(state.c.obj): 12 -> 16 (+4): object identical
+- .literal.append esp-idf/main/libmain.a(rows.c.obj): 36 -> 32 (-4): object identical
+- .literal.hp_div esp-idf/main/libmain.a(hp.c.obj): 48 -> 52 (+4): object identical
+- .literal.hp_pi esp-idf/main/libmain.a(hp.c.obj): 8 -> 4 (-4): object identical
+- .literal.nearest_int esp-idf/main/libmain.a(hp.c.obj): 0 -> 4 (+4): object identical
+- .literal.sb_divmod_u32 esp-idf/main/libmain.a(sbig.c.obj): 8 -> 4 (-4): object identical
+- .literal.state_write$constprop$0 esp-idf/main/libmain.a(state.c.obj): 460 -> 464 (+4): object identical
+
+(47 moved lines of the changed sources, 110-soroban.txt, Makefile, calc.c, cas088.txt, t391-build.md, u109-board-run-matrix371.txt, u109-board-run.txt, u110-fails-before.txt, u110-falsify.txt, u110-make-test.txt, version.h, not listed)
+
+### reva: 5545ec7 -> 7c45910
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,414,032 | 2,415,792 | +1,760 |
+| internal RAM static (DIRAM, of 341,760) | 215,374 | 215,374 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 78,086 | 78,086 | +0 |
+| calc_task's frame (under every deep path's stack), B | 128 | 128 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 862,160 -> 863,958 (+1,798)
+- libbid.a: 1,393,437 -> 1,393,397 (-40)
+- libesp_hw_support.a: 40,193 -> 40,189 (-4)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 133,347 -> 133,347 (+0), none changed
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- .literal.__bid128_div /project/build/intel-esp32s3/libbid.a(bid128_div.o): 100 -> 60 (-40): object identical
+- .literal.__bid128_fmod /project/build/intel-esp32s3/libbid.a(bid128_fmod.o): 44 -> 32 (-12): object identical
+- .literal.__bid128_from_string /project/build/intel-esp32s3/libbid.a(bid128_string.o): 48 -> 44 (-4): object identical
+- .literal.__bid128_isSubnormal /project/build/intel-esp32s3/libbid.a(bid128_noncomp.o): 12 -> 0 (-12): object identical
+- .literal.__bid128_mul /project/build/intel-esp32s3/libbid.a(bid128_mul.o): 32 -> 0 (-32): object identical
+- .literal.__bid128_negate /project/build/intel-esp32s3/libbid.a(bid128_noncomp.o): 4 -> 0 (-4): object identical
+- .literal.__bid128_quiet_less /project/build/intel-esp32s3/libbid.a(bid128_compare.o): 0 -> 4 (+4): object identical
+- .literal.__bid128_round_integral_negative /project/build/intel-esp32s3/libbid.a(bid128_round_integral.o): 44 -> 24 (-20): object identical
+- .literal.__bid128_scalbn /project/build/intel-esp32s3/libbid.a(bid128_scalb.o): 64 -> 52 (-12): object identical
+- .literal.__bid128_sqrt /project/build/intel-esp32s3/libbid.a(bid128_sqrt.o): 12 -> 4 (-8): object identical
+- .literal.__bid128_to_int32_rnint /project/build/intel-esp32s3/libbid.a(bid128_to_int32.o): 20 -> 4 (-16): object identical
+- .literal.__bid_round192_39_57 /project/build/intel-esp32s3/libbid.a(bid_round.o): 28 -> 20 (-8): object identical
+- .literal.__bid_round256_58_76 /project/build/intel-esp32s3/libbid.a(bid_round.o): 24 -> 20 (-4): object identical
+- .literal.__dpml_bid_ux_asin_acos__ /project/build/intel-esp32s3/libbid.a(dpml_ux_inv_trig.o): 24 -> 20 (-4): object identical
+- .literal.ab_state_load esp-idf/main/libmain.a(state.c.obj): 48 -> 80 (+32): object identical
+- .literal.app_exit esp-idf/main/libmain.a(app.c.obj): 16 -> 12 (-4): object identical
+- .literal.bid128_ext_fma /project/build/intel-esp32s3/libbid.a(bid128_fma.o): 32 -> 128 (+96): object identical
+- .literal.bid___div_128_by_128 /project/build/intel-esp32s3/libbid.a(bid128_div.o): 16 -> 32 (+16): object identical
+- .literal.bid___div_128_by_128 /project/build/intel-esp32s3/libbid.a(bid128_fmod.o): 36 -> 32 (-4): object identical
+- .literal.bid___div_256_by_128 /project/build/intel-esp32s3/libbid.a(bid128_div.o): 8 -> 12 (+4): object identical
+- .literal.bid_add_and_round$constprop$0 /project/build/intel-esp32s3/libbid.a(bid128_fma.o): 12 -> 44 (+32): object identical
+- .literal.bid_bid_nr_digits256 /project/build/intel-esp32s3/libbid.a(bid128_fma.o): 4 -> 12 (+8): object identical
+- .literal.bid_rounding_correction /project/build/intel-esp32s3/libbid.a(bid128_fma.o): 24 -> 4 (-20): object identical
+- .literal.casim_rule_name esp-idf/main/libmain.a(casim.c.obj): 16 -> 12 (-4): object identical
+- .literal.compose$constprop$0 esp-idf/main/libmain.a(screen.c.obj): 292 -> 288 (-4): object identical
+- .literal.cx_fix esp-idf/main/libmain.a(casim.c.obj): 20 -> 0 (-20): object identical
+- .literal.do_collect esp-idf/main/libmain.a(casim.c.obj): 8 -> 0 (-8): object identical
+- .literal.do_factor esp-idf/main/libmain.a(casim.c.obj): 32 -> 20 (-12): object identical
+- .literal.do_psteps esp-idf/main/libmain.a(casim.c.obj): 8 -> 4 (-4): object identical
+- .literal.do_subst esp-idf/main/libmain.a(casim.c.obj): 16 -> 12 (-4): object identical
+- .literal.draw esp-idf/main/libmain.a(tbook.c.obj): 52 -> 24 (-28): object identical
+- .literal.draw_eig esp-idf/main/libmain.a(screen.c.obj): 24 -> 20 (-4): object identical
+- .literal.fn_acosh esp-idf/main/libmain.a(fn.c.obj): 0 -> 4 (+4): object identical
+- .literal.fn_asinh esp-idf/main/libmain.a(fn.c.obj): 4 -> 8 (+4): object identical
+- .literal.fn_atanh esp-idf/main/libmain.a(fn.c.obj): 0 -> 4 (+4): object identical
+- .literal.fn_erf esp-idf/main/libmain.a(fn.c.obj): 0 -> 4 (+4): object identical
+- .literal.fn_erfc esp-idf/main/libmain.a(fn.c.obj): 0 -> 4 (+4): object identical
+- .literal.fn_tanh esp-idf/main/libmain.a(fn.c.obj): 0 -> 4 (+4): object identical
+- .literal.ind_text esp-idf/main/libmain.a(screen.c.obj): 8 -> 4 (-4): object identical
+- .literal.ir_reduced esp-idf/main/libmain.a(casim.c.obj): 4 -> 0 (-4): object identical
+- and 31 more
+
+(55 moved lines of the changed sources, 110-soroban.txt, Makefile, calc.c, cas088.txt, t391-build.md, u109-board-run-matrix371.txt, u109-board-run.txt, u110-fails-before.txt, u110-falsify.txt, u110-make-test.txt, version.h, not listed)
+rc=0

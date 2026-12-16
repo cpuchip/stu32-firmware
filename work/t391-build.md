@@ -164,3 +164,77 @@ At 0.110 (5545ec7), device/standin/run.sh built, flashed and ran cas088.txt on t
   - **All five frame CRCs are unchanged from 7c28c86:** BE9F37E1, FD53EF9E, A37B8CD8, BC7550E3 and B43A69B3. The
     script has no `expect ver=` line.
   - **The lowest stack-free is 26,404 B** (26,212 at 7c28c86), over 9 readings.
+
+# Unit 110 (T392, VER 0.111): LASTx's bit, →POL's and →REC's parts, ERF 0
+
+tutor #24717 found it; abacus #24720 ruled it a fault, with its own firmware after 0.110.
+
+**LASTx** was missing from mark_tracked's list. The value LASTx holds kept its bit (mark_end reads it as o.src LASTX),
+but an untracked op's result is always rounded, so LASTx brought back every value rounded (since 096). AB_LASTX is now
+tracked.
+
+**→POL, →REC and ARG** make each part with one rounding flag for both, so the flag can't say which part rounded. Each
+part is decided by its own check, which can only prove exactness:
+- **→POL's radius:** exact only when r·r, x·x and y·y are exact and x·x + y·y equals r·r exactly (the back-check a root
+  uses). 4 ENTER 3 →POL: 5, exact; 1 ENTER 1 →POL: √2, rounded.
+- **An angle (→POL's, ARG's):** exact only where fn_topol answers an exact constant, the rule ATAN's exact angles follow.
+  That's 0 on the positive axis (or at the origin) in any mode, and in degrees and grads an axis or a diagonal. Every
+  angle in radians other than 0 is rounded.
+- **→REC's part:** exact only on an angle of exactly 0, a whole number of quarter turns in degrees or grads, or in
+  degrees a whole number of 30s where the factor is ±1/2 and twice the part is ±r exactly. "Whole" is proved by
+  multiplying back, so an angle within half an ulp of 90 doesn't count (R12).
+- **A rounded input makes both parts rounded,** as for any op.
+
+**ERF 0 and ERFC 0** are exact (0 and 1), a one-line case. Every other ERF stays rounded: it isn't tracked.
+
+**Tests:** tests/110-soroban.txt, 35 lines. On 5545ec7, 21 lines fail (u110-fails-before.txt): every exact
+expectation, and no rounded one, so the old build gave no false exact here.
+
+**Mutants** (u110-falsify.txt), each making a rounded result read exact. Eight of nine are caught:
+- a, LASTx's own bit: L2, L5;
+- b0, the radius check dropped whole: P2, P3;
+- c, radians read as degrees: P3, A3;
+- d, →REC's half not read back: R13 (r = 9.999…9, 34 digits, whose half needs 35);
+- e, whole_of's back-multiply: R12;
+- f, ERF's zero test: E3;
+- g, →POL's and →REC's rounded input: P8;
+- h, ARG's rounded input: A4.
+
+**Mutant b survives.** It drops only the radius's last compare, sum = r·r. That compare is reached only when r·r, x·x,
+y·y and their sum are all exact. Then r has 17 digits or fewer, and a correctly rounded root of an exact sum other than
+r·r would differ from r by about half an ulp at 34 digits. I found no input that reaches it. It stays as a defence.
+d was first caught by nothing, and R13 was added for it.
+
+**Checks:**
+- make test (u110-make-test.txt): rc 0, 23,235/23,235 vectors, 63,247/63,247 expectations.
+- clang-check (u110-clang-check.txt): 76 files, 0 failing.
+- **D68** (u110-d68.txt, `resources.py static 5545ec7 7c45910`): flash +1,776 B on the stand-in and +1,760 on Rev A.
+  Internal RAM, IRAM code and calc_task's frame are +0. The moved lines in objects marked "object identical" (libbid,
+  casim) are literal pools shifting, as in units 108 and 109. relax.py was not rerun for this unit.
+
+## The statistics: what tracking would take (abacus #24720 asked; not built)
+
+Today 1, 2, 3 Σ+ gives Σx 6, Σx² 14, mean 2 and s 1, all rounded. The design's rule is that a value whose path isn't
+tracked is rounded, and nothing tracks rounding through the sums.
+- **A bit per register:** six bits (n, Σx, Σy, Σx², Σy², Σxy) in one byte of ab_calc.
+  - Σ+ sets a register's bit when X or Y is rounded, or when that register's own add or fma rounds (st_accumulate makes
+    six roundings, each read on its own), or when it clamps at the largest number.
+  - n is a count and stays exact.
+- **The bits are state, not the mark.** mark_end runs only for a key. Σ+ inside a program must set them too, and a
+  program's values carry no bit, so there Σ+ would set every bit.
+- **Σ− adds to the bits and never clears them.** Removing a pair can't prove that an earlier rounding cancelled, so a
+  register stays rounded until CLΣ. CLΣ clears all six bits.
+- **A register written through (I) or (J)** takes X's bit. Reading one is already rounded (an indirect register keeps no
+  mark).
+- **Results:** each statistic is rounded when a register it reads is rounded or its own final rounding (xnum, one
+  rounding) noted one. x̄ reads n and Σx; s reads n, Σx and Σx²; r, m and b read all five sums; x̂ and ŷ also read X's
+  bit. Recalling Σx and the others gives that register's bit.
+  - s's root needs checking in the build. If st_sdev's root doesn't note rounding only when it is inexact, it needs a
+    back-check like √'s.
+- **The saved image** needs a new tag, as T_ROUNDED had (090's proof). T_ROUNDED's reader requires an exact length, and
+  an older build rejects a mask of 64 or more, so the bits can't go in it.
+  - An older build skips the new tag, as it skips any unknown tag, and shows OLDER FIRMWARE.
+  - An image without the tag (any before this unit) loads its nonzero registers as rounded, so there's no false exact.
+- **Cost:** RAM is one byte in ab_calc, which may fall in padding. Flash is not measured. I'd expect less than unit
+  110's +1,776 B (Σ±'s six flag reads, a read mask for twelve statistic ops, the (I)/(J) write, CLΣ, the tag's write and
+  read), and D68 would measure it on the build.
