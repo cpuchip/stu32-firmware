@@ -305,3 +305,38 @@ built.
 
 **make test with it:** exit 0, 24,534/24,534 vectors and 66,133/66,133 expectations, 0 FAIL lines
 (114-evidence/make-test-lin.txt). That is b29629e's totals plus 11 rows and 39 expectations, run five ways.
+
+## D68 and the stand-in (H259, abacus #24903)
+
+**D68, static** (scripts/resources.py static 7fd02bb 463a8d8; 114-evidence/d68-static.txt):
+
+| | stand-in | Rev A |
+|---|---|---|
+| flash (the app's .bin) | +1,104 B (2,490,928 to 2,492,032) | +1,088 B |
+| internal RAM static | +360 B: line_tab 356, line_tab_ready 1, abn_rounded_seen 1 (rounded_seen 1 gone) | +360 B |
+| IRAM code | 0 | 0 |
+| calc_task's frame | 144 B, unchanged | 128 B, unchanged |
+
+The objects that changed outside calc.c, lin.c and abn_intel.c (fn.c's fn_atan and fn_rand, stat.c's st_accumulate and
+reg_done) are the files that call the round flag, which is now inline.
+
+**The stack** (the Xtensa `entry a1, N` frames in the stand-in's ELFs, 0.113 against 0.115; 114-evidence/frames.txt):
+
+| function | 0.113 | 0.115 |
+|---|---|---|
+| prog_run_lines | 320 | 320 |
+| line_mark_long | (none) | 224 |
+| mark_end_key | inlined | 160 |
+| do_key | 1,184 | 1,184 |
+| ab_do_arg | 1,360 | 1,312 |
+| fn_finish | 384 | 384 |
+
+- A long-way line adds line_mark_long's 224 B between the run loop and do_key. mark_end_key's 160 B runs after do_key
+  returns, so the peak under a run is 224 B deeper on a long-way line, and unchanged on a table line.
+- ab_do_arg is 48 B smaller, since mark_end_key is no longer inlined into it.
+- T395's lowest free stack on board 0001 at 0.113 was 26,580 B over 57 readings, and the stand-in's 23,876 B
+  (work/t395-0001.md). 224 B is under 1% of either. No board measurement of 0.115's stack was run (resources.py
+  board).
+
+**The stand-in** is on 0.115: boot line `ver=0.115 core=463a8d8`, the image 0x260680 B. If H258 (abacus's replay) fails,
+it goes back to 0.113. Board 0001 stays on 0.113 until abacus accepts.

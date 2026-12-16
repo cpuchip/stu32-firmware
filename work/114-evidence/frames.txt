@@ -1,0 +1,19 @@
+Xtensa entry frames (entry a1, N), stand-in ELFs: old = c601f58 (0.113's core), new = 463a8d8 (0.115); objdump in espressif/idf:v5.4.2
+== old
+prog_run_lines   entry	a1, 0x140
+line_mark_long   (none: inlined)
+mark_end_key     (none: inlined)
+do_key           entry	a1, 0x4a0
+ab_do_arg        entry	a1, 0x550
+prog_run         entry	a1, 32
+fn_finish        entry	a1, 0x180
+mark_run_end     (none: inlined)
+== new
+prog_run_lines   entry	a1, 0x140
+line_mark_long   entry	a1, 224
+mark_end_key     entry	a1, 160
+do_key           entry	a1, 0x4a0
+ab_do_arg        entry	a1, 0x520
+prog_run         entry	a1, 32
+fn_finish        entry	a1, 0x180
+mark_run_end     (none: inlined)
