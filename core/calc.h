@@ -346,6 +346,9 @@ typedef struct {
     abn ind[AB_IND_MAX + 1];/* unnamed indirect variables */
     int ind_top;            /* highest defined indirect address, -1 if none */
     bool fdisp;             /* Fraction-display mode (flag 7; unit 007) */
+    uint8_t stat_rnd;       /* unit 111 (T392): which statistics registers are rounded, bit i for stat[i]; set by Σ+
+                               and Σ- (never cleared by them), by a write through (I)/(J); cleared by CLΣ and MEMORY
+                               CLEAR */
     uint32_t frac_c;        /* maximum denominator /c, 2..4095 */
     bool flag8, flag9;      /* fraction format flags (UG p.5-6) */
     int base;               /* 10, 16, 8 or 2 (unit 008) */
@@ -617,6 +620,9 @@ abn_status ab_do_arg(ab_calc *c, ab_op op, int arg);
 /* Unit 096: an op whose path the mark tracks (its result exact when its inputs are and no rounding was reported); every
    other op's result is rounded. Expressions (eqn.c) ask it for each op they run. */
 bool ab_mark_tracked(ab_op op, int arg);
+/* Unit 111 (T392): a statistic's result v (or a register recalled) is rounded apart from its own one rounding: a register
+   it reads is rounded, or (s, σ, r) its root fails the back-check */
+bool ab_stat_rounded(const ab_calc *c, ab_op op, const abn *v);
 /* Unit 041 C (B5): MEM's catalogs (33s p.3-3, p.12-20). Deletes label l's program (its LBL line and the lines after
    it to the next label), the pointer to the line before it, ending what R/S could resume; ABN_NONEXISTENT if there
    is no such label. Clears variable v (0..25; 26 the 33s's i) to zero. Neither runs while a program runs. */

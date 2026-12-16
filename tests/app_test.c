@@ -6,6 +6,7 @@
 #include <math.h>
 #include <string.h>
 
+#include "stat.h"
 #include "app.h"
 #include "games.h"
 #include "keymap.h"
@@ -757,6 +758,27 @@ int main(void)
         app_init(&a, &c, now);
         press(&a, "3 ENTER 4 + GOLD k:1");
         expect(!c.sel_row && x_of(&c) == 7, "093: the 35s mode: GOLD and soft 2 select nothing");
+    }
+
+    /* unit 111 (T392, abacus #24742): UNDO takes the statistics registers' rounded bits back with the registers (the
+       image's T_STATRND), and REDO brings them again */
+    {
+        static uint8_t u0[1 << 18], u1[1 << 18];
+        ab_init(&c);
+        expect(ab_do_arg(&c, AB_MODEL, AB_MODEL_STU) == ABN_OK && c.stu, "111: STU chosen");
+        app_init(&a, &c, now);
+        app_undo_buffers(&a, u0, u1, sizeof u0);
+        press(&a, "1 \xce\xa3+");
+        expect(c.stat_rnd == 0, "111: 1 Σ+: no register rounded");
+        press(&a, "3 1/x \xce\xa3+");
+        uint8_t was = c.stat_rnd;
+        expect(was == (1u << ST_SX | 1u << ST_SX2 | 1u << ST_SXY), "111: Σ+ of a rounded 1/3: Σx, Σx² and Σxy rounded");
+        press(&a, "BLUE \xe2\x86\x90");
+        expect(c.stat_rnd == 0 && x_of(&c) > 0.33 && x_of(&c) < 0.34, "111: UNDO after Σ+ of a rounded X: no bit set");
+        press(&a, "BLUE \xe2\x86\x90");
+        expect(c.stat_rnd == was && x_of(&c) == 2, "111: REDO: n 2 and the bits again");
+        press(&a, "BLUE \xe2\x86\x90 C 1 \xce\xa3+");
+        expect(c.stat_rnd == 0 && x_of(&c) == 2, "111: after UNDO, an exact Σ+ leaves none rounded");
     }
 
     /* unit 021: UNDO, one level (ours): the state before the last key that reached the core; a

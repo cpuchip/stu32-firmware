@@ -27,26 +27,41 @@ static abn_status reg_settle(abn_status st, abn *out, bool neg, bool *over)
     return ABN_OK;
 }
 
-abn_status st_accumulate(abn r[6], const abn *x, const abn *y, bool remove, bool *over)
+/* Unit 111 (T392): register i's own operation rounded (the engine's flag, read per register), overflowed or underflowed:
+   its bit in *rnd; then as reg_settle */
+static abn_status reg_done(abn_status st, abn *out, bool neg, bool *over, uint8_t *rnd, int i)
+{
+    if (st == ABN_UNDERFLOW || st == ABN_OVERFLOW || abn_round_seen()) *rnd |= (uint8_t)(1u << i);
+    abn_round_clear();
+    return reg_settle(st, out, neg, over);
+}
+
+abn_status st_accumulate(abn r[6], const abn *x, const abn *y, bool remove, bool *over, uint8_t *rnd)
 {
     abn t[6], one = abn_from_int(1), nx = abn_neg(x), ny = abn_neg(y);
     abn_status st;
     const abn *sx = remove ? &nx : x;               /* -x for removal: -x*x and -x*y */
     const abn *sy = remove ? &ny : y;
     bool o = false;
+    uint8_t b = 0;
+    abn_round_clear();
     if ((st = remove ? abn_sub(&t[ST_N], &r[ST_N], &one) : abn_add(&t[ST_N], &r[ST_N], &one)) != ABN_OK) return st;
+    if (abn_round_seen()) b |= 1u << ST_N;
+    abn_round_clear();
     st = remove ? abn_sub(&t[ST_SX], &r[ST_SX], x) : abn_add(&t[ST_SX], &r[ST_SX], x);
-    if ((st = reg_settle(st, &t[ST_SX], abn_is_negative(sx), &o)) != ABN_OK) return st;
+    if ((st = reg_done(st, &t[ST_SX], abn_is_negative(sx), &o, &b, ST_SX)) != ABN_OK) return st;
     st = remove ? abn_sub(&t[ST_SY], &r[ST_SY], y) : abn_add(&t[ST_SY], &r[ST_SY], y);
-    if ((st = reg_settle(st, &t[ST_SY], abn_is_negative(sy), &o)) != ABN_OK) return st;
+    if ((st = reg_done(st, &t[ST_SY], abn_is_negative(sy), &o, &b, ST_SY)) != ABN_OK) return st;
     st = abn_fma(&t[ST_SX2], sx, x, &r[ST_SX2]);
-    if ((st = reg_settle(st, &t[ST_SX2], remove, &o)) != ABN_OK) return st;
+    if ((st = reg_done(st, &t[ST_SX2], remove, &o, &b, ST_SX2)) != ABN_OK) return st;
     st = abn_fma(&t[ST_SY2], sy, y, &r[ST_SY2]);
-    if ((st = reg_settle(st, &t[ST_SY2], remove, &o)) != ABN_OK) return st;
+    if ((st = reg_done(st, &t[ST_SY2], remove, &o, &b, ST_SY2)) != ABN_OK) return st;
     st = abn_fma(&t[ST_SXY], sx, y, &r[ST_SXY]);
-    if ((st = reg_settle(st, &t[ST_SXY], abn_is_negative(sx) != abn_is_negative(y), &o)) != ABN_OK) return st;
+    if ((st = reg_done(st, &t[ST_SXY], abn_is_negative(sx) != abn_is_negative(y), &o, &b, ST_SXY)) != ABN_OK)
+        return st;
     for (int i = 0; i < 6; i++) r[i] = t[i];
     *over = o;
+    *rnd = b;
     return ABN_OK;
 }
 
@@ -204,6 +219,51 @@ static abn_status xhat_(abn *out, const abn r[6], const abn *y)
     if (xn_sign(D) == 0 || xn_sign(C) == 0) return ABN_DIV_ZERO;
     if (!xn_from_abn(yv, y) || !xn_mul(p, yv, D) || !xn_add(num, p, B, true)) return ABN_RANGE;
     return xn_div_to_abn(out, num, C);
+}
+
+/* Unit 111: s read back, n Σx² - (Σx)² against s·s times n(n - 1), or n² for the population */
+static bool sdev_exact_(const abn r[6], bool of_y, bool population, const abn *s)
+{
+    regs g;
+    xnum *D, *den, *a, *b, *sv;
+    if (abn_is_negative(s) || load(&g, r) != ABN_OK || !ar_xn(5, &D, &den, &a, &b, &sv)) return false;
+    if (!ndiff(D, g.N, of_y ? g.Y2 : g.X2, of_y ? g.Y : g.X, of_y ? g.Y : g.X)) return false;
+    if (population) {
+        if (!xn_mul(den, g.N, g.N)) return false;
+    } else {
+        xn_set_int(a, 1);
+        if (!xn_add(b, g.N, a, true) || !xn_mul(den, g.N, b)) return false;
+    }
+    return xn_from_abn(sv, s) && xn_mul(a, sv, sv) && xn_mul(b, a, den) && xn_add(sv, b, D, true) && xn_sign(sv) == 0;
+}
+
+/* Unit 111: r read back, r·r times Dx·Dy against C·C, and r's sign C's */
+static bool corr_exact_(const abn r[6], const abn *v)
+{
+    regs g;
+    xnum *C, *Dx, *Dy, *C2, *DD;
+    if (load(&g, r) != ABN_OK || !ar_xn(5, &C, &Dx, &Dy, &C2, &DD)) return false;
+    if (!ndiff(C, g.N, g.XY, g.X, g.Y) || !ndiff(Dx, g.N, g.X2, g.X, g.X) || !ndiff(Dy, g.N, g.Y2, g.Y, g.Y) ||
+        !xn_mul(C2, C, C) || !xn_mul(DD, Dx, Dy))
+        return false;
+    if (!abn_is_zero(v) && abn_is_negative(v) != (xn_sign(C) < 0)) return false;
+    return xn_from_abn(Dx, v) && xn_mul(Dy, Dx, Dx) && xn_mul(Dx, Dy, DD) && xn_add(Dy, Dx, C2, true) && xn_sign(Dy) == 0;
+}
+
+bool st_sdev_exact(const abn r[6], bool of_y, bool population, const abn *s)
+{
+    int m = ar_mark();
+    bool ok = sdev_exact_(r, of_y, population, s);
+    ar_release(m);
+    return ok;
+}
+
+bool st_corr_exact(const abn r[6], const abn *v)
+{
+    int m = ar_mark();
+    bool ok = corr_exact_(r, v);
+    ar_release(m);
+    return ok;
 }
 
 /* The public statistics: each releases its pool numbers on every return. */

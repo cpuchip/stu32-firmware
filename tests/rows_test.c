@@ -263,17 +263,17 @@ static void format(void)
     }
     ab_do_arg(&c, AB_MODEL, AB_MODEL_STU);
     n = ab_state_save(&c, img, sizeof img);
-    expect(n > 4 && img[4] == 27 && !c.x.bare && !c.t.bare,
-           "STU with no row made and no level bare: version 27 (unit 099's STU marker; 25 at 096's T_ROUNDED; 20 before)");
+    expect(n > 4 && img[4] == 29 && !c.x.bare && !c.t.bare,
+           "STU with no row made and no level bare: version 29 (unit 111's T_STATRND; 27 at 099's STU marker; 25 at 096's T_ROUNDED; 20 before)");
     ab_init(&c);
     ab_do_arg(&c, AB_MODEL, AB_MODEL_STU);
     n = ab_state_save(&c, img, sizeof img);
-    expect(n > 4 && img[4] == 27 && c.y.bare && c.t.bare, "unit 090: a fresh STU's levels are bare: version 27 (T_BARE; 096's T_ROUNDED; 099's marker)");
+    expect(n > 4 && img[4] == 29 && c.y.bare && c.t.bare, "unit 090: a fresh STU's levels are bare: version 29 (T_BARE; 096's T_ROUNDED; 099's marker; 111's T_STATRND)");
     ab_do(&c, AB_K5);
     ab_do(&c, AB_ENTER);
     n = ab_state_save(&c, img, sizeof img);
-    expect(n > 4 && img[4] == 27 && c.x.row == 1 && c.y.row == 1 && !c.y.bare && c.z.bare,
-           "a row: X and ENTER's copy hold row 1, Z and T still bare (version 27, 099's; 25 at 096; 24 before)");
+    expect(n > 4 && img[4] == 29 && c.x.row == 1 && c.y.row == 1 && !c.y.bare && c.z.bare,
+           "a row: X and ENTER's copy hold row 1, Z and T still bare (version 29, 111's; 27 at 099; 25 at 096; 24 before)");
     {                                           /* and with no level bare, a row alone is version 23, as 089's */
         static ab_calc d;
         ab_init(&d);
@@ -281,7 +281,7 @@ static void format(void)
         ab_do(&d, AB_K5);
         for (int i = 0; i < 3; i++) ab_do(&d, AB_ENTER);
         n = ab_state_save(&d, img, sizeof img);
-        expect(n > 4 && img[4] == 27 && !d.t.bare, "no level bare, a row held: version 27 in STU (099's marker; 25 at 096; 23 before)");
+        expect(n > 4 && img[4] == 29 && !d.t.bare, "no level bare, a row held: version 29 in STU (111's T_STATRND; 27 at 099's marker; 25 at 096; 23 before)");
         ab_init(&d);                            /* (096: a 35s image is as before: the mark is STU's) */
         ab_do(&d, AB_K5);
         for (int i = 0; i < 3; i++) ab_do(&d, AB_ENTER);

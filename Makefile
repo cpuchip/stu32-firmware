@@ -359,6 +359,7 @@ test: all
 	./build/vectors tests/109-soroban.txt    # (unit 109, T391: the exact mark on CAS answers, prompts, DONE's row; A1-A12 fail on 2454e31)
 	./build/vectors-dec tests/109-decimal.txt    # (unit 109: condition 2, every casim answer forced to DECIMAL_FORM)
 	./build/vectors tests/110-soroban.txt    # (unit 110, T392: LASTx's bit; →POL's, →REC's and ARG's parts each by its own check; ERF 0)
+	./build/vectors tests/111-soroban.txt    # (unit 111, T392: the statistics registers' bits)
 	$(MAKE) -s casim-config    # (unit 108, abacus #24580: the core as casim builds it, no AB_CASIM, in every make test; fails on 2454e31)
 	./build/rows_test
 	./build/eqn_say_test tests/086-corpus.txt    # (unit 086: the round trip over every equation the vectors type)

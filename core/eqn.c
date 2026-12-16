@@ -261,8 +261,13 @@ static void kop(parser *p, ab_op op, const ab_val *y, ab_val *x)
     abn_status st;
     if (p->check || p->st != ABN_OK) return;
     if (!ab_mark_tracked(op, 0)) abn_round_note();     /* (096: an op the mark doesn't track: pi, the statistics, RAND) */
-    if ((st = ab_eqn_op(p->c, op, y, x, &r)) != ABN_OK) fail(p, st);
-    else *x = r;
+    if ((st = ab_eqn_op(p->c, op, y, x, &r)) != ABN_OK) {
+        fail(p, st);
+    } else {
+        if (r.kind == AB_REAL && ab_stat_rounded(p->c, op, &r.re)) abn_round_note();  /* (unit 111: a statistic's
+                                                                                         registers, a root's check) */
+        *x = r;
+    }
 }
 
 /* Two arguments, as typed (a, b): RPN's Y, X order kept, XROOT's reversed (p.6-16). */

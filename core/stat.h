@@ -7,6 +7,7 @@
 #define STAT_H
 
 #include <stdbool.h>
+#include <stdint.h>
 
 #include "abn.h"
 
@@ -19,8 +20,9 @@
 
 /* Adds (or with remove, takes away) the data point (x, y): one correctly rounded operation per
    register, all or nothing for an error; a register that overflows is the largest number with
-   *over set, one that underflows 0 (unit 026). */
-abn_status st_accumulate(abn r[6], const abn *x, const abn *y, bool remove, bool *over);
+   *over set, one that underflows 0 (unit 026). Unit 111: *rnd gets bit i for each register whose own operation
+   rounded, overflowed or underflowed (the engine's rounding flag is cleared on the way; the caller keeps its own). */
+abn_status st_accumulate(abn r[6], const abn *x, const abn *y, bool remove, bool *over, uint8_t *rnd);
 
 abn_status st_mean(abn *out, const abn r[6], bool of_y);
 abn_status st_wmean(abn *out, const abn r[6]);
@@ -30,5 +32,11 @@ abn_status st_yint(abn *out, const abn r[6]);
 abn_status st_corr(abn *out, const abn r[6]);
 abn_status st_yhat(abn *out, const abn r[6], const abn *x);
 abn_status st_xhat(abn *out, const abn r[6], const abn *y);
+
+/* Unit 111 (T392, abacus #24742): a root read back. s (sample or population) is exact only when s·s times the
+   denominator is the numerator exactly; r only when r·r times Dx·Dy is C·C, with C's sign. Formed in xnum, exact at any
+   width; false when the pool can't hold them. */
+bool st_sdev_exact(const abn r[6], bool of_y, bool population, const abn *s);
+bool st_corr_exact(const abn r[6], const abn *v);
 
 #endif

@@ -75,8 +75,10 @@ enum { T_MODES = 1, T_STACK, T_VARS, T_STAT, T_IND, T_PROG, T_EQNS, T_ENTRY, T_E
        T_EQMODEL, T_TABLE, T_GRAPH, T_ZOOM, T_CAS, T_ENG, T_EQNOTE, T_CASCPLX,
        T_ROWREF, T_ROWS,       /* unit 089 (version 23): the rows values hold; the device's save, the page */
        T_BARE,                 /* unit 090 (version 24): which of X, Y, Z, T are bare (B′), in STU, when one is */
-       T_ROUNDED };            /* unit 096 (version 25): which values are rounded, in STU, always (an STU image without
+       T_ROUNDED,              /* unit 096 (version 25): which values are rounded, in STU, always (an STU image without
                                   it is older than the mark, its values untracked: loaded rounded) */
+       T_STATRND };            /* unit 111 (version 29): which statistics registers are rounded, in STU, always (an STU
+                                  image without it is older: its nonzero registers load rounded) */
 
 #define BUILTIN2 "\x01" "2*2 lin. solve"
 #define BUILTIN3 "\x01" "3*3 lin. solve"
@@ -614,6 +616,12 @@ static size_t state_write(wr *wp)
         sec_end(&w, s);
         if (w.ver < 25) w.ver = 25;
     }
+    if (c->stu) {                               /* version 29 (unit 111, T392): the statistics registers' bits */
+        s = sec_begin(&w, T_STATRND);
+        w8(&w, c->stat_rnd & 0x3Fu);
+        sec_end(&w, s);
+        if (w.ver < 29) w.ver = 29;
+    }
 
     {                                           /* unit 099 (version 27): STU's own indirect model. An image with anything
                                                    stamped STU, or in STU, is written at 27 at least, so a load can tell
@@ -685,6 +693,7 @@ typedef struct {
     bool dropped;                   /* 4C: a newer image, or a section this build can't read skipped: OLDER FIRMWARE */
     bool had_rows;                  /* unit 089: the page was in it (the device's save) */
     bool had_rounded;               /* unit 096: T_ROUNDED was in it */
+    bool had_statrnd;               /* unit 111: T_STATRND was in it */
 } rd;
 
 static unsigned r8(rd *r)
@@ -1695,6 +1704,17 @@ static bool parse(rd *r)
                 r->pos = end;
             }
             break;
+        case T_STATRND:                         /* unit 111 */
+            if (r->version >= 29) {
+                unsigned m = r8(r);
+                need(r, m < 64 && r->pos == end);
+                if (r->bad) break;
+                r->had_statrnd = true;
+                if (r->c) r->c->stat_rnd = (uint8_t)m;
+            } else {
+                r->pos = end;
+            }
+            break;
         default:
             r->pos = end;                       /* 082: a newer build's section (version 21 on), skipped by its size */
             r->dropped = true;                  /* (4C: OLDER FIRMWARE shows) */
@@ -1794,6 +1814,11 @@ abn_status ab_state_load(ab_calc *c, const uint8_t *buf, size_t len)
         for (int i = 0; i < 27; i++) c->var[i].rounded = 1;
         if (r.had_rows) ab_rows_mark_all(c);
     }
+    if (c->stu && !r.had_statrnd)              /* unit 111: an STU image older than the statistics' bits: registers in
+                                                   use are all rounded (a 0 among them may be an underflow, 1E-3100's
+                                                   Σx²); all at 0, none */
+        for (int i = 0; i < AB_STAT_REGS; i++)
+            if (!abn_is_zero(&c->stat[i])) c->stat_rnd = 0x3F;
     ab_rows_loaded(c);                          /* unit 089: a value's row that isn't on the page is no row */
     if (!c->alg || (c->hist_row && !ab_rows_find(c, c->hist_row, NULL))) c->hist_row = 0;    /* (090: UNDO hid it) */
     ab_sel_clear(c);                            /* unit 093: an image loaded selects nothing (SAVE, LOAD, UNDO) */

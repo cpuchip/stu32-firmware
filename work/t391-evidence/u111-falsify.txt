@@ -1,0 +1,157 @@
+# Unit 111's mutants (T392), each alone (core/calc.c, core/stat.c, core/state.c, core/eqn.c), then tests/111-soroban.txt; each makes
+# a rounded result read exact. 27 of 28 caught; 'over' survives (work/t391-build.md's unit 111 section)
+== mutation m-n: n's mask (NSUM, Σ+, Σ-) empty
+FAIL P2: expected %ROUNDED-X=R, got E
+tests/111-soroban.txt: 76/77 vectors, 138/139 expectations
+== mutation m-sx: Σx's mask empty
+FAIL B1: expected %ROUNDED-X=R, got E
+FAIL B2: expected %ROUNDED-X=R, got E
+FAIL XSUMX: expected %ROUNDED-X=R, got E
+FAIL I2: expected %ROUNDED-X=R, got E
+FAIL I3: expected %ROUNDED-X=R, got E
+FAIL P1: expected %ROUNDED-X=R, got E
+FAIL Q2: expected %ROUNDED-X=R, got E
+FAIL M2: expected %ROUNDED-X=R, got E
+FAIL M3: expected %ROUNDED-X=R, got E
+tests/111-soroban.txt: 68/77 vectors, 130/139 expectations
+== mutation m-sy: Σy's mask empty
+FAIL YSUMY: expected %ROUNDED-X=R, got E
+FAIL M4: expected %ROUNDED-X=R, got E
+tests/111-soroban.txt: 75/77 vectors, 137/139 expectations
+== mutation m-sx2: Σx²'s mask empty
+FAIL XSUMX2: expected %ROUNDED-X=R, got E
+FAIL W1: expected %ROUNDED-X=R, got E
+FAIL O1: expected %ROUNDED-X=R, got E
+FAIL U1: expected %ROUNDED-X=R, got E
+FAIL U3: expected %ROUNDED-X=R, got E
+FAIL M5: expected %ROUNDED-X=R, got E
+tests/111-soroban.txt: 71/77 vectors, 133/139 expectations
+== mutation m-sy2: Σy²'s mask empty
+FAIL YSUMY2: expected %ROUNDED-X=R, got E
+tests/111-soroban.txt: 76/77 vectors, 138/139 expectations
+== mutation m-sxy: Σxy's mask empty
+FAIL XSUMXY: expected %ROUNDED-X=R, got E
+FAIL YSUMXY: expected %ROUNDED-X=R, got E
+tests/111-soroban.txt: 75/77 vectors, 137/139 expectations
+== mutation m-xbar: x̄'s mask empty
+FAIL XXBAR: expected %ROUNDED-X=R, got E
+tests/111-soroban.txt: 76/77 vectors, 138/139 expectations
+== mutation m-ybar: ȳ's mask empty
+FAIL YYBAR: expected %ROUNDED-X=R, got E
+tests/111-soroban.txt: 76/77 vectors, 138/139 expectations
+== mutation m-xw: x̄w's mask empty
+FAIL XXW: expected %ROUNDED-X=R, got E
+FAIL YXW: expected %ROUNDED-X=R, got E
+tests/111-soroban.txt: 75/77 vectors, 137/139 expectations
+== mutation m-sdx: sx's and σx's mask empty
+FAIL XSX: expected %ROUNDED-X=R, got E
+FAIL XPSX: expected %ROUNDED-X=R, got E
+tests/111-soroban.txt: 75/77 vectors, 137/139 expectations
+== mutation m-sdy: sy's and σy's mask empty
+FAIL YSY: expected %ROUNDED-X=R, got E
+FAIL YPSY: expected %ROUNDED-X=R, got E
+tests/111-soroban.txt: 75/77 vectors, 137/139 expectations
+== mutation m-corr: r's mask empty
+FAIL XCORR: expected %ROUNDED-X=R, got E
+tests/111-soroban.txt: 76/77 vectors, 138/139 expectations
+== mutation m-line: m's, b's, x̂'s and ŷ's mask empty
+FAIL XSLOPE: expected %ROUNDED-X=R, got E
+FAIL XYINT: expected %ROUNDED-X=R, got E
+FAIL XXHAT: expected %ROUNDED-X=R, got E
+FAIL XYHAT: expected %ROUNDED-X=R, got E
+FAIL YSLOPE: expected %ROUNDED-X=R, got E
+tests/111-soroban.txt: 72/77 vectors, 134/139 expectations
+== mutation seen: a statistic's own rounding ignored
+FAIL B3: expected %ROUNDED-X=R, got E
+FAIL B4: expected %ROUNDED-X=R, got E
+tests/111-soroban.txt: 75/77 vectors, 137/139 expectations
+== mutation sdev: s's back-check: the compare dropped
+FAIL B5: expected %ROUNDED-X=R, got E
+FAIL B6: expected %ROUNDED-X=R, got E
+tests/111-soroban.txt: 75/77 vectors, 137/139 expectations
+== mutation corr: r's back-check: the compare dropped
+FAIL B7: expected %ROUNDED-X=R, got E
+tests/111-soroban.txt: 76/77 vectors, 138/139 expectations
+== mutation in-x: Σ+'s rounded x ignored
+FAIL B1: expected %ROUNDED-X=R, got E
+FAIL B2: expected %ROUNDED-X=R, got E
+FAIL XSUMX: expected %ROUNDED-X=R, got E
+FAIL XSUMX2: expected %ROUNDED-X=R, got E
+FAIL XSUMXY: expected %ROUNDED-X=R, got E
+FAIL XXBAR: expected %ROUNDED-X=R, got E
+FAIL XSX: expected %ROUNDED-X=R, got E
+FAIL XCORR: expected %ROUNDED-X=R, got E
+FAIL XSLOPE: expected %ROUNDED-X=R, got E
+FAIL XYINT: expected %ROUNDED-X=R, got E
+FAIL XXHAT: expected %ROUNDED-X=R, got E
+FAIL XYHAT: expected %ROUNDED-X=R, got E
+FAIL XXW: expected %ROUNDED-X=R, got E
+FAIL XPSX: expected %ROUNDED-X=R, got E
+FAIL I2: expected %ROUNDED-X=R, got E
+FAIL Q2: expected %ROUNDED-X=R, got E
+FAIL M2: expected %ROUNDED-X=R, got E
+tests/111-soroban.txt: 60/77 vectors, 122/139 expectations
+== mutation in-y: Σ+'s rounded y ignored
+FAIL YSUMY: expected %ROUNDED-X=R, got E
+FAIL YSUMXY: expected %ROUNDED-X=R, got E
+FAIL YSUMY2: expected %ROUNDED-X=R, got E
+FAIL YYBAR: expected %ROUNDED-X=R, got E
+FAIL YSY: expected %ROUNDED-X=R, got E
+FAIL YSLOPE: expected %ROUNDED-X=R, got E
+FAIL YXW: expected %ROUNDED-X=R, got E
+FAIL YPSY: expected %ROUNDED-X=R, got E
+tests/111-soroban.txt: 69/77 vectors, 131/139 expectations
+== mutation run: a program's Σ+ sets no bit
+FAIL P1: expected %ROUNDED-X=R, got E
+FAIL P2: expected %ROUNDED-X=R, got E
+tests/111-soroban.txt: 75/77 vectors, 137/139 expectations
+== mutation sticky: Σ+ and Σ- replace the bits (Σ- clears)
+FAIL XSUMX: expected %ROUNDED-X=R, got E
+FAIL XSUMX2: expected %ROUNDED-X=R, got E
+FAIL XSUMXY: expected %ROUNDED-X=R, got E
+FAIL XXBAR: expected %ROUNDED-X=R, got E
+FAIL XSX: expected %ROUNDED-X=R, got E
+FAIL XCORR: expected %ROUNDED-X=R, got E
+FAIL XSLOPE: expected %ROUNDED-X=R, got E
+FAIL XYINT: expected %ROUNDED-X=R, got E
+FAIL XXHAT: expected %ROUNDED-X=R, got E
+FAIL XYHAT: expected %ROUNDED-X=R, got E
+FAIL XXW: expected %ROUNDED-X=R, got E
+FAIL XPSX: expected %ROUNDED-X=R, got E
+FAIL YSUMY: expected %ROUNDED-X=R, got E
+FAIL YSUMXY: expected %ROUNDED-X=R, got E
+FAIL YSUMY2: expected %ROUNDED-X=R, got E
+FAIL YYBAR: expected %ROUNDED-X=R, got E
+FAIL YSY: expected %ROUNDED-X=R, got E
+FAIL YSLOPE: expected %ROUNDED-X=R, got E
+FAIL YXW: expected %ROUNDED-X=R, got E
+FAIL YPSY: expected %ROUNDED-X=R, got E
+tests/111-soroban.txt: 57/77 vectors, 119/139 expectations
+== mutation own: a register's own rounding ignored
+FAIL W1: expected %ROUNDED-X=R, got E
+tests/111-soroban.txt: 76/77 vectors, 138/139 expectations
+== mutation over: a register's overflow ignored
+tests/111-soroban.txt: 77/77 vectors, 139/139 expectations
+== mutation under: a register's underflow ignored
+FAIL U3: expected %ROUNDED-X=R, got E
+tests/111-soroban.txt: 76/77 vectors, 138/139 expectations
+== mutation store: a write through (I) clears the bit
+FAIL I2: expected %ROUNDED-X=R, got E
+FAIL I3: expected %ROUNDED-X=R, got E
+tests/111-soroban.txt: 75/77 vectors, 137/139 expectations
+== mutation load: a register read through (I) carries no bit (storage arithmetic)
+FAIL I2: expected %ROUNDED-X=R, got E
+tests/111-soroban.txt: 76/77 vectors, 138/139 expectations
+== mutation img: the image's bits not loaded
+FAIL M2: expected %ROUNDED-X=R, got E
+tests/111-soroban.txt: 76/77 vectors, 138/139 expectations
+== mutation old: an older image's registers loaded exact
+FAIL M3: expected %ROUNDED-X=R, got E
+FAIL M4: expected %ROUNDED-X=R, got E
+FAIL M5: expected %ROUNDED-X=R, got E
+tests/111-soroban.txt: 74/77 vectors, 136/139 expectations
+== mutation eqn: an equation's statistic not checked
+FAIL Q2: expected %ROUNDED-X=R, got E
+tests/111-soroban.txt: 76/77 vectors, 138/139 expectations
+== restored
+tests/111-soroban.txt: 77/77 vectors, 139/139 expectations

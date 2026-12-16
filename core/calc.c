@@ -986,6 +986,7 @@ typedef struct {
     ab_val *val;            /* A..Z, or NULL */
     abn *reg;               /* otherwise */
     int ind;                /* 0..800 for an unnamed indirect variable, otherwise -1 */
+    int st;                 /* unit 111: 0..5 for a statistics register, otherwise -1 */
 } slot;
 
 /* The integer part of x as an int when it lies in [lo, hi]. */
@@ -1019,6 +1020,7 @@ static abn_status resolve(ab_calc *c, int code, bool for_read, slot *out)
 {
     int k;
     out->ind = -1;
+    out->st = -1;
     out->val = NULL;
     out->reg = NULL;
     if (code >= AB_VAR_A && code < AB_VAR_A + 26) {
@@ -1053,14 +1055,14 @@ static abn_status resolve(ab_calc *c, int code, bool for_read, slot *out)
         if (code == AB_VAR_IND_J || ix->kind != AB_REAL || !int_in(&ix->re, -33, 33, &k) || k == 0) return ABN_DOMAIN;
         if (k < 0) k = -k;
         if (k <= 27) out->val = &c->var[k - 1];
-        else out->reg = &c->stat[k - 28];
+        else out->reg = &c->stat[out->st = k - 28];
         return ABN_OK;
     }
     const ab_val *idx = &c->var[(code == AB_VAR_IND_I ? 'I' : 'J') - 'A'];
     if (ab_is_sym(idx)) return ABN_NOT_NUMBER;          /* 082 */
     if (idx->kind != AB_REAL || !int_in(&idx->re, -32, AB_IND_MAX, &k)) return ABN_DOMAIN;  /* INVALID (I) */
     if (k <= -27) {
-        out->reg = &c->stat[-k - 27];
+        out->reg = &c->stat[out->st = -k - 27];
     } else if (k < 0) {
         out->val = &c->var[-k - 1];
     } else {
@@ -1086,16 +1088,19 @@ static void write_slot(ab_calc *c, const slot *sl, abn v)
 }
 
 /* The value at a location. */
-static ab_val load_val(const slot *sl)
+static ab_val load_val(const ab_calc *c, const slot *sl)
 {
-    return sl->val ? *sl->val : ab_real(*sl->reg);
+    if (sl->val) return *sl->val;
+    ab_val v = ab_real(*sl->reg);
+    if (sl->st >= 0) v.rounded = c->stat_rnd >> sl->st & 1;    /* unit 111: a statistics register's bit */
+    return v;
 }
 
 abn_status ab_indirect(ab_calc *c, int code, ab_val *out)
 {
     slot sl;
     abn_status st = resolve(c, code, true, &sl);
-    if (st == ABN_OK) *out = load_val(&sl);
+    if (st == ABN_OK) *out = load_val(c, &sl);
     return st;
 }
 
@@ -1122,6 +1127,11 @@ static abn_status store_val(ab_calc *c, const slot *sl, ab_val v)
         return ABN_OK;
     }
     if (v.kind != AB_REAL) return ab_is_sym(&v) ? ABN_NOT_NUMBER : ABN_DOMAIN;    /* (082: a register holds numbers) */
+    if (sl->st >= 0) {                          /* unit 111: a statistics register takes the value's bit (storage
+                                                   arithmetic's includes the register's own, load_val's) */
+        unsigned b = 1u << sl->st;
+        c->stat_rnd = (uint8_t)(v.rounded ? c->stat_rnd | b : c->stat_rnd & ~b);
+    }
     write_slot(c, sl, v.re);
     return ABN_OK;
 }
@@ -1171,12 +1181,12 @@ static abn_status storage_op(ab_calc *c, ab_op op, int code)
         break;
     case AB_RCL:
         /* RCL brings a copy into X like any recalled number (UG p.3-2, p.3-4; unit 005 rule 2). */
-        place_val(c, load_val(&sl));
+        place_val(c, load_val(c, &sl));
         break;
     case AB_STOADD: case AB_STOSUB: case AB_STOMUL: case AB_STODIV:
         /* Storage arithmetic: variable = variable op x; the stack is untouched (UG p.3-6) and so
            is LAST X (not in UG p.B-6's list). An error changes nothing (unit 005 rule 3). */
-        v = load_val(&sl);
+        v = load_val(c, &sl);
         if ((st = arith(c, &r, op, &v, &c->x)) != ABN_OK) return st;
         r.rounded = v.rounded || c->x.rounded || abn_round_seen();     /* (096: an indirect letter's too) */
         if ((st = store_val(c, &sl, r)) != ABN_OK) return st;
@@ -1184,14 +1194,14 @@ static abn_status storage_op(ab_calc *c, ab_op op, int code)
     case AB_RCLADD: case AB_RCLSUB: case AB_RCLMUL: case AB_RCLDIV:
         /* Recall arithmetic: x = x op variable; only X changes (UG p.3-7), and x is saved in
            LAST X (UG p.B-6). */
-        v = load_val(&sl);
+        v = load_val(c, &sl);
         if ((st = arith(c, &r, op, &c->x, &v)) != ABN_OK) return st;
         c->lastx = c->x;
         c->x = r;
         break;
     case AB_XVAR:
         /* x<>variable swaps them; Y, Z, T are untouched (UG p.3-8). */
-        v = load_val(&sl);
+        v = load_val(c, &sl);
         if ((st = store_val(c, &sl, c->x)) != ABN_OK) return st;
         c->x = v;
         break;
@@ -1584,7 +1594,7 @@ static abn_status loop_op(ab_calc *c, int op, int code, bool *skip)
     slot sl;
     abn_status st;
     if ((st = resolve(c, code, true, &sl)) != ABN_OK) return st;
-    ab_val v = load_val(&sl);
+    ab_val v = load_val(c, &sl);
     if (ab_is_sym(&v)) return ABN_NOT_NUMBER;   /* 082: the counter an expression (its parts read as 0, and the skip
                                                    from that 0: the sweep's silent class found it, abacus #12192) */
     abn *p = &v.re;
@@ -1659,13 +1669,14 @@ static void slot_of_id(ab_calc *c, int id, slot *sl)
     sl->val = NULL;
     sl->reg = NULL;
     sl->ind = -1;
+    sl->st = -1;
     if (id >= 0 && id <= 26) {                  /* 26: i (unit 025) */
         sl->val = &c->var[id];
     } else if (id >= 1000) {
         sl->ind = id - 1000;
         sl->reg = &c->ind[sl->ind];
     } else {
-        sl->reg = &c->stat[-id - 27];
+        sl->reg = &c->stat[sl->st = -id - 27];
     }
 }
 
@@ -1829,12 +1840,12 @@ static abn_status prog_run_lines(ab_calc *c, long limit, bool sst)
                    skipped; any other prompts in the first evaluation only (15-A: each variable once
                    per SOLVE, unit 015) and later reads the stored value as RCL would */
                 if (slot_id(c, &sl) != c->solve_var) {
-                    place_val(c, load_val(&sl));
+                    place_val(c, load_val(c, &sl));
                     c->lift = true;
                 }
                 break;
             }
-            place_val(c, load_val(&sl));
+            place_val(c, load_val(c, &sl));
             c->lift = false;
             c->pc = at;
             c->stop = AB_STOP_INPUT;
@@ -3161,7 +3172,7 @@ static abn_status cancel_key(ab_calc *c)
     if (c->stop == AB_STOP_INPUT) {
         slot sl;
         slot_of_id(c, c->stop_var, &sl);
-        c->x = load_val(&sl);
+        c->x = load_val(c, &sl);
         c->stop = AB_STOP_CANCELLED;
         c->eqn_pending = 0;                     /* an equation's evaluation is abandoned */
         c->peq_line = -1;                       /* an equation line prompts again (p.13-15) */
@@ -5546,7 +5557,10 @@ static bool mark_tracked(ab_op op, int arg)
     case AB_RCL: case AB_RCLADD: case AB_RCLSUB: case AB_RCLMUL: case AB_RCLDIV:
     case AB_LASTX:                              /* unit 110 (T392, tutor #24717): LASTx's own bit (mark_end's o.src);
                                                    untracked, it marked every value it brought back rounded */
-    case AB_NSUM: case AB_SIGMAPLUS: case AB_SIGMAMINUS:   /* (n: a count) */
+    case AB_NSUM: case AB_SIGMAPLUS: case AB_SIGMAMINUS:   /* unit 111 (T392): the statistics, by the bits of the */
+    case AB_SUMX: case AB_SUMY: case AB_SUMX2: case AB_SUMY2: case AB_SUMXY:      /* registers they read (stat_rnd) */
+    case AB_XBAR: case AB_YBAR: case AB_XWBAR: case AB_SX: case AB_SY: case AB_PSX: case AB_PSY:   /* and their one */
+    case AB_CORR: case AB_SLOPE: case AB_YINT: case AB_XHAT: case AB_YHAT:     /* rounding; a root by its back-check */
     case AB_CASSIMP: case AB_CASEXP:            /* unit 109 (T391, abacus #24638): casim's answer is exact unless an */
     case AB_MATDET: case AB_MATTRN: case AB_MATINV: case AB_MATRANK: case AB_MATRREF: case AB_MATNORM:  /* operand was */
     case AB_MATLSOLVE: case AB_MATDOT: case AB_MATCROSS: case AB_MATPROJ:  /* rounded, it was DECIMAL_FORM, or reading */
@@ -5555,6 +5569,48 @@ static bool mark_tracked(ab_op op, int arg)
         return const_exact(arg);
     default:
         return false;                           /* pi, RAND, the statistics, CAS on X, ...: rounded */
+    }
+}
+
+/* Unit 111 (T392, abacus #24742): the statistics registers each statistic reads, bit i for stat[i] (n, Σx, Σy, Σx²,
+   Σy², Σxy); Σ+ and Σ- make n */
+static uint8_t stat_reads(ab_op op)
+{
+    enum { N = 1, X = 2, Y = 4, X2 = 8, Y2 = 16, XY = 32 };
+    switch (op) {
+    case AB_NSUM: case AB_SIGMAPLUS: case AB_SIGMAMINUS: return N;
+    case AB_SUMX: return X;
+    case AB_SUMY: return Y;
+    case AB_SUMX2: return X2;
+    case AB_SUMY2: return Y2;
+    case AB_SUMXY: return XY;
+    case AB_XBAR: return N | X;
+    case AB_YBAR: return N | Y;
+    case AB_XWBAR: return Y | XY;
+    case AB_SX: case AB_PSX: return N | X | X2;
+    case AB_SY: case AB_PSY: return N | Y | Y2;
+    case AB_CORR: return N | X | Y | X2 | Y2 | XY;
+    case AB_SLOPE: case AB_YINT: case AB_XHAT: case AB_YHAT: return N | X | Y | X2 | XY;
+    default: return 0;
+    }
+}
+
+/* s, σ and r: a root, exact only by its back-check (the engine's flag doesn't decide it) */
+static bool stat_root(ab_op op)
+{
+    return op == AB_SX || op == AB_SY || op == AB_PSX || op == AB_PSY || op == AB_CORR;
+}
+
+bool ab_stat_rounded(const ab_calc *c, ab_op op, const abn *v)
+{
+    if (c->stat_rnd & stat_reads(op)) return true;
+    switch (op) {
+    case AB_SX: return !st_sdev_exact(c->stat, false, false, v);
+    case AB_SY: return !st_sdev_exact(c->stat, true, false, v);
+    case AB_PSX: return !st_sdev_exact(c->stat, false, true, v);
+    case AB_PSY: return !st_sdev_exact(c->stat, true, true, v);
+    case AB_CORR: return !st_corr_exact(c->stat, v);
+    default: return false;
     }
 }
 
@@ -5714,6 +5770,9 @@ static void mark_end_key(ab_calc *c, ab_op op, int arg, abn_status st, const mar
         if (r && !in && tracked && (op == AB_XROOT || op == AB_POW) && c->x.kind == AB_REAL && m->x.kind == AB_REAL &&
             m->y.kind == AB_REAL && root_exact(&c->x.re, &m->y.re, &m->x.re, op == AB_POW))
             r = false;
+        if (stat_reads(op) && c->x.kind == AB_REAL)     /* unit 111 (T392): a statistic by its registers' bits and its
+                                                           one rounding; a root (s, σ, r) by its back-check alone */
+            r = in || ab_stat_rounded(c, op, &c->x.re) || (seen && !stat_root(op));
         if (r && !in && (op == AB_ERF || op == AB_ERFC) && m->x.kind == AB_REAL && abn_is_zero(&m->x.re))
             r = false;                          /* unit 110 (abacus #24720): ERF 0 is 0, ERFC 0 is 1, exactly; any other
                                                    ERF stays untracked (the library's flags aren't trusted there) */
@@ -6640,6 +6699,7 @@ void ab_clear_all(ab_calc *c)
     c->lift = true;
     for (int i = 0; i < 27; i++) c->var[i] = zero;  /* A..Z and i (unit 025) */
     for (int i = 0; i < AB_STAT_REGS; i++) c->stat[i] = abn_zero();
+    c->stat_rnd = 0;                            /* (unit 111) */
     for (int i = 0; i <= c->ind_top; i++) c->ind[i] = abn_zero();
     c->ind_top = -1;
     prog_clear(c);
@@ -6805,7 +6865,7 @@ static abn_status do_key(ab_calc *c, ab_op op, int arg)
             /* at a program's VIEW, ENTER copies the value shown to X (UG p.13-15) */
             slot sl;
             slot_of_id(c, c->stop_var, &sl);
-            place_val(c, load_val(&sl));
+            place_val(c, load_val(c, &sl));
             c->stop = AB_STOP_STOP;
             break;
         }
@@ -6929,9 +6989,22 @@ static abn_status do_key(ab_calc *c, ab_op op, int arg)
         /* Sigma+ / Sigma- add or remove the pair (x in X, y in Y; UG p.12-2): X becomes n, Y keeps
            y, x goes to LAST X (UG p.12-3, p.B-6) and lift is disabled (UG p.B-5). All six
            registers change or none does (ours, unit 006 rule 2). */
-        bool over = false;
-        abn_status st = st_accumulate(c->stat, &c->x.re, &c->y.re, op == AB_SIGMAMINUS, &over);
-        if (st != ABN_OK) return st;
+        bool over = false, was = abn_round_seen();
+        uint8_t rb = 0;
+        abn_status st = st_accumulate(c->stat, &c->x.re, &c->y.re, op == AB_SIGMAMINUS, &over, &rb);
+        abn_round_clear();                      /* (unit 111: the registers' roundings are their bits, not X's: X is n) */
+        if (was) abn_round_note();
+        if (st != ABN_OK) return st;            /* (nothing changed: the bits neither) */
+        /* unit 111 (T392, abacus #24742): each register's bit gains its own rounding or clamp, and a rounded x's or y's;
+           in a program or a solver every bit (the values there carry none). Never cleared here: taking a pair away
+           can't prove an earlier rounding cancelled */
+        if (c->running || c->active) {
+            rb = 0x3F;
+        } else {
+            if (c->x.rounded) rb |= 1u << ST_SX | 1u << ST_SX2 | 1u << ST_SXY;
+            if (c->y.rounded) rb |= 1u << ST_SY | 1u << ST_SY2 | 1u << ST_SXY;
+        }
+        c->stat_rnd |= rb;
         if (over) note_overflow(c);             /* a register at the largest (unit 026, abacus #4198) */
         c->lastx = c->x;
         c->x = ab_real(c->stat[ST_N]);
@@ -6941,6 +7014,7 @@ static abn_status do_key(ab_calc *c, ab_op op, int arg)
     case AB_CLSIGMA:
         /* Clear the six statistics registers; neutral for lift (UG p.12-2, p.B-5). */
         for (int i = 0; i < AB_STAT_REGS; i++) c->stat[i] = abn_zero();
+        c->stat_rnd = 0;                        /* (unit 111) */
         return ABN_OK;
     case AB_XHAT:
     case AB_YHAT: {

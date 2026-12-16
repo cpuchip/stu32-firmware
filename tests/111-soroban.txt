@@ -1,0 +1,85 @@
+# Unit 111 (T392; abacus #24720, #24742; VER 0.112). ≈ before X only when it is not exact. Each statistics register has a
+# rounded bit (stat_rnd): Σ+ and Σ- set a register's for a rounded x or y it takes, for its own rounding, overflow or
+# underflow, and in a program or a solver all six; they never clear one. CLΣ and MEMORY CLEAR clear them; a write
+# through (I)/(J) (33s and 35s: STU's (i) names no statistics register) takes the value's. A statistic is rounded when a
+# register it reads is, or its own one rounding noted one; s, σ and r only by a back-check with exact (xnum) products.
+# STU's image carries the bits (T_STATRND, version 29); an older STU image with registers in use loads all six rounded.
+# Here "3 INV INV" is 3, rounded (1/3 rounded, then inverted: the value is 3, the bit R). On 33fe5a4 every E line here
+# fails (the statistics were untracked, rounded); which ones, u111-fails-before.txt.
+ANSUM | 1, 2, 3 Σ+: NSUM 3, exact | STU 1 SIGMA+ 2 SIGMA+ 3 SIGMA+ NSUM | X=3 %ROUNDED-X=E
+ASUMX | 1, 2, 3 Σ+: SUMX 6, exact | STU 1 SIGMA+ 2 SIGMA+ 3 SIGMA+ SUMX | X=6 %ROUNDED-X=E
+ASUMX2 | 1, 2, 3 Σ+: SUMX2 14, exact | STU 1 SIGMA+ 2 SIGMA+ 3 SIGMA+ SUMX2 | X=14 %ROUNDED-X=E
+AXBAR | 1, 2, 3 Σ+: XBAR 2, exact | STU 1 SIGMA+ 2 SIGMA+ 3 SIGMA+ XBAR | X=2 %ROUNDED-X=E
+ASX | 1, 2, 3 Σ+: SX 1, exact | STU 1 SIGMA+ 2 SIGMA+ 3 SIGMA+ SX | X=1 %ROUNDED-X=E
+A2 | the slope exactly 1.9 (lin-02): exact | STU 0 ENTER 0 SIGMA+ 19 ENTER 10 SIGMA+ SLOPE | X=1.9 %ROUNDED-X=E
+A3 | points on a line: r = 1, exact | STU 2 ENTER 1 SIGMA+ 4 ENTER 2 SIGMA+ 6 ENTER 3 SIGMA+ CORR | X=1 %ROUNDED-X=E
+A4 | points on a falling line: r = -1, exact | STU 6 ENTER 1 SIGMA+ 4 ENTER 2 SIGMA+ 2 ENTER 3 SIGMA+ CORR | X=-1 %ROUNDED-X=E
+A10 | r of (1,1), (2,3), (3,2): 0.5, exact | STU 1 ENTER 1 SIGMA+ 3 ENTER 2 SIGMA+ 2 ENTER 3 SIGMA+ CORR | X=0.5 %ROUNDED-X=E
+B7 | r of (1,1), (2,2), (3,4): 9/√84, rounded (r's back-check) | STU 1 ENTER 1 SIGMA+ 2 ENTER 2 SIGMA+ 4 ENTER 3 SIGMA+ CORR | %ROUNDED-X=R
+A5 | σx of 1 and 3: 1, exact | STU 1 SIGMA+ 3 SIGMA+ PSX | X=1 %ROUNDED-X=E
+A6 | ŷ at 5 of 1, 2, 3 (y 0): exact | STU 1 SIGMA+ 2 SIGMA+ 3 SIGMA+ 5 YHAT | X=0 %ROUNDED-X=E
+A7 | x̂ at 3 of a line (y = x - 2): 5, exact | STU 1 ENTER 3 SIGMA+ 2 ENTER 4 SIGMA+ 3 ENTER 5 SIGMA+ 3 XHAT | X=5 %ROUNDED-X=E
+A8 | the weighted mean 1.5: exact | STU 3 ENTER 1 SIGMA+ 1 ENTER 3 SIGMA+ XWBAR | X=1.5 %ROUNDED-X=E
+A9 | Σ+ of a rounded 1/3: X is n, 1, exact | STU 3 INV SIGMA+ | X=1 %ROUNDED-X=E
+B1 | 3 INV Σ+ then Σx: rounded | STU 3 INV SIGMA+ SUMX | %ROUNDED-X=R
+B2 | 3 INV Σ+ 3 INV Σ- then Σx: 0, rounded (Σ- never clears) | STU 3 INV SIGMA+ 3 INV SIGMA- SUMX | X=0 %ROUNDED-X=R
+B3 | three points with slope 1/3: rounded | STU 0 ENTER 0 SIGMA+ 1 ENTER 3 SIGMA+ 2 ENTER 6 SIGMA+ SLOPE | %ROUNDED-X=R
+B4 | the mean of 1, 2, 2: rounded | STU 1 SIGMA+ 2 SIGMA+ 2 SIGMA+ XBAR | %ROUNDED-X=R
+B5 | s of 1 and 3: √2, rounded (the back-check) | STU 1 SIGMA+ 3 SIGMA+ SX | %ROUNDED-X=R
+B6 | σy of 1, 2, 3: rounded | STU 1 ENTER 0 SIGMA+ 2 ENTER 0 SIGMA+ 3 ENTER 0 SIGMA+ PSY | %ROUNDED-X=R
+XNSUM | x rounded (3 rounded, 4, 5; y 1, 2, 3): NSUM 3, exact | STU 1 ENTER 3 INV INV SIGMA+ 2 ENTER 4 SIGMA+ 3 ENTER 5 SIGMA+ NSUM | X=3 %ROUNDED-X=E
+XSUMX | x rounded (3 rounded, 4, 5; y 1, 2, 3): SUMX 12, rounded | STU 1 ENTER 3 INV INV SIGMA+ 2 ENTER 4 SIGMA+ 3 ENTER 5 SIGMA+ SUMX | X=12 %ROUNDED-X=R
+XSUMY | x rounded (3 rounded, 4, 5; y 1, 2, 3): SUMY 6, exact | STU 1 ENTER 3 INV INV SIGMA+ 2 ENTER 4 SIGMA+ 3 ENTER 5 SIGMA+ SUMY | X=6 %ROUNDED-X=E
+XSUMX2 | x rounded (3 rounded, 4, 5; y 1, 2, 3): SUMX2 50, rounded | STU 1 ENTER 3 INV INV SIGMA+ 2 ENTER 4 SIGMA+ 3 ENTER 5 SIGMA+ SUMX2 | X=50 %ROUNDED-X=R
+XSUMY2 | x rounded (3 rounded, 4, 5; y 1, 2, 3): SUMY2 14, exact | STU 1 ENTER 3 INV INV SIGMA+ 2 ENTER 4 SIGMA+ 3 ENTER 5 SIGMA+ SUMY2 | X=14 %ROUNDED-X=E
+XSUMXY | x rounded (3 rounded, 4, 5; y 1, 2, 3): SUMXY 26, rounded | STU 1 ENTER 3 INV INV SIGMA+ 2 ENTER 4 SIGMA+ 3 ENTER 5 SIGMA+ SUMXY | X=26 %ROUNDED-X=R
+XXBAR | x rounded (3 rounded, 4, 5; y 1, 2, 3): XBAR 4, rounded | STU 1 ENTER 3 INV INV SIGMA+ 2 ENTER 4 SIGMA+ 3 ENTER 5 SIGMA+ XBAR | X=4 %ROUNDED-X=R
+XYBAR | x rounded (3 rounded, 4, 5; y 1, 2, 3): YBAR 2, exact | STU 1 ENTER 3 INV INV SIGMA+ 2 ENTER 4 SIGMA+ 3 ENTER 5 SIGMA+ YBAR | X=2 %ROUNDED-X=E
+XSX | x rounded (3 rounded, 4, 5; y 1, 2, 3): SX 1, rounded | STU 1 ENTER 3 INV INV SIGMA+ 2 ENTER 4 SIGMA+ 3 ENTER 5 SIGMA+ SX | X=1 %ROUNDED-X=R
+XSY | x rounded (3 rounded, 4, 5; y 1, 2, 3): SY 1, exact | STU 1 ENTER 3 INV INV SIGMA+ 2 ENTER 4 SIGMA+ 3 ENTER 5 SIGMA+ SY | X=1 %ROUNDED-X=E
+XCORR | x rounded (3 rounded, 4, 5; y 1, 2, 3): CORR 1, rounded | STU 1 ENTER 3 INV INV SIGMA+ 2 ENTER 4 SIGMA+ 3 ENTER 5 SIGMA+ CORR | X=1 %ROUNDED-X=R
+XSLOPE | x rounded (3 rounded, 4, 5; y 1, 2, 3): SLOPE 1, rounded | STU 1 ENTER 3 INV INV SIGMA+ 2 ENTER 4 SIGMA+ 3 ENTER 5 SIGMA+ SLOPE | X=1 %ROUNDED-X=R
+XYINT | x rounded (3 rounded, 4, 5; y 1, 2, 3): YINT -2, rounded | STU 1 ENTER 3 INV INV SIGMA+ 2 ENTER 4 SIGMA+ 3 ENTER 5 SIGMA+ YINT | X=-2 %ROUNDED-X=R
+XXHAT | x rounded: x̂ at 3, 5, rounded | STU 1 ENTER 3 INV INV SIGMA+ 2 ENTER 4 SIGMA+ 3 ENTER 5 SIGMA+ 3 XHAT | X=5 %ROUNDED-X=R
+XYHAT | x rounded: ŷ at 4, 2, rounded | STU 1 ENTER 3 INV INV SIGMA+ 2 ENTER 4 SIGMA+ 3 ENTER 5 SIGMA+ 4 YHAT | X=2 %ROUNDED-X=R
+XXW | x rounded alone: the weighted mean 2 reads Σxy, rounded | STU 1 ENTER 3 INV INV SIGMA+ 1 ENTER 1 SIGMA+ XWBAR | X=2 %ROUNDED-X=R
+XPSX | x rounded: σx of 3 and 5, 1, rounded | STU 1 ENTER 3 INV INV SIGMA+ 1 ENTER 5 SIGMA+ PSX | X=1 %ROUNDED-X=R
+YSUMX | y rounded (3 rounded, 4, 5; x 1, 2, 3): SUMX 6, exact | STU 3 INV INV ENTER 1 SIGMA+ 4 ENTER 2 SIGMA+ 5 ENTER 3 SIGMA+ SUMX | X=6 %ROUNDED-X=E
+YSUMY | y rounded (3 rounded, 4, 5; x 1, 2, 3): SUMY 12, rounded | STU 3 INV INV ENTER 1 SIGMA+ 4 ENTER 2 SIGMA+ 5 ENTER 3 SIGMA+ SUMY | X=12 %ROUNDED-X=R
+YSUMXY | y rounded (3 rounded, 4, 5; x 1, 2, 3): SUMXY 26, rounded | STU 3 INV INV ENTER 1 SIGMA+ 4 ENTER 2 SIGMA+ 5 ENTER 3 SIGMA+ SUMXY | X=26 %ROUNDED-X=R
+YSUMY2 | y rounded: Σy² 50, rounded | STU 3 INV INV ENTER 1 SIGMA+ 4 ENTER 2 SIGMA+ 5 ENTER 3 SIGMA+ SUMY2 | X=50 %ROUNDED-X=R
+YXBAR | y rounded (3 rounded, 4, 5; x 1, 2, 3): XBAR 2, exact | STU 3 INV INV ENTER 1 SIGMA+ 4 ENTER 2 SIGMA+ 5 ENTER 3 SIGMA+ XBAR | X=2 %ROUNDED-X=E
+YYBAR | y rounded (3 rounded, 4, 5; x 1, 2, 3): YBAR 4, rounded | STU 3 INV INV ENTER 1 SIGMA+ 4 ENTER 2 SIGMA+ 5 ENTER 3 SIGMA+ YBAR | X=4 %ROUNDED-X=R
+YSX | y rounded (3 rounded, 4, 5; x 1, 2, 3): SX 1, exact | STU 3 INV INV ENTER 1 SIGMA+ 4 ENTER 2 SIGMA+ 5 ENTER 3 SIGMA+ SX | X=1 %ROUNDED-X=E
+YSY | y rounded (3 rounded, 4, 5; x 1, 2, 3): SY 1, rounded | STU 3 INV INV ENTER 1 SIGMA+ 4 ENTER 2 SIGMA+ 5 ENTER 3 SIGMA+ SY | X=1 %ROUNDED-X=R
+YSLOPE | y rounded (3 rounded, 4, 5; x 1, 2, 3): SLOPE 1, rounded | STU 3 INV INV ENTER 1 SIGMA+ 4 ENTER 2 SIGMA+ 5 ENTER 3 SIGMA+ SLOPE | X=1 %ROUNDED-X=R
+YXW | y rounded: the weighted mean 1.5 reads Σy, rounded | STU 3 INV INV ENTER 1 SIGMA+ 1 ENTER 3 SIGMA+ XWBAR | X=1.5 %ROUNDED-X=R
+YPSY | y rounded: σy of 3 and 5, 1, rounded | STU 3 INV INV ENTER 1 SIGMA+ 5 ENTER 1 SIGMA+ PSY | X=1 %ROUNDED-X=R
+H1 | a rounded input to x̂ (3 rounded): 5, rounded | STU 1 ENTER 3 SIGMA+ 2 ENTER 4 SIGMA+ 3 ENTER 5 SIGMA+ 3 INV INV XHAT | X=5 %ROUNDED-X=R
+W1 | x of 20 digits: x² rounds, Σx² rounded | STU 1.0000000000000000001 SIGMA+ SUMX2 | %ROUNDED-X=R
+W2 | the same: Σx exact | STU 1.0000000000000000001 SIGMA+ SUMX | X=1.0000000000000000001 %ROUNDED-X=E
+O1 | 1E6144 Σ+: Σx² clamps at the largest, rounded | STU 1 E 6144 SIGMA+ SUMX2 | %ROUNDED-X=R
+O2 | the same: Σx exact | STU 1 E 6144 SIGMA+ SUMX | %ROUNDED-X=E
+U1 | 1E-3100 Σ+: Σx² underflows to 0, rounded | STU 1 E 3100 CHS SIGMA+ SUMX2 | X=0 %ROUNDED-X=R
+U2 | the same: Σx exact | STU 1 E 3100 CHS SIGMA+ SUMX | %ROUNDED-X=E
+U3 | 1E-3085 Σ+: Σx² would be 1E-6170 exactly, below the normal range: it's 0, rounded | STU 1 E 3085 CHS SIGMA+ SUMX2 | X=0 %ROUNDED-X=R
+K1 | CLΣ clears the bits | STU 3 INV SIGMA+ CLSIGMA 1 SIGMA+ SUMX | X=1 %ROUNDED-X=E
+K2 | MEMORY CLEAR clears them | STU 3 INV SIGMA+ MEMCLR 1 SIGMA+ SUMX | X=1 %ROUNDED-X=E
+K3 | CLALL clears them | STU 3 INV SIGMA+ CLALL 1 SIGMA+ SUMX | X=1 %ROUNDED-X=E
+I1 | 35s: an exact 6 stored into Σx through (I) takes its bit: exact | MODE35 3 INV SIGMA+ 28 CHS STO:I 6 STO:(I) SUMX | X=6 %ROUNDED-X=E
+I2 | 35s: STO+ into a rounded Σx keeps it rounded | MODE35 3 INV SIGMA+ 28 CHS STO:I 0 STO+:(I) SUMX | %ROUNDED-X=R
+I3 | 35s: a rounded 1/3 stored into Σx: rounded | MODE35 1 SIGMA+ 28 CHS STO:I 3 INV STO:(I) SUMX | %ROUNDED-X=R
+I4 | 35s: the same, x̄ reads it: rounded | MODE35 1 SIGMA+ 2 SIGMA+ 28 CHS STO:I 3 INV STO:(I) XBAR | %ROUNDED-X=R
+I5 | 35s: x<> with Σx gives it X's bit, exact | MODE35 3 INV SIGMA+ 28 CHS STO:I 6 XVAR:(I) SUMX | X=6 %ROUNDED-X=E
+P1 | Σ+ in a program sets every bit: Σx rounded | STU PRGM CLPGM LBL:C 1 SIGMA+ 2 SIGMA+ RTN PRGM XEQ:C SUMX | X=3 %ROUNDED-X=R
+P2 | the same: n rounded | STU PRGM CLPGM LBL:C 1 SIGMA+ 2 SIGMA+ RTN PRGM XEQ:C NSUM | X=2 %ROUNDED-X=R
+Q1 | an equation, sx×2 of 1, 2, 3: 2, exact | STU 1 SIGMA+ 2 SIGMA+ 3 SIGMA+ EQ:sx×2 XEQ | X=2 %ROUNDED-X=E
+Q2 | an equation, Σx of a rounded register: rounded | STU 1 SIGMA+ 2 SIGMA+ 3 INV INV SIGMA+ EQ:Σx XEQ | X=6 %ROUNDED-X=R
+Q3 | an equation, sx of 1, 2, 4: rounded | STU 1 SIGMA+ 2 SIGMA+ 4 SIGMA+ EQ:sx XEQ | %ROUNDED-X=R
+Q4 | an equation, x̄ of 1, 2, 3: 2, exact | STU 1 SIGMA+ 2 SIGMA+ 3 SIGMA+ EQ:x̄ XEQ | X=2 %ROUNDED-X=E
+M1 | the bits kept by a save and a load: exact | STU 3 SIGMA+ SAVE LOAD SUMX | X=3 %ROUNDED-X=E
+M2 | the same, rounded | STU 3 INV SIGMA+ SAVE LOAD SUMX | %ROUNDED-X=R
+M3 | an STU image without T_STATRND (relabelled 28): Σx rounded | STU 3 SIGMA+ SAVE DROPSEC:26 IMGVER:28 LOAD SUMX | X=3 %ROUNDED-X=R
+M4 | the same: a register at 0 among those in use, Σy, rounded too | STU 3 SIGMA+ SAVE DROPSEC:26 IMGVER:28 LOAD SUMY | X=0 %ROUNDED-X=R
+M5 | the same: Σx² underflowed to 0 loads rounded | STU 1 E 3100 CHS SIGMA+ SAVE DROPSEC:26 IMGVER:28 LOAD SUMX2 | X=0 %ROUNDED-X=R
+M6 | the same image with every register at 0: none rounded | STU SAVE DROPSEC:26 IMGVER:28 LOAD 1 SIGMA+ SUMX | X=1 %ROUNDED-X=E
