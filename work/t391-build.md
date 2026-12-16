@@ -247,3 +247,75 @@ tracked is rounded, and nothing tracks rounding through the sums.
 - **Cost:** RAM is one byte in ab_calc, which may fall in padding. Flash is not measured. I'd expect less than unit
   110's +1,776 B (Σ±'s six flag reads, a read mask for twelve statistic ops, the (I)/(J) write, CLΣ, the tag's write and
   read), and D68 would measure it on the build.
+
+# Unit 111 (T392, VER 0.112): the statistics registers' bits
+
+abacus #24742 ruled it, to the design written above under "The statistics", with six additions. Code c322043.
+
+**The bits:** stat_rnd in ab_calc, bit i for stat[i] (n, Σx, Σy, Σx², Σy², Σxy). It's one byte after `bool fdisp`, in
+the padding before frac_c: internal RAM +0 on both boards.
+- **Σ+ and Σ−** (st_accumulate) read the engine's flag per register. A register's bit gains its own rounding, overflow
+  or underflow, and a rounded x (Σx, Σx², Σxy) or y (Σy, Σy², Σxy). In a program or a solver it gains all six.
+  - They only ever add to the bits: taking a pair away can't prove an earlier rounding cancelled (B2).
+  - A failed Σ± changes neither the registers nor the bits.
+  - X after Σ± is n, marked by n's bit alone (A9: Σ+ of a rounded 1/3 leaves n = 1 exact; it read R before).
+- **CLΣ, MEMORY CLEAR and CLALL** clear them (K1-K3). A load starts from MEMORY CLEAR, and UNDO is a load.
+- **A write through (I)/(J)** takes the value's bit (store_val). Storage arithmetic includes the register's own bit,
+  because load_val now gives it. In STU, (i) names no statistics register (unit 099), so this path is the 33s's and
+  35s's (I1-I5, in MODE35).
+- **Results** (mark_end, and kop in an equation): a statistic is rounded when a register it reads is rounded
+  (stat_reads), or its one xnum rounding noted one.
+  - x̄ reads n and Σx; ȳ reads n and Σy; x̄w reads Σy and Σxy.
+  - s and σ read n, Σx and Σx² (or the y forms); r reads all six.
+  - m, b, x̂ and ŷ read n, Σx, Σy, Σx² and Σxy, and x̂ and ŷ also X's bit. They are one exact quotient, so "no step
+    rounds" is that quotient's one rounding.
+- **s, σ and r are exact only by a back-check,** not by the flag:
+  - s·s times n(n−1) (or n²) must equal n·Σx² − (Σx)²;
+  - r·r times Dx·Dy must equal C·C, with r's sign C's.
+  - The check runs in xnum, exact at any width, so there's no 34-digit limit as in abacus's "if r's products don't fit":
+    r stays rounded only if the pool can't hold the numbers.
+- **The image:** STU's image carries the bits in a new tag, T_STATRND (26), and is version 29.
+  - An STU image without the tag is older. If any register is in use, all six load rounded, which is stricter than
+    "nonzero registers": a 0 among them may be an underflow, as 1E-3100 Σ+ leaves Σx² at 0 (M5). With every register
+    at 0, none load rounded (M6).
+  - An older build skips the tag and shows OLDER FIRMWARE, as for any newer image.
+
+**Tests:** tests/111-soroban.txt, 77 lines, and app_test's UNDO check.
+- Exact: 1, 2, 3 Σ+ gives n 3, Σx 6, Σx² 14, x̄ 2 and s 1. Also lin-02's slope 1.9; r = 1, −1 and 0.5; σx 1; and x̂,
+  ŷ and x̄w.
+- Must stay R: abacus's four (B1-B4), plus s of 1 and 3 (B5), σy (B6) and an inexact r (B7).
+- The masks: x rounded alone, then y rounded alone. A rounded value with an exact value is "3 INV INV": 3, marked R. So
+  only the bits decide.
+- A register's own rounding (W1), overflow (O1), underflow (U1), and an exact subnormal flushed to 0 (U3).
+- Programs (P1, P2), equations (Q1-Q4), the image (M1-M6).
+- UNDO after Σ+ of a rounded X: no bit set after it, the bits back on REDO, and an exact Σ+ after UNDO leaves none.
+
+**On 33fe5a4, 33 lines fail** (u111-fails-before.txt). 32 are exact values shown with ≈. P2 is the other way: n after a
+program's Σ+ read exact there and reads rounded now, by the ruling that a program's Σ+ sets all six. n is a count, exact
+unless something writes it, and a program's write through (I) already sets its bit. So n could be left out of "all six";
+that's abacus's to rule.
+
+**Mutants** (u111-falsify.txt), each making a rounded result read exact. 27 of 28 are caught:
+- one per read mask (13), the statistic's own rounding, s's and r's back-checks;
+- Σ+'s x and y, a program's Σ+, Σ−'s stickiness, a register's own rounding and its underflow;
+- a write through (I) and its read, the image's bits, an older image, an equation.
+- The first run had m-sy2 and corr surviving, for want of tests: YSUMY2 and B7 were added. The 'seen' mutant failed to
+  compile; it was rewritten.
+- **'over' survives:** a register's overflow ignored, its rounding flag kept. Every overflow is inexact (IEEE 754
+  raises inexact with overflow), so the flag already reports it, and I found no input that overflows without it. The
+  same argument failed for 'under': U3, an exact 1E-6170, is flushed to 0 by the core's status with no inexact flag. The
+  status check is kept for both. Given unit 110's mutant b, read "no input found" as just that.
+
+**What version 29 moved in older tests:**
+- The images relabelled below 21 drop tag 26 as well as 24 and 25, so they're refused or read for their own reason:
+  056 D55, 057 L09, 070 S49-S51.
+- The STU version pins go from 27 to 29: rows_test (4), expr_test (5) and store_test (1).
+- expr_test's unmark takes out T_STATRND as well as T_ROUNDED.
+- tests/golden-v29-4c.img, a newer firmware's image, is remade one past this build: golden-v30-4c.img at 30, as T371
+  remade it at 29. It's 1206 B, body CRC 9533D15D, and expr_test, load_fuzz and screen_test name it.
+
+**Checks:**
+- make test (u111-make-test.txt): rc 0, 23,320/23,320 vectors, 63,404/63,404 expectations.
+- clang-check (u111-clang-check.txt): 76 files, 0 failing.
+- **D68** (u111-d68.txt, `resources.py static 33fe5a4 c322043`): flash +544 B on the stand-in and +1,040 on Rev A, under
+  abacus's 3 KB. Internal RAM, IRAM code and calc_task's frame are +0.

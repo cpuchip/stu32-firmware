@@ -1,0 +1,105 @@
+Preparing worktree (detached HEAD 33fe5a4)
+HEAD is now at 33fe5a4 Unit 110: mutant b is caught (abacus #24742): P9-P12, and the roots' near-square cases S1-S4
+gen_games: 9 game(s): BABAL (babal at bca20f0, staged: not checked as pushed), AIM (aim at 5fe8cea, staged: not checked as pushed), LAND (land at bca20f0, staged: not checked as pushed), SNAKE (snake at 5947c16, staged: not checked as pushed), MINES (mines at 7344045, staged: not checked as pushed), SALVO (salvo at bca20f0, staged: not checked as pushed), 3720 (rocks at 7686766, staged: not checked as pushed), MOLES (moles at 7686766, staged: not checked as pushed), CATCH (catch at 7686766, staged: not checked as pushed)
+casim 21de0a59bfaf6542bd6f378e7e99dfcd9cf2923e
+Preparing worktree (detached HEAD c322043)
+HEAD is now at c322043 Unit 111 (T392, VER 0.112): a rounded bit per statistics register; exact statistics read exact
+gen_games: 9 game(s): BABAL (babal at bca20f0, staged: not checked as pushed), AIM (aim at 5fe8cea, staged: not checked as pushed), LAND (land at bca20f0, staged: not checked as pushed), SNAKE (snake at 5947c16, staged: not checked as pushed), MINES (mines at 7344045, staged: not checked as pushed), SALVO (salvo at bca20f0, staged: not checked as pushed), 3720 (rocks at 7686766, staged: not checked as pushed), MOLES (moles at 7686766, staged: not checked as pushed), CATCH (catch at 7686766, staged: not checked as pushed)
+casim 21de0a59bfaf6542bd6f378e7e99dfcd9cf2923e
+
+### standin: 33fe5a4 -> c322043
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,486,480 | 2,487,024 | +544 |
+| internal RAM static (DIRAM, of 341,760) | 207,739 | 207,739 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 59,074 | 59,074 | +0 |
+| calc_task's frame (under every deep path's stack), B | 144 | 144 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 921,215 -> 921,738 (+523)
+- libhal.a: 16,686 -> 16,694 (+8)
+- libbid.a: 1,440,219 -> 1,440,227 (+8)
+- libesp_hw_support.a: 32,154 -> 32,158 (+4)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 160,686 -> 160,686 (+0), none changed
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- .literal.__bid128_cos /project/build/intel-esp32s3/libbid.a(bid128_cos.o): 56 -> 64 (+8): object identical
+- .literal.__bid128_erfc /project/build/intel-esp32s3/libbid.a(bid128_erfc.o): 80 -> 84 (+4): object identical
+- .literal.__bid128_hypot /project/build/intel-esp32s3/libbid.a(bid128_hypot.o): 56 -> 52 (-4): object identical
+- .literal.ab_rows_key_begin esp-idf/main/libmain.a(rows.c.obj): 28 -> 16 (-12): object identical
+- .literal.ab_rows_key_end esp-idf/main/libmain.a(rows.c.obj): 12 -> 8 (-4): object identical
+- .literal.add esp-idf/main/libmain.a(casim.c.obj): 4 -> 8 (+4): object identical
+- .literal.after_core esp-idf/main/libmain.a(app.c.obj): 8 -> 4 (-4): object identical
+- .literal.app_ui esp-idf/main/libmain.a(app.c.obj): 128 -> 104 (-24): object identical
+- .literal.babal_draw esp-idf/main/libmain.a(babal_app.c.obj): 92 -> 88 (-4): object identical
+- .literal.base_from_word esp-idf/main/libmain.a(base.c.obj): 12 -> 4 (-8): object identical
+- .literal.cat_list esp-idf/main/libmain.a(app.c.obj): 12 -> 4 (-8): object identical
+- .literal.combine_logs esp-idf/main/libmain.a(casim.c.obj): 4 -> 8 (+4): object identical
+- .literal.compose$constprop$0 esp-idf/main/libmain.a(screen.c.obj): 304 -> 232 (-72): object identical
+- .literal.cterm_product esp-idf/main/libmain.a(casim.c.obj): 4 -> 0 (-4): object identical
+- .literal.do_action esp-idf/main/libmain.a(app.c.obj): 124 -> 120 (-4): object identical
+- .literal.do_op esp-idf/main/libmain.a(app.c.obj): 28 -> 24 (-4): object identical
+- .literal.esp_cpu_configure_region_protection esp-idf/esp_hw_support/libesp_hw_support.a(cpu_region_protect.c.obj): 4 -> 8 (+4): object identical
+- .literal.expand_ esp-idf/main/libmain.a(casim.c.obj): 4 -> 0 (-4): object identical
+- .literal.expand_mul esp-idf/main/libmain.a(casim.c.obj): 4 -> 8 (+4): object identical
+- .literal.fn esp-idf/main/libmain.a(casim.c.obj): 32 -> 48 (+16): object identical
+- .literal.graph_start esp-idf/main/libmain.a(app.c.obj): 36 -> 16 (-20): object identical
+- .literal.i2c_hal_master_init esp-idf/hal/libhal.a(i2c_hal.c.obj): 0 -> 8 (+8): object identical
+- .literal.ind_text esp-idf/main/libmain.a(screen.c.obj): 8 -> 4 (-4): object identical
+- .literal.integ_poly esp-idf/main/libmain.a(casim.c.obj): 8 -> 0 (-8): object identical
+- .literal.land_step esp-idf/main/libmain.a(land_logic.c.obj): 32 -> 28 (-4): object identical
+- .literal.lq_sqrt esp-idf/main/libmain.a(casim.c.obj): 8 -> 4 (-4): object identical
+- .literal.lq_witness esp-idf/main/libmain.a(casim.c.obj): 16 -> 12 (-4): object identical
+- .literal.mat_vec esp-idf/main/libmain.a(casim.c.obj): 4 -> 12 (+8): object identical
+- .literal.moles_step esp-idf/main/libmain.a(moles_logic.c.obj): 8 -> 4 (-4): object identical
+- .literal.mul esp-idf/main/libmain.a(casim.c.obj): 8 -> 16 (+8): object identical
+- .literal.multinomial esp-idf/main/libmain.a(casim.c.obj): 4 -> 0 (-4): object identical
+- .literal.nearest_int esp-idf/main/libmain.a(hp.c.obj): 4 -> 0 (-4): object identical
+- .literal.newest esp-idf/main/libmain.a(store.c.obj): 8 -> 4 (-4): object identical
+- .literal.pow_radical esp-idf/main/libmain.a(casim.c.obj): 0 -> 8 (+8): object identical
+- .literal.put_template esp-idf/main/libmain.a(casim.c.obj): 56 -> 52 (-4): object identical
+- .literal.pw esp-idf/main/libmain.a(casim.c.obj): 8 -> 0 (-8): object identical
+- .literal.removed_rows esp-idf/main/libmain.a(casim.c.obj): 4 -> 16 (+12): object identical
+- .literal.s_pow esp-idf/main/libmain.a(casim.c.obj): 4 -> 0 (-4): object identical
+- .literal.sb_divmod_u32 esp-idf/main/libmain.a(sbig.c.obj): 4 -> 8 (+4): object identical
+- .literal.screen_drawn_text$part$0 esp-idf/main/libmain.a(screen.c.obj): 16 -> 4 (-12): object identical
+- and 12 more
+
+(54 moved lines of the changed sources, 056-soroban.txt, 057-soroban.txt, 070-soroban.txt, 111-soroban.txt, Makefile, app_test.c, calc.c, calc.h, eqn.c, expr_test.c, golden-v30-4c.img, load_fuzz.c, mk_golden_newer.py, rows_test.c, screen_test.c, stat.c, stat.h, state.c, state.h, store_test.c, u111-fails-before.txt, u111-falsify.txt, u111-make-test.txt, version.h, not listed)
+
+### reva: 33fe5a4 -> c322043
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,415,792 | 2,416,832 | +1,040 |
+| internal RAM static (DIRAM, of 341,760) | 215,374 | 215,374 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 78,086 | 78,086 | +0 |
+| calc_task's frame (under every deep path's stack), B | 128 | 128 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 863,958 -> 864,983 (+1,025)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 133,347 -> 133,347 (+0), none changed
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- .text.fn_atan esp-idf/main/libmain.a(fn.c.obj): 422 -> 438 (+16): object identical
+- .text.fn_cosh esp-idf/main/libmain.a(fn.c.obj): 94 -> 98 (+4): object identical
+- .text.fn_fact esp-idf/main/libmain.a(fn.c.obj): 474 -> 478 (+4): object identical
+- .text.fn_idiv esp-idf/main/libmain.a(fn.c.obj): 178 -> 182 (+4): object identical
+- .text.fn_ncdf esp-idf/main/libmain.a(fn.c.obj): 502 -> 506 (+4): object identical
+- .text.fn_ncr esp-idf/main/libmain.a(fn.c.obj): 302 -> 306 (+4): object identical
+- .text.fn_pct esp-idf/main/libmain.a(fn.c.obj): 96 -> 104 (+8): object identical
+- .text.fn_pctchg esp-idf/main/libmain.a(fn.c.obj): 326 -> 358 (+32): object identical
+- .text.fn_rmdr esp-idf/main/libmain.a(fn.c.obj): 331 -> 347 (+16): object identical
+- .text.fn_tan esp-idf/main/libmain.a(fn.c.obj): 846 -> 854 (+8): object identical
+- .text.fn_tanh esp-idf/main/libmain.a(fn.c.obj): 181 -> 185 (+4): object identical
+- .text.fn_xroot esp-idf/main/libmain.a(fn.c.obj): 655 -> 659 (+4): object identical
+
+(50 moved lines of the changed sources, 056-soroban.txt, 057-soroban.txt, 070-soroban.txt, 111-soroban.txt, Makefile, app_test.c, calc.c, calc.h, eqn.c, expr_test.c, golden-v30-4c.img, load_fuzz.c, mk_golden_newer.py, rows_test.c, screen_test.c, stat.c, stat.h, state.c, state.h, store_test.c, u111-fails-before.txt, u111-falsify.txt, u111-make-test.txt, version.h, not listed)
+rc=0
