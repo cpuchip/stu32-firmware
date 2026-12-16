@@ -1,0 +1,9 @@
+# Unit 112: the walk at e6f1845, 8 seeds of 1,000,000 keys (make test runs seed 1 at 200,000; the sanitizer seed 7 at 50,000)
+seed 1: load_fuzz walk: 1000000 keys from 16667 starts, each saved and loaded: 0 refused or repaired
+seed 2: load_fuzz walk: 1000000 keys from 16667 starts, each saved and loaded: 0 refused or repaired
+seed 3: load_fuzz walk: 1000000 keys from 16667 starts, each saved and loaded: 0 refused or repaired
+seed 4: load_fuzz walk: 1000000 keys from 16667 starts, each saved and loaded: 0 refused or repaired
+seed 5: load_fuzz walk: 1000000 keys from 16667 starts, each saved and loaded: 0 refused or repaired
+seed 6: load_fuzz walk: 1000000 keys from 16667 starts, each saved and loaded: 0 refused or repaired
+seed 7: load_fuzz walk: 1000000 keys from 16667 starts, each saved and loaded: 0 refused or repaired
+seed 8: load_fuzz walk: 1000000 keys from 16667 starts, each saved and loaded: 0 refused or repaired

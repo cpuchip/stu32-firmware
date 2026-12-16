@@ -375,3 +375,111 @@ now leaving n out, plus three:
 - clang-check (u111-clang-check.txt): 76 files, 0 failing.
 - **D68 for the whole unit** (u111-d68.txt, now `resources.py static 33fe5a4 ee8f284`): flash +864 B on the stand-in and
   +944 on Rev A. Internal RAM, IRAM code and calc_task's frame are +0. The +544 and +1,040 above were c322043's.
+
+## Unit 112 (T393, VER 0.113): positions left behind (abacus #24765)
+
+**The faults.** Rev A's boot clears memory when a load is refused, so a refused image loses the user's whole memory.
+- **A, from 0.108:** a program stopped by an error, then cleared (CLEAR ALL, CLEAR PGM) or shortened (←), kept the
+  line it stopped at. The load checks `stop_line < prog_len`, so it refused every image from then on, work done
+  afterwards included.
+- **abacus's untraced second way into the same check:** at an equation's prompt, SST took the prompt for a program's
+  INPUT line and stepped the pointer past the end.
+- **B:** unit 111's check refuses a prompt with no equation, and seven keys make one: a built-in's prompt in 35s mode,
+  MODE 33s, EQN.
+
+**The oracle came first.** The walk (load_fuzz walk) starts nine ways: a program error, an equation's prompt and a
+solver's prompt, each in 33s, 35s and STU. From each it presses random keys, half from the keys that move a program,
+the list or a prompt. After every key it saves, loads into a fresh calculator, and goes on from the loaded one. A
+refusal, or a load that had to drop something, is a failure. On the code before the fixes, 200,000 keys gave 1,222
+refusals, five classes by the check that refused:
+
+| Check that refused | Refusals | Cause |
+|---|---|---|
+| stop_line | 1,203 | A |
+| a prompt with no equation | 14 | B |
+| a SOLVE's saved line | 3 | new |
+| the pointer | 1 | SST at a prompt |
+| ALG in Equation mode | 1 | new |
+
+**The causes, fixed where they start** (core/calc.c):
+- **run_lines_moved:** an inserted or deleted line moves the run's own places, as targets_symbolic already moved the
+  jumps: the stop line, an equation line's pending prompts, the return stack, and a SOLVE's line. A deleted line's
+  own prompts end. A deleted SOLVE line finishes as if keyed from the keys. prog_clear resets them all.
+  - The SOLVE's line is moved even when no SOLVE waits, because the image carries it; the walk's 23 refusals after
+    the first fixes were that.
+- **prompt_gone:** any key that moves the list off a prompt's equation ends the prompt, as C ends it but with X kept.
+  - It runs once after every key in ab_do_arg, and in ab_eqn_add, because the list's position has 13 writers.
+  - Only the list's prompt ends. A SOLVE waiting on a program's INPUT is not the list's, and is left alone.
+- **SST at an equation's prompt** acts as R/S does there: X is stored, then the next prompt or the value. This
+  follows "SST stores and moves on" at INPUT (p.G-9). **Ours: open for a ruling.**
+- **ENTRYM to ALG in Equation mode** is refused with NOT_IN_EQN, as Equation mode's own keys refuse it. At a prompt
+  those keys reach do_key, and ALG came on with Equation mode still on, a state sec_alg refuses.
+
+**The load: abacus's question 2, every check in T_RUN, T_EDITOR and T_SOLVE (and T_EQNS's current equation).**
+
+Still refused, as damage:
+- **T_RUN:** a depth past the stack, rbase past the depth, a stop kind past the last, stop_var not a letter's id,
+  evals, peq_line below -1, peq_ready not 0 or 1, run_lines.
+- **T_EDITOR:** the mode and typing flags, edit below -1, a prompt kind past 6, more than 27 letters, a letter past i.
+- **T_SOLVE:** the kinds, phase, flags and status, the unknown's and the code's ids, and the saved depths past the
+  stack.
+- **T_EQNS:** the count, and a current equation below -1.
+
+Dropped, as a position (bit in load_dropped):
+
+| Section | Position | Bit | What the load keeps |
+|---|---|---|---|
+| T_RUN | the pointer, a return address, the stop line, an equation line's prompts | RUN | the data; the run stops |
+| T_EDITOR | the entry edited, past the list or a built-in | EDIT | its text, stored as a new entry |
+| T_EDITOR | the error's mark | EDIT | mark set to 0 |
+| T_EDITOR | the cursor, past the text or inside a code point | EDIT | cursor at the text's end |
+| T_EDITOR | a prompt's next letter past its letters, or a prompt with no equation | PROMPT | the data |
+| T_SOLVE | the equation, past the list or a built-in; the saved line | SOLVE | the data |
+| T_EQNS | the current equation past the list | PROMPT | the list at its top |
+
+- After the sections, any RUN, PROMPT or SOLVE drop calls **ab_run_drop**. It stops the run, the prompt and the
+  solver, with the pointer at PRGM TOP. A first evaluation that was waiting is abandoned with the stack as before it,
+  as C leaves it. A list SOLVE's prompts (phase 0) haven't begun one.
+- **load_dropped** says what the last load dropped. It is never saved. The walk and `%DROPPED` use it, so a cause
+  undone still fails a test even though the repair now loads its image.
+
+**Open, sec_alg (not one of the three readers).** ALG on together with Equation mode, program entry or an open edit
+is still refused. Keys can't make it any more. But an image from an earlier build made by STU, a built-in's prompt,
+EQN, ALG would be refused, and memory cleared. Repair it (ALG off) or keep it refused: **abacus's call.**
+
+**Tests:**
+- **tests/112-soroban.txt** (23 lines), abacus's cases and more:
+  - A1-A7: error, clear (CLEAR ALL, CLEAR PGM, ←), integrate and SOLVE with no FN, in 33s, 35s and STU.
+  - S1-S4: the second way; SST and R/S at a prompt.
+  - B1-B4, L1: the prompts and ALG.
+  - P1-P2: a return keeps its line through an insert and a delete.
+  - M1-M5: the message's line; an equation line's prompts through an insert and a delete; a SOLVE's line; a list
+    SOLVE's prompt.
+  - Each line that saves and loads also pins `%DROPPED=0`.
+  - 21 of the 23 fail on 83282f0 (u112-fails-before.txt). S3 is the R/S control; M5 pins where a list SOLVE's prompt
+    ends, and the old build shows the same X and Y.
+- **expr_test drops112** pokes each position into a real save. Each load keeps the data, sets that drop bit and stops
+  the run, including the two stack cases above. Five damaged images are still refused.
+- **The real path:** tests/golden-v28-0110-staleline.img (0.110, 5545ec7) and tests/golden-v29-0112-staleline.img
+  (83282f0). Each was written by its own runner after abacus's case A and work done afterwards, and each is refused
+  by its own build. Both load here, with A, B, the program and A+B kept.
+- **The walk** runs in make test (seed 1, 200,000 keys) and under ASan and UBSan (seed 7, 50,000). Eight seeds of
+  1,000,000 keys: u112-walk.txt.
+
+**Mutants** (u112-falsify.txt): 25, all caught.
+- **c-line** was first caught by nothing: the inserted number's pool index matched the message's. M1 inserts an
+  equation line instead.
+- **c-peq, c-peq-gone and c-susp** were caught by nothing at first; M2, M3 and M4 now catch them.
+- **c-gone-susp** survived too. A probe showed a list SOLVE's prompt holds susp at phase 0, so prompt_gone's phase-1
+  abort could fire only with the list's prompt on top of a program's waiting SOLVE. That is from reading the code,
+  not a built input, and the branch would then have aborted that other SOLVE. So the branch is gone. The probe also
+  showed ab_run_drop restored a phase-0 SOLVE's stack; its restore now needs a waiting first evaluation (r-abort,
+  r-abort-any).
+- **r-runfix** was equivalent (ab_run_drop resets the same fields), so that block is gone.
+
+**Checks:**
+- make test: rc 0, 23,386/23,386 vectors, 63,536/63,536 expectations.
+- The walk, eight seeds of 1,000,000 keys (u112-walk.txt): 0 refused or repaired.
+- clang-check (u112-clang-check.txt): 76 files, 0 failing.
+- **D68** (u112-d68.txt, `resources.py static 83282f0 e6f1845`): flash +2,224 B on the stand-in and +2,288 on Rev A.
+  Internal RAM, IRAM code and calc_task's frame are +0; load_dropped fits in existing padding.

@@ -1,0 +1,94 @@
+Preparing worktree (detached HEAD 83282f0)
+HEAD is now at 83282f0 Unit 111: records after abacus #24748 (every mode's bits, n, the prompt hole, D68 for the unit)
+gen_games: 9 game(s): BABAL (babal at bca20f0, staged: not checked as pushed), AIM (aim at 5fe8cea, staged: not checked as pushed), LAND (land at bca20f0, staged: not checked as pushed), SNAKE (snake at 5947c16, staged: not checked as pushed), MINES (mines at 7344045, staged: not checked as pushed), SALVO (salvo at bca20f0, staged: not checked as pushed), 3720 (rocks at 7686766, staged: not checked as pushed), MOLES (moles at 7686766, staged: not checked as pushed), CATCH (catch at 7686766, staged: not checked as pushed)
+casim 21de0a59bfaf6542bd6f378e7e99dfcd9cf2923e
+Preparing worktree (detached HEAD e6f1845)
+HEAD is now at e6f1845 Unit 112 (T393, VER 0.113): positions left behind; a load drops a stale one instead of refusing (abacus #24765)
+gen_games: 9 game(s): BABAL (babal at bca20f0, staged: not checked as pushed), AIM (aim at 5fe8cea, staged: not checked as pushed), LAND (land at bca20f0, staged: not checked as pushed), SNAKE (snake at 5947c16, staged: not checked as pushed), MINES (mines at 7344045, staged: not checked as pushed), SALVO (salvo at bca20f0, staged: not checked as pushed), 3720 (rocks at 7686766, staged: not checked as pushed), MOLES (moles at 7686766, staged: not checked as pushed), CATCH (catch at 7686766, staged: not checked as pushed)
+casim 21de0a59bfaf6542bd6f378e7e99dfcd9cf2923e
+
+### standin: 83282f0 -> e6f1845
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,487,344 | 2,489,568 | +2,224 |
+| internal RAM static (DIRAM, of 341,760) | 207,739 | 207,739 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 59,074 | 59,074 | +0 |
+| calc_task's frame (under every deep path's stack), B | 144 | 144 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 922,074 -> 924,296 (+2,222)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 160,686 -> 160,686 (+0), none changed
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- .literal.__bid128_erfc /project/build/intel-esp32s3/libbid.a(bid128_erfc.o): 80 -> 84 (+4): object identical
+- .literal.__bid128_hypot /project/build/intel-esp32s3/libbid.a(bid128_hypot.o): 56 -> 52 (-4): object identical
+- .literal.ab_rows_clear_all esp-idf/main/libmain.a(rows.c.obj): 0 -> 16 (+16): object identical
+- .literal.ab_rows_key_begin esp-idf/main/libmain.a(rows.c.obj): 28 -> 40 (+12): object identical
+- .literal.ab_rows_matrix esp-idf/main/libmain.a(rows.c.obj): 12 -> 8 (-4): object identical
+- .literal.ab_rows_read esp-idf/main/libmain.a(rows.c.obj): 8 -> 12 (+4): object identical
+- .literal.app_ui esp-idf/main/libmain.a(app.c.obj): 128 -> 104 (-24): object identical
+- .literal.append esp-idf/main/libmain.a(rows.c.obj): 32 -> 36 (+4): object identical
+- .literal.as_power esp-idf/main/libmain.a(casim.c.obj): 4 -> 0 (-4): object identical
+- .literal.babal_draw esp-idf/main/libmain.a(babal_app.c.obj): 92 -> 88 (-4): object identical
+- .literal.compose$constprop$0 esp-idf/main/libmain.a(screen.c.obj): 284 -> 232 (-52): object identical
+- .literal.do_action esp-idf/main/libmain.a(app.c.obj): 124 -> 120 (-4): object identical
+- .literal.err_of esp-idf/main/libmain.a(frac.c.obj): 0 -> 4 (+4): object identical
+- .literal.expand_ esp-idf/main/libmain.a(casim.c.obj): 4 -> 0 (-4): object identical
+- .literal.fn esp-idf/main/libmain.a(casim.c.obj): 32 -> 36 (+4): object identical
+- .literal.fr_approx esp-idf/main/libmain.a(frac.c.obj): 4 -> 8 (+4): object identical
+- .literal.graph_start esp-idf/main/libmain.a(app.c.obj): 36 -> 16 (-20): object identical
+- .literal.hp_div esp-idf/main/libmain.a(hp.c.obj): 52 -> 48 (-4): object identical
+- .literal.lq_sqrt esp-idf/main/libmain.a(casim.c.obj): 8 -> 4 (-4): object identical
+- .literal.mul esp-idf/main/libmain.a(casim.c.obj): 12 -> 20 (+8): object identical
+- .literal.nearest_int esp-idf/main/libmain.a(hp.c.obj): 4 -> 0 (-4): object identical
+- .literal.newest esp-idf/main/libmain.a(store.c.obj): 8 -> 4 (-4): object identical
+- .literal.power esp-idf/main/libmain.a(casim.c.obj): 0 -> 4 (+4): object identical
+- .literal.put_collected esp-idf/main/libmain.a(casim.c.obj): 0 -> 12 (+12): object identical
+- .literal.removed_rows esp-idf/main/libmain.a(casim.c.obj): 4 -> 0 (-4): object identical
+- .literal.screen_drawn_text$part$0 esp-idf/main/libmain.a(screen.c.obj): 8 -> 4 (-4): object identical
+- .literal.screen_graph_texts esp-idf/main/libmain.a(screen.c.obj): 40 -> 24 (-16): object identical
+- .literal.si_key_at esp-idf/main/libmain.a(standin.c.obj): 4 -> 0 (-4): object identical
+- .literal.term_of esp-idf/main/libmain.a(casim.c.obj): 4 -> 0 (-4): object identical
+- .literal.tn_integ esp-idf/main/libmain.a(casim.c.obj): 20 -> 12 (-8): object identical
+- .literal.tn_multiple esp-idf/main/libmain.a(casim.c.obj): 0 -> 12 (+12): object identical
+- .literal.tn_parity esp-idf/main/libmain.a(casim.c.obj): 8 -> 0 (-8): object identical
+- .literal.xn_add esp-idf/main/libmain.a(xnum.c.obj): 16 -> 12 (-4): object identical
+- .literal.xn_from_abn esp-idf/main/libmain.a(xnum.c.obj): 4 -> 0 (-4): object identical
+
+(56 moved lines of the changed sources, 112-soroban.txt, Makefile, calc.c, calc.h, expr_test.c, golden-v28-0110-staleline.img, golden-v29-0112-staleline.img, load_fuzz.c, state.c, state.h, u112-fails-before.txt, u112-falsify.txt, u112-make-test.txt, vectors.c, version.h, not listed)
+
+### reva: 83282f0 -> e6f1845
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,416,736 | 2,419,024 | +2,288 |
+| internal RAM static (DIRAM, of 341,760) | 215,374 | 215,374 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 78,086 | 78,086 | +0 |
+| calc_task's frame (under every deep path's stack), B | 128 | 128 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 864,887 -> 867,183 (+2,296)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 133,347 -> 133,347 (+0), none changed
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- .literal.compose$constprop$0 esp-idf/main/libmain.a(screen.c.obj): 292 -> 284 (-8): object identical
+- .literal.draw_mated esp-idf/main/libmain.a(screen.c.obj): 48 -> 68 (+20): object identical
+- .literal.draw_textbook esp-idf/main/libmain.a(screen.c.obj): 16 -> 24 (+8): object identical
+- .literal.screen_wheel_text esp-idf/main/libmain.a(screen.c.obj): 0 -> 4 (+4): object identical
+- .literal.soft_band esp-idf/main/libmain.a(screen.c.obj): 40 -> 36 (-4): object identical
+- .literal.xn_add esp-idf/main/libmain.a(xnum.c.obj): 0 -> 4 (+4): object identical
+- .literal.xn_from_abn esp-idf/main/libmain.a(xnum.c.obj): 4 -> 0 (-4): object identical
+- .text.fn_ncr esp-idf/main/libmain.a(fn.c.obj): 302 -> 306 (+4): object identical
+- .text.fn_sin esp-idf/main/libmain.a(fn.c.obj): 168 -> 172 (+4): object identical
+- .text.fn_tan esp-idf/main/libmain.a(fn.c.obj): 850 -> 854 (+4): object identical
+- .text.fn_tanh esp-idf/main/libmain.a(fn.c.obj): 181 -> 189 (+8): object identical
+
+(55 moved lines of the changed sources, 112-soroban.txt, Makefile, calc.c, calc.h, expr_test.c, golden-v28-0110-staleline.img, golden-v29-0112-staleline.img, load_fuzz.c, state.c, state.h, u112-fails-before.txt, u112-falsify.txt, u112-make-test.txt, vectors.c, version.h, not listed)
+rc=0
