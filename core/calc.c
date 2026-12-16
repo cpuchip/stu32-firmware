@@ -6996,10 +6996,11 @@ static abn_status do_key(ab_calc *c, ab_op op, int arg)
         if (was) abn_round_note();
         if (st != ABN_OK) return st;            /* (nothing changed: the bits neither) */
         /* unit 111 (T392, abacus #24742): each register's bit gains its own rounding or clamp, and a rounded x's or y's;
-           in a program or a solver every bit (the values there carry none). Never cleared here: taking a pair away
-           can't prove an earlier rounding cancelled */
+           in a program or a solver every bit but n's (the values there carry none). Never cleared here: taking a pair
+           away can't prove an earlier rounding cancelled */
         if (c->running || c->active) {
-            rb = 0x3F;
+            rb = 0x3F & ~(1u << ST_N);          /* (abacus #24748: n is a count, exact wherever Σ+ ran: its bit only by
+                                                   its own add's rounding or a write through (I)/(J)) */
         } else {
             if (c->x.rounded) rb |= 1u << ST_SX | 1u << ST_SX2 | 1u << ST_SXY;
             if (c->y.rounded) rb |= 1u << ST_SY | 1u << ST_SY2 | 1u << ST_SXY;

@@ -2,7 +2,8 @@
  *
  *   build/expr_test [--write-golden]
  *
- * 1. The goldens: every tests/golden-*.img loads and saves again as version 20, its bytes pinned by size and body CRC
+ * 1. The goldens: every tests/golden-*.img loads and saves again as version 20 (29 since unit 111, the two tags taken
+ *    out to compare), its bytes pinned by size and body CRC
  *    as the core at b029c45 (before any 082 code) saved them; the two version-20 goldens equal their files (memcmp).
  *    Unit 096 (abacus #14280, ruled A): an STU image is always version 25 now (T_ROUNDED, the mark), so an STU golden
  *    loads with its values as saved, marked rounded (older than the mark), and re-saves at 25; taking T_ROUNDED out
@@ -132,10 +133,17 @@ static void goldens(void)
             snprintf(what, sizeof what, "%s: re-saved, T_ROUNDED out and version 20 back: byte for byte the file", G[g].path);
             m = unmark(img1, m, 20);
             expect(m == n && !memcmp(img1, p, n) && m == G[g].len && body_crc(img1, m) == G[g].crc, what);
-        } else {
-            snprintf(what, sizeof what, "%s: saves again as version 20, %zu B, body %08X (b029c45: %zu B, %08X)",
+        } else {                                /* (unit 111, abacus #24748: every mode's image carries the bits now;
+                                                   an older one, in any mode, loads its values rounded) */
+            snprintf(what, sizeof what, "%s: re-saves at version 29, %zu B: the file's %zu, T_ROUNDED's 15 and T_STATRND's 7",
+                     G[g].path, m, n);
+            expect(img1[4] == 29 && img1[5] == 0 && m == G[g].len + 22, what);
+            snprintf(what, sizeof what, "%s: its values loaded rounded (an older build's, unit 111)", G[g].path);
+            expect(!ca.stu && ca.x.rounded && ca.lastx.rounded && ca.var[0].rounded, what);
+            m = unmark(img1, m, 20);
+            snprintf(what, sizeof what, "%s: both tags out and version 20 back: %zu B, body %08X (b029c45: %zu B, %08X)",
                      G[g].path, m, body_crc(img1, m), G[g].len, G[g].crc);
-            expect(img1[4] == 20 && img1[5] == 0 && m == G[g].len && body_crc(img1, m) == G[g].crc, what);
+            expect(m == G[g].len && body_crc(img1, m) == G[g].crc, what);
         }
         free(p);
     }
@@ -504,6 +512,24 @@ static void reader(void)
         reseal(e, m);
         expect(ab_state_load(&cb, e, m) != ABN_OK, "082: an expression's text with a control byte is refused");
     }
+    /* Unit 111 (load_fuzz under the sanitizer, seed 7): an image at an equation's prompt whose list sits at its top
+       (current equation -1) is refused; it loaded before, and R/S then evaluated equation -1 */
+    {
+        ab_init(&ca);
+        expect(ab_eqn_add(&ca, "4\xc3\x97X") == ABN_OK && ab_do_arg(&ca, AB_XEQ, AB_TGT_EQN) == ABN_OK && ca.eqn_pending &&
+                   ca.eqn_cur >= 0,
+               "111: 4×X evaluated: its prompt for X");
+        size_t m4 = ab_state_save(&ca, e, sizeof e), at = 12;
+        ab_init(&cb);
+        expect(ab_state_load(&cb, e, m4) == ABN_OK && cb.eqn_pending, "111: the image at the prompt loads, the prompt kept");
+        while (at + 6 <= m4 - 4 && (e[at] | e[at + 1] << 8) != 7)     /* T_EQNS: n, then the current equation */
+            at += 6 + (size_t)(e[at + 2] | e[at + 3] << 8 | e[at + 4] << 16 | (uint32_t)e[at + 5] << 24);
+        expect(at + 8 <= m4 - 4, "111: the list's section found");
+        e[at + 7] = 0xFF;                       /* the current equation -1: the list's top */
+        reseal(e, m4);
+        ab_init(&cb);
+        expect(ab_state_load(&cb, e, m4) != ABN_OK, "111: the same image with no current equation is refused");
+    }
     /* MEMORY FULL or NOT A NUMBER showing with no expression in the image: version 21 for the status alone */
     for (int k2 = 0; k2 < 2; k2++) {
         ab_init(&ca);
@@ -511,9 +537,9 @@ static void reader(void)
         ca.err_status = k2 ? ABN_NOT_NUMBER : ABN_EXPR_FULL;
         size_t m3 = ab_state_save(&ca, e, sizeof e);
         ab_init(&cb);
-        expect(e[4] == 21 && ab_state_load(&cb, e, m3) == ABN_OK && cb.msg && cb.err_status == ca.err_status,
-               k2 ? "082: NOT A NUMBER showing, nothing else new: version 21, and it loads showing"
-                  : "082: MEMORY FULL showing, nothing else new: version 21, and it loads showing");
+        expect(e[4] == 29 && ab_state_load(&cb, e, m3) == ABN_OK && cb.msg && cb.err_status == ca.err_status,
+               k2 ? "082: NOT A NUMBER showing, nothing else new: version 21, 29 since unit 111 (the bits in every mode), and it loads showing"
+                  : "082: MEMORY FULL showing, nothing else new: version 21, 29 since unit 111 (the bits in every mode), and it loads showing");
     }
     /* ANS holding an expression (RPN to ALG sets ANS to X: the op sweep found it), saved and loaded whole */
     build_v21(&ca);

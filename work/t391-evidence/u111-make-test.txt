@@ -342,7 +342,7 @@ tests/109-decimal.txt: 15/15 vectors, 24/24 expectations
 ./build/vectors tests/110-soroban.txt    # (unit 110, T392: LASTx's bit; →POL's, →REC's and ARG's parts each by its own check; ERF 0)
 tests/110-soroban.txt: 43/43 vectors, 104/104 expectations
 ./build/vectors tests/111-soroban.txt    # (unit 111, T392: the statistics registers' bits)
-tests/111-soroban.txt: 77/77 vectors, 139/139 expectations
+tests/111-soroban.txt: 97/97 vectors, 167/167 expectations
 make -s casim-config    # (unit 108, abacus #24580: the core as casim builds it, no AB_CASIM, in every make test; fails on 2454e31)
 casim-config: 20 core files compiled as casim compiles them (no AB_CASIM)
 ./build/rows_test
@@ -389,18 +389,18 @@ tests/038-soroban.txt: 6/6 vectors, 7/7 expectations
 ./build/vectors tests/golden-v1.txt
 tests/golden-v1.txt: 6/6 vectors, 19/19 expectations
 ./build/load_fuzz 20000
-load_fuzz: 20000 cases, 19785 refused, 215 accepted, 0 violations
+load_fuzz: 20000 cases, 19796 refused, 204 accepted, 0 violations
 ./build/expr_test
 expr_test: 082: the store fuzz, 200000 steps over 59 places (7139 refused full), every text kept
 expr_test: 082: the op sweep, 10680 runs: 1250 NOT A NUMBER, 456 built an expression (084), 320 the CAS on X's text (088), 8654 through without a number read, 0 read one
 expr_test: 082: the op fuzz, 400 sequences, 10000 steps: 192 NOT A NUMBER, 67 built an expression (084), 58 the CAS on X's text (088), 0 read a number, 0 changed on a refusal, 0 live texts changed, 0 images that don't load
 expr_test: 084: the differential fuzz, 1500 cases, 6990 ops: 3830 built, 12564 places compared, 0 differ, 0 casim SYNTAX, 1 too long (pi pushed 591, fractions 158)
-expr_test: 430/430 checks
+expr_test: 442/442 checks
 python3 scripts/gen_opnames.py --check
 gen_opnames: tests/opnames.h is current
 bash tests/gen_games_test.sh
   ok: two games
-  ok: GAMES_PINS_ID 878899c, the list's digest by sha256sum; GAMES_PINS both pins
+  ok: GAMES_PINS_ID 62a7251, the list's digest by sha256sum; GAMES_PINS both pins
   ok: no game
   ok: no game: GAMES_PINS_ID "none", GAMES_PINS ""
   ok: two games again
@@ -445,7 +445,7 @@ bash tests/gen_games_test.sh
   refused: an unknown kind
 GAMES-LIST GENERATOR GREEN
 ./build/store_test
-store_test: power cut at every moment of 6 saves: 5518/5518 leave a good image
+store_test: power cut at every moment of 6 saves: 5584/5584 leave a good image
 store_test: settings 14/14 checks
 store_test: migration after the slots grew: the newest image kept
 store_test: the two-slot fixtures under the ring: 6035/6035 cuts leave the newest that finished; the state's seq 3 and the apps' v1.1 seq 2 loaded, then every newer one
@@ -510,10 +510,10 @@ offscreen_test: 78/78
 keymap_test: 3135/3135 checks; 113 actions, 0 undefined (listed above)
 ./build/app_test
 app_test: 090 4a: 400 ALG lines, then RPN rows to the first drop (223 rows dropped): 177 kept, ▲ stops at the oldest kept, the page's first row, the dropped line above it (223)
-app_test: 082: 1464 keys after a change, 727 changed nothing, and after each UNDO gave the state before the change (0 did not)
+app_test: 082: 1464 keys after a change, 723 changed nothing, and after each UNDO gave the state before the change (0 did not)
 app_test: 082: 28 inserts into the list (CAS ops, →EQN, typed, NEW, on an answer and on its row) leave every sum's rows after its answer (0 did not)
 app_test: 102: the kind census: 2991 page lines over 600 keys (A 266, O 633, - 2092, D 0), 0 wrong
-app_test: 950/950 checks
+app_test: 953/953 checks
 ./build/standin_replay device/standin/*.txt
 standin_replay: device/standin/arith084.txt: current, 2 of 2 frames match, 1 control
 standin_replay: device/standin/cas088.txt: current, 4 of 4 frames match, 1 control
@@ -640,7 +640,7 @@ work/010-fmt-vectors.txt: 14/14 vectors
   [ok] work/010-fmt-vectors.txt, 0.0 s
 work/002-vectors.txt: 55/55 vectors
   [ok] work/002-vectors.txt, 0.0 s
-tests/golden-v1.img: 833 bytes; load 26 us, save 14 us
+tests/golden-v1.img: 833 bytes; load 26 us, save 15 us
   [ok] tests/golden-v1.img, 0.0 s
   [skip] work/016-vectors.txt + store on flash: no abstate partition
   [skip] work/017-vectors.txt + store on flash: no abstate partition
@@ -663,13 +663,13 @@ cc -std=c11 -O1 -g -Wall -Wextra -Wpedantic -Werror -Wno-format-truncation -DAB_
 cc -std=c11 -O1 -g -Wall -Wextra -Wpedantic -Werror -Wno-format-truncation -DAB_CASIM -Ibuild/casim -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -Icore -Itests -o build/san/rows_test core/calc.c core/fmt.c core/fn.c core/bigint.c core/const.c core/xnum.c core/stat.c core/frac.c core/base.c core/cplx.c core/hp.c core/sbig.c core/arena.c core/eqn.c core/lin.c core/state.c core/msg.c core/list.c core/rows.c tests/rows_test.c build/abn_intel.o build/casim.o build/intel/libbid.a -lm
 cc -std=c11 -O1 -g -Wall -Wextra -Wpedantic -Werror -Wno-format-truncation -DAB_CASIM -Ibuild/casim -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -Icore -Ifirmware -o build/san/store_sim core/calc.c core/fmt.c core/fn.c core/bigint.c core/const.c core/xnum.c core/stat.c core/frac.c core/base.c core/cplx.c core/hp.c core/sbig.c core/arena.c core/eqn.c core/lin.c core/state.c core/msg.c core/list.c core/rows.c firmware/store.c tests/store_sim.c build/abn_intel.o build/casim.o build/intel/libbid.a -lm
 ./build/san/load_fuzz 200000 7
-load_fuzz: 200000 cases, 198078 refused, 1922 accepted, 0 violations
+load_fuzz: 200000 cases, 198052 refused, 1948 accepted, 0 violations
 ./build/san/expr_test
 expr_test: 082: the store fuzz, 200000 steps over 59 places (7139 refused full), every text kept
 expr_test: 082: the op sweep, 10680 runs: 1250 NOT A NUMBER, 456 built an expression (084), 320 the CAS on X's text (088), 8654 through without a number read, 0 read one
 expr_test: 082: the op fuzz, 400 sequences, 10000 steps: 192 NOT A NUMBER, 67 built an expression (084), 58 the CAS on X's text (088), 0 read a number, 0 changed on a refusal, 0 live texts changed, 0 images that don't load
 expr_test: 084: the differential fuzz, 1500 cases, 6990 ops: 3830 built, 12564 places compared, 0 differ, 0 casim SYNTAX, 1 too long (pi pushed 591, fractions 158)
-expr_test: 430/430 checks
+expr_test: 442/442 checks
 ./build/san/rows_test                      # (unit 089)
 rows_test: census and invariant: 105 ops make rows, 462 rows' links as the table's; 0 census and 0 invariant failures
 rows_test: names: 426 (op, arg) that can leave a row, 0 with no name; the census's rows: 478, 0 with no name
@@ -762,10 +762,10 @@ CUTALL 224: 258 cuts, 258 held
 tests/092-soroban-store.txt: 99/99 expectations
 ./build/san/app_test
 app_test: 090 4a: 400 ALG lines, then RPN rows to the first drop (223 rows dropped): 177 kept, ▲ stops at the oldest kept, the page's first row, the dropped line above it (223)
-app_test: 082: 1464 keys after a change, 727 changed nothing, and after each UNDO gave the state before the change (0 did not)
+app_test: 082: 1464 keys after a change, 723 changed nothing, and after each UNDO gave the state before the change (0 did not)
 app_test: 082: 28 inserts into the list (CAS ops, →EQN, typed, NEW, on an answer and on its row) leave every sum's rows after its answer (0 did not)
 app_test: 102: the kind census: 2991 page lines over 600 keys (A 266, O 633, - 2092, D 0), 0 wrong
-app_test: 950/950 checks
+app_test: 953/953 checks
 for f in work/001-vectors.txt work/003-vectors.txt work/004-vectors.txt work/005-vectors.txt work/006-vectors.txt work/007-vectors.txt work/008-vectors.txt work/009-vectors.txt work/010-vectors.txt work/011-vectors.txt work/012-vectors.txt work/013-vectors.txt work/014-vectors.txt work/015b-vectors.txt work/015-vectors.txt work/021-vectors.txt work/024b-vectors.txt work/024-vectors.txt work/025-vectors.txt work/026-vectors.txt work/027-vectors.txt work/028-vectors.txt work/029b-vectors.txt work/029-vectors.txt work/030b-vectors.txt work/030-vectors.txt work/031b-vectors.txt work/031-vectors.txt work/032b-vectors.txt work/032-vectors.txt work/033-vectors.txt work/035-vectors.txt work/039-vectors.txt work/040c-red-vectors.txt work/040d-vectors.txt work/040-vectors.txt work/041a-vectors.txt work/041b-vectors.txt work/041c-vectors.txt work/041d-vectors.txt work/042-sweep-vectors.txt work/044-vectors.txt work/cas004-s3-vectors.txt work/cas004-vectors.txt tests/021-soroban.txt tests/019-soroban.txt tests/003-soroban.txt tests/018-soroban.txt tests/029-soroban.txt tests/034-soroban.txt tests/harness-soroban.txt tests/046-soroban.txt tests/047-soroban.txt tests/050-soroban.txt tests/054-soroban.txt tests/fc-soroban.txt tests/067-soroban.txt tests/082-soroban.txt tests/084-soroban.txt tests/085-soroban.txt tests/086-soroban.txt work/016-vectors.txt work/017-vectors.txt; do AB_SAVELOAD=1 AB_STORE=1 ./build/san/vectors $f || exit 1; done
 work/001-vectors.txt: 49/49 vectors, 113/113 expectations
 work/003-vectors.txt: 127/127 vectors, 158/158 expectations

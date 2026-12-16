@@ -1,0 +1,9 @@
+# Unit 111: the C tests for abacus #24748, each failed on purpose, then restored
+== the statistics' bits written in STU's image only (as before #24748): app_test
+app_test: 111: 35s UNDO and REDO, then STU: Σx, Σx², Σxy still rounded
+app_test: 952/953 checks
+restored: app_test: 953/953 checks
+== a prompt with no current equation accepted again (load_fuzz's finding): expr_test
+FAIL: 111: the same image with no current equation is refused
+expr_test: 441/442 checks
+restored: expr_test: 442/442 checks

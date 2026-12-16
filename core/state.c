@@ -583,7 +583,10 @@ static size_t state_write(wr *wp)
         }
     }
 
-    if (c->stu) {                               /* version 25 (unit 096): the mark, STU's only, always: X Y Z T LASTx ANS,
+    {                                           /* version 25 (unit 096): the mark, always: X Y Z T LASTx ANS. Unit 111
+                                                   (T392, abacus #24748): in every mode, not STU's only: a 33s or 35s
+                                                   save then STU read its values exact. So an image this build writes
+                                                   always has it, and one without it is an older build's, in any mode
                                                    the 27 letters, then the rounded rows the page section kept */
         const ab_val *six[6] = {&c->x, &c->y, &c->z, &c->t, &c->lastx, &c->ans};
         unsigned m = 0;
@@ -616,7 +619,8 @@ static size_t state_write(wr *wp)
         sec_end(&w, s);
         if (w.ver < 25) w.ver = 25;
     }
-    if (c->stu) {                               /* version 29 (unit 111, T392): the statistics registers' bits */
+    {                                           /* version 29 (unit 111, T392): the statistics registers' bits, in
+                                                   every mode (abacus #24748), always */
         s = sec_begin(&w, T_STATRND);
         w8(&w, c->stat_rnd & 0x3Fu);
         sec_end(&w, s);
@@ -679,6 +683,7 @@ typedef struct {
     bool mode25;            /* its version-5 section was read (unit 025) */
     bool m35, prgm, emode, typing;  /* what the ALG section is checked against (unit 029) */
     int peq_count;                  /* the program's equation lines (unit 031's section) */
+    int eqn_cur;                    /* unit 111: the list's current equation as its section gave it, -1 at the top */
     bool stu, typing_num;           /* what the TABLE section is checked against (unit 032) */
     unsigned base;                  /* and the ENG view (041 C): the base, and whether X is real */
     bool xreal;
@@ -1425,6 +1430,7 @@ static void sec_eqns(rd *r)
     need(r, b2 >= 0 && b3 == b2 + 1);           /* both built-ins, side by side (UG p.6-8) */
     if (r->bad) return;
     r->eqn_count = n;
+    r->eqn_cur = cur;
     if (r->c) {
         r->c->eqn_count = n;
         r->c->eqn_cur = cur;
@@ -1471,7 +1477,9 @@ static void sec_editor(rd *r)
     }
     next = (int)r8(r);
     need(r, flag_byte(mode) && flag_byte(typing) && edit >= -1 && edit < r->eqn_count &&
-                (edit < 0 || !typing || !r->builtin[edit]) && errpos <= AB_EQN_LEN && pending <= 6 && next <= nvars);
+                (edit < 0 || !typing || !r->builtin[edit]) && errpos <= AB_EQN_LEN && pending <= 6 && next <= nvars &&
+                (!pending || r->eqn_cur >= 0));  /* unit 111: a prompt is an equation's: none at the list's top (load_fuzz
+                                                   found R/S then evaluating equation -1) */
     if (r->bad) return;
     need(r, ecur <= (int)strlen(t) && ((unsigned char)t[ecur] & 0xC0) != 0x80);
     r->emode = mode;
@@ -1600,6 +1608,7 @@ static bool parse(rd *r)
     r->len -= 4;                                /* the checksum is not a section */
     r->prog_len = 0;
     r->eqn_count = 2;
+    r->eqn_cur = -1;                            /* (unit 111: as MEMORY CLEAR leaves it, when no list section came) */
     r->builtin[0] = r->builtin[1] = true;
     while (r->pos < r->len && !r->bad) {
         unsigned tag = r16(r);
@@ -1808,13 +1817,14 @@ abn_status ab_state_load(ab_calc *c, const uint8_t *buf, size_t len)
         memset(&c->err_x, 0, sizeof c->err_x);
         c->err_x.re = c->err_x.im = c->err_x.p3 = abn_zero();
     }
-    if (c->stu && !r.had_rounded) {             /* unit 096: an STU image older than the mark: its values untracked */
+    if (!r.had_rounded) {                       /* unit 096: an image older than the mark: its values untracked (unit
+                                                   111: in any mode; before, an older 33s or 35s image loaded exact) */
         ab_val *six[6] = {&c->x, &c->y, &c->z, &c->t, &c->lastx, &c->ans};
         for (int i = 0; i < 6; i++) six[i]->rounded = 1;
         for (int i = 0; i < 27; i++) c->var[i].rounded = 1;
         if (r.had_rows) ab_rows_mark_all(c);
     }
-    if (c->stu && !r.had_statrnd)              /* unit 111: an STU image older than the statistics' bits: registers in
+    if (!r.had_statrnd)                         /* unit 111: an image older than the statistics' bits: registers in
                                                    use are all rounded (a 0 among them may be an underflow, 1E-3100's
                                                    Σx²); all at 0, none */
         for (int i = 0; i < AB_STAT_REGS; i++)

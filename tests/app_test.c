@@ -779,6 +779,18 @@ int main(void)
         expect(c.stat_rnd == was && x_of(&c) == 2, "111: REDO: n 2 and the bits again");
         press(&a, "BLUE \xe2\x86\x90 C 1 \xce\xa3+");
         expect(c.stat_rnd == 0 && x_of(&c) == 2, "111: after UNDO, an exact Σ+ leaves none rounded");
+
+        /* abacus #24748: UNDO and REDO in 35s, then STU: the image every mode writes carries the bits */
+        ab_init(&c);
+        expect(ab_do_arg(&c, AB_MODEL, 35) == ABN_OK && !c.stu, "111: 35s chosen");
+        app_init(&a, &c, now);
+        app_undo_buffers(&a, u0, u1, sizeof u0);
+        press(&a, "3 1/x \xce\xa3+ 5");
+        press(&a, "BLUE \xe2\x86\x90");             /* UNDO the 5's ENTER-less entry: the state after Σ+ */
+        press(&a, "BLUE \xe2\x86\x90");             /* REDO */
+        press(&a, "BLUE \xe2\x86\x90");             /* UNDO again */
+        expect(ab_do_arg(&c, AB_MODEL, AB_MODEL_STU) == ABN_OK && c.stu, "111: then STU");
+        expect(c.stat_rnd == (1u << ST_SX | 1u << ST_SX2 | 1u << ST_SXY), "111: 35s UNDO and REDO, then STU: Σx, Σx², Σxy still rounded");
     }
 
     /* unit 021: UNDO, one level (ours): the state before the last key that reached the core; a

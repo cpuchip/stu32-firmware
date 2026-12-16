@@ -255,7 +255,8 @@ static void format(void)
     ab_do(&c, AB_K5);
     ab_do(&c, AB_ENTER);
     n = ab_state_save(&c, img, sizeof img);
-    expect(n > 4 && img[4] == 20 && c.x.row == 0 && ab_rows_count(&c) == 0, "a 35s state makes no row, its image version 20");
+    expect(n > 4 && img[4] == 29 && c.x.row == 0 && ab_rows_count(&c) == 0,
+           "a 35s state makes no row; its image version 29 (unit 111, abacus #24748: the bits in every mode; 20 before)");
     ab_init(&c);                                /* unit 090: four levels the 35s made, none bare, then STU: as before */
     for (int i = 1; i <= 4; i++) {
         ab_do(&c, (ab_op)(AB_K0 + i));
@@ -286,7 +287,7 @@ static void format(void)
         ab_do(&d, AB_K5);
         for (int i = 0; i < 3; i++) ab_do(&d, AB_ENTER);
         n = ab_state_save(&d, img, sizeof img);
-        expect(n > 4 && img[4] < 25, "unit 096: a 35s image holds no T_ROUNDED: below version 25");
+        expect(n > 4 && img[4] == 29, "unit 111 (abacus #24748): a 35s image holds T_ROUNDED and T_STATRND: version 29 (096: none, below 25)");
     }
 
     /* the record's layout: 5 ENTER 3 + makes NUM 5, NUM 3, ADD:1,2 */
