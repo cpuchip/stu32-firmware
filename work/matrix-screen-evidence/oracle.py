@@ -175,6 +175,31 @@ CASES = [
 ]
 
 
+def scale(m, k):
+    return [[F(e) * k for e in r] for r in m]
+
+
+# Step 2 (A5): the stack's keys on matrices, worked at once. (id, what, keys with {A} {B}, the answer worked here)
+B2 = [[5, 6], [7, 8]]
+STACK = [
+    ("K01", "+ of two matrices", "{A} EQDROP {B} EQDROP +", lambda: mat([[F(x) + y for x, y in zip(r, s)] for r, s in zip(A2, B2)])),
+    ("K02", "× of two matrices", "{A} EQDROP {B} EQDROP *", lambda: mat(mul(A2, B2))),
+    ("K03", "a number × a matrix", "2 {A} EQDROP *", lambda: mat(scale(A2, 2))),
+    ("K04", "a matrix ÷ a number", "{A} EQDROP 2 /", lambda: mat(scale(A2, F(1, 2)))),
+    ("K05", "1/x is INVERSE (the 50g's INV)", "{A} EQDROP INV", lambda: over_one(inverse(A2))),
+    ("K06", "x² is X×X", "{A} EQDROP SQ", lambda: mat(mul(A2, A2))),
+    ("K07", "+/- is -X", "{A} EQDROP CHS", lambda: mat(scale(A2, -1))),
+    ("K08", "a row × a column is a 1×1", "EQ:[[1,2]] EQDROP EQ:[[3],[4]] EQDROP *", lambda: mat(mul([[1, 2]], [[3], [4]]))),
+    ("K09", "A−A is the zero matrix", "{A} EQDROP ENTER -", lambda: mat(scale(A2, 0))),
+    ("K10", "a 4×4's inverse by 1/x", "EQ:" + mat(A4) + " EQDROP INV", lambda: over_one(inverse(A4))),
+]
+
+
+def stack_line(cid, what, keys, ans):
+    k = keys.replace("{A}", "EQ:" + mat(A2)).replace("{B}", "EQ:" + mat(B2))
+    return f"{cid} | {what} (oracle.py) | STU {k} | %XEXPR={ans()}"
+
+
 def line(cid, what, name, a, b):
     t = text(name, a, b)
     return f"{cid} | {what} (oracle.py) | STU EQ:{t} CASSIMP | %EQ={answer(name, a, b)} %ERRMSG=none %EQN=2"
@@ -183,13 +208,16 @@ def line(cid, what, name, a, b):
 def main():
     if len(sys.argv) > 2 and sys.argv[1] == "--check":
         want = {c[0]: line(*c) for c in CASES}
+        want.update({c[0]: stack_line(*c) for c in STACK})
         got = {l.split(" | ")[0]: l for l in open(sys.argv[2]).read().split("\n") if l.split(" | ")[0] in want}
         bad = [k for k in want if got.get(k) != want[k]]
-        print(f"oracle --check: {len(want) - len(bad)}/{len(want)} M lines are the oracle's" +
+        print(f"oracle --check: {len(want) - len(bad)}/{len(want)} M and K lines are the oracle's" +
               (": differ " + " ".join(bad) if bad else ""))
         return 1 if bad else 0
     for c in CASES:
         print(line(*c))
+    for c in STACK:
+        print(stack_line(*c))
     return 0
 
 

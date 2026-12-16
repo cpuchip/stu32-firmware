@@ -1,0 +1,17 @@
+# step 2's falsify runs (tests/matrix-screen-soroban.txt at step 2; $SCRATCH is the seat's scratch directory)
+## the plant: four expectations made wrong (K02 50->51, K07 -1->1, K16 SINGULAR->SIZE_MISMATCH, K17 SIZE_MISMATCH->UNLIKE_ROOTS)
+FAIL K02: expected %XEXPR=[[19,22],[43,51]], got [[19,22],[43,50]]
+FAIL K07: expected %XEXPR=[[1,-2],[-3,-4]], got [[-1,-2],[-3,-4]]
+FAIL K16: expected %ERRMSG=SIZE_MISMATCH, got SINGULAR
+FAIL K17: expected %ERRMSG=UNLIKE_ROOTS, got SIZE_MISMATCH
+$SCRATCH/plant-s2.txt: 65/69 vectors, 136/140 expectations
+## the mutation: 1/x built as 1÷A (sym_arith's INVERSE( line taken out), then restored
+FAIL K05: 1 operation(s) returned an error
+FAIL K05: expected %XEXPR=[[-4,2],[3,-1]]÷2, got [[1,2],[3,4]]
+FAIL K10: 1 operation(s) returned an error
+FAIL K10: expected %XEXPR=[[-6,2,-2,12],[-30,10,8,-12],[6,10,-10,-12],[21,-13,4,12]]÷36, got [[1,2,3,4],[5,6,7,8],[2,6,4,8],[3,1,1,2]]
+FAIL K11: 1 operation(s) returned an error
+FAIL K11: expected %YEXPR=[[-4,2],[3,-1]]÷2, got none
+FAIL K16: expected %ERRMSG=SINGULAR, got UNSUPPORTED_÷
+tests/matrix-screen-soroban.txt: 65/69 vectors, 136/140 expectations
+## restored: 69/69 vectors, 140/140 expectations

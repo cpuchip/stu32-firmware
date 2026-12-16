@@ -88,3 +88,27 @@ matrix name, and nothing else but two tests of the image version (below):
 - CASIM_COMPLEX dropped on the matrix path failed E03 alone;
 - the oracle's --check caught a changed M line;
 - eqn_depth.py's row cost changed from 8 to 6 made 331 of 3,000 equations differ.
+
+### Step 2: the stack keys
+
+**What it does (A5, §5.4):** in STU's RPN, where X or Y holds a matrix text, unit 084's keys build the text as before
+and the matrix call works it at once; the answer replaces X, with LASTx the old X and the stack moving as for numbers.
+- `+ − ×` of two matrices, and `×` or `÷` by a number;
+- 1/x is `INVERSE(X)` (the 50g's INV), x² is `X×X`, +/− is `-X`;
+- y^x, a number ÷ a matrix and every other function are the call's refusal: UNSUPPORTED and the sign or name
+  (`^`, `÷`, `SIN`), with nothing changed, as is any status (SIZE MISMATCH for a number plus a matrix, SINGULAR, …);
+- a number alone is a number (a 1×1's DET), as 088's;
+- 33s and 35s modes keep NOT A NUMBER, and an expression with letters still builds as typed (084).
+
+cas_step's refusal switch became cas_refusal, which the stack's call (mat_work) shares, so a status reads the same
+from SIMP and from a key.
+
+**The census:** at the step's code, before its lines, `make -i test` moved nothing: no earlier test does arithmetic on
+a matrix on the stack (the blueprint's P02 was a probe).
+
+**The tests:** K01 to K10 from oracle.py (now `--check`s M and K lines); K11 to K20 by hand: LASTx, the refusals with
+the stack unchanged, 35s mode, an expression with letters as typed.
+
+**Measured:** `make test` rc 0, 22,962/22,962 vectors and 62,676/62,676 expectations (step2-make-test.txt).
+**Falsified (step2-falsify.txt):** four planted expectations failed exactly those
+four; 1/x built as `1÷A` (the INVERSE( line taken out) failed the four 1/x lines, K05, K10, K11 and K16, and no other.

@@ -54,3 +54,25 @@ E03 | with CPLX on | STU CASCPLX EQ:EIGENVALUES([[0,-1],[1,0]]) CASSIMP | %CASRE
 E04 | SOLVE's own hint is unchanged | STU EQ:X^2+1 CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON
 N12 | a name on a number is the matrix call's SIZE MISMATCH (casim: any of the names on a number) | STU EQ:DET(2) CASSIMP | ERR %ERRMSG=SIZE_MISMATCH %EQN=1
 N13 | a letter holds a matrix, as any expression (the blueprint's P08) | STU EQ:[[1,2],[3,4]] EQDROP STO:A CLX RCL:A | %XEXPR=[[1,2],[3,4]]
+# Step 2, the stack keys (A5, §5.4): + - × of matrices and × ÷ by a number work at once; 1/x INVERSE, x² X×X, +/- -X;
+# K lines' answers are oracle.py's. A refusal leaves the stack as it was.
+K01 | + of two matrices (oracle.py) | STU EQ:[[1,2],[3,4]] EQDROP EQ:[[5,6],[7,8]] EQDROP + | %XEXPR=[[6,8],[10,12]]
+K02 | × of two matrices (oracle.py) | STU EQ:[[1,2],[3,4]] EQDROP EQ:[[5,6],[7,8]] EQDROP * | %XEXPR=[[19,22],[43,50]]
+K03 | a number × a matrix (oracle.py) | STU 2 EQ:[[1,2],[3,4]] EQDROP * | %XEXPR=[[2,4],[6,8]]
+K04 | a matrix ÷ a number (oracle.py) | STU EQ:[[1,2],[3,4]] EQDROP 2 / | %XEXPR=[[1÷2,1],[3÷2,2]]
+K05 | 1/x is INVERSE (the 50g's INV) (oracle.py) | STU EQ:[[1,2],[3,4]] EQDROP INV | %XEXPR=[[-4,2],[3,-1]]÷2
+K06 | x² is X×X (oracle.py) | STU EQ:[[1,2],[3,4]] EQDROP SQ | %XEXPR=[[7,10],[15,22]]
+K07 | +/- is -X (oracle.py) | STU EQ:[[1,2],[3,4]] EQDROP CHS | %XEXPR=[[-1,-2],[-3,-4]]
+K08 | a row × a column is a 1×1 (oracle.py) | STU EQ:[[1,2]] EQDROP EQ:[[3],[4]] EQDROP * | %XEXPR=[[11]]
+K09 | A−A is the zero matrix (oracle.py) | STU EQ:[[1,2],[3,4]] EQDROP ENTER - | %XEXPR=[[0,0],[0,0]]
+K10 | a 4×4's inverse by 1/x (oracle.py) | STU EQ:[[1,2,3,4],[5,6,7,8],[2,6,4,8],[3,1,1,2]] EQDROP INV | %XEXPR=[[-6,2,-2,12],[-30,10,8,-12],[6,10,-10,-12],[21,-13,4,12]]÷36
+K11 | LASTx holds the matrix 1/x took, the stack as for a one-argument function | STU EQ:[[1,2],[3,4]] EQDROP INV LASTX | %XEXPR=[[1,2],[3,4]] %YEXPR=[[-4,2],[3,-1]]÷2
+K12 | a number ÷ a matrix is the call's refusal, by its sign, nothing changed | STU 2 EQ:[[1,2],[3,4]] EQDROP / | ERR %ERRMSG=UNSUPPORTED_÷ %XEXPR=[[1,2],[3,4]] Y=2
+K13 | y^x of a matrix: UNSUPPORTED ^ (x² is the way to square one) | STU EQ:[[1,2],[3,4]] EQDROP 2 POW | ERR %ERRMSG=UNSUPPORTED_^ X=2
+K14 | any other function: UNSUPPORTED and its name | STU EQ:[[1,2],[3,4]] EQDROP SIN | ERR %ERRMSG=UNSUPPORTED_SIN %XEXPR=[[1,2],[3,4]]
+K15 | sizes that don't fit, nothing changed | STU EQ:[[1,2],[3,4]] EQDROP EQ:[[1,2,3]] EQDROP + | ERR %ERRMSG=SIZE_MISMATCH %XEXPR=[[1,2,3]] %YEXPR=[[1,2],[3,4]]
+K16 | 1/x of a singular matrix | STU EQ:[[1,2],[2,4]] EQDROP INV | ERR %ERRMSG=SINGULAR %XEXPR=[[1,2],[2,4]]
+K17 | a number plus a matrix is SIZE MISMATCH (casim: a number plus a matrix) | STU EQ:[[1,2],[3,4]] EQDROP 1 + | ERR %ERRMSG=SIZE_MISMATCH
+K18 | in 35s mode a matrix is still NOT A NUMBER (084's rule) | STU EQ:[[1,2],[3,4]] EQDROP MODE35 2 * | ERR %ERRMSG=NOT_A_NUMBER
+K19 | an expression with letters still builds as typed (084): the matrix rule is only for matrices | STU EQ:X+1 EQDROP 2 * | %XEXPR=(X+1)×2
+K20 | the product's dot: [[1,2]]·[[3],[4]] as DET is a number | STU EQ:[[1,2]] EQDROP EQ:[[3],[4]] EQDROP * EQ:DET([[11]]) EQDROP CASSIMP | %XLINE=11.0000

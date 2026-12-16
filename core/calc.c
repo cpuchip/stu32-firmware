@@ -4016,6 +4016,10 @@ static bool cas_mat_text(const char *t, char *first, size_t cap)
 }
 #endif
 
+#ifdef AB_CASIM
+static abn_status cas_refusal(ab_calc *c, int op, casim_status cs, const char *out, const char *repl, const char *repl2);
+#endif
+
 static abn_status cas_step(ab_calc *c, int op, int var, const char *repl, const char *repl2)
 {
 #ifdef AB_CASIM
@@ -4110,6 +4114,19 @@ static abn_status cas_step(ab_calc *c, int op, int var, const char *repl, const 
         if (st == ABN_OK) cas_stamp(c, out);
         return st;
     }
+    default: return cas_refusal(c, op, cs, out, repl, repl2);
+    }
+#else
+    (void)op, (void)var, (void)repl, (void)repl2;
+    return c->stu ? ABN_DOMAIN : ABN_STU_ONLY;     /* a core built without Casimir (casim's own build of it) */
+#endif
+}
+
+#ifdef AB_CASIM
+/* A casim refusal as the calculator's status (cas_step's, and T371's matrix arithmetic on the stack) */
+static abn_status cas_refusal(ab_calc *c, int op, casim_status cs, const char *out, const char *repl, const char *repl2)
+{
+    switch (cs) {
     case CASIM_SYNTAX: return ABN_SYNTAX;
     case CASIM_NOT_DIFFERENTIABLE:          /* out names it; subst's only refusal of a name is a draw copied */
         snprintf(c->cas_bad, sizeof c->cas_bad, "%.15s", out);      /* (a name: a few bytes) */
@@ -4138,11 +4155,8 @@ static abn_status cas_step(ab_calc *c, int op, int var, const char *repl, const 
     case CASIM_NO_CLOSED_FORM: return ABN_CAS_NO_CLOSED;   /* unit 070: CAS 018 rule 6 */
     default: return ABN_DOMAIN;             /* INVALID DATA */
     }
-#else
-    (void)op, (void)var, (void)repl, (void)repl2;
-    return c->stu ? ABN_DOMAIN : ABN_STU_ONLY;     /* a core built without Casimir (casim's own build of it) */
-#endif
 }
+#endif
 
 /* The CAS menu's keys: D/DX and COLCT in arg's variable, SIMP, EXPND; SUBST in arg's variable opens the editor for
    its replacement (ENTER substitutes, C or an empty one cancels). */
@@ -4905,11 +4919,34 @@ static bool sym_one(char *out, int *len, sym_span a, ab_op op)
            sym_put(out, len, ")", 1);
 }
 
-/* The op on symbolic operands (sym_kind(op) >= 0). NOT A NUMBER for a complex or vector beside an expression. */
+#ifdef AB_CASIM
+/* T371 (A5, work/matrix-screen.md §5.4): a text the stack built from a matrix, worked at once by the matrix call, as a
+   number's op is: the answer in r (a number alone as a number, as 088's), or the refusal's status, nothing changed */
+static abn_status mat_work(ab_calc *c, const char *text, ab_val *r)
+{
+    char out[AB_EQN_LEN];
+    int pos;
+    casim_req rq = {CASIM_MATRIX, text, AB_MODEL_STU, 0, NULL, AB_MODEL_STU,
+                    (int)c->angle | (c->cas_cplx ? CASIM_COMPLEX : 0), NULL};
+    casim_status cs = casim_run(&rq, out, sizeof out, ab_cas_arena, sizeof ab_cas_arena);
+    if (cs == CASIM_DECIMAL_FORM) cs = CASIM_OK;    /* (CAS 019 rule 5, as cas_step) */
+    if (cs != CASIM_OK) return cas_refusal(c, CASIM_MATRIX, cs, out, NULL, NULL);
+    if (strstr(text, "EIGENVALUES(") || strstr(text, "EIGENVECTORS(")) {  /* (a line or pages, never a value: casim
+                                                   answers these whole texts only, so a key can't reach here) */
+        snprintf(c->cas_bad, sizeof c->cas_bad, "EIGENVALUES");
+        return ABN_CAS_UNSUPPORTED;
+    }
+    return cas_plain_number(out) ? eqn_eval(c, out, AB_MODEL_STU, false, false, r, &pos) : ab_expr_new(c, out, r);
+}
+#endif
+
+/* The op on symbolic operands (sym_kind(op) >= 0). NOT A NUMBER for a complex or vector beside an expression. T371:
+   where an operand is a matrix text (cas_mat_text), the text built is worked at once by the matrix call (A5): 1/x is
+   INVERSE( (the 50g's INV), x^2 is X×X, +/- -X; any other function is the call's refusal, UNSUPPORTED and its name. */
 static abn_status sym_arith(ab_calc *c, ab_op op)
 {
     char nx[64], ny[64], out[AB_EQN_LEN];
-    sym_span a, b, al, ar, bl, br;
+    sym_span a = {"", 0}, b, al, ar, bl, br;
     int k = sym_kind(op), len = 0;
     bool ok;
     out[0] = 0;
@@ -4927,8 +4964,21 @@ static abn_status sym_arith(ab_calc *c, ab_op op)
     }
     if (!ok) return ABN_CAS_TOO_LONG;
     ab_val r;
-    abn_status st = ab_expr_new(c, out, &r);
-    if (st != ABN_OK) return st;                /* MEMORY FULL: asked before the stack moves */
+    abn_status st;
+#ifdef AB_CASIM
+    if (cas_mat_text(b.s, NULL, 0) || (k < 5 && cas_mat_text(a.s, NULL, 0))) {
+        len = 0;
+        out[0] = 0;
+        if (op == AB_INV) ok = sym_put(out, &len, "INVERSE(", 8) && sym_put(out, &len, b.s, b.n) && sym_put(out, &len, ")", 1);
+        else if (op == AB_SQ) ok = sym_two(out, &len, b, 2, b);
+        else ok = k < 5 ? sym_two(out, &len, a, k, b) : sym_one(out, &len, b, op);
+        if (!ok) return ABN_CAS_TOO_LONG;
+        st = mat_work(c, out, &r);
+    } else
+#endif
+        st = ab_expr_new(c, out, &r);
+    if (st != ABN_OK) return st;                /* MEMORY FULL: asked before the stack moves (T371: or the matrix call's
+                                                   refusal, nothing changed) */
     c->lastx = c->x;
     c->x = r;
     if (k < 5) stack_drop(c);
