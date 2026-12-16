@@ -1,0 +1,62 @@
+HEAD is now at 7c28c86 Matrix screen step 8: D68, clang-check, relaxation, the board run (T371, §11, §12)
+gen_games: 9 game(s): BABAL (babal at bca20f0, staged: not checked as pushed), AIM (aim at 5fe8cea, staged: not checked as pushed), LAND (land at bca20f0, staged: not checked as pushed), SNAKE (snake at 5947c16, staged: not checked as pushed), MINES (mines at 7344045, staged: not checked as pushed), SALVO (salvo at bca20f0, staged: not checked as pushed), 3720 (rocks at 7686766, staged: not checked as pushed), MOLES (moles at 7686766, staged: not checked as pushed), CATCH (catch at 7686766, staged: not checked as pushed)
+casim 21de0a59bfaf6542bd6f378e7e99dfcd9cf2923e
+HEAD is now at 20d58c8 Unit 107: T371's fixes after abacus's review (#24544); VER 0.108
+gen_games: 9 game(s): BABAL (babal at bca20f0, staged: not checked as pushed), AIM (aim at 5fe8cea, staged: not checked as pushed), LAND (land at bca20f0, staged: not checked as pushed), SNAKE (snake at 5947c16, staged: not checked as pushed), MINES (mines at 7344045, staged: not checked as pushed), SALVO (salvo at bca20f0, staged: not checked as pushed), 3720 (rocks at 7686766, staged: not checked as pushed), MOLES (moles at 7686766, staged: not checked as pushed), CATCH (catch at 7686766, staged: not checked as pushed)
+casim 21de0a59bfaf6542bd6f378e7e99dfcd9cf2923e
+
+### standin: 7c28c86 -> 20d58c8
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,482,240 | 2,482,896 | +656 |
+| internal RAM static (DIRAM, of 341,760) | 207,739 | 207,739 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 59,074 | 59,074 | +0 |
+| calc_task's frame (under every deep path's stack), B | 144 | 144 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 916,985 -> 917,634 (+649)
+- libesp_app_format.a: 78,398 -> 78,394 (-4)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 160,682 -> 160,686 (+4)
+- sym_cap: 0 -> 4
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- .literal.ab_rows_held esp-idf/main/libmain.a(rows.c.obj): 4 -> 0 (-4): object identical
+- .literal.ab_rows_loaded esp-idf/main/libmain.a(rows.c.obj): 0 -> 4 (+4): object identical
+- .literal.app_ui esp-idf/main/libmain.a(app.c.obj): 132 -> 128 (-4): object identical
+- .rodata.__esp_system_init_fn_init_show_app_info.str1.4 esp-idf/esp_app_format/libesp_app_format.a(esp_app_desc.c.obj): 77,766 -> 77,762 (-4): object identical
+
+(44 moved lines of the changed sources, 107-soroban.txt, 83-eigvc-complex-columns.png, 84-eigvc-long-lambda.png, 85-eigvc-no-vector.png, 86-eigvc-too-long-page.png, 87-eigvc-no-real-roots.png, 88-eigvc-window.png, 89-eigvc-lambda-cut.png, Makefile, calc.c, calc.h, help.txt, help_test.c, help_text.c, matrix-screen-build.md, matrix-screen-soroban.txt, matrix-screen.md, oracle.py, screen.c, screen_test.c, tbook.c, tbook.h, u107-fails-on-7c28c86.txt, u107-falsify.txt, u107-make-test.txt, version.h, not listed)
+
+### reva: 7c28c86 -> 20d58c8
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,411,440 | 2,412,160 | +720 |
+| internal RAM static (DIRAM, of 341,760) | 215,374 | 215,374 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 78,086 | 78,086 | +0 |
+| calc_task's frame (under every deep path's stack), B | 128 | 128 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 859,585 -> 860,302 (+717)
+- libesp_app_format.a: 76,434 -> 76,430 (-4)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 133,343 -> 133,347 (+4)
+- sym_cap: 0 -> 4
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- .rodata.__esp_system_init_fn_init_show_app_info.str1.4 esp-idf/esp_app_format/libesp_app_format.a(esp_app_desc.c.obj): 75,802 -> 75,798 (-4): object identical
+- .text.fn_log2 esp-idf/main/libmain.a(fn.c.obj): 142 -> 146 (+4): object identical
+- .text.fn_pct esp-idf/main/libmain.a(fn.c.obj): 92 -> 96 (+4): object identical
+- .text.fn_pctchg esp-idf/main/libmain.a(fn.c.obj): 318 -> 326 (+8): object identical
+- .text.fn_pow esp-idf/main/libmain.a(fn.c.obj): 780 -> 792 (+12): object identical
+- .text.fn_rmdr esp-idf/main/libmain.a(fn.c.obj): 311 -> 315 (+4): object identical
+- .text.fn_tan esp-idf/main/libmain.a(fn.c.obj): 834 -> 838 (+4): object identical
+
+(45 moved lines of the changed sources, 107-soroban.txt, 83-eigvc-complex-columns.png, 84-eigvc-long-lambda.png, 85-eigvc-no-vector.png, 86-eigvc-too-long-page.png, 87-eigvc-no-real-roots.png, 88-eigvc-window.png, 89-eigvc-lambda-cut.png, Makefile, calc.c, calc.h, help.txt, help_test.c, help_text.c, matrix-screen-build.md, matrix-screen-soroban.txt, matrix-screen.md, oracle.py, screen.c, screen_test.c, tbook.c, tbook.h, u107-fails-on-7c28c86.txt, u107-falsify.txt, u107-make-test.txt, version.h, not listed)
+rc=0

@@ -1,0 +1,19 @@
+# every loaded section D68 (resources.py static 7c28c86 20d58c8) found moved outside the changed sources, uncut
+# (resources.py prints 40; obj_section.moved called with the same build trees and targets)
+
+### standin: 7c28c86 -> 20d58c8 (4 sections)
+
+- .literal.ab_rows_held esp-idf/main/libmain.a(rows.c.obj): 4 -> 0 (-4): object identical
+- .literal.ab_rows_loaded esp-idf/main/libmain.a(rows.c.obj): 0 -> 4 (+4): object identical
+- .literal.app_ui esp-idf/main/libmain.a(app.c.obj): 132 -> 128 (-4): object identical
+- .rodata.__esp_system_init_fn_init_show_app_info.str1.4 esp-idf/esp_app_format/libesp_app_format.a(esp_app_desc.c.obj): 77,766 -> 77,762 (-4): object identical
+
+### reva: 7c28c86 -> 20d58c8 (7 sections)
+
+- .rodata.__esp_system_init_fn_init_show_app_info.str1.4 esp-idf/esp_app_format/libesp_app_format.a(esp_app_desc.c.obj): 75,802 -> 75,798 (-4): object identical
+- .text.fn_log2 esp-idf/main/libmain.a(fn.c.obj): 142 -> 146 (+4): object identical
+- .text.fn_pct esp-idf/main/libmain.a(fn.c.obj): 92 -> 96 (+4): object identical
+- .text.fn_pctchg esp-idf/main/libmain.a(fn.c.obj): 318 -> 326 (+8): object identical
+- .text.fn_pow esp-idf/main/libmain.a(fn.c.obj): 780 -> 792 (+12): object identical
+- .text.fn_rmdr esp-idf/main/libmain.a(fn.c.obj): 311 -> 315 (+4): object identical
+- .text.fn_tan esp-idf/main/libmain.a(fn.c.obj): 834 -> 838 (+4): object identical

@@ -622,3 +622,22 @@ help_test checks the help against what EDIT does: `[[2÷4,1]]` opens its first c
 - screen_test 9,959 -> 9,971 checks, 82 -> 89 frames, the 82 unchanged.
 - **The matrix file is 175/175 as before; 0 ignored errors.** **Measured:** `make test` rc 0, 23,083/23,083 vectors
   and 62,905/62,905 expectations.
+
+**D68,** `scripts/resources.py static 7c28c86 20d58c8` (u107-d68.txt), as abacus asked since 1 and 2 touch buffers
+and tbook:
+
+| board | flash (.bin) | internal RAM | IRAM code | calc_task's frame |
+|---|---|---|---|---|
+| stand-in | 2,482,240 -> 2,482,896 (+656) | +0 | +0 | +0 |
+| Rev A | 2,411,440 -> 2,412,160 (+720) | +0 | +0 | +0 |
+
+- **One internal-RAM symbol is new on each board:** `sym_cap`, 4 B. It fits in DIRAM's slack, so the static total is
+  unchanged. `mat_req` (416 B) and step_eqn's growth are in ab_calc, which is PSRAM on both boards.
+- **Every moved section outside the changed sources is relaxation** (u107-relax.txt, over u107-d68-moved-full.txt's
+  uncut list): stand-in 3 of 3, Rev A 6 of 6, no library pool. The rest is the merged-strings section, −4 B on each.
+- **The control** (u107-relax-plant.txt): `.text.fn_log2`'s size before relaxing planted 4 B larger in a copy of Rev
+  A's map reads NOT relaxation, 5 of 6. Only it does.
+- **The containers** (u107-container-peak.txt): D68's four builds through my shim, 24 samples, summed peak 869.0 MiB.
+  None was left.
+- **Not run for unit 107:** clang-check and the board. abacus's replay runs ASan in docker, and the board script's
+  pages are 2×2 and 4×4 real ones, whose frames stand unchanged in screen_test.

@@ -1,0 +1,17 @@
+# relax.py over the full list (u107-d68-moved-full.txt), standin
+.literal.ab_rows_held (rows.c.obj): relaxed 4 -> 0, before relaxing 4 -> 4: relaxation
+.literal.ab_rows_loaded (rows.c.obj): relaxed 0 -> 4, before relaxing 8 -> 8: relaxation
+.literal.app_ui (app.c.obj): relaxed 132 -> 128, before relaxing 412 -> 412: relaxation
+standin: 3 .text and .literal sections, 3 relaxation only, 0 not
+# relax-lib.py, standin
+standin: 0 library .literal pools, 0 relaxation only, 0 not
+# relax.py over the full list (u107-d68-moved-full.txt), reva
+.text.fn_log2 (fn.c.obj): relaxed 142 -> 146, before relaxing 170 -> 170: relaxation
+.text.fn_pct (fn.c.obj): relaxed 92 -> 96, before relaxing 104 -> 104: relaxation
+.text.fn_pctchg (fn.c.obj): relaxed 318 -> 326, before relaxing 358 -> 358: relaxation
+.text.fn_pow (fn.c.obj): relaxed 780 -> 792, before relaxing 828 -> 828: relaxation
+.text.fn_rmdr (fn.c.obj): relaxed 311 -> 315, before relaxing 347 -> 347: relaxation
+.text.fn_tan (fn.c.obj): relaxed 834 -> 838, before relaxing 914 -> 914: relaxation
+reva: 6 .text and .literal sections, 6 relaxation only, 0 not
+# relax-lib.py, reva
+reva: 0 library .literal pools, 0 relaxation only, 0 not

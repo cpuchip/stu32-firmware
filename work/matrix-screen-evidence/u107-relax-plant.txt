@@ -1,0 +1,3 @@
+# control: a copy of Rev A's new map with .text.fn_log2's size before relaxing planted 4 B larger
+.text.fn_log2 (fn.c.obj): relaxed 142 -> 146, before relaxing 170 -> 174: NOT relaxation
+reva: 6 .text and .literal sections, 5 relaxation only, 1 not
