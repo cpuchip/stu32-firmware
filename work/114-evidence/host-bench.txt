@@ -1,0 +1,15 @@
+host (x86-64, -O2), ns per line, best of 7 per run, 3 runs each; base = 3704301's core, proto = calc-semtab3
+body 0: base  102.4 103.3 103.9
+body 0: proto  109.5 110.3 110.4
+body 1: base  604.8 606.5 609.5
+body 1: proto  615.7 616.2 627.9
+body 2: base  92.4 93.0 94.8
+body 2: proto  100.0 100.4 101.0
+
+semtab5 (the flag read directly, in the table path and ISG/DSE; abn_intel's rounded_seen made extern), same bench:
+body 0: base  102.6 102.9 103.0
+body 0: proto5  105.9 106.2 107.7
+body 1: base  601.4 606.4 606.8
+body 1: proto5  607.0 614.4 617.8
+body 2: base  93.4 93.5 93.9
+body 2: proto5  96.1 97.3 97.7

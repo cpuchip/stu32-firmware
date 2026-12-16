@@ -1,0 +1,12 @@
+Written 2026-12-16T15:02:37Z, before runs 5-10 (H257, basecamp #24882).
+Layouts: each design (base = 3704301's core; proto = calc-semtab2, the per-op table with the long way out of line)
+at 5 layouts, dead code ahead of calc.c's first function: 0 (runs 1-2), 2048 (runs 3-4), 512, 1024, 3072 (runs 5-10).
+Figure: LINEBENCH ns/line, best of 7, per body (0: RCL X, +, DSE, GTO; 1: with SIN; 2: RCL X, 2, x, +, DSE, GTO).
+Decides:
+- SEPARATED for a body when every proto layout is slower than every base layout (min proto > max base).
+- Cost estimate: median(proto) / median(base) - 1 over the 5 layouts, with both ranges.
+- If body 0 separates and the estimate is <= 3%: inside abacus's bound.
+- If body 0 separates and the estimate is > 3%: over it, reported in seconds on a real program.
+- If body 0 does not separate: the cost is below what layout does; report the estimate and both ranges, and choose on
+  correctness and size, not on more runs.
+No more runs after these 10 whichever way it falls.

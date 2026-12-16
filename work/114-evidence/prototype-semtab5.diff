@@ -1,0 +1,198 @@
+--- calc-3704301.c	2026-12-16 15:16:56.369600779 +0000
++++ calc-semtab5.c	2026-12-16 15:18:26.213150057 +0000
+@@ -1121,7 +1121,7 @@
+  * shows complex numbers in the lettered variables, UG p.9-2): INVALID DATA, nothing changed. */
+ static abn_status store_val(ab_calc *c, const slot *sl, ab_val v)
+ {
+-    if (c->running || c->active) v.rounded = 1;    /* (096: a letter a program or a solver writes: an untracked path) */
++    if (c->active) v.rounded = 1;    /* (114 proto: only a solver's) */
+     if (sl->val) {
+         *sl->val = v;
+         return ABN_OK;
+@@ -1824,6 +1824,13 @@
+     if (c->pc >= c->prog_len) c->pc = c->prog_len - 1;     /* (AB_PC_TOP for an empty program) */
+ }
+ 
++static void mark_begin_p(const ab_calc *c, void *m);
++static void mark_end_p(ab_calc *c, ab_op op, int arg, abn_status st, const void *m);
++static void mark_run_end_p(ab_calc *c);
++static unsigned line_mark_p(int op);
++static abn_status line_slow_p(ab_calc *c, int op, int arg);
++static void mark_begin_line_p(const ab_calc *c, void *m, int op, int arg);
++static bool solver_ran;
+ static abn_status prog_run_lines(ab_calc *c, long limit, bool sst)
+ {
+     long steps = 0;
+@@ -1986,11 +1993,13 @@
+             }
+             c->peq_ready = false;
+             c->peq_line = -1;
++            abn_round_clear();
+             if ((st = eqn_eval(c, t, c->peqn_model[arg], false, false, &v, &pos)) != ABN_OK) {
+                 c->eqn_errpos = pos;
+                 break;
+             }
+             c->flags &= (uint16_t)~(1u << 11);
++            v.rounded = abn_round_seen() || c->active;
+             place_val(c, v);
+             c->lift = true;
+             break;
+@@ -2006,8 +2015,14 @@
+             break;
+         }
+         case AB_ISG:
+-        case AB_DSE:
++        case AB_DSE: {
++            int lt = arg >= AB_VAR_A && arg <= AB_VAR_A + 26 ? arg - AB_VAR_A : -1;
++            bool old = lt >= 0 ? c->var[lt].rounded : true;
++            extern bool rounded_seen;
++            rounded_seen = false;
+             st = loop_op(c, op, arg, &skip);
++            if (st == ABN_OK && lt >= 0) c->var[lt].rounded = old || rounded_seen || c->active;
++            }
+             if (st == ABN_OK) c->lift = true;
+             break;
+         case AB_SOLVE:
+@@ -2026,10 +2041,29 @@
+                 skip = true;
+             }
+             break;
+-        default:
+-            st = do_key(c, (ab_op)op, arg);
++        default: {
++            unsigned tb = line_mark_p(op);
++            if (tb >> 8 & 1 && !(arg >= AB_VAR_A && arg < AB_VAR_A + 26)) tb = 0;    /* (a letter's RCL op only) */
++            if (tb) {                           /* a plain op: its bit from the levels it reads, the round flag, tracked */
++                const ab_val *lv[4] = {&c->x, &c->y, &c->z, &c->t};
++                bool in = false;
++                for (int i = 0; i < 4; i++)
++                    if (tb >> i & 1) in = in || lv[i]->rounded;
++                if (tb >> 8 & 1) in = in || c->var[arg - AB_VAR_A].rounded;
++                { extern bool rounded_seen; rounded_seen = false; }
++                st = do_key(c, (ab_op)op, arg);
++                if (st == ABN_OK || st == ABN_CLAMPED) {
++                    extern bool rounded_seen;
++                    bool r = in || rounded_seen || st == ABN_CLAMPED || !(tb >> 9 & 1);
++                    if (tb >> 4 & 1) c->x.rounded = r;
++                    if (tb >> 5 & 1) c->y.rounded = r;
++                }
++                break;
++            }
++            st = line_slow_p(c, op, arg);
+             break;
+         }
++        }
+         if (st != ABN_OK && st != ABN_CLAMPED) {
+             if (st == ABN_OVERFLOW) note_overflow(c);   /* a complex or vector one (unit 026) */
+             err_note(c, op, arg, NULL);
+@@ -3109,6 +3143,7 @@
+ static abn_status fn_finish(ab_calc *c)
+ {
+     abn_status st;
++    solver_ran = true;
+     int kind = c->susp.kind;
+     c->solve_phase = 2;
+     c->rbase = c->susp.rbase;
+@@ -3134,6 +3169,7 @@
+     c->solve_phase = 0;
+     c->susp.kind = 0;
+     c->ev_cached = false;
++    mark_run_end_p(c);                          /* (114: a solver's results, where it ends, whatever key ran it) */
+     return st;
+ }
+ 
+@@ -5915,7 +5951,6 @@
+                                                    stores the letter (X's bit with it) and prompts again or evaluates;
+                                                    eqn_step marks the value by its own arithmetic and the letters it read,
+                                                    as an equation that never prompted. SOLVE's, ∫'s and a program's stay */
+-        if (c->stop != AB_STOP_SLICE) mark_run_end(c);
+         break;
+     case AB_ROWK_LETTER:
+         if (mark_letter(arg) >= 0) c->var[mark_letter(arg)].rounded = m->var[mark_letter(arg)] || m->lv[0] || seen;
+@@ -5940,6 +5975,7 @@
+ abn_status ab_do_arg(ab_calc *c, ab_op op, int arg)
+ {
+     mark_pre m;
++    solver_ran = false;
+     mark_begin(c, &m);
+     c->mark_sel = 0;                            /* (unit 109: set by sel_key's CAS verbs during this key) */
+     ab_rows_key_begin(c, op, arg);
+@@ -7116,7 +7152,7 @@
+         /* unit 111 (T392, abacus #24742): each register's bit gains its own rounding or clamp, and a rounded x's or y's;
+            in a program or a solver every bit but n's (the values there carry none). Never cleared here: taking a pair
+            away can't prove an earlier rounding cancelled */
+-        if (c->running || c->active) {
++        if (c->active) {
+             rb = 0x3F & ~(1u << ST_N);          /* (abacus #24748: n is a count, exact wherever Σ+ ran: its bit only by
+                                                    its own add's rounding or a write through (I)/(J)) */
+         } else {
+@@ -9004,3 +9040,58 @@
+         return ABN_OK;
+     }
+ }
++
++__attribute__((unused)) static void mark_begin_p(const ab_calc *c, void *m) { _Static_assert(sizeof(mark_pre) <= 512, "size"); mark_begin(c, (mark_pre *)m); }
++__attribute__((unused)) static void mark_end_p(ab_calc *c, ab_op op, int arg, abn_status st, const void *m) { mark_end_key(c, op, arg, st, (const mark_pre *)m); }
++static void mark_run_end_p(ab_calc *c) { mark_run_end(c); }
++
++/* a program line's: only what mark_end_key reads for an op in a run (no view, no prompt, no typed text) */
++static void mark_begin_line_p(const ab_calc *c, void *mv, int op, int arg)
++{
++    mark_pre *m = (mark_pre *)mv;
++    m->lv[0] = c->x.rounded, m->lv[1] = c->y.rounded, m->lv[2] = c->z.rounded, m->lv[3] = c->t.rounded;
++    m->lastx = c->lastx.rounded, m->ans = c->ans.rounded;
++    int l = mark_letter(arg);
++    if (l >= 0) m->var[l] = c->var[l].rounded;
++    if (op == AB_XROOT || op == AB_POW || op == AB_TOPOL || op == AB_TOREC || op == AB_ARG || op == AB_ERF ||
++        op == AB_ERFC)
++        m->x = c->x, m->y = c->y;
++    m->view = false, m->rep_rnd = false, m->eqn_eval = false, m->prompt0 = false;
++    abn_round_clear();
++}
++
++/* one entry an op, built once: 1 << 15 | tracked << 9 | makes << 4 | reads, for an op whose mark is the plain rule (a
++   ROWK_OP from levels only, none of mark_end_key's special checks); 0 sends the line the long way */
++static unsigned line_mark_p(int op)
++{
++    static uint16_t T[AB_KREG + 1];
++    static bool built;
++    if (!built) {
++        for (int q = 0; q <= AB_KREG; q++) {
++            ab_rowop r0 = ab_rows_op((ab_op)q, 0);
++            bool special = q == AB_XROOT || q == AB_POW || q == AB_TOPOL || q == AB_TOREC || q == AB_ARG ||
++                           q == AB_ERF || q == AB_ERFC || q == AB_CASSIMP || q == AB_CASEXP || stat_reads((ab_op)q) ||
++                           q == AB_SIGMAPLUS || q == AB_SIGMAMINUS || q == AB_CMPLX;
++            T[q] = r0.kind == AB_ROWK_OP && (r0.src == AB_ROWSRC_NONE || r0.src == AB_ROWSRC_VAR) && !special && r0.makes &&
++                   !(r0.makes & ~3u)
++                   ? (uint16_t)(1u << 15 | (unsigned)mark_tracked((ab_op)q, 0) << 9 | (unsigned)(r0.src == AB_ROWSRC_VAR) << 8 |
++                                (unsigned)r0.makes << 4 | (unsigned)r0.reads)
++                   : 0;
++        }
++        built = true;
++    }
++    return op >= 0 && op <= AB_KREG ? T[op] : 0;
++}
++
++/* the long way, out of line so prog_run_lines' frame stays as it was: mark_pre lives here, one per line taken */
++static __attribute__((noinline)) abn_status line_slow_p(ab_calc *c, int op, int arg)
++{
++    mark_pre mp;
++    int route = c->rowctx.route;
++    mark_begin_line_p(c, &mp, op, arg);
++    abn_status st = do_key(c, (ab_op)op, arg);
++    c->rowctx.route = AB_ROUTE_DO;
++    mark_end_key(c, (ab_op)op, arg, st, &mp);
++    c->rowctx.route = route;
++    return st;
++}
+--- core/abn_intel.c	2026-11-09 07:55:51.759253316 +0000
++++ abn_intel-x.c	2026-12-16 15:18:02.269602228 +0000
+@@ -66,7 +66,7 @@
+ /* Unit 096 (work/mark-exact-rounded.md): whether any result the library rounded was accepted since the last clear: the
+    exact-or-rounded mark's source. The core's own paths round through abn_from_text (BI_(to_abn)), so they're seen too;
+    a value the core makes without a library call that rounds (a clamp, a flush to 0, a shortcut) notes it itself. */
+-static bool rounded_seen;
++bool rounded_seen;
+ void abn_round_clear(void) { rounded_seen = false; }
+ bool abn_round_seen(void) { return rounded_seen; }
+ void abn_round_note(void) { rounded_seen = true; }

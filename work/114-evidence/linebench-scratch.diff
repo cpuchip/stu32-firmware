@@ -1,0 +1,86 @@
+diff --git a/device/dev_bench.h b/device/dev_bench.h
+index cbf01e0..20ee290 100644
+--- a/device/dev_bench.h
++++ b/device/dev_bench.h
+@@ -80,6 +80,49 @@ static __attribute__((noinline, unused)) void progbench(void)
+     printf("progbench: done\n");
+ }
+ 
++/* LINEBENCH (unit 114 prototype, scratch only): time per program line in STU, best of 7, for the per-line mark's cost:
++   LBL B, RCL X, <body>, DSE N, GTO B with N = 2000: body 0 is +, 1 is SIN, 2 is 2, x, + */
++static __attribute__((noinline, unused)) void linebench(void)
++{
++    ab_calc *c2 = heap_caps_calloc(1, sizeof *c2, MALLOC_CAP_SPIRAM);
++    if (!c2) {
++        printf("linebench: no memory\n");
++        return;
++    }
++    for (int w = 0; w < 3; w++) {
++        ab_init(c2);
++        ab_do_arg(c2, AB_MODEL, AB_MODEL_STU);
++        ab_do(c2, AB_PRGM);
++        ab_do_arg(c2, AB_LBL, 1);
++        ab_do_arg(c2, AB_RCL, 'X' - 'A');
++        if (w == 0) ab_do(c2, AB_ADD);
++        else if (w == 1) ab_do(c2, AB_SIN);
++        else ab_do(c2, AB_K2), ab_do(c2, AB_MUL), ab_do(c2, AB_ADD);
++        ab_do_arg(c2, AB_DSE, 'N' - 'A');
++        ab_do_arg(c2, AB_GTO, 1 * 1000);
++        ab_do(c2, AB_RTN);
++        ab_do(c2, AB_PRGM);
++        int64_t best = INT64_MAX;
++        long lines = 0;
++        for (int rep = 0; rep < 7; rep++) {
++            ab_do(c2, AB_K1);
++            ab_do_arg(c2, AB_STO, 'X' - 'A');
++            c2->var['N' - 'A'] = pb_real(abn_from_int(w == 1 ? 300 : 2000));
++            ab_do(c2, AB_K0);
++            c2->budget = 0x7fffffff;
++            int64_t t0 = esp_timer_get_time();
++            ab_do_arg(c2, AB_XEQ, 1 * 1000);
++            int64_t t1 = esp_timer_get_time();
++            if (t1 - t0 < best) best = t1 - t0;
++            lines = c2->run_lines;
++        }
++        printf("linebench: body %d, %ld lines, best %lld us, %lld ns/line, X rounded %d\n", w, lines, (long long)best,
++               (long long)(best * 1000 / (lines ? lines : 1)), c2->x.rounded);
++    }
++    heap_caps_free(c2);
++    printf("linebench: done\n");
++}
++
+ /* OPBENCH (after unit 050, abacus #5307): the stages of X^3-2×X-5's evaluation, each timed alone with esp_timer over
+    200 runs, at X = 1.234 and at a 34-digit X: yˣ (X^3), a multiplication (2×X), a subtraction, a literal read,
+    one operation through ab_eqn_op (the key's path inside an equation), and the whole evaluation. */
+diff --git a/device/standin/main/standin_main.c b/device/standin/main/standin_main.c
+index 35b4a28..02c4683 100644
+--- a/device/standin/main/standin_main.c
++++ b/device/standin/main/standin_main.c
+@@ -60,7 +60,7 @@
+ static volatile bool keytime;          /* T371: the console's KEYTIME, each key's time printed */
+ enum { EV_KEY = 0, EV_OP, EV_DUMP, EV_SAVE, EV_WIPE, EV_RESTART, EV_TOUCHED, EV_BENCH, EV_TIME, EV_POWBENCH,
+        EV_KEYUP, EV_TBLBENCH, EV_GRBENCH, EV_FRAMEBENCH, EV_FRAMECRC,
+-       EV_POLBENCH, EV_ZOOMBENCH, EV_CASBENCH, EV_DIFFBENCH, EV_FNBENCH, EV_HPBENCH, EV_PROGBENCH, EV_EQNBENCH, EV_OPBENCH,
++       EV_POLBENCH, EV_ZOOMBENCH, EV_CASBENCH, EV_DIFFBENCH, EV_FNBENCH, EV_HPBENCH, EV_PROGBENCH, EV_LINEBENCH, EV_EQNBENCH, EV_OPBENCH,
+        EV_ROWBENCH, EV_SAVEBENCH, EV_STEPBENCH };                          /* EV_KEYUP: a the key released (unit 030: SHOW, held) */
+ static char time_text[16];             /* TIME's argument, for the calc task (unit 027) */
+ 
+@@ -1153,7 +1153,8 @@ static void console_task(void *arg)
+         else if (!strcmp(line, "POLBENCH")) e.kind = EV_POLBENCH;  /* unit 034 rule 3: ->POL before and after */
+         else if (!strcmp(line, "ZOOMBENCH")) e.kind = EV_ZOOMBENCH;  /* unit 040: a redraw after each zoom */
+         else if (!strcmp(line, "CASBENCH")) e.kind = EV_CASBENCH;    /* CAS 004: each step's time, the stack */
+-        else if (!strcmp(line, "PROGBENCH")) e.kind = EV_PROGBENCH;      /* unit 045: a program loop */
++        else if (!strcmp(line, "PROGBENCH")) e.kind = EV_PROGBENCH;
++        else if (!strcmp(line, "LINEBENCH")) e.kind = EV_LINEBENCH;      /* unit 045: a program loop */
+         else if (!strcmp(line, "EQNBENCH")) e.kind = EV_EQNBENCH;        /* unit 049: equations evaluated */
+         else if (!strcmp(line, "OPBENCH")) e.kind = EV_OPBENCH;          /* after unit 050: a cube's stages */
+         else if (!strcmp(line, "ROWBENCH")) e.kind = EV_ROWBENCH;        /* unit 089: the worksheet's rows' costs */
+@@ -1241,6 +1242,8 @@ static void calc_task(void *arg)
+             casbench();
+         } else if (got && ev.kind == EV_PROGBENCH) {
+             progbench();
++        } else if (got && ev.kind == EV_LINEBENCH) {
++            linebench();
+         } else if (got && ev.kind == EV_EQNBENCH) {
+             eqnbench();
+         } else if (got && ev.kind == EV_OPBENCH) {

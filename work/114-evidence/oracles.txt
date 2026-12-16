@@ -1,0 +1,23 @@
+== tutor's 51 (abacus #24845), STU, %ROUNDED-X: today (7fd02bb) then proto
+work/114-evidence/tutor51.txt: 4/51 vectors, 4/51 expectations
+work/114-evidence/tutor51.txt: 51/51 vectors, 51/51 expectations
+== hand vs program (markfuzz-prototype.c), seeds 1 and 2: today then proto, by seed
+markfuzz: 20000 runs; compared 7513 (values equal), 0 values differ, 12487 errored; bits differ in 7501
+markfuzz: 20000 runs; compared 7513 (values equal), 0 values differ, 12487 errored; bits differ in 0
+markfuzz: 20000 runs; compared 7437 (values equal), 0 values differ, 12563 errored; bits differ in 7423
+markfuzz: 20000 runs; compared 7437 (values equal), 0 values differ, 12563 errored; bits differ in 0
+== mutants of the table path (seed 1): the round flag dropped; the input bits dropped
+markfuzz: ... bits differ in 1622
+markfuzz: ... bits differ in 760
+== solver-end probe: proto
+work/114-evidence/solver-end-probe.txt: 3/3 vectors, 6/6 expectations
+== semtab5: tutor's 51, the solver-end probe, markfuzz seeds 1 and 2
+work/114-evidence/tutor51.txt: 51/51 vectors, 51/51 expectations
+work/114-evidence/solver-end-probe.txt: 3/3 vectors, 6/6 expectations
+markfuzz: 20000 runs; compared 7513 (values equal), 0 values differ, 12487 errored; bits differ in 0
+markfuzz: 20000 runs; compared 7437 (values equal), 0 values differ, 12563 errored; bits differ in 0
+== make test's 160 vector runs, semtab5 against today's build: only these move
+096 U02, 100 I05, 111 P1 (the old program rule, reversed by design); 113 VA1, VA3, VA5 (the prototype predates 7fd02bb's ev_nonreal line)
+== stop-probes.txt: semtab5, then today (7fd02bb): today fails the four exact ones
+work/114-evidence/stop-probes.txt: 8/8 vectors, 13/13 expectations
+FAIL T1 FAIL T3 FAIL T6 FAIL T7 

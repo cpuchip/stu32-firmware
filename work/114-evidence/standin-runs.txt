@@ -1,0 +1,73 @@
+== base
+abacus_standin.bin binary size 0x260480 bytes. Smallest app partition is 0x500000 bytes. 0x29fb80 bytes (52%) free.
+linebench: body 0, 10000 lines, best 402290 us, 40229 ns/line, X rounded 1
+linebench: body 1, 1500 lines, best 288059 us, 192039 ns/line, X rounded 1
+linebench: body 2, 14000 lines, best 702826 us, 50201 ns/line, X rounded 1
+progbench: 100 x LN  in a program 383 ms (st 0, lines 500, X +2102609254831960713608294360152748E-34)
+progbench: 100 x SIN in a program 276 ms (st 0, lines 500, X +9438182093746337048617510061568276E-34)
+== basepad512
+abacus_standin.bin binary size 0x2606c0 bytes. Smallest app partition is 0x500000 bytes. 0x29f940 bytes (52%) free.
+linebench: body 0, 10000 lines, best 408133 us, 40813 ns/line, X rounded 1
+linebench: body 1, 1500 lines, best 302843 us, 201895 ns/line, X rounded 1
+linebench: body 2, 14000 lines, best 680209 us, 48586 ns/line, X rounded 1
+progbench: 100 x LN  in a program 383 ms (st 0, lines 500, X +2102609254831960713608294360152748E-34)
+progbench: 100 x SIN in a program 274 ms (st 0, lines 500, X +9438182093746337048617510061568276E-34)
+== basepad1024
+abacus_standin.bin binary size 0x2608c0 bytes. Smallest app partition is 0x500000 bytes. 0x29f740 bytes (52%) free.
+linebench: body 0, 10000 lines, best 392336 us, 39233 ns/line, X rounded 1
+linebench: body 1, 1500 lines, best 297069 us, 198046 ns/line, X rounded 1
+linebench: body 2, 14000 lines, best 690239 us, 49302 ns/line, X rounded 1
+progbench: 100 x LN  in a program 385 ms (st 0, lines 500, X +2102609254831960713608294360152748E-34)
+progbench: 100 x SIN in a program 275 ms (st 0, lines 500, X +9438182093746337048617510061568276E-34)
+== basepad
+abacus_standin.bin binary size 0x260cc0 bytes. Smallest app partition is 0x500000 bytes. 0x29f340 bytes (52%) free.
+linebench: body 0, 10000 lines, best 429872 us, 42987 ns/line, X rounded 1
+linebench: body 1, 1500 lines, best 287170 us, 191446 ns/line, X rounded 1
+linebench: body 2, 14000 lines, best 658095 us, 47006 ns/line, X rounded 1
+progbench: 100 x LN  in a program 384 ms (st 0, lines 500, X +2102609254831960713608294360152748E-34)
+progbench: 100 x SIN in a program 275 ms (st 0, lines 500, X +9438182093746337048617510061568276E-34)
+== basepad3072
+abacus_standin.bin binary size 0x2610c0 bytes. Smallest app partition is 0x500000 bytes. 0x29ef40 bytes (52%) free.
+linebench: body 0, 10000 lines, best 417021 us, 41702 ns/line, X rounded 1
+linebench: body 1, 1500 lines, best 317057 us, 211371 ns/line, X rounded 1
+linebench: body 2, 14000 lines, best 718452 us, 51318 ns/line, X rounded 1
+progbench: 100 x LN  in a program 391 ms (st 0, lines 500, X +2102609254831960713608294360152748E-34)
+progbench: 100 x SIN in a program 278 ms (st 0, lines 500, X +9438182093746337048617510061568276E-34)
+== semtab2
+abacus_standin.bin binary size 0x260770 bytes. Smallest app partition is 0x500000 bytes. 0x29f890 bytes (52%) free.
+linebench: body 0, 10000 lines, best 429062 us, 42906 ns/line, X rounded 0
+linebench: body 1, 1500 lines, best 308292 us, 205528 ns/line, X rounded 1
+linebench: body 2, 14000 lines, best 694701 us, 49621 ns/line, X rounded 0
+progbench: 100 x LN  in a program 387 ms (st 0, lines 500, X +2102609254831960713608294360152748E-34)
+progbench: 100 x SIN in a program 277 ms (st 0, lines 500, X +9438182093746337048617510061568276E-34)
+== semtab2pad512
+abacus_standin.bin binary size 0x2609a0 bytes. Smallest app partition is 0x500000 bytes. 0x29f660 bytes (52%) free.
+linebench: body 0, 10000 lines, best 465855 us, 46585 ns/line, X rounded 0
+linebench: body 1, 1500 lines, best 303193 us, 202128 ns/line, X rounded 1
+linebench: body 2, 14000 lines, best 720758 us, 51482 ns/line, X rounded 0
+progbench: 100 x LN  in a program 386 ms (st 0, lines 500, X +2102609254831960713608294360152748E-34)
+progbench: 100 x SIN in a program 276 ms (st 0, lines 500, X +9438182093746337048617510061568276E-34)
+== semtab2pad1024
+abacus_standin.bin binary size 0x260ba0 bytes. Smallest app partition is 0x500000 bytes. 0x29f460 bytes (52%) free.
+linebench: body 0, 10000 lines, best 445746 us, 44574 ns/line, X rounded 0
+linebench: body 1, 1500 lines, best 301764 us, 201176 ns/line, X rounded 1
+linebench: body 2, 14000 lines, best 789916 us, 56422 ns/line, X rounded 0
+progbench: 100 x LN  in a program 384 ms (st 0, lines 500, X +2102609254831960713608294360152748E-34)
+progbench: 100 x SIN in a program 275 ms (st 0, lines 500, X +9438182093746337048617510061568276E-34)
+== semtab2pad
+abacus_standin.bin binary size 0x260fa0 bytes. Smallest app partition is 0x500000 bytes. 0x29f060 bytes (52%) free.
+linebench: body 0, 10000 lines, best 426710 us, 42671 ns/line, X rounded 0
+linebench: body 1, 1500 lines, best 295894 us, 197262 ns/line, X rounded 1
+linebench: body 2, 14000 lines, best 697145 us, 49796 ns/line, X rounded 0
+progbench: 100 x LN  in a program 385 ms (st 0, lines 500, X +2102609254831960713608294360152748E-34)
+progbench: 100 x SIN in a program 276 ms (st 0, lines 500, X +9438182093746337048617510061568276E-34)
+== semtab2pad3072
+abacus_standin.bin binary size 0x2613b0 bytes. Smallest app partition is 0x500000 bytes. 0x29ec50 bytes (52%) free.
+linebench: body 0, 10000 lines, best 381200 us, 38120 ns/line, X rounded 0
+linebench: body 1, 1500 lines, best 310227 us, 206818 ns/line, X rounded 1
+linebench: body 2, 14000 lines, best 766228 us, 54730 ns/line, X rounded 0
+progbench: 100 x LN  in a program 387 ms (st 0, lines 500, X +2102609254831960713608294360152748E-34)
+progbench: 100 x SIN in a program 276 ms (st 0, lines 500, X +9438182093746337048617510061568276E-34)
+== restore (c601f58), then a no-flash check
+boot: boots=1 reason=POWERON new=1 wake=none pins=0x0 ver=0.113 core=c601f58 id=aa318222
+talk.py: ALL MET
