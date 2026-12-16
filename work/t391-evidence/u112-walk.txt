@@ -1,4 +1,4 @@
-# Unit 112: the walk at 7c35f43, 8 seeds of 1,000,000 keys (make test runs seed 1 at 200,000; the sanitizer seed 7 at 50,000)
+# Unit 112: the walk at e50db25, 8 seeds of 1,000,000 keys; the aim, 4 seeds of 500,000 images; then the aim under ASan and UBSan, 4 seeds of 250,000
 seed 1: load_fuzz walk: 1000000 keys from 16667 starts, each saved and loaded: 0 refused or repaired
 seed 2: load_fuzz walk: 1000000 keys from 16667 starts, each saved and loaded: 0 refused or repaired
 seed 3: load_fuzz walk: 1000000 keys from 16667 starts, each saved and loaded: 0 refused or repaired
@@ -7,3 +7,11 @@ seed 5: load_fuzz walk: 1000000 keys from 16667 starts, each saved and loaded: 0
 seed 6: load_fuzz walk: 1000000 keys from 16667 starts, each saved and loaded: 0 refused or repaired
 seed 7: load_fuzz walk: 1000000 keys from 16667 starts, each saved and loaded: 0 refused or repaired
 seed 8: load_fuzz walk: 1000000 keys from 16667 starts, each saved and loaded: 0 refused or repaired
+seed 1: load_fuzz aim: 500000 images (1 to 3 bytes in the modes and positions, the checksum right): 242996 refused, 257004 accepted (191931 repaired), then 40 keys each; 0 violations
+seed 2: load_fuzz aim: 500000 images (1 to 3 bytes in the modes and positions, the checksum right): 243190 refused, 256810 accepted (191498 repaired), then 40 keys each; 0 violations
+seed 3: load_fuzz aim: 500000 images (1 to 3 bytes in the modes and positions, the checksum right): 242229 refused, 257771 accepted (191843 repaired), then 40 keys each; 0 violations
+seed 4: load_fuzz aim: 500000 images (1 to 3 bytes in the modes and positions, the checksum right): 242806 refused, 257194 accepted (191622 repaired), then 40 keys each; 0 violations
+seed 11, ASan and UBSan: load_fuzz aim: 250000 images (1 to 3 bytes in the modes and positions, the checksum right): 121546 refused, 128454 accepted (95895 repaired), then 40 keys each; 0 violations
+seed 12, ASan and UBSan: load_fuzz aim: 250000 images (1 to 3 bytes in the modes and positions, the checksum right): 121497 refused, 128503 accepted (95703 repaired), then 40 keys each; 0 violations
+seed 13, ASan and UBSan: load_fuzz aim: 250000 images (1 to 3 bytes in the modes and positions, the checksum right): 121375 refused, 128625 accepted (95962 repaired), then 40 keys each; 0 violations
+seed 14, ASan and UBSan: load_fuzz aim: 250000 images (1 to 3 bytes in the modes and positions, the checksum right): 121316 refused, 128684 accepted (95997 repaired), then 40 keys each; 0 violations

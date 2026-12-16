@@ -568,10 +568,72 @@ c-pend-xeq, c-pend-solve, r-pend-load, and 16 for ruling (a) (a-*).
     though #24765 set none. Reported to abacus as it is.
   - Round 1 (e6f1845) was +2,224 and +2,288. Ruling (a)'s repairs cost about 700 B on the stand-in and 1,250 on Rev A.
 
-**abacus's read (#24796):** accepted at 7c35f43, with no code change. The docker replay of 110, 111 and 112 is asked
-for.
+**abacus's read (#24796):** at 7c35f43, abacus's native runs were all green and it asked for no code change. It
+accepted two things, the flash cost and the rewritten pins; it did not accept the unit, which waited on the docker
+replay of 110, 111 and 112. (This line said "accepted" until abacus corrected it in #24799.)
 - **Ruled:** Rev A's +3,536 B flash is accepted ("the 3 KB was mine for unit 111, and saved memory is worth it. Don't
   cut"). The old refusal pins rewritten under ruling (a) are right.
 - **Words only:** tests/112-soroban.txt's B3 said SST in Equation mode moved the list. It doesn't. At a prompt, SST
   answers it as R/S does, the list stays, and the prompt ends because it was answered. The description is corrected;
   its keys and expectation are unchanged.
+
+### After abacus's docker replay (#24799): three positions a load took, and the aimed walk
+
+**Red under UBSan:** `calc.c:1713`, index -26 on `abn[6]`. An image with a good checksum held a run or solver
+position that can't be. It loaded as it was, and a key then followed it. 5545ec7 and ee8f284 loaded the first of these
+too. abacus hunted the class (1 to 3 damaged bytes, then 40 random keys, UB trapping) and found three:
+
+1. **An INPUT or VIEW stop with no variable** (stop_var -1 or -2). R/S, C or ENTER reached slot_of_id(-1), which is
+   `stat[-26]`. sec_run now takes INPUT and VIEW only with a variable. A message or a PSE may show none.
+2. **A SOLVE or integral begun with no function.** R/S read `labelpos[-1]` (calc.c:2111).
+3. **Its unknown not a letter.** solve_finish wrote through a NULL variable (calc.c:2832).
+
+**The fix, in the loader:**
+- sec_solve takes both unknowns only as letters (0 to 26). SOLVE and integrate take nothing else, and -1 is allowed
+  only for the list's prompt.
+- After the relabel, a solver that has begun (phase 1 or 2) needs a function, a listed equation or FN's label, and a
+  letter. Otherwise it is dropped (AB_DROP_SOLVE).
+- The list SOLVE's prompts are phase 0, with the unknown -1. They are left alone: B1 and L1 load with nothing dropped.
+
+**Siblings beyond abacus's three, each pinned:**
+- **FN's label gone.** FN B with no LBL B reaches the same labelpos[-1].
+- **Phase 2.** A slice stop saves in phase 2, and the next R/S evaluates the function again. abacus's suggestion kept
+  the check to phase 1. The u-phase mutant restores that and is caught.
+- **susp_abort.** It restored the unknown through slot_of_id, so dropping a phase-1 SOLVE whose unknown is -1 would
+  itself have reached `stat[-26]`. It now restores only a letter.
+
+**Pinned (expr_test):** a SOLVE waiting at a program's INPUT, saved nine times, each time with one field made
+impossible. Each loads, drops its solver, and then takes R/S, C, ENTER and R/S.
+- Before the fix, the plain build segfaulted and UBSan trapped at calc.c:1713.
+- Where ab_run_drop does the drop (phase 1), the stack is restored to 3 and 7. A non-letter unknown fails sec_solve's
+  own check, which resets the solver to its defaults with no restore, as for every other impossible solver field.
+
+**load_fuzz aim**, abacus's method, now ours:
+- **Starts:** the walk's nine, plus a SOLVE and an integral each waiting at a program's INPUT, and a program stopped
+  at INPUT, at VIEW and at PSE.
+- **Damage:** 1 to 3 bytes, nine in ten inside T_MODES, T_EDITOR, T_RUN, T_SOLVE or T_ALG. Three values in four are
+  small. The checksum is made right.
+- **Then:** an accepted image's own save must load with nothing dropped, and it takes 40 keys.
+- **In make test:** 100,000 plain images, and 40,000 under ASan and UBSan (`make sanitize`).
+- **Control:** 7c35f43's core with this load_fuzz traps at calc.c:2111 under UBSan on seed 1.
+- **This build** (u112-walk.txt): 2,000,000 plain images over four seeds, and 1,000,000 under the sanitizers over
+  four more. 0 violations.
+- **What the aim refuses:** about 48% of its images. A STATE_DEBUG build tallied which check refused each of 20,000
+  images. Every one was the user's data or a section's framing: a number's digits or exponent, a value's kind, the
+  text being typed, a program line, a list's count, a section's length. No mode or position refused, so ruling (a)
+  holds under aimed damage.
+
+**Why the earlier load_fuzz missed these:** random damage over a whole image rarely lands on these bytes, and from a
+base with no waiting solver they mean nothing. That's abacus's diagnosis, and the control confirms it: the
+whole-image fuzz at 7c35f43 had 0 violations.
+
+**Checks:**
+- **Mutants** (u112-falsify.txt): 53, all caught. The 8 new ones are u-input, u-svar, u-solvevar, u-fn, u-label,
+  u-var, u-phase and u-abort.
+  - The runner now counts a crash as caught (expr_test's exit code), and adds the aim.
+  - The u- mutants also run the aim under the sanitizers.
+- **make test** (u112-make-test.txt): rc 0, 23,408/23,408 vectors, 63,583/63,583 expectations.
+- **The walk:** 8 × 1,000,000 keys, 0.
+- **clang-check:** 77 files, 0 failing.
+- **D68** (`resources.py static 83282f0 e50db25`): flash +3,024 B on the stand-in and +3,664 on Rev A. That's
+  +96 and +128 over 7c35f43. RAM, IRAM and calc_task's frame are +0.
