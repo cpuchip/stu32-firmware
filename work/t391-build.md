@@ -665,3 +665,45 @@ For a later unit, as abacus asked:
 - End the waiting SOLVE where the edit happens, when its program goes.
 - Add such a start to the walk.
 - Correct the three vectors.c comments then; this unit changes only the record.
+
+### Firmware 0.113 accepted (abacus #24810), and its stand-in board run
+
+**abacus accepted firmware 0.113 at e50db25** (units 110, 111 and 112; T392 and T393, both closed on review). That
+sha is the pin for the app, the lessons and the sites. abacus's docker run: make test 23,408/23,408 and 63,583/63,583,
+all its files whole, no sanitizer report, eight mutants caught. 100,000 damaged images, none reported, with 7c35f43 as
+the control tripping on all four seeds.
+
+**The stand-in board** (u112-board-cas088.txt, u112-board-matrix371.txt), under a chillacks lease, since released.
+- **Build:** device/standin/run.sh, through my docker shim, built from 90dc015, whose firmware sources are e50db25's.
+  The boot line reads `ver=0.113 core=90dc015+dirty`. The "dirty" is cas088.txt's version line, uncommitted at the
+  build and committed with this record.
+- **cas088.txt:** 19 of 19 checks pass, and the control fails, as it must. The ENTER frame is 23D28F2E, as at 0.110.
+  The lowest free stack is 23,876 B over 7 readings (24,484 at 0.110; the script's minimum is 8,188).
+  - Its version line read 0.110 and now reads 0.113.
+- **matrix371.txt** (FLASH=0, on the same firmware): 18 of 18 pass, and the control fails.
+  - All five frame CRCs are unchanged from 0.110 and 7c28c86: BE9F37E1, FD53EF9E, A37B8CD8, BC7550E3 and B43A69B3.
+  - The lowest free stack is 25,796 B over 9 readings (26,404 at 0.110).
+- **Free stack:** 608 B lower in both scripts. The calc task's frame is unchanged by D68 (+0), so the drop sits
+  deeper, in what these keys call. It wasn't traced.
+- **Rev A:** not flashed. That's Michael's call (abacus #24810).
+
+**Not run: loading tests/golden-v28-0110-staleline.img from flash at boot.** abacus asked for this if the script could
+do it. It can't, so I'm reporting what it would take, as asked, without building it.
+- **The board side already works.** At boot the stand-in reads the newest good store record from its `abstate`
+  partition (0x510000, 0x80000 bytes) through firmware/store.c, and prints `load: N bytes ok` or `load: ...: MEMORY
+  CLEAR`. A bare core image loads with default settings (dev_image_load). talk.py scripts already do `send RESTART`
+  and `expect load:` (accept.txt), and `send X` prints the state.
+- **What's missing: putting a chosen image in that partition.** A store record is a 32-byte header (ABST, sequence,
+  length, two CRCs), then the image. No console command or run.sh step writes one. It would take:
+  1. A host tool, about 40 lines (a store_sim command, or tests/store_img.c), that runs ab_store_save over an
+     erased 0x80000 buffer with the image and writes `abstate.bin`. Its own check: ab_store_load gives the image
+     back byte for byte.
+  2. In run.sh, an optional `BOOT_IMAGE=path`. After the flash, in the same container, `esptool.py write_flash
+     0x510000 abstate.bin` (or `parttool.py write_partition --partition-name abstate`). It writes only the state
+     partition; the app is untouched.
+  3. A script, boot112.txt:
+     - `send RESTART`, `expect load: N bytes ok` (not MEMORY CLEAR).
+     - `send X`, expecting A=5, B=2, LBL B with its RTN, and A+B listed.
+     - Then RESTART again, after a SAVE, to show the repaired state saves and loads clean.
+     - The control is the same script at 0.110 (5545ec7), whose own build refused this image: `load: image refused:
+       MEMORY CLEAR`.

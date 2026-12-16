@@ -1,0 +1,565 @@
+# matrix371.txt on the stand-in board at 0.113 (abacus #24810): FLASH=0 device/standin/run.sh, the firmware cas088's run flashed (90dc015,
+# e50db25's sources), under the same lease. The control's FAIL is the check that must fail
+Checking "python3" ...
+Python 3.12.3
+"python3" has been detected
+Activating ESP-IDF 5.4
+Setting IDF_PATH to '/opt/esp/idf'.
+* Checking python version ... 3.12.3
+* Checking python dependencies ... OK
+* Deactivating the current ESP-IDF environment (if any) ... OK
+* Establishing a new ESP-IDF environment ... OK
+* Identifying shell ... bash
+* Detecting outdated tools in system ... OK - no outdated tools found
+warning:  Failed to get username with error: 'getpwuid(): uid not found: 1001'. Using default temporary directory /tmp/esp_idf_activate.
+* Shell completion ... Autocompletion code generated
+
+Done! You can now compile ESP-IDF projects.
+Go to the project directory and run:
+
+  idf.py build
+Activating ESP-IDF 5.4
+Setting IDF_PATH to '/opt/esp/idf'.
+* Checking python version ... 3.12.3
+* Checking python dependencies ... OK
+* Deactivating the current ESP-IDF environment (if any) ... OK
+* Establishing a new ESP-IDF environment ... OK
+* Identifying shell ... bash
+* Detecting outdated tools in system ... OK - no outdated tools found
+warning:  Failed to get username with error: 'getpwuid(): uid not found: 1001'. Using default temporary directory /tmp/esp_idf_activate.
+* Shell completion ... Autocompletion code generated
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x16d0
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xec8
+load:0x403cb700,len:0x3160
+entry 0x403c8950
+I (27) boot: ESP-IDF v5.4.2 2nd stage bootloader
+I (27) boot: compile time Oct 14 2026 14:41:40
+I (27) boot: Multicore bootloader
+I (27) boot: chip revision: v0.1
+I (30) boot: efuse block revision: v1.2
+I (33) qio_mode: Enabling default flash chip QIO
+I (38) boot.esp32s3: Boot SPI Speed : 80MHz
+I (42) boot.esp32s3: SPI Mode       : QIO
+I (45) boot.esp32s3: SPI Flash Size : 8MB
+I (49) boot: Enabling RNG early entropy source...
+I (54) boot: Partition Table:
+I (56) boot: ## Label            Usage          Type ST Offset   Length
+I (63) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (69) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (76) boot:  2 factory          factory app      00 00 00010000 00500000
+I (82) boot:  3 abstate          Unknown data     01 40 00510000 00080000
+I (89) boot:  4 abapps           Unknown data     01 41 00590000 00012000
+I (95) boot: End of partition table
+I (98) esp_image: segment 0: paddr=00010020 vaddr=3c110020 size=140134h (1311028) map
+I (300) esp_image: segment 1: paddr=0015015c vaddr=3fc92700 size=0b090h ( 45200) load
+I (309) esp_image: segment 2: paddr=0015b1f4 vaddr=40374000 size=04e24h ( 20004) load
+I (313) esp_image: segment 3: paddr=00160020 vaddr=42000020 size=1066e4h (1074916) map
+I (473) esp_image: segment 4: paddr=0026670c vaddr=40378e24 size=098a0h ( 39072) load
+I (480) esp_image: segment 5: paddr=0026ffb4 vaddr=600fe000 size=0001ch (    28) load
+I (488) boot: Loaded app from partition at offset 0x10000
+I (488) boot: Disabling RNG early entropy source...
+I (499) octal_psram: vendor id    : 0x0d (AP)
+I (499) octal_psram: dev id       : 0x02 (generation 3)
+I (499) octal_psram: density      : 0x03 (64 Mbit)
+I (501) octal_psram: good-die     : 0x01 (Pass)
+I (505) octal_psram: Latency      : 0x01 (Fixed)
+I (509) octal_psram: VCC          : 0x01 (3V)
+I (513) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (518) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (523) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (528) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (533) octal_psram: DriveStrength: 0x00 (1/1)
+I (538) MSPI Timing: PSRAM timing tuning index: 4
+I (542) esp_psram: Found 8MB PSRAM device
+I (545) esp_psram: Speed: 80MHz
+I (548) cpu_start: Multicore app
+I (958) esp_psram: SPI SRAM memory test OK
+I (969) cpu_start: Pro cpu start user code
+I (969) cpu_start: cpu freq: 240000000 Hz
+I (969) app_init: Application information:
+I (969) app_init: Project name:     abacus_standin
+I (973) app_init: App version:      90dc015-dirty
+I (978) app_init: Compile time:     Dec 16 2026 12:59:09
+I (983) app_init: ELF file SHA256:  77093a026...
+I (987) app_init: ESP-IDF:          v5.4.2
+I (991) efuse_init: Min chip rev:     v0.0
+I (995) efuse_init: Max chip rev:     v0.99 
+I (999) efuse_init: Chip rev:         v0.1
+I (1003) heap_init: Initializing. RAM available for dynamic allocation:
+I (1009) heap_init: At 3FCBABB8 len 0002EB58 (186 KiB): RAM
+I (1014) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (1020) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (1025) heap_init: At 600FE01C len 00001FCC (7 KiB): RTCRAM
+I (1030) esp_psram: Adding pool of 8100K of PSRAM memory to heap allocator
+I (1037) spi_flash: detected chip: gd
+I (1040) spi_flash: flash io: qio
+I (1043) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (1050) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (1057) main_task: Started on CPU0
+I (1087) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (1087) main_task: Calling app_main()
+standin: largest internal block 139264; calc stack 32768, then 110592; keyboard image 96000, then 31744
+touch: GT911 id '911' (ESP_OK)
+load: no image: MEMORY CLEAR
+apps: saves loaded
+standin: heap internal 71451 (largest block 31744), PSRAM 6972468
+I (1337) main_task: Returned from app_main()
+boot: boots=1 reason=POWERON new=1 wake=none pins=0x0 ver=0.113 core=90dc015+dirty id=1221a18c
+STANDIN READY
+tone: use 16 level 4
+wipe: both slots erased
+talk.py: PASS line 19: expect 'wipe: both slots erased'
+x��ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4037716a
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x16d0
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xec8
+load:0x403cb700,len:0x3160
+entry 0x403c8950
+I (31) boot: ESP-IDF v5.4.2 2nd stage bootloader
+I (31) boot: compile time Oct 14 2026 14:41:40
+I (31) boot: Multicore bootloader
+I (31) boot: chip revision: v0.1
+I (34) boot: efuse block revision: v1.2
+I (38) qio_mode: Enabling default flash chip QIO
+I (42) boot.esp32s3: Boot SPI Speed : 80MHz
+I (46) boot.esp32s3: SPI Mode       : QIO
+I (50) boot.esp32s3: SPI Flash Size : 8MB
+I (54) boot: Enabling RNG early entropy source...
+I (58) boot: Partition Table:
+I (61) boot: ## Label            Usage          Type ST Offset   Length
+I (67) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (73) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (80) boot:  2 factory          factory app      00 00 00010000 00500000
+I (87) boot:  3 abstate          Unknown data     01 40 00510000 00080000
+I (93) boot:  4 abapps           Unknown data     01 41 00590000 00012000
+I (100) boot: End of partition table
+I (103) esp_image: segment 0: paddr=00010020 vaddr=3c110020 size=140134h (1311028) map
+I (306) esp_image: segment 1: paddr=0015015c vaddr=3fc92700 size=0b090h ( 45200) load
+I (314) esp_image: segment 2: paddr=0015b1f4 vaddr=40374000 size=04e24h ( 20004) load
+I (318) esp_image: segment 3: paddr=00160020 vaddr=42000020 size=1066e4h (1074916) map
+I (479) esp_image: segment 4: paddr=0026670c vaddr=40378e24 size=098a0h ( 39072) load
+I (487) esp_image: segment 5: paddr=0026ffb4 vaddr=600fe000 size=0001ch (    28) load
+I (494) boot: Loaded app from partition at offset 0x10000
+I (495) boot: Disabling RNG early entropy source...
+I (505) octal_psram: vendor id    : 0x0d (AP)
+I (505) octal_psram: dev id       : 0x02 (generation 3)
+I (505) octal_psram: density      : 0x03 (64 Mbit)
+I (507) octal_psram: good-die     : 0x01 (Pass)
+I (512) octal_psram: Latency      : 0x01 (Fixed)
+I (516) octal_psram: VCC          : 0x01 (3V)
+I (520) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (525) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (530) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (534) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (540) octal_psram: DriveStrength: 0x00 (1/1)
+I (544) MSPI Timing: PSRAM timing tuning index: 4
+I (548) esp_psram: Found 8MB PSRAM device
+I (552) esp_psram: Speed: 80MHz
+I (555) cpu_start: Multicore app
+I (964) esp_psram: SPI SRAM memory test OK
+I (975) cpu_start: Pro cpu start user code
+I (975) cpu_start: cpu freq: 240000000 Hz
+I (975) app_init: Application information:
+I (975) app_init: Project name:     abacus_standin
+I (980) app_init: App version:      90dc015-dirty
+I (984) app_init: Compile time:     Dec 16 2026 12:59:09
+I (989) app_init: ELF file SHA256:  77093a026...
+I (994) app_init: ESP-IDF:          v5.4.2
+I (998) efuse_init: Min chip rev:     v0.0
+I (1001) efuse_init: Max chip rev:     v0.99 
+I (1005) efuse_init: Chip rev:         v0.1
+I (1009) heap_init: Initializing. RAM available for dynamic allocation:
+I (1016) heap_init: At 3FCBABB8 len 0002EB58 (186 KiB): RAM
+I (1021) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (1026) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (1031) heap_init: At 600FE01C len 00001FCC (7 KiB): RTCRAM
+I (1037) esp_psram: Adding pool of 8100K of PSRAM memory to heap allocator
+I (1044) spi_flash: detected chip: gd
+I (1047) spi_flash: flash io: qio
+I (1050) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (1056) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (1063) main_task: Started on CPU0
+I (1093) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (1093) main_task: Calling app_main()
+standin: largest internal block 139264; calc stack 32768, then 110592; keyboard image 96000, then 31744
+touch: GT911 id '911' (ESP_OK)
+load: no image: MEMORY CLEAR
+talk.py: PASS line 21: expect 'load: no image: MEMORY CLEAR'
+apps: saves loaded
+standin: heap internal 71451 (largest block 31744), PSRAM 6972468
+I (1343) main_task: Returned from app_main()
+boot: boots=2 reason=SW new=1 wake=none pins=0x0 ver=0.113 core=90dc015+dirty id=27efc2a6
+STANDIN READY
+tone: use 16 level 4
+keytime: on
+talk.py: PASS line 24: expect 'keytime: on'
+key 42
+keytime 42: 2193 us
+tone: use 1 level 4
+key 42
+keytime 42: 2134 us
+tone: use 1 level 4
+key 36
+keytime 36: 43 us
+tone: use 1 level 4
+key 18
+keytime 18: 188 us
+tone: use 1 level 4
+key 2
+keytime 2: 2012 us
+tone: use 1 level 4
+key 42
+keytime 42: 2245 us
+tone: use 1 level 4
+key 30
+keytime 30: 41 us
+tone: use 1 level 4
+key 43
+keytime 43: 2270 us
+tone: use 1 level 4
+key 4
+keytime 4: 138 us
+tone: use 1 level 4
+key 5
+keytime 5: 101 us
+tone: use 1 level 4
+key 5
+keytime 5: 98 us
+tone: use 1 level 4
+key 5
+keytime 5: 92 us
+tone: use 1 level 4
+key 0
+keytime 0: 2270 us
+tone: use 1 level 4
+key 38
+keytime 38: 2117 us
+tone: use 1 level 4
+key 38
+keytime 38: 2134 us
+tone: use 1 level 4
+key 38
+keytime 38: 2276 us
+tone: use 1 level 4
+key 18
+keytime 18: 2126 us
+tone: use 1 level 4
+key 37
+keytime 37: 2268 us
+tone: use 1 level 4
+key 18
+keytime 18: 2122 us
+tone: use 1 level 4
+key 37
+keytime 37: 2274 us
+tone: use 1 level 4
+key 18
+keytime 18: 2122 us
+tone: use 1 level 4
+key 38
+keytime 38: 2275 us
+tone: use 1 level 4
+key 18
+keytime 18: 3398 us
+tone: use 1 level 4
+state: X='[[2,1],[1,2]]' stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=66907 stack-free=27172
+boot: boots=2 reason=SW new=1 wake=none pins=0x0 ver=0.113 core=90dc015+dirty id=27efc2a6
+flash: io=QIO chip=8MB header=DIO/8MB
+talk.py: PASS line 72: expect "state: X='[[2,1],[1,2]]'"
+pins: casim=21de0a59bfaf6542bd6f378e7e99dfcd9cf2923e games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=NEW off=0
+app: -
+rows: 1 top=1 next=2 dropped=0 x=1 y=0
+eqn: - | note=- | rep=- | row=- | drawn=[[2,1],[1,2]]
+ui: show=0 -
+pixels: gold key 4208, blue key 4208 (gold FD20, blue 4D9F, key 4208)
+talk.py: PASS line 73: expect 'soft1=NEW'
+framecrc: rows 21-205 BE9F37E1
+talk.py: PASS line 75: expect 'framecrc: rows 21-205 BE9F37E1'
+framebench: calculator, 50 frames in 89 ms: 555.6 frames a second
+key 5
+keytime 5: 169 us
+tone: use 1 level 4
+key 5
+keytime 5: 91 us
+tone: use 1 level 4
+key 3
+keytime 3: 4687 us
+tone: use 1 level 4
+state: X='[[2,1],[1,2]]' stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=66675 stack-free=26052
+boot: boots=2 reason=SW new=0 wake=none pins=0x0 ver=0.113 core=90dc015+dirty id=27efc2a6
+flash: io=QIO chip=8MB header=DIO/8MB
+pins: casim=21de0a59bfaf6542bd6f378e7e99dfcd9cf2923e games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=▲ off=0
+app: -
+rows: 1 top=1 next=2 dropped=0 x=1 y=0
+eqn: - | note=- | rep=- | row=- | drawn=-
+ui: show=0 -
+pixels: gold key 4208, blue key 4208 (gold FD20, blue 4D9F, key 4208)
+talk.py: PASS line 85: expect 'soft1=▲'
+framecrc: rows 21-205 FD53EF9E
+talk.py: PASS line 87: expect 'framecrc: rows 21-205 FD53EF9E'
+key 1
+keytime 1: 24935 us
+tone: use 1 level 4
+framecrc: rows 21-205 A37B8CD8
+talk.py: PASS line 91: expect 'framecrc: rows 21-205 A37B8CD8'
+framebench: calculator, 50 frames in 67 ms: 745.0 frames a second
+key 18
+keytime 18: 2725 us
+tone: use 1 level 4
+state: X='[[1],[-1]]' stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=66675 stack-free=26052
+boot: boots=2 reason=SW new=0 wake=none pins=0x0 ver=0.113 core=90dc015+dirty id=27efc2a6
+flash: io=QIO chip=8MB header=DIO/8MB
+pins: casim=21de0a59bfaf6542bd6f378e7e99dfcd9cf2923e games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=NEW off=0
+app: -
+rows: 2 top=2 next=3 dropped=0 x=2 y=1
+eqn: - | note=- | rep=- | row=- | drawn=[[1],[-1]]
+ui: show=0 -
+pixels: gold key 4208, blue key 4208 (gold FD20, blue 4D9F, key 4208)
+talk.py: PASS line 97: expect "state: X='[[1],[-1]]'"
+key 0
+keytime 0: 2494 us
+tone: use 1 level 4
+key 31
+keytime 31: 2277 us
+tone: use 1 level 4
+key 31
+keytime 31: 2283 us
+tone: use 1 level 4
+key 37
+keytime 37: 2468 us
+tone: use 1 level 4
+key 18
+keytime 18: 2275 us
+tone: use 1 level 4
+key 38
+keytime 38: 2473 us
+tone: use 1 level 4
+key 18
+keytime 18: 2281 us
+tone: use 1 level 4
+key 43
+keytime 43: 2467 us
+tone: use 1 level 4
+key 18
+keytime 18: 2277 us
+tone: use 1 level 4
+key 43
+keytime 43: 2473 us
+tone: use 1 level 4
+key 18
+keytime 18: 2279 us
+tone: use 1 level 4
+key 39
+keytime 39: 2479 us
+tone: use 1 level 4
+key 18
+keytime 18: 2270 us
+tone: use 1 level 4
+key 31
+keytime 31: 2481 us
+tone: use 1 level 4
+key 18
+keytime 18: 2276 us
+tone: use 1 level 4
+key 43
+keytime 43: 2478 us
+tone: use 1 level 4
+key 18
+keytime 18: 2274 us
+tone: use 1 level 4
+key 43
+keytime 43: 2482 us
+tone: use 1 level 4
+key 18
+keytime 18: 2280 us
+tone: use 1 level 4
+key 43
+keytime 43: 2486 us
+tone: use 1 level 4
+key 18
+keytime 18: 2277 us
+tone: use 1 level 4
+key 43
+keytime 43: 2487 us
+tone: use 1 level 4
+key 18
+keytime 18: 2276 us
+tone: use 1 level 4
+key 37
+keytime 37: 2493 us
+tone: use 1 level 4
+key 18
+keytime 18: 2275 us
+tone: use 1 level 4
+key 38
+keytime 38: 2492 us
+tone: use 1 level 4
+key 18
+keytime 18: 2284 us
+tone: use 1 level 4
+key 43
+keytime 43: 2499 us
+tone: use 1 level 4
+key 18
+keytime 18: 2275 us
+tone: use 1 level 4
+key 43
+keytime 43: 2493 us
+tone: use 1 level 4
+key 18
+keytime 18: 2277 us
+tone: use 1 level 4
+key 39
+keytime 39: 2503 us
+tone: use 1 level 4
+key 18
+keytime 18: 2272 us
+tone: use 1 level 4
+key 31
+keytime 31: 2504 us
+tone: use 1 level 4
+key 18
+keytime 18: 3846 us
+tone: use 1 level 4
+state: X='[[1,2,0,0],[3,4,0,0],[0,0,1,2],[0,0,3,4]]' stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=66675 stack-free=26052
+boot: boots=2 reason=SW new=0 wake=none pins=0x0 ver=0.113 core=90dc015+dirty id=27efc2a6
+flash: io=QIO chip=8MB header=DIO/8MB
+talk.py: PASS line 169: expect "state: X='[[1,2,0,0],[3,4,0,0],[0,0,1,2],[0,0,3,4]]'"
+pins: casim=21de0a59bfaf6542bd6f378e7e99dfcd9cf2923e games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=NEW off=0
+app: -
+rows: 3 top=3 next=4 dropped=0 x=3 y=2
+eqn: - | note=- | rep=- | row=- | drawn=[[1,2,0,0],[3,4,0,0],[0,0,1,2],[0,0,3,4]]
+ui: show=0 -
+pixels: gold key 4208, blue key 4208 (gold FD20, blue 4D9F, key 4208)
+key 5
+keytime 5: 172 us
+tone: use 1 level 4
+key 5
+keytime 5: 92 us
+tone: use 1 level 4
+key 3
+keytime 3: 42385 us
+tone: use 1 level 4
+key 1
+keytime 1: 100598 us
+tone: use 1 level 4
+key 1
+keytime 1: 100847 us
+tone: use 1 level 4
+key 1
+keytime 1: 60889 us
+tone: use 1 level 4
+key 1
+keytime 1: 100908 us
+tone: use 1 level 4
+key 3
+keytime 3: 2535 us
+tone: use 1 level 4
+framecrc: rows 21-205 BC7550E3
+talk.py: PASS line 187: expect 'framecrc: rows 21-205 BC7550E3'
+key 42
+keytime 42: 2469 us
+tone: use 1 level 4
+state: X='[[1,2,0,0],[3,4,0,0],[0,0,1,2],[0,0,3,4]]' stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=66675 stack-free=25796
+boot: boots=2 reason=SW new=0 wake=none pins=0x0 ver=0.113 core=90dc015+dirty id=27efc2a6
+flash: io=QIO chip=8MB header=DIO/8MB
+pins: casim=21de0a59bfaf6542bd6f378e7e99dfcd9cf2923e games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=NEW off=0
+app: -
+rows: 3 top=3 next=4 dropped=0 x=3 y=2
+eqn: - | note=- | rep=- | row=- | drawn=[[1,2,0,0],[3,4,0,0],[0,0,1,2],[0,0,3,4]]
+ui: show=0 -
+pixels: gold key 4208, blue key 4208 (gold FD20, blue 4D9F, key 4208)
+talk.py: PASS line 191: expect "state: X='[[1,2,0,0],[3,4,0,0],[0,0,1,2],[0,0,3,4]]'"
+key 4
+keytime 4: 7893 us
+tone: use 1 level 4
+state: X='[[-4,2,0,0],[3,-1,0,0],[0,0,-4,2],[0,0,3,-1]]÷2' stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=66675 stack-free=25796
+boot: boots=2 reason=SW new=0 wake=none pins=0x0 ver=0.113 core=90dc015+dirty id=27efc2a6
+flash: io=QIO chip=8MB header=DIO/8MB
+pins: casim=21de0a59bfaf6542bd6f378e7e99dfcd9cf2923e games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=NEW off=0
+app: -
+rows: 4 top=4 next=5 dropped=0 x=4 y=2
+eqn: - | note=- | rep=- | row=- | drawn=[[-4,2,0,0],[3,-1,0,0],[0,0,-4,2],[0,0,3,-1]]÷2
+ui: show=0 -
+pixels: gold key 4208, blue key 4208 (gold FD20, blue 4D9F, key 4208)
+talk.py: PASS line 195: expect "state: X='[[-4,2,0,0],[3,-1,0,0],[0,0,-4,2],[0,0,3,-1]]÷2'"
+key 30
+keytime 30: 41 us
+tone: use 1 level 4
+key 18
+keytime 18: 2393 us
+tone: use 1 level 4
+key 5
+keytime 5: 170 us
+tone: use 1 level 4
+key 5
+keytime 5: 92 us
+tone: use 1 level 4
+key 2
+keytime 2: 42106 us
+tone: use 1 level 4
+state: X='[[1,2,0,0],[3,4,0,0],[0,0,1,2],[0,0,3,4]]' stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=66675 stack-free=25796
+boot: boots=2 reason=SW new=0 wake=none pins=0x0 ver=0.113 core=90dc015+dirty id=27efc2a6
+flash: io=QIO chip=8MB header=DIO/8MB
+pins: casim=21de0a59bfaf6542bd6f378e7e99dfcd9cf2923e games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=▲ off=0
+app: -
+rows: 5 top=5 next=6 dropped=0 x=5 y=4
+eqn: - | note=- | rep=SOLVED: X=(5-SQRT(33))÷2 (MULT 2); X=(5+SQRT(33))÷2 (MULT 2) | row=SOLVED | drawn=-
+ui: show=0 -
+pixels: gold key 4208, blue key 4208 (gold FD20, blue 4D9F, key 4208)
+talk.py: PASS line 207: expect 'rep=SOLVED: X=(5-SQRT(33))÷2 (MULT 2); X=(5+SQRT(33))÷2 (MULT 2) |'
+key 42
+keytime 42: 2513 us
+tone: use 1 level 4
+key 1
+keytime 1: 3604 us
+tone: use 1 level 4
+framecrc: rows 21-205 B43A69B3
+talk.py: PASS line 213: expect 'framecrc: rows 21-205 B43A69B3'
+framebench: calculator, 50 frames in 67 ms: 742.5 frames a second
+key 42
+keytime 42: 2334 us
+tone: use 1 level 4
+state: X='[[1,2,0,0],[3,4,0,0],[0,0,1,2],[0,0,3,4]]' stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=66675 stack-free=25796
+boot: boots=2 reason=SW new=0 wake=none pins=0x0 ver=0.113 core=90dc015+dirty id=27efc2a6
+flash: io=QIO chip=8MB header=DIO/8MB
+pins: casim=21de0a59bfaf6542bd6f378e7e99dfcd9cf2923e games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=NEW off=0
+app: -
+rows: 5 top=5 next=6 dropped=0 x=5 y=4
+eqn: - | note=- | rep=- | row=- | drawn=[[1,2,0,0],[3,4,0,0],[0,0,1,2],[0,0,3,4]]
+ui: show=0 -
+pixels: gold key 4208, blue key 4208 (gold FD20, blue 4D9F, key 4208)
+talk.py: PASS line 219: expect "state: X='[[1,2,0,0],[3,4,0,0],[0,0,1,2],[0,0,3,4]]'"
+state: X='[[1,2,0,0],[3,4,0,0],[0,0,1,2],[0,0,3,4]]' stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=66675 stack-free=25796
+boot: boots=2 reason=SW new=0 wake=none pins=0x0 ver=0.113 core=90dc015+dirty id=27efc2a6
+flash: io=QIO chip=8MB header=DIO/8MB
+pins: casim=21de0a59bfaf6542bd6f378e7e99dfcd9cf2923e games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=NEW off=0
+app: -
+rows: 5 top=5 next=6 dropped=0 x=5 y=4
+eqn: - | note=- | rep=- | row=- | drawn=[[1,2,0,0],[3,4,0,0],[0,0,1,2],[0,0,3,4]]
+ui: show=0 -
+pixels: gold key 4208, blue key 4208 (gold FD20, blue 4D9F, key 4208)
+talk.py: PASS line 221: expect-min stack-free 8188 (got 25796)
+talk.py: FAIL line 223: expect 'framecrc: rows 21-205 00000000'
+talk.py: 1 NOT MET
+rc=1
