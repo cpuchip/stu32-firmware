@@ -719,7 +719,7 @@ never set fails S01, S02 and one screen_test check. Each restored to green.
 - **make test** (u108-make-test.txt): rc 0, 23,119/23,119 vectors and 63,014/63,014 expectations. Against unit 107b's
   run only the version line, tests/108-soroban.txt, casim-config and screen_test (9,971 -> 9,975 checks, its four
   108 checks) moved; 0 ignored errors.
-- **casim-build** (u108-casim-build.txt, at c019992): casim's binary, its libcore.a (the core without AB_CASIM) and its
+- **casim-build** (u108-casim-build.txt, rerun at 0f47f0e after items 3 and 4): casim's binary, its libcore.a (the core without AB_CASIM) and its
   21 developer test binaries; the same libcore.a against 2454e31 fails with the nine errors.
 - **D68**, `scripts/resources.py static 2454e31 48f4fc4` (u108-d68.txt): flash -32 B on the stand-in, -64 B on Rev A.
   Internal RAM static, IRAM code and calc_task's frame +0 on both, no internal-RAM symbol changed. Outside the
