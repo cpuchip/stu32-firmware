@@ -714,3 +714,16 @@ lines are empty with each flag set, and that EIGVC's first page, the eigenvalues
 checks can't run there: 2454e31's runner stops at %MATEDON, and its screen_page has no such fields.
 **Falsified** (u108-falsify.txt): EIGVC's pages given SOLVE's name and link fails R10-R14, R20, R22 and R24. mated_on
 never set fails S01, S02 and one screen_test check. Each restored to green.
+
+**Unit 108's checks:**
+- **make test** (u108-make-test.txt): rc 0, 23,119/23,119 vectors and 63,014/63,014 expectations. Against unit 107b's
+  run only the version line, tests/108-soroban.txt, casim-config and screen_test (9,971 -> 9,975 checks, its four
+  108 checks) moved; 0 ignored errors.
+- **casim-build** (u108-casim-build.txt, at c019992): casim's binary, its libcore.a (the core without AB_CASIM) and its
+  21 developer test binaries; the same libcore.a against 2454e31 fails with the nine errors.
+- **D68**, `scripts/resources.py static 2454e31 48f4fc4` (u108-d68.txt): flash -32 B on the stand-in, -64 B on Rev A.
+  Internal RAM static, IRAM code and calc_task's frame +0 on both, no internal-RAM symbol changed. Outside the
+  changed sources, one section moved, on Rev A only: esp_app_desc's string, -4 B, its object identical, the same
+  section unit 107's relaxation check explained.
+- **clang-check** (u108-clang-check.txt): 76 files, 0 failing.
+- The containers (u108-container-peak.txt): 5 through the shim, summed peak 870.6 MiB, none left.
