@@ -185,10 +185,13 @@ typedef enum {
        NAME(Y,X), the stack dropped as for + (LSOLV: the X with Y×X = X); EIGEN opens SOLVE's report on EIGENVALUES(X),
        X kept; NEW and EDIT open the editor, EIGVC its pages (the build's steps 5 and 7) */
     AB_MATNEW, AB_MATEDIT, AB_MATDET, AB_MATTRN, AB_MATINV, AB_MATRANK, AB_MATRREF, AB_MATLSOLVE, AB_MATDOT, AB_MATCROSS,
-    AB_MATNORM, AB_MATPROJ, AB_MATEIGEN, AB_MATEIGVC
+    AB_MATNORM, AB_MATPROJ, AB_MATEIGEN, AB_MATEIGVC,
+    /* T371 (§3, A2; nonprogrammable): the matrix editor's bar. MOVE arg 0 ◀ 1 ▶ 2 ▲ 3 ▼ the cursor, the cell kept; DONE
+       the matrix onto X; SIZE arg 0 +ROW 1 +COL 2 −ROW 3 −COL, each kept to 1..4. Outside the editor each does nothing */
+    AB_MATMOVE, AB_MATDONE, AB_MATSIZE
 } ab_op;
 
-#define AB_OP_LAST AB_MATEIGVC   /* the last op: loops over every op end here */
+#define AB_OP_LAST AB_MATSIZE   /* the last op: loops over every op end here */
 
 /* Why the last run stopped (unit 012 rule 1): the device draws it; the core never waits. */
 typedef enum {
@@ -247,6 +250,8 @@ enum { AB_F_ROOT, AB_F_SLOPE, AB_F_EXTR, AB_F_AREA, AB_F_FX, AB_F_TANL, AB_F_N }
 #define AB_GRAPH_CROW 92            /* the cursor's home row, the plot's middle (184 / 2) */
 #define AB_EQN_MAX 64               /* equations in the list (ours, unit 014 rule 5) */
 #define AB_EQN_LEN 192              /* bytes of one equation's text (UTF-8, as the guide shows it) */
+#define AB_MAT_CELL 32     /* T371: a matrix editor cell's text, its NUL included (the whole matrix's text is
+                               at most AB_EQN_LEN - 1, which binds first in a 4×4) */
 #define AB_MODEL_STU 1              /* AB_MODEL's arg for STU (unit 029); a label stamped STU runs as 35 */
 #define AB_PEQN_MAX 64              /* equation lines in programs, a store of their own (ours, unit
                                        015 rule 4: they are not in the list, UG p.13-7) */
@@ -523,6 +528,15 @@ typedef struct {
     int16_t step_k, step_n;
     int step_model, step_angle, step_rule;
     char step_eqn[AB_EQN_LEN], step_ans[AB_EQN_LEN], step_page[256];
+    /* T371 (work/matrix-screen.md §3, A2): the matrix editor, RAM only (power off in it loses the draft, the stack as it
+       was; an image's load, MEMORY CLEAR and CLEAR ALL close it). mat_ed: 0 closed, 1 asking the size (mat_nsz of its
+       two digits in mat_sz), 2 the grid. mat_edit: EDIT's (DONE replaces X, LASTx the old X), else NEW's (DONE lifts
+       the stack as a number typed does). The size; the cursor, row mat_r and column mat_k; mat_typing: a key typed into
+       the cursor's cell since the cursor came (before one, the first key replaces the cell, as a number after an op
+       starts anew). Cell (r, k) is mat_cell[r * 4 + k], its text as typed ("" never typed: 0) */
+    uint8_t mat_ed, mat_rows, mat_cols, mat_r, mat_k, mat_nsz, mat_sz[2];
+    bool mat_edit, mat_typing;
+    char mat_cell[16][AB_MAT_CELL];
     char exprs[AB_EXPR_SLOTS][AB_EQN_LEN];  /* unit 082: the expressions values hold, by slot; a slot no live value names is
                                                free (ab_expr_new sweeps). In the image by content, never by slot */
     /* unit 089 (work/worksheet-1-rows.md): the worksheet's rows, in RAM (the tail, so UNDO's image loaded keeps them;
@@ -557,6 +571,8 @@ bool ab_steps_open(const ab_calc *c);
 /* T371: whether v holds a matrix: an expression whose text is one, as casim prints it ([[...]] or [[...]]÷d); the bar
    that follows X shows MATRIX for it */
 bool ab_is_matrix(const ab_calc *c, const ab_val *v);
+/* T371: the matrix editor closed, its draft dropped (C, DONE, an image's load, MEMORY CLEAR, CLEAR ALL) */
+void ab_mat_clear(ab_calc *c);
 bool ab_steps_req(const ab_calc *c, char *out, int size);
 
 /* Performs one operation. On an arithmetic error (divide by zero, out of range) the four

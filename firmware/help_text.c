@@ -330,6 +330,9 @@ const help_entry help_table[] = {
     {HELP_OP, AB_MATPROJ, -1, "The projection of Y onto X."},
     {HELP_OP, AB_MATEIGEN, -1, "X's eigenvalues, as SOLVE's\nreport. CPLX for complex ones."},
     {HELP_OP, AB_MATEIGVC, -1, "Each eigenvalue of X with its\nvectors, a page each."},
+    {HELP_OP, AB_MATMOVE, -1, "Moves the editor's cursor, the\ncell kept. ENTER moves on too."},
+    {HELP_OP, AB_MATDONE, -1, "The matrix typed onto X. Cells\nnever typed are 0."},
+    {HELP_OP, AB_MATSIZE, -1, "Adds a row or column at the\nend, or takes the last away."},
     {HELP_OP, AB_COPY, -1, "The selected row's value into\nX, as a new row linked to it.\nENTER does the same."},
     {HELP_OP, AB_ROWSTO, -1, "Then a letter: the selected\nrow's value into it."},
     {HELP_OP, AB_ROWSHOW, -1, "The selected row's value with\nevery digit, in X's place."},
@@ -342,7 +345,7 @@ const help_entry help_table[] = {
     {HELP_GRAPHPAD, 0, -1, "Moves the graph's cursor: 8 up,\n2 down (TRACE off), 4 left, 6\nright, 5 home. GOLD: 10 pixels."},
     {HELP_CMPLXPAIR, 0, -1, "33s CMPLX: does it on complex\nnumbers held as stack pairs."},
 };
-const int help_table_n = 336;
+const int help_table_n = 339;
 
 /* the entries whose text must differ by mode (help.txt's MODE lines) */
 const int help_mode_list[] = {46, 54, 69, 98, 86, 95, 59, 62, 206, 92, 47, 99, 15, 11, 24, -1};

@@ -299,6 +299,11 @@ MENUS = [
     ("MATRIX3", [o("NORM", "AB_MATNORM"), o("PROJ", "AB_MATPROJ"), o("EIGEN", "AB_MATEIGEN"), o("EIGVC", "AB_MATEIGVC"),
                  o("CPLX", "AB_CASCPLX"),            # A7: CAS3's CPLX, one setting, marked on both pages
                  ("\u25b8", "KM_MENU", "0", "CAS", 0)]),
+    # T371 (§3, A2): the matrix editor's bar (app.c's eqn_bar while the grid is open) and its second page
+    ("MAT EDIT", [o("\u25c0", "AB_MATMOVE", 0), o("\u25b6", "AB_MATMOVE", 1), o("\u25b2", "AB_MATMOVE", 2),
+                  o("\u25bc", "AB_MATMOVE", 3), o("DONE", "AB_MATDONE"), ("\u25b8", "KM_MENU", "0", "MAT EDIT2", 0)]),
+    ("MAT EDIT2", [o("+ROW", "AB_MATSIZE", 0), o("+COL", "AB_MATSIZE", 1), o("\u2212ROW", "AB_MATSIZE", 2),
+                   o("\u2212COL", "AB_MATSIZE", 3), NONE, ("\u25b8", "KM_MENU", "0", "MAT EDIT", 0)]),
 ]
 # Menu legends that act as plain ops until their menu is ruled (abacus #3867): the EQN menu's
 # first item will take this over.

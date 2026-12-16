@@ -1343,6 +1343,15 @@ report. CPLX for complex ones.
 [AB_MATEIGVC]
 Each eigenvalue of X with its
 vectors, a page each.
+[AB_MATMOVE]
+Moves the editor's cursor, the
+cell kept. ENTER moves on too.
+[AB_MATDONE]
+The matrix typed onto X. Cells
+never typed are 0.
+[AB_MATSIZE]
+Adds a row or column at the
+end, or takes the last away.
 [AB_COPY]
 The selected row's value into
 X, as a new row linked to it.

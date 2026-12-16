@@ -947,7 +947,8 @@ typedef struct {
     bool x_left, x_letter, prompt;
     bool xmark;             /* unit 096: ≈ before X's number (screen_page's xmark) */
     bool view;              /* SYS's view: four left lines at scale 2, no letters (unit 027) */
-    bool steps;             /* unit 095: the steps view: T the status, X the page's text wrapped at 2 below it */
+    bool steps;
+    bool mated;                 /* T371: the matrix editor in the stack's place */             /* unit 095: the steps view: T the status, X the page's text wrapped at 2 below it */
     bool table;             /* a table open (unit 032): four rows, x left and the value right, at scale 2 */
     bool show;              /* SHOW held (unit 030): each part's digits in two halves, left, no letters:
                                one part on Y and X, two on T and Z then Y and X */
@@ -1322,6 +1323,9 @@ static void compose(const ab_calc *c, const screen_ui *ui, composed *k)
         line_add(xl, m);                        /* every message is one line (#3822) */
         k->x_left = true;
         k->xk = SCREEN_MESSAGE;
+    } else if (c->mat_ed && !c->prgm) {        /* T371: the matrix editor (draw_mated) */
+        k->mated = true;
+        return;
     } else if (ab_steps_open(c) && !c->prgm) { /* unit 095: the steps view: STEP k OF n, then the page ("RULE: text",
                                                    a · for each level of depth before it), wrapped by the drawing */
         char st[24];
@@ -2019,6 +2023,68 @@ bool screen_x_fit(const ab_calc *c, const screen_ui *ui, ls027_frame *f, screen_
     return out->scale != 0;
 }
 
+/* T371 (work/matrix-screen.md §3, mock-4): the matrix editor in the stack's place. The first line MATRIX r×c (SIZE _×_
+   while it asks); the grid at scale 2 in brackets, each cell cut to 6 characters with an ellipsis (a cell never typed
+   shows 0), the cursor's cell dark; under it RnCm, and the cursor's cell whole on X's line at scale 3 (2 when wider),
+   its _ while it is typed */
+#define ME_TOP 56
+static void me_cell(const char *t, char *out, int size)
+{
+    int g = 0, cut = 0;
+    if (!t[0]) {
+        snprintf(out, (size_t)size, "0");
+        return;
+    }
+    for (int i = 0; t[i]; i++)
+        if (((unsigned char)t[i] & 0xC0) != 0x80) {
+            if (g == 5) cut = i;
+            g++;
+        }
+    if (g <= 6) snprintf(out, (size_t)size, "%s", t);
+    else snprintf(out, (size_t)size, "%.*s\xe2\x80\xa6", cut, t);
+}
+
+static void draw_mated(ls027_frame *f, const ab_calc *c)
+{
+    char t[AB_MAT_CELL + 24], cell[16][AB_MAT_CELL + 4];
+    int s = 2, cw[4] = {0}, nr = c->mat_rows, nc = c->mat_cols, rh = 7 * s;
+    if (c->mat_ed == 1) {
+        snprintf(t, sizeof t, "MATRIX SIZE %c\xc3\x97%c", c->mat_nsz > 0 ? '0' + c->mat_sz[0] : '_',
+                 c->mat_nsz > 1 ? '0' + c->mat_sz[1] : '_');
+        screen_text(f, 2, 28, 2, t, true);
+        return;
+    }
+    snprintf(t, sizeof t, "MATRIX %d\xc3\x97%d", nr, nc);
+    screen_text(f, 2, 28, 2, t, true);
+    for (int r = 0; r < nr; r++)
+        for (int k = 0; k < nc; k++) {
+            me_cell(c->mat_cell[r * 4 + k], cell[r * 4 + k], sizeof cell[0]);
+            int w = cells_in(cell[r * 4 + k], (int)strlen(cell[r * 4 + k]), false) * 6 * s;
+            if (w > cw[k]) cw[k] = w;
+        }
+    int mw = 8 * s + 12 * s * (nc - 1), mh = 4 * s + nr * rh + 3 * s * (nr - 1);
+    for (int k = 0; k < nc; k++) mw += cw[k];
+    int x = NUM_R - mw < 40 ? NUM_R - mw : 40;
+    for (int side = 0; side < 2; side++) {      /* the brackets, 1 rule s wide with 4s serifs (tbook's) */
+        int xb = side ? x + mw - s : x, sx = side ? xb - 3 * s : xb;
+        screen_fill(f, xb, ME_TOP, s, mh, true);
+        screen_fill(f, sx, ME_TOP, 4 * s, s, true);
+        screen_fill(f, sx, ME_TOP + mh - s, 4 * s, s, true);
+    }
+    for (int r = 0, y = ME_TOP + 2 * s; r < nr; r++, y += rh + 3 * s)
+        for (int k = 0, cx = x + 4 * s; k < nc; cx += cw[k] + 12 * s, k++) {
+            bool cur = r == c->mat_r && k == c->mat_k;
+            if (cur) screen_fill(f, cx - 2 * s, y - s, cw[k] + 4 * s, rh + 2 * s, true);
+            screen_text(f, cx, y, s, cell[r * 4 + k], !cur);
+        }
+    snprintf(t, sizeof t, "R%dC%d", c->mat_r + 1, c->mat_k + 1);
+    screen_text(f, 2, 160, 2, t, true);
+    const char *e = c->mat_cell[c->mat_r * 4 + c->mat_k];
+    snprintf(t, sizeof t, "%s%s", e[0] || c->mat_typing ? e : "0", c->mat_typing ? "_" : "");
+    int sc = cells_in(t, (int)strlen(t), false) * 6 * 3 <= NUM_R - 2 ? 3 : 2;
+    screen_text(f, NUM_R - cells_in(t, (int)strlen(t), false) * 6 * sc, 171 - 7 * sc, sc, t, true);
+}
+
 void screen_render(const ab_calc *c, const screen_ui *ui, ls027_frame *f)
 {
     composed *k = &comp;
@@ -2051,6 +2117,11 @@ void screen_render(const ab_calc *c, const screen_ui *ui, ls027_frame *f)
         draw_line(f, BOT_Z, 2, &k->z, true);
         draw_line(f, BOT_Y, 3, &k->y, true);
         draw_line(f, BOT_X, 3, &k->x, true);
+        soft_band(f, ui);
+        return;
+    }
+    if (k->mated) {                             /* T371: the matrix editor */
+        draw_mated(f, c);
         soft_band(f, ui);
         return;
     }

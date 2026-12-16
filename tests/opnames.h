@@ -2,7 +2,7 @@
 #ifndef AB_OPNAMES_H
 #define AB_OPNAMES_H
 
-#define AB_OPNAMES_N 264
+#define AB_OPNAMES_N 267
 static const char *const AB_OPNAMES[AB_OPNAMES_N] = {
     "K0", "K1", "K2", "K3", "K4", "K5", "K6", "K7", "K8", "K9", "KPOINT", "KE", "KCHS", "KBKSP", "ENTER", "RDN",
     "RUP", "XY", "LASTX", "CLX", "CLSTK", "ADD", "SUB", "MUL", "DIV", "EXP", "LN", "TENX", "LOG", "IDIV", "RMDR",
@@ -23,7 +23,8 @@ static const char *const AB_OPNAMES[AB_OPNAMES_N] = {
     "ENGL", "ENGR", "CASSOLVE", "CASINT", "CASFACT", "CASDEF", "CASQUOT", "CASGCD", "CASCANCL", "CASSUM", "KINF",
     "CASCPLX", "EQDROP", "EQSTORE", "SEL", "COPY", "ROWSTO", "ROWSHOW", "ROWFRAC", "ROWINFO", "ROWEDIT", "CASEVAL",
     "CASSTEPS", "ERF", "ERFC", "NCDF", "NCDFC", "NCDFINV", "MATNEW", "MATEDIT", "MATDET", "MATTRN", "MATINV",
-    "MATRANK", "MATRREF", "MATLSOLVE", "MATDOT", "MATCROSS", "MATNORM", "MATPROJ", "MATEIGEN", "MATEIGVC",
+    "MATRANK", "MATRREF", "MATLSOLVE", "MATDOT", "MATCROSS", "MATNORM", "MATPROJ", "MATEIGEN", "MATEIGVC", "MATMOVE",
+    "MATDONE", "MATSIZE",
 };
 
 #endif

@@ -1187,6 +1187,46 @@ int main(int argc, char **argv)
                      MX[i].name, MX[i].s, s, MX[i].ytext, pg.y.text, MX[i].drawn, pg.drawn);
             expect(pg.textbook_on && s == MX[i].s && !strcmp(pg.y.text, MX[i].ytext) && !strcmp(pg.drawn, MX[i].drawn), what);
         }
+        {   /* T371 (work/matrix-screen.md §3, A2, mock-4): the matrix editor in the stack's place. 78 is the mockup's state
+               (a 2×3, the cursor on row 2 column 2 typing 3÷4, the last cell never typed: 0); 79 NEW's size prompt
+               after one digit; 80 a 4×4 whose long cell is cut to 6 with an ellipsis, shown whole at scale 2 below */
+            static const char *const BAR[6] = {"\xe2\x97\x80", "\xe2\x96\xb6", "\xe2\x96\xb2", "\xe2\x96\xbc", "DONE",
+                                               "\xe2\x96\xb8"};
+            static const ab_op TYPE78[] = {AB_K1, AB_ENTER, AB_K2, AB_KCHS, AB_ENTER, AB_KPOINT, AB_K5, AB_ENTER, AB_K4,
+                                           AB_ENTER, AB_K3, AB_DIV, AB_K4};
+            screen_ui_default(&ui);
+            for (int i = 0; i < 6; i++) ui.soft[i] = BAR[i];
+            ui.soft_sub[5] = true;
+            ab_init(&c);
+            ab_do_arg(&c, AB_MODEL, AB_MODEL_STU);
+            ab_do(&c, AB_MATNEW);
+            ab_do(&c, AB_K2);
+            ab_do(&c, AB_K3);
+            for (unsigned i = 0; i < sizeof TYPE78 / sizeof TYPE78[0]; i++) ab_do(&c, TYPE78[i]);
+            expect(c.mat_ed == 2 && c.mat_r == 1 && c.mat_k == 1 && c.mat_typing && !strcmp(c.mat_cell[5], "3\xc3\xb7" "4") &&
+                       !strcmp(c.mat_cell[1], "-2") && !strcmp(c.mat_cell[2], "0.5") && !c.mat_cell[6][0],
+                   "T371 78: the mockup's 2×3, the cursor on R2C2 typing 3÷4");
+            frame("78-mat-editor-2x3", &c, &ui);
+            screen_ui_default(&ui);
+            ab_init(&c);
+            ab_do_arg(&c, AB_MODEL, AB_MODEL_STU);
+            ab_do(&c, AB_MATNEW);
+            ab_do(&c, AB_K3);
+            expect(c.mat_ed == 1 && c.mat_nsz == 1, "T371 79: the size prompt after one digit");
+            frame("79-mat-size-prompt", &c, &ui);
+            for (int i = 0; i < 6; i++) ui.soft[i] = BAR[i];
+            ui.soft_sub[5] = true;
+            ab_do(&c, AB_K4);
+            for (int i = 0; i < 11; i++) {
+                ab_do(&c, AB_K1 + i % 9);
+                if (i % 4 == 1) ab_do(&c, AB_DIV), ab_do(&c, AB_K7);
+                ab_do(&c, AB_ENTER);
+            }
+            for (int i = 0; i < 12; i++) ab_do(&c, AB_K1 + i % 9);
+            expect(c.mat_ed == 2 && c.mat_rows == 3 && c.mat_cols == 4 && c.mat_r == 2 && c.mat_k == 3 &&
+                       strlen(c.mat_cell[11]) == 12, "T371 80: a 3×4, the last cell 12 digits long");
+            frame("80-mat-editor-long-cell", &c, &ui);
+        }
         ab_val v;
         screen_ui_default(&ui);
         ab_init(&c);

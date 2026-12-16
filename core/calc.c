@@ -58,6 +58,7 @@ static void init_fields(ab_calc *c, bool keep_hist)
     c->sel_drop = false;
     c->sel_view = 0;
     ab_steps_clear(c);                                  /* unit 095: no steps kept (the tail's) */
+    ab_mat_clear(c);                                    /* T371: no editor open (the tail's) */
     c->lift = true;             /* a cleared calculator has stack lift enabled (UG p.B-4) */
     c->ans = ab_real(abn_zero());   /* ANS 0 to begin (unit 029 rule 4) */
     c->tbl_var = c->tbl_v = c->tbl_eq = -1;     /* TABLE: the first variable, start from it, step 1 (032) */
@@ -3286,7 +3287,7 @@ static abn_status program_key(ab_calc *c, ab_op op, int arg)
     case AB_CASSTEPS:                       /* 095 */
     case AB_MATNEW: case AB_MATEDIT: case AB_MATDET: case AB_MATTRN: case AB_MATINV: case AB_MATRANK:    /* T371 */
     case AB_MATRREF: case AB_MATLSOLVE: case AB_MATDOT: case AB_MATCROSS: case AB_MATNORM: case AB_MATPROJ:
-    case AB_MATEIGEN: case AB_MATEIGVC:
+    case AB_MATEIGEN: case AB_MATEIGVC: case AB_MATMOVE: case AB_MATDONE: case AB_MATSIZE:
         return ABN_NONPROGRAMMABLE;
     case AB_FDISP:
     case AB_CLALL:                          /* in program entry the menu offers CLPGM in its place
@@ -4995,6 +4996,273 @@ static abn_status sym_arith(ab_calc *c, ab_op op)
     return ABN_OK;
 }
 
+/* ---- T371 (work/matrix-screen.md §3, A2): the matrix editor ---- */
+
+void ab_mat_clear(ab_calc *c)
+{
+    c->mat_ed = c->mat_rows = c->mat_cols = c->mat_r = c->mat_k = c->mat_nsz = 0;
+    c->mat_edit = c->mat_typing = false;
+    memset(c->mat_cell, 0, sizeof c->mat_cell);
+}
+
+static char *mat_cur(ab_calc *c)
+{
+    return c->mat_cell[c->mat_r * 4 + c->mat_k];
+}
+
+/* A cell's text as the matrix's: "" (never typed) and a lone "-" are 0; a tail no number ends with (E, E-, ÷) dropped,
+   as X's entry completes "1E" as 1 */
+static int mat_cell_text(const char *t, char *out, int size)
+{
+    int n = (int)strlen(t);
+    for (;;) {
+        if (n >= 1 && t[n - 1] == 'E') n--;
+        else if (n >= 2 && t[n - 1] == '-' && t[n - 2] == 'E') n -= 2;
+        else if (n >= 2 && (unsigned char)t[n - 2] == 0xc3 && (unsigned char)t[n - 1] == 0xb7) n -= 2;
+        else break;
+    }
+    if (n == 0 || (n == 1 && t[0] == '-')) return snprintf(out, (size_t)size, "0");
+    return snprintf(out, (size_t)size, "%.*s", n, t);
+}
+
+/* The grid's matrix as casim's text, [[a,b],[c,d]]; -1 past AB_EQN_LEN - 1 bytes */
+static int mat_grid_text(const ab_calc *c, char *out, int size)
+{
+    int n = snprintf(out, (size_t)size, "[[");
+    for (int r = 0; r < c->mat_rows; r++)
+        for (int k = 0; k < c->mat_cols; k++) {
+            char e[AB_MAT_CELL + 2];
+            mat_cell_text(c->mat_cell[r * 4 + k], e, sizeof e);
+            if (n < size) n += snprintf(out + n, (size_t)(size - n), "%s%s", k ? "," : r ? "],[" : "", e);
+        }
+    if (n < size) n += snprintf(out + n, (size_t)(size - n), "]]");
+    return n < size && n <= AB_EQN_LEN - 1 ? n : -1;
+}
+
+/* EDIT: X's matrix worked by the matrix call first (so a typed product, or INVERSE's ÷d, is the matrix it stands for),
+   then each entry a cell; a ÷d shared by every entry goes into each, casim's own simplify making it one number */
+static abn_status mat_edit_x(ab_calc *c)
+{
+#ifdef AB_CASIM
+    char out[AB_EQN_LEN], t[AB_EQN_LEN + AB_MAT_CELL + 4];
+    const char *x = ab_expr_text(c, &c->x);
+    if (!ab_is_matrix(c, &c->x) || !x) return ABN_DOMAIN;      /* (no matrix in X: INVALID DATA, as →EQN's number) */
+    casim_req rq = {CASIM_MATRIX, x, AB_MODEL_STU, 0, NULL, AB_MODEL_STU,
+                    (int)c->angle | (c->cas_cplx ? CASIM_COMPLEX : 0), NULL};
+    casim_status cs = casim_run(&rq, out, sizeof out, ab_cas_arena, sizeof ab_cas_arena);
+    if (cs == CASIM_DECIMAL_FORM) cs = CASIM_OK;
+    if (cs != CASIM_OK) return cas_refusal(c, CASIM_MATRIX, cs, out, NULL, NULL);
+    if (strncmp(out, "[[", 2)) return ABN_DOMAIN;
+    const char *d = NULL;                       /* the ÷d after the brackets, if any */
+    int rows = 0, cols = 0, k = 0, depth = 0, n = 0;
+    char cell[16][AB_MAT_CELL];
+    memset(cell, 0, sizeof cell);
+    for (const char *p = out + 2;; p++) {
+        if (*p == '(') depth++;
+        else if (*p == ')') depth--;
+        if (depth == 0 && (*p == ',' || *p == ']')) {
+            if (k >= 4 || rows >= 4 || n >= AB_MAT_CELL) return ABN_CAS_TOO_LONG;
+            cell[rows * 4 + k][n] = '\0';
+            k++, n = 0;
+            if (*p == ']') {
+                if (cols && k != cols) return ABN_DOMAIN;
+                cols = k, k = 0, rows++;
+                if (p[1] == ']') {
+                    d = p[2] ? p + 2 : NULL;
+                    break;
+                }
+                p += 2;                         /* past "],[" */
+            }
+            continue;
+        }
+        if (!*p) return ABN_DOMAIN;
+        if (n < AB_MAT_CELL - 1) cell[rows * 4 + k][n++] = *p;
+        else return ABN_CAS_TOO_LONG;
+    }
+    if (d && strncmp(d, "\xc3\xb7", 2)) return ABN_DOMAIN;
+    for (int i = 0; d && i < rows * 4; i++) {
+        if (i % 4 >= cols) continue;
+        snprintf(t, sizeof t, "(%.31s)%.191s", cell[i], d);
+        casim_req r2 = {CASIM_SIMPLIFY, t, AB_MODEL_STU, 0, NULL, AB_MODEL_STU, (int)c->angle, NULL};
+        cs = casim_run(&r2, out, sizeof out, ab_cas_arena, sizeof ab_cas_arena);
+        if (cs == CASIM_DECIMAL_FORM) cs = CASIM_OK;
+        if (cs != CASIM_OK) return cas_refusal(c, CASIM_SIMPLIFY, cs, out, NULL, NULL);
+        if (strlen(out) >= AB_MAT_CELL) return ABN_CAS_TOO_LONG;
+        snprintf(cell[i], AB_MAT_CELL, "%s", out);
+    }
+    ab_mat_clear(c);
+    memcpy(c->mat_cell, cell, sizeof cell);
+    c->mat_ed = 2;
+    c->mat_edit = true;
+    c->mat_rows = (uint8_t)rows, c->mat_cols = (uint8_t)cols;
+    return ABN_OK;
+#else
+    (void)c;
+    return ABN_DOMAIN;
+#endif
+}
+
+/* The cursor's cell kept (its text as typed: mat_cell_text reads it when the matrix is made) */
+static void mat_keep(ab_calc *c)
+{
+    c->mat_typing = false;
+}
+
+static void mat_move(ab_calc *c, int dir)
+{
+    mat_keep(c);
+    if (dir == 0 && c->mat_k > 0) c->mat_k--;
+    if (dir == 1 && c->mat_k + 1 < c->mat_cols) c->mat_k++;
+    if (dir == 2 && c->mat_r > 0) c->mat_r--;
+    if (dir == 3 && c->mat_r + 1 < c->mat_rows) c->mat_r++;
+}
+
+/* +ROW +COL −ROW −COL: a row or column added (its cells never typed) or the last one dropped, each kept to 1..4 */
+static void mat_resize(ab_calc *c, int how)
+{
+    mat_keep(c);
+    if (how == 0 && c->mat_rows < 4) {
+        for (int k = 0; k < 4; k++) c->mat_cell[c->mat_rows * 4 + k][0] = '\0';
+        c->mat_rows++;
+    }
+    if (how == 1 && c->mat_cols < 4) {
+        for (int r = 0; r < 4; r++) c->mat_cell[r * 4 + c->mat_cols][0] = '\0';
+        c->mat_cols++;
+    }
+    if (how == 2 && c->mat_rows > 1) c->mat_rows--;
+    if (how == 3 && c->mat_cols > 1) c->mat_cols--;
+    if (c->mat_r >= c->mat_rows) c->mat_r = (uint8_t)(c->mat_rows - 1);
+    if (c->mat_k >= c->mat_cols) c->mat_k = (uint8_t)(c->mat_cols - 1);
+}
+
+/* DONE (and ENTER on the last cell): the grid's text through the matrix call, the answer onto X: NEW's lifts the stack
+   as a number typed does, EDIT's replaces X (LASTx the old X). A refusal (1÷0: UNDEFINED) leaves the editor open */
+static abn_status mat_done(ab_calc *c)
+{
+#ifdef AB_CASIM
+    char t[AB_EQN_LEN + 8];
+    ab_val v;
+    mat_keep(c);
+    if (mat_grid_text(c, t, sizeof t) < 0) return ABN_CAS_TOO_LONG;
+    abn_status st = mat_work(c, t, &v);
+    if (st != ABN_OK) return st;
+    if (c->mat_edit) {
+        c->lastx = c->x;
+        c->x = v;
+    } else {
+        place_val(c, v);
+    }
+    c->lift = true;
+    ab_mat_clear(c);
+    return ABN_OK;
+#else
+    (void)c;
+    return ABN_DOMAIN;
+#endif
+}
+
+/* A key typed into the cursor's cell, as X's number is typed: digits; . once, before E and ÷; E once, after a digit
+   (alone, 1E); ÷ once, after a digit, a fraction's bar; +/- the number's sign, or the exponent's after E; ← the last
+   character, or before any key the cell's text cleared. The first key after the cursor came replaces the cell (+/-
+   negates it). A key that would take the cell past its 31 bytes, or the matrix's text past 191, is RESULT TOO LONG,
+   the cell kept */
+static abn_status mat_type(ab_calc *c, ab_op op)
+{
+    char *cell = mat_cur(c), was[AB_MAT_CELL], t[AB_EQN_LEN + 8];
+    snprintf(was, sizeof was, "%s", cell);
+    if (op == AB_KCHS && !c->mat_typing) {      /* (the value shown negated, the cell not opened for typing) */
+        if (cell[0] == '-') memmove(cell, cell + 1, strlen(cell));
+        else if (strlen(cell) + 1 < AB_MAT_CELL) memmove(cell + 1, cell, strlen(cell) + 1), cell[0] = '-';
+        else return ABN_CAS_TOO_LONG;
+    } else if (op == AB_KBKSP) {
+        int n = (int)strlen(cell);
+        if (!c->mat_typing) n = 0;
+        else if (n >= 2 && (unsigned char)cell[n - 2] == 0xc3) n -= 2;     /* ÷, two bytes */
+        else if (n) n--;
+        cell[n] = '\0';
+        c->mat_typing = true;
+        return ABN_OK;
+    } else {
+        if (!c->mat_typing) cell[0] = '\0';
+        c->mat_typing = true;
+        int n = (int)strlen(cell);
+        const char *e = strchr(cell, 'E'), *bar = strstr(cell, "\xc3\xb7");
+        bool digit = strpbrk(cell, "0123456789") != NULL;
+        char add[4] = "";
+        if (op >= AB_K0 && op <= AB_K9) {
+            add[0] = (char)('0' + (op - AB_K0)), add[1] = '\0';
+        } else if (op == AB_KPOINT) {
+            if (strchr(cell, '.') || e || bar) return ABN_OK;
+            snprintf(add, sizeof add, "%s", digit ? "." : "0.");
+        } else if (op == AB_KE) {
+            if (e || bar) return ABN_OK;
+            snprintf(add, sizeof add, "%s", digit ? "E" : "1E");
+        } else if (op == AB_DIV) {
+            if (!digit || e || bar || !(cell[n - 1] >= '0' && cell[n - 1] <= '9')) return ABN_OK;
+            snprintf(add, sizeof add, "\xc3\xb7");
+        } else if (op == AB_KCHS) {             /* typing: the exponent's sign after E, else the number's */
+            char *at = e ? (char *)e + 1 : cell;
+            if (*at == '-') memmove(at, at + 1, strlen(at));
+            else if (n + 1 < AB_MAT_CELL) memmove(at + 1, at, strlen(at) + 1), *at = '-';
+            else return ABN_CAS_TOO_LONG;
+        }
+        if (add[0]) {
+            if (n + (int)strlen(add) >= AB_MAT_CELL) return ABN_CAS_TOO_LONG;
+            strcat(cell, add);
+        }
+    }
+    if (mat_grid_text(c, t, sizeof t) < 0) {    /* the whole matrix past 191 bytes: the key refused, the cell kept */
+        snprintf(cell, AB_MAT_CELL, "%s", was);
+        return ABN_CAS_TOO_LONG;
+    }
+    return ABN_OK;
+}
+
+/* The editor's keys (do_arg sends every key here while it is open). C leaves, the stack as it was. SIZE _×_ takes two
+   digits 1 to 4, rows then columns (← the last, or leaves with none). In the grid: the typing keys (mat_type); ENTER
+   keeps the cell and moves on in reading order, on the last cell DONE; the bar's ◀ ▶ ▲ ▼ (and the arrow keys: ◀ ▶,
+   and BST ▲ SST ▼) move the cursor; DONE; +ROW +COL −ROW −COL. Any other key does nothing */
+static abn_status mated_key(ab_calc *c, ab_op op, int arg)
+{
+    if (op == AB_CANCEL) {
+        ab_mat_clear(c);
+        return ABN_OK;
+    }
+    if (c->mat_ed == 1) {
+        if (op >= AB_K1 && op <= AB_K4 && c->mat_nsz < 2) {
+            c->mat_sz[c->mat_nsz++] = (uint8_t)(op - AB_K0);
+            if (c->mat_nsz == 2) {
+                c->mat_ed = 2;
+                c->mat_rows = c->mat_sz[0], c->mat_cols = c->mat_sz[1];
+                c->mat_r = c->mat_k = 0;
+                memset(c->mat_cell, 0, sizeof c->mat_cell);
+            }
+        } else if (op == AB_KBKSP) {
+            if (c->mat_nsz) c->mat_nsz--;
+            else ab_mat_clear(c);
+        }
+        return ABN_OK;
+    }
+    switch (op) {
+    case AB_K0: case AB_K1: case AB_K2: case AB_K3: case AB_K4: case AB_K5: case AB_K6: case AB_K7: case AB_K8:
+    case AB_K9: case AB_KPOINT: case AB_KE: case AB_DIV: case AB_KCHS: case AB_KBKSP:
+        return mat_type(c, op);
+    case AB_ENTER:
+        if (c->mat_r + 1 == c->mat_rows && c->mat_k + 1 == c->mat_cols) return mat_done(c);
+        mat_keep(c);
+        if (++c->mat_k == c->mat_cols) c->mat_k = 0, c->mat_r++;
+        return ABN_OK;
+    case AB_MATMOVE: mat_move(c, arg); return ABN_OK;
+    case AB_KLEFT: mat_move(c, 0); return ABN_OK;
+    case AB_KRIGHT: mat_move(c, 1); return ABN_OK;
+    case AB_BST: mat_move(c, 2); return ABN_OK;
+    case AB_SST: mat_move(c, 3); return ABN_OK;
+    case AB_MATSIZE: mat_resize(c, arg); return ABN_OK;
+    case AB_MATDONE: return mat_done(c);
+    default: return ABN_OK;
+    }
+}
+
 /* T371 (§5.2): the MATRIX menu's keys. The text NAME(X) or NAME(Y,X) goes to casim's matrix call, which decides every
    refusal: a number or a letter where a matrix goes is its SIZE MISMATCH or ENTRY NOT NUMERIC (a complex number or a
    vector has no text: NOT A NUMBER). EIGEN opens SOLVE's report with X kept. Nothing changes on a refusal */
@@ -5007,7 +5275,13 @@ static abn_status mat_key(ab_calc *c, ab_op op)
     char nx[64], ny[64], text[AB_EQN_LEN], out[AB_EQN_LEN];
     sym_span a = {"", 0}, b;
     bool two = op == AB_MATLSOLVE || op == AB_MATDOT || op == AB_MATCROSS || op == AB_MATPROJ;
-    if (op == AB_MATNEW || op == AB_MATEDIT) return ABN_OK;     /* (the editor: the build's step 5) */
+    if (op == AB_MATMOVE || op == AB_MATDONE || op == AB_MATSIZE) return ABN_OK;    /* (the editor's bar: only in it) */
+    if (op == AB_MATNEW) {                      /* §3: SIZE _×_, then the grid */
+        ab_mat_clear(c);
+        c->mat_ed = 1;
+        return ABN_OK;
+    }
+    if (op == AB_MATEDIT) return mat_edit_x(c);
     if (op == AB_MATEIGVC) {                    /* (its pages: step 7; until then refused, as the typed name is) */
         snprintf(c->cas_bad, sizeof c->cas_bad, "EIGENVECTORS");
         return ABN_CAS_UNSUPPORTED;
@@ -5626,6 +5900,12 @@ static abn_status do_arg(ab_calc *c, ab_op op, int arg)
         c->msg = false;
         if (c->m35 || op == AB_CANCEL || op == AB_KBKSP) return ABN_OK;
     }
+    if (c->mat_ed) {                            /* T371: the matrix editor open: every key is its (§3) */
+        c->err_set = false;
+        c->ovf = 0;
+        st = mated_key(c, op, arg);
+        goto done;
+    }
     if (op == AB_ENGL || op == AB_ENGR) {      /* unit 041 C (B4); a 35s SYNTAX shows its message (fresh eyes) */
         st = eng_key(c, op);
         goto done;
@@ -6157,7 +6437,8 @@ static abn_status do_key(ab_calc *c, ab_op op, int arg)
     if (sym_kind(op) >= 0 && ab_rec_model(c) == AB_MODEL_STU &&
         (ab_is_sym(&c->x) || (sym_kind(op) < 5 && ab_is_sym(&c->y))))
         return sym_arith(c, op);
-    if (op >= AB_MATNEW && op <= AB_MATEIGVC) return mat_key(c, op);     /* T371: the MATRIX menu */
+    if (op >= AB_MATNEW && op <= AB_MATSIZE) return mat_key(c, op);      /* T371: the MATRIX menu (the editor's bar
+                                                   outside the editor: nothing) */
     /* Unit 097: the normal distribution and erf are STU's (the 33s and 35s have neither): STU ONLY first, whatever X holds */
     if (op >= AB_ERF && op <= AB_NCDFINV && !c->stu) return ABN_STU_ONLY;
     /* Unit 082: an expression or a name where a number is read is NOT A NUMBER, nothing changed (is_cx and is_vec

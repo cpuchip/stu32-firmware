@@ -224,3 +224,82 @@ and every ignored make error.
   that way, since DOT is symmetric, and neither can H08 (CROSS of the wrong size refuses either way).
 - **The bar showing X EXPR for a matrix** failed the six app_test checks after it.
 - **LASTx written before the matrix call** made every refusal change the state, and expr_test failed 199 checks.
+
+### Step 5: the editor
+
+**What it does (§3, A2; mock-4):**
+- **NEW** asks `SIZE _×_`: two digits 1 to 4, rows then columns. Any other digit does nothing, ← takes the last digit
+  back, and with no digit typed ← leaves.
+- **The grid** opens on row 1, column 1. Each cell is typed as X's number is:
+  - digits;
+  - `.` once (alone it types `0.`);
+  - `E` once after a digit (alone it types `1E`);
+  - `÷` once after a digit, a fraction's bar (the keyboard's ÷ key);
+  - `+/-` the number's sign, or the exponent's after E;
+  - ← the last character (÷ whole).
+- **The first key after the cursor comes replaces the cell**, as a number typed after an op starts anew. Before it,
+  ← clears the cell and +/- negates it.
+- **ENTER** keeps the cell and moves on in reading order; on the last cell it is DONE.
+- **The bar:**
+  - MAT EDIT: ◀ ▶ ▲ ▼ move the cursor, the cell kept; DONE; ▸ to MAT EDIT2.
+  - MAT EDIT2: +ROW +COL −ROW −COL, each kept to 1..4.
+  - The arrow keys move the cursor too: ◀ ▶, and BST ▲, SST ▼.
+- **C leaves** with nothing changed. Any other key does nothing while the editor is open.
+- **DONE** sends the grid's text through casim's matrix call, so X gets casim's own form:
+  - a cell never typed is 0;
+  - a tail no number ends with (`1E`, `4÷`) is dropped, as X's entry completes `1E`;
+  - NEW's DONE lifts the stack as a number typed does; EDIT's replaces X, with LASTx the old X;
+  - a refusal (÷0, casim's UNDEFINED) shows its message and leaves the editor open.
+- **EDIT** first works X's matrix through the same call, so a typed product, or INVERSE's `÷d`, opens as the matrix
+  it stands for. A shared `÷d` goes into each cell through casim's simplify: `[[-4,2],[3,-1]]÷2` opens as
+  -2, 1, 3÷2, -1÷2. A number in X is INVALID DATA.
+- **The limits:**
+  - a cell is 31 bytes;
+  - the matrix's text is 191 (`AB_EQN_LEN` less its NUL);
+  - a key past either is RESULT TOO LONG, with the cell kept.
+- **The draft is RAM only:** it sits in ab_calc's tail, beside the step pager's request. init, MEMORY CLEAR, CLEAR
+  ALL and any image's load close the editor.
+- **The screen (draw_mated)** follows mock-4:
+  - `MATRIX r×c` on the first line (`MATRIX SIZE 3×_` while it asks);
+  - the grid at scale 2 in tbook's brackets, each cell cut to 6 characters with an ellipsis, the cursor's cell dark;
+  - `RnCm`, and the cursor's cell whole on X's line at scale 3 (2 when wider), with `_` while it is typed.
+- **New ops:** AB_MATMOVE (arg the direction), AB_MATDONE and AB_MATSIZE (arg which), nonprogrammable, never lines.
+  Outside the editor they do nothing.
+- **HELP:** three entries. help_test's sweep gains the editor as a root, so all 339 entries are shown.
+
+**Where it differs from the blueprint:**
+1. **A DONE makes no worksheet row.** Every key in the editor routes outside the stack's row bookkeeping, so the
+   matrix lands in X without a row, as a number typed into another view would. A row for NEW's matrix is a later
+   choice if wanted.
+2. **`÷` after `E` or after a `.` with no digit after it does nothing,** and a second `÷` does nothing. The
+   blueprint said only that `÷` types a fraction's bar.
+
+**Tests:**
+- **P01-P35 by hand** (the `%MATED` expectation: rows×cols, the cursor, `*` while typed, the cells):
+  - the size prompt's digits, ← and C;
+  - typing, signs, exponents, ÷, ← in both forms;
+  - ENTER's order and DONE's; the stack lifted for NEW and replaced for EDIT, LASTx the old X;
+  - EDIT with INVERSE's ÷d, and with a number in X;
+  - the arrows and keys at the edges; resizing; the cursor kept inside;
+  - the 31-byte cell and the 191-byte matrix;
+  - ÷0 at DONE; a load closing it; other keys doing nothing; STU ONLY; the bar's ops outside the editor.
+- **app_test:** NEW from X's bar, the prompt with no bar, the grid's bar, ▸ and +COL, the keyboard's ÷, DONE (the old
+  matrix lifted), EDIT then C.
+- **screen_test frames:** 78 (mock-4's state, drawn by the firmware), 79 (the size prompt), 80 (a 3×4 with a long
+  cell).
+
+**Fixed on the way:**
+- **P29's expectation was mine and wrong:** each untyped cell counts as `0`, so the 191-byte refusal comes at the
+  16th cell's second digit.
+- **app_test's first DONE check failed on its own setup:** its C had disabled stack lift, and DONE rightly then
+  replaced X. The setup now sets lift, as a value arriving does.
+
+**Census** against step 4's: only the new lines, checks, frames and help entries moved, and no make error was
+ignored. **Measured:** `make test` rc 0, 23,031/23,031 vectors and 62,785/62,785 expectations (step5-make-test.txt).
+
+**Falsified (step5-falsify.txt):**
+- EDIT's DONE lifting instead of replacing failed P18.
+- ENTER moving down a column failed P06 and P19.
+- The first key appending to a cell failed P18 and P19.
+- The cursor's cell drawn light failed frames 78 and 80. The first try of this one didn't compile, so it ran the old
+  binary and passed; it was rerun.

@@ -265,7 +265,10 @@ static int apply_token(ab_calc *c, const char *tok, int *errors)
         }
     }
     static const struct { const char *name; ab_op op; int arg; } FRACT[] = {
-        {"FDISP", AB_FDISP, 0}, {"/C", AB_SETC, 0}, {"RCL/C", AB_RCLC, 0}};
+        {"FDISP", AB_FDISP, 0}, {"/C", AB_SETC, 0}, {"RCL/C", AB_RCLC, 0},
+        {"MATLEFT", AB_MATMOVE, 0}, {"MATRIGHT", AB_MATMOVE, 1}, {"MATUP", AB_MATMOVE, 2},       /* T371: the editor's bar */
+        {"MATDOWN", AB_MATMOVE, 3}, {"MATDONE", AB_MATDONE, 0}, {"MAT+ROW", AB_MATSIZE, 0}, {"MAT+COL", AB_MATSIZE, 1},
+        {"MAT-ROW", AB_MATSIZE, 2}, {"MAT-COL", AB_MATSIZE, 3}};
     for (size_t i = 0; i < sizeof FRACT / sizeof FRACT[0]; i++) {
         if (strcmp(tok, FRACT[i].name) == 0) {
             if (do1(c, FRACT[i].op, FRACT[i].arg) != ABN_OK) (*errors)++;
@@ -1226,6 +1229,22 @@ int vectors_run(const char *name, FILE *f)
 #else
                     snprintf(got, sizeof got, "(no screen on the device runner)");
 #endif
+                } else if (strcmp(ex, "%MATED") == 0) {
+                    /* T371: the matrix editor: none closed; SIZE: and the digits typed while it asks; else rows x cols
+                       @ row,col (from 0), * while the cursor's cell is typed, then the cells, | between, / between rows,
+                       ~ for one never typed */
+                    if (!c.mat_ed) snprintf(got, sizeof got, "none");
+                    else if (c.mat_ed == 1) {
+                        char d[3] = {(char)('0' + c.mat_sz[0]), (char)('0' + c.mat_sz[1]), 0};
+                        snprintf(got, sizeof got, "SIZE:%.*s", c.mat_nsz, d);
+                    } else {
+                        int n = snprintf(got, sizeof got, "%dx%d@%d,%d%s:", c.mat_rows, c.mat_cols, c.mat_r, c.mat_k,
+                                         c.mat_typing ? "*" : "");
+                        for (int r = 0; r < c.mat_rows; r++)
+                            for (int k = 0; k < c.mat_cols && n < (int)sizeof got; k++)
+                                n += snprintf(got + n, sizeof got - (size_t)n, "%s%s", k ? "|" : r ? "/" : "",
+                                              c.mat_cell[r * 4 + k][0] ? c.mat_cell[r * 4 + k] : "~");
+                    }
                 } else if (strcmp(ex, "%XDRAWN") == 0) {
                     /* unit 082: X as the screen draws it in 2D, the console's drawn= (screen_drawn with the default
                        ui); none when nothing is drawn. Y has no drawn form. The on-chip runner has no screen */

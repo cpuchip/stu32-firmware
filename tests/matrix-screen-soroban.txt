@@ -114,3 +114,40 @@ H13 | EIGVC: refused by name until its pages (step 7), as the typed name is | ST
 H14 | NEW and EDIT change nothing until the editor (step 5) | STU EQ:[[1,2],[3,4]] EQDROP MATNEW MATEDIT | %XEXPR=[[1,2],[3,4]] %ERRMSG=none
 H15 | 35s mode: STU ONLY, nothing changed | MODE35 5 MATDET | ERR %ERR=STU_ONLY X=5
 H16 | 33s mode: the same | MODE33 5 ENTER 6 MATDOT | ERR %ERR=STU_ONLY X=6 Y=5
+# Step 5, the editor (§3, A2): NEW's size, the grid, its bars, EDIT, the limits (%MATED: rows x cols @ row,col, * while
+# the cursor's cell is typed, the cells with | and /, ~ never typed). The bars and the look are app_test's and screen_test's
+P01 | NEW asks the size | STU MATNEW | %MATED=SIZE: %XEXPR=none
+P02 | two digits, rows then columns, open the grid on row 1 column 1 | STU MATNEW 2 3 | %MATED=2x3@0,0:~|~|~/~|~|~
+P03 | a digit outside 1 to 4 does nothing | STU MATNEW 5 2 0 3 | %MATED=2x3@0,0:~|~|~/~|~|~
+P04 | ← takes the last digit back; with none it leaves | STU MATNEW 2 BKSP 3 1 | %MATED=3x1@0,0:~/~/~
+P05 | ← with no digit leaves, the stack as it was | STU 7 MATNEW BKSP | %MATED=none X=7
+P06 | cells typed in reading order, ENTER on the last puts the matrix on X, the stack lifted | STU 9 MATNEW 2 2 1 ENTER 2 ENTER 3 ENTER 4 ENTER | %MATED=none %XEXPR=[[1,2],[3,4]] Y=9
+P07 | DONE from any cell; cells never typed are 0 | STU MATNEW 2 2 5 MATDONE | %XEXPR=[[5,0],[0,0]]
+P08 | C leaves, nothing changed | STU 7 MATNEW 2 2 5 ENTER C | %MATED=none X=7
+P09 | ÷ a fraction's bar, +/- the sign, E the exponent | STU MATNEW 1 2 3 / 4 CHS ENTER 1 E 3 ENTER | %XEXPR=[[-3÷4,1000]]
+P10 | +/- after E: the exponent's sign | STU MATNEW 1 1 2 E 3 CHS | %MATED=1x1@0,0*:2E-3
+P11 | ← in a typed cell takes the last character, ÷ whole | STU MATNEW 1 1 3 / BKSP 5 MATDONE | %XEXPR=[[35]]
+P12 | . alone types 0., a second . nothing | STU MATNEW 1 1 . 5 . MATDONE | %XEXPR=[[0.5]]
+P13 | E alone types 1E (as X's entry) | STU MATNEW 1 1 E 2 MATDONE | %XEXPR=[[100]]
+P14 | ÷ before a digit does nothing | STU MATNEW 1 1 / 3 MATDONE | %XEXPR=[[3]]
+P15 | a tail no number ends with is dropped at DONE (1E, 4÷) | STU MATNEW 1 2 1 E ENTER 4 / MATDONE | %XEXPR=[[1,4]]
+P16 | EDIT: X's matrix in the grid, each entry a cell | STU EQ:[[1,2],[3,4]] EQDROP MATEDIT | %MATED=2x2@0,0:1|2/3|4
+P17 | EDIT of INVERSE's answer: its ÷d in each cell | STU EQ:[[1,2],[3,4]] EQDROP INV MATEDIT | %MATED=2x2@0,0:-2|1/3÷2|-1÷2
+P18 | EDIT's DONE replaces X, LASTx the old X | STU 5 EQ:[[1,2],[3,4]] EQDROP MATEDIT 9 MATDONE LASTX | %XEXPR=[[1,2],[3,4]] %YEXPR=[[9,2],[3,4]]
+P19 | the first key in a cell replaces it; ENTER on a cell not typed keeps it | STU EQ:[[1,2],[3,4]] EQDROP MATEDIT ENTER 7 ENTER ENTER ENTER | %XEXPR=[[1,7],[3,4]]
+P20 | ← on a cell not typed clears it (0) | STU EQ:[[1,2]] EQDROP MATEDIT MATRIGHT BKSP MATDONE | %XEXPR=[[1,0]]
+P21 | +/- on a cell not typed negates it | STU EQ:[[1,2]] EQDROP MATEDIT CHS MATDONE | %XEXPR=[[-1,2]]
+P22 | EDIT with a number in X: INVALID DATA, nothing opened | STU 5 MATEDIT | ERR %ERRMSG=INVALID_DATA %MATED=none X=5
+P23 | the bar's arrows move and stop at the edges | STU MATNEW 2 2 MATRIGHT MATRIGHT MATDOWN MATDOWN MATLEFT | %MATED=2x2@1,0:~|~/~|~
+P24 | the arrow keys move too (◀ ▶, BST ▲, SST ▼) | STU MATNEW 2 2 > SST < BST > | %MATED=2x2@0,1:~|~/~|~
+P25 | +ROW +COL −ROW −COL kept to 1..4 | STU MATNEW 1 1 MAT-ROW MAT-COL MAT+COL MAT+COL MAT+COL MAT+COL MAT+ROW | %MATED=2x4@0,0:~|~|~|~/~|~|~|~
+P26 | the cursor stays inside when its row goes | STU MATNEW 2 2 SST > MAT-ROW | %MATED=1x2@0,1:~|~
+P27 | a row added after one dropped is never typed | STU MATNEW 2 1 SST 5 MAT-ROW MAT+ROW | %MATED=2x1@0,0:~/~
+P28 | a cell's 32nd byte: RESULT TOO LONG, the cell kept | STU MATNEW 1 1 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 9 | ERR %ERRMSG=RESULT_TOO_LONG %MATED=1x1@0,0*:1234567890123456789012345678901
+P29 | the matrix's text past 191 bytes (15 cells of 11 digits, the last's second digit): refused, the cell kept | STU MATNEW 4 4 1 2 3 4 5 6 7 8 9 0 1 ENTER 1 2 3 4 5 6 7 8 9 0 1 ENTER 1 2 3 4 5 6 7 8 9 0 1 ENTER 1 2 3 4 5 6 7 8 9 0 1 ENTER 1 2 3 4 5 6 7 8 9 0 1 ENTER 1 2 3 4 5 6 7 8 9 0 1 ENTER 1 2 3 4 5 6 7 8 9 0 1 ENTER 1 2 3 4 5 6 7 8 9 0 1 ENTER 1 2 3 4 5 6 7 8 9 0 1 ENTER 1 2 3 4 5 6 7 8 9 0 1 ENTER 1 2 3 4 5 6 7 8 9 0 1 ENTER 1 2 3 4 5 6 7 8 9 0 1 ENTER 1 2 3 4 5 6 7 8 9 0 1 ENTER 1 2 3 4 5 6 7 8 9 0 1 ENTER 1 2 3 4 5 6 7 8 9 0 1 ENTER 1 2 | ERR %ERRMSG=RESULT_TOO_LONG %MATED=4x4@3,3*:12345678901|12345678901|12345678901|12345678901/12345678901|12345678901|12345678901|12345678901/12345678901|12345678901|12345678901|12345678901/12345678901|12345678901|12345678901|1
+P30 | ÷0 at DONE: casim's UNDEFINED, the editor still open | STU MATNEW 1 1 1 / 0 MATDONE | ERR %ERRMSG=UNDEFINED %MATED=1x1@0,0:1÷0
+P31 | a number being typed is completed before NEW | STU 3 MATNEW 1 1 4 MATDONE | %XEXPR=[[4]] Y=3
+P32 | other keys do nothing in the editor | STU 7 MATNEW 1 1 SIN + PI | %MATED=1x1@0,0:~ X=7
+P33 | an image's load closes it (its draft is RAM only) | STU 7 MATNEW 2 2 5 SAVE LOAD | %MATED=none X=7
+P34 | 35s mode: STU ONLY, nothing opened | MODE35 MATNEW | ERR %ERR=STU_ONLY %MATED=none
+P35 | the bar's keys outside the editor do nothing | STU 7 MATDONE MATLEFT MAT+ROW | X=7 %MATED=none

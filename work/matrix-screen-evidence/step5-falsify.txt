@@ -1,0 +1,16 @@
+# step 5's falsify runs (each a mutation, then restored)
+# a: EDIT's DONE lifts the stack as NEW's does (X not replaced)
+# b: ENTER moves down a column, not right along the row
+# c: the first key in a cell appends to its text, not replacing it
+# d: the cursor's cell drawn light, like the others (first try didn't compile, an unused variable: rerun)
+## mutation a
+FAIL P18 tests/matrix-screen-soroban.txt: 137/138 vectors, 248/249 expectations
+## mutation b
+FAIL P06 FAIL P19 tests/matrix-screen-soroban.txt: 136/138 vectors, 247/249 expectations
+## mutation c
+FAIL P18 FAIL P19 tests/matrix-screen-soroban.txt: 136/138 vectors, 247/249 expectations
+## mutation d
+screen_test: frame 78-mat-editor-2x3 differs from tests/frames/78-mat-editor-2x3.png
+screen_test: frame 80-mat-editor-long-cell differs from tests/frames/80-mat-editor-long-cell.png
+screen_test: 9955/9955 checks, 78/80 frames match tests/frames
+## restored: matrix-screen-soroban 138/138, 249/249; screen_test 9955/9955, 80/80 frames

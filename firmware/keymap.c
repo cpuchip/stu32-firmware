@@ -126,6 +126,8 @@ static const km_menu MENUS[] = {
     {"MATRIX", {{KM_OP, AB_MATNEW, 0, 0, "NEW"}, {KM_OP, AB_MATEDIT, 0, 0, "EDIT"}, {KM_OP, AB_MATDET, 0, 0, "DET"}, {KM_OP, AB_MATTRN, 0, 0, "TRN"}, {KM_OP, AB_MATINV, 0, 0, "INV"}, {KM_MENU, 0, 68, 0, "\xe2\x96\xb8"}}, 0},
     {"MATRIX2", {{KM_OP, AB_MATRANK, 0, 0, "RANK"}, {KM_OP, AB_MATRREF, 0, 0, "RREF"}, {KM_OP, AB_MATLSOLVE, 0, 0, "LSOLV"}, {KM_OP, AB_MATDOT, 0, 0, "DOT"}, {KM_OP, AB_MATCROSS, 0, 0, "CROSS"}, {KM_MENU, 0, 69, 0, "\xe2\x96\xb8"}}, 0},
     {"MATRIX3", {{KM_OP, AB_MATNORM, 0, 0, "NORM"}, {KM_OP, AB_MATPROJ, 0, 0, "PROJ"}, {KM_OP, AB_MATEIGEN, 0, 0, "EIGEN"}, {KM_OP, AB_MATEIGVC, 0, 0, "EIGVC"}, {KM_OP, AB_CASCPLX, 0, 0, "CPLX"}, {KM_MENU, 0, 53, 0, "\xe2\x96\xb8"}}, 0},
+    {"MAT EDIT", {{KM_OP, AB_MATMOVE, 0, 0, "\xe2\x97\x80"}, {KM_OP, AB_MATMOVE, 1, 0, "\xe2\x96\xb6"}, {KM_OP, AB_MATMOVE, 2, 0, "\xe2\x96\xb2"}, {KM_OP, AB_MATMOVE, 3, 0, "\xe2\x96\xbc"}, {KM_OP, AB_MATDONE, 0, 0, "DONE"}, {KM_MENU, 0, 71, 0, "\xe2\x96\xb8"}}, 0},
+    {"MAT EDIT2", {{KM_OP, AB_MATSIZE, 0, 0, "+ROW"}, {KM_OP, AB_MATSIZE, 1, 0, "+COL"}, {KM_OP, AB_MATSIZE, 2, 0, "\xe2\x88\x92ROW"}, {KM_OP, AB_MATSIZE, 3, 0, "\xe2\x88\x92" "COL"}, {KM_NONE, 0, 0, 0, ""}, {KM_MENU, 0, 70, 0, "\xe2\x96\xb8"}}, 0},
 };
 
 const km_menu *km_menu_at(int index)

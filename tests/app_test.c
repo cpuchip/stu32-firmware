@@ -1323,6 +1323,40 @@ int main(void)
             app_ui(&a, &ui);
             expect(!ui.soft[0] && !ui.soft[2], "T371: 35s mode: no bar, no MATRIX");
         }
+        {   /* T371 (§3, A2): the editor through the keys */
+            ab_val v;
+            ab_init(&c);
+            app_init(&a, &c, now);
+            ab_do_arg(&c, AB_MODEL, AB_MODEL_STU);
+            press(&a, "C");
+            expect(ab_expr_new(&c, "[[1,2],[3,4]]", &v) == ABN_OK, "T371 editor: a matrix made");
+            c.x = v;
+            c.lift = true;                      /* (as a value arriving leaves it: C had disabled it) */
+            press(&a, "k:0");                   /* the bar's NEW */
+            app_ui(&a, &ui);
+            expect(c.mat_ed == 1 && !ui.soft[0] && !ui.soft[4], "T371 editor: NEW from X's bar asks the size, no bar");
+            press(&a, "2 1");
+            app_ui(&a, &ui);
+            expect(c.mat_ed == 2 && c.mat_rows == 2 && c.mat_cols == 1 && ui.soft[4] && !strcmp(ui.soft[4], "DONE") &&
+                       ui.soft[0] && !strcmp(ui.soft[0], "\xe2\x97\x80"), "T371 editor: 2 1: the grid, its bar ◀ ▶ ▲ ▼ DONE ▸");
+            press(&a, "k:5");
+            app_ui(&a, &ui);
+            expect(ui.soft[0] && !strcmp(ui.soft[0], "+ROW") && ui.soft[3] && !strcmp(ui.soft[3], "\xe2\x88\x92" "COL"),
+                   "T371 editor: ▸: +ROW +COL −ROW −COL");
+            press(&a, "k:1");
+            app_ui(&a, &ui);
+            expect(c.mat_cols == 2 && ui.soft[4] && !strcmp(ui.soft[4], "DONE"), "T371 editor: +COL, the bar back");
+            press(&a, "3 \xc3\xb7 4 ENTER 5");
+            expect(!strcmp(c.mat_cell[0], "3\xc3\xb7" "4") && !strcmp(c.mat_cell[1], "5") && c.mat_k == 1,
+                   "T371 editor: the keyboard's ÷ types a fraction's bar; ENTER moves on");
+            press(&a, "k:4");
+            app_ui(&a, &ui);
+            expect(!c.mat_ed && c.x.kind == AB_EXPR && !strcmp(ab_expr_text(&c, &c.x), "[[3\xc3\xb7" "4,5],[0,0]]") &&
+                       c.y.kind == AB_EXPR && ui.soft[0] && !strcmp(ui.soft[0], "NEW"),
+                   "T371 editor: DONE: the matrix on X, the old one lifted to Y, MATRIX's bar again");
+            press(&a, "k:1 C");                 /* EDIT, then C */
+            expect(!c.mat_ed && !strcmp(ab_expr_text(&c, &c.x), "[[3\xc3\xb7" "4,5],[0,0]]"), "T371 editor: EDIT then C: X as it was");
+        }
         {   /* unit 088 (decision 95, abacus #13803 answer 1 (a)): the bar that follows X. With an expression in X (STU,
                outside Equation mode and program entry, no menu open, no number being typed) the soft keys are SIMP,
                EXPND, SOLVE, →EQN, (none), ▸; an open menu is shown instead and its keys act; when X is a number again

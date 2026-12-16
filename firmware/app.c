@@ -513,6 +513,8 @@ static int eqn_bar(const app_state *a)
         }
         return m >= 0 ? m : menu_named(PAGE[a->gpage % 3]);
     }
+    if (a->c->mat_ed == 2) return menu_named("MAT EDIT");             /* T371: the matrix editor's grid (§3) */
+    if (a->c->mat_ed) return -1;                                      /* (its size prompt: no bar) */
     if (ab_view_linear(a->c)) return menu_named("LIN VIEW");         /* x= y= (z=): unit 035 */
     if (ab_steps_open(a->c)) return menu_named("CAS STEPS");        /* unit 095: the steps view, over the report */
     if (ab_cas_report(a->c)) return menu_named("CAS REPORT");       /* SOLVE's exact roots: unit 048 */

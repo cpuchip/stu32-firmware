@@ -1000,7 +1000,7 @@ bool ab_line_ok(ab_op op, int32_t arg)
     case AB_CASSTEPS:                                                                                                   /* (095) */
     case AB_MATNEW: case AB_MATEDIT: case AB_MATDET: case AB_MATTRN: case AB_MATINV: case AB_MATRANK:   /* (T371) */
     case AB_MATRREF: case AB_MATLSOLVE: case AB_MATDOT: case AB_MATCROSS: case AB_MATNORM: case AB_MATPROJ:
-    case AB_MATEIGEN: case AB_MATEIGVC:
+    case AB_MATEIGEN: case AB_MATEIGVC: case AB_MATMOVE: case AB_MATDONE: case AB_MATSIZE:
     case AB_ENGL: case AB_ENGR:                                                                       /* (041 C) */
     case AB_FRACFMT: case AB_CLEQN:     /* nonprogrammable since 019 and 021 (load_fuzz's line sweep) */
         return false;
@@ -1798,6 +1798,7 @@ abn_status ab_state_load(ab_calc *c, const uint8_t *buf, size_t len)
     if (!c->alg || (c->hist_row && !ab_rows_find(c, c->hist_row, NULL))) c->hist_row = 0;    /* (090: UNDO hid it) */
     ab_sel_clear(c);                            /* unit 093: an image loaded selects nothing (SAVE, LOAD, UNDO) */
     ab_steps_clear(c);                          /* unit 095: nor keeps any steps */
+    ab_mat_clear(c);                            /* T371: nor an open matrix editor (its draft is RAM only) */
     /* an image from before unit 031: its equations stamped left to right (35), as every mode read them */
     for (int i = 0; i < c->eqn_count; i++)
         if (!c->eqn_model[i]) c->eqn_model[i] = 35;
