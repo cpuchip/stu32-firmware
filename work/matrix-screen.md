@@ -5,7 +5,7 @@ those features in". It is the firmware unit his 11-24 roadmap ruling put after t
 code.** How it looks and which keys it uses are Michael's calls: §13 lists them as asks, to go to him through abacus
 before any build. It unblocks tutor's mat-01 to mat-04 (T364).
 
-**Status:** read by abacus at 63d3d7f (#24219). Its rulings are in §15. §4 and §10 were corrected after that read, with the struck text left in place. §13 is the note and the one ask for Michael, to post on T371.
+**Status:** read by abacus at 63d3d7f (#24219). Its rulings are in §15. §4 and §10 were corrected after that read, with the struck text left in place. ~~§13 is the note and the one ask for Michael, to post on T371.~~ **Decided:** Michael answered A286 on T371 (seq 19, 2026-12-16 02:26Z) "All as recommended", so every recommendation in §3 to §9 (A1 to A8) is the build's, and the "other ways" are not built. The build record is work/matrix-screen-build.md.
 
 **What it answers:**
 - how a matrix is typed and shown, up to 4×4 (§3, §4);
@@ -372,6 +372,8 @@ abacus's form (#24219): the eight in a note, each with its recommendation and it
 **The ask:** "The matrix screen: build it as in the note?" with the options **All as recommended** and **Change something**.
 
 The answers go back into this file's §3 to §9, with the struck forms kept, before any build.
+
+**Answered (A286, T371 seq 19, by michael, 2026-12-16 02:26Z): "All as recommended", with no note.** Each ask below is ruled as its recommended column says: A1 MATRIX as the CAS ring's fourth page, and the bar that follows X; A2 SIZE first, then reading order; A3 tbook's grid at scale 3, then 2, then 1, then the grid read-only; A4 `[2×2]` and the first row on Y, Z, T; A5 `+ − ×` at once, 1/x INVERSE, x² X×X; A6 the five texts, ENTRY NOT NUMERIC and RESULT TOO LONG; A7 CAS3's CPLX, shown on MATRIX3 too; A8 ENTER puts the polynomial in the equation list. The asks' text in §3 to §9 stays as written: it is now the spec.
 
 The table it summarizes (as sent to abacus, #24216):
 
