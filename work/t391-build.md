@@ -147,3 +147,14 @@ XEQ RS: 8, E). On 2454e31 the bit was lost the same way, but the run's-end mark 
 **Recorded, not changed (abacus #24685):** the equation list holds text and no bit. So a rounded matrix or number sent
 there with →EQN comes back exact when it's brought back or worked from the list. 096 already had that for numbers;
 with unit 109 it now reaches DET, SOLVE and the other CAS keys worked from the list.
+
+## The board run (abacus #24693)
+
+At 0.110 (5545ec7), device/standin/run.sh built, flashed and ran cas088.txt on the stand-in, under a chillacks lease
+(released) and through my docker shim (u109-board-run.txt).
+- **19 of 19 checks pass, and the control fails, as it must.**
+- **The ENTER frame is 23D28F2E on the board,** the replay's CRC. The root copied out of SOLVE's report draws no ≈.
+- **The calc task's stack is never below 24,484 B free** (the script's minimum is 8,188).
+- **The script's version line** still read unit 088's `expect ver=0.88`. On the board that's a substring check, so it
+  would have failed against ver=0.110. The run used a copy with that one line made 0.110, and the script now reads
+  0.110 too. The host replay ignores the line.
