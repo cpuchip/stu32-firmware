@@ -1597,7 +1597,9 @@ static void sec_run(rd *r)
        past the stack's, a stop's kind or letter, the counts) and a line in the program left stale are dropped. A line: the pointer, a return address, the line an error or message stopped at (0.108
        and 0.110 left it past the end once the program was cleared or shortened, and every image after was refused:
        Rev A cleared memory), an equation line's prompts. The run stops (ab_run_drop, after the sections). */
-    if (!fix(r, rbase <= rdepth && stop <= AB_STOP_SLICE && id_ok(stop_var, true) && evals <= 100000000u &&
+    /* (#24799: INPUT and VIEW always name a variable; only a message or a PSE may show none) */
+    if (!fix(r, rbase <= rdepth && stop <= AB_STOP_SLICE && id_ok(stop_var, true) &&
+                    ((stop != AB_STOP_INPUT && stop != AB_STOP_VIEW) || id_ok(stop_var, false)) && evals <= 100000000u &&
                     peq_line >= -1 && flag_byte(peq_ready) && run_lines <= 0x7FFFFFFFu, AB_DROP_RUN))
         rdepth = rbase = 0, stop = AB_STOP_NONE, stop_var = -1, evals = 0, peq_ready = 0, run_lines = 0;
     if (!(pc == AB_PC_TOP || (pc >= 0 && pc <= r->prog_len)) || stop_line < 0 ||
@@ -1653,10 +1655,11 @@ static void sec_solve(rd *r)
        letters, a status, depths past the stack's) drops it all; a position left stale: the equation it evaluates (past the list, or a built-in) and the line its run stood at. The SOLVE or
        integral stops with the run (ab_run_drop) */
     if (r->bad) return;
-    if (!fix(r, active <= 2 && (svar_ == 0 || id_ok(svar_, false)) && phase <= 2 && fn_eqn >= -1 && flag_byte(cached) &&
+    /* (#24799: the unknown is a letter, as SOLVE and integrate take only one; -1 only for the list's prompt) */
+    if (!fix(r, active <= 2 && svar_ >= 0 && svar_ <= 26 && phase <= 2 && fn_eqn >= -1 && flag_byte(cached) &&
                     (cst == ABN_OK || cst == ABN_DIV_ZERO || cst == ABN_RANGE || cst == ABN_DOMAIN ||
                      cst == ABN_OVERFLOW || cst == ABN_UNDERFLOW) && skind <= 2 &&
-                    (svar == 0 || svar == -1 || id_ok(svar, false)) && scode >= -1 && scode <= AB_VAR_SI &&
+                    svar >= -1 && svar <= 26 && scode >= -1 && scode <= AB_VAR_SI &&
                     flag_byte(slift) && srbase <= AB_RTN_DEPTH && srdepth < AB_RTN_DEPTH && flag_byte(sfrom), AB_DROP_SOLVE))
         active = phase = cached = skind = slift = srbase = srdepth = sfrom = 0, svar_ = 0, fn_eqn = -1,
         cst = ABN_OK, svar = 0, scode = 0, spc = AB_PC_TOP;
@@ -1971,6 +1974,14 @@ abn_status ab_state_load(ab_calc *c, const uint8_t *buf, size_t len)
         c->err_m35 = true;
     }
     ab_prog_relabel(c);
+    /* unit 112 (abacus #24799): a SOLVE or integral begun (phase 1 or 2; a list SOLVE's prompts are phase 0, its unknown
+       -1) needs a function to evaluate, a listed equation or FN's label, and an unknown that is a letter. Without them
+       the next R/S read labelpos[-1] or wrote through no variable: the solver is dropped, as a position that can't be */
+    if (c->susp.kind && c->solve_phase &&
+        ((c->fn_eqn < 0 && (c->fn < 0 || c->labelpos[c->fn] < 0)) || c->susp.var < 0)) {
+        ab_run_drop(c);
+        c->load_dropped |= AB_DROP_SOLVE;
+    }
     if (r.version < 27) {
         /* unit 099 (work/stu-indirect.md §3): an image from before STU's own indirect model. Its STU labels' (I) and (J)
            lines were written under the 35s's, so a label stamped STU that holds one is restamped 35, as 025 did for the

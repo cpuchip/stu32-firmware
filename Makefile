@@ -386,6 +386,7 @@ test: all
 	./build/vectors tests/golden-v1.txt
 	./build/load_fuzz 20000
 	./build/load_fuzz walk 200000 1          # (unit 112, T393: real keys, a save and a load after every one; 7 s)
+	./build/load_fuzz aim 100000 1           # (unit 112, abacus #24799: 1 to 3 bytes in the modes and positions, then 40 keys; 6 s)
 	./build/expr_test
 	python3 scripts/gen_opnames.py --check
 	bash tests/gen_games_test.sh
@@ -564,6 +565,7 @@ build/san/store_sim: $(CORE) $(HDRS) $(ENGINE) firmware/store.c firmware/store.h
 sanitize: build/san/load_fuzz build/san/expr_test build/san/app_test build/san/vectors build/san/rows_test build/san/store_sim
 	./build/san/load_fuzz 200000 7
 	./build/san/load_fuzz walk 50000 7       # (unit 112: the walk under ASan and UBSan; 4 s)
+	./build/san/load_fuzz aim 40000 7        # (unit 112, abacus #24799: the aimed damage where it counts, under UBSan; 6 s)
 	./build/san/expr_test
 	./build/san/rows_test                      # (unit 089)
 	./build/san/vectors tests/089-soroban.txt

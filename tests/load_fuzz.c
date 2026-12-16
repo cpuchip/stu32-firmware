@@ -260,8 +260,103 @@ static int walk(long keys)
     return fails != 0;
 }
 
+/* Unit 112 (abacus #24799): damage aimed where a mode or a position lives. The walk's nine starts and five more, each a
+   run or a solver stopped where the next key follows a position (a program SOLVE and an integral waiting at INPUT, a
+   program at INPUT, at VIEW, at PSE); 1 to 3 bytes set, nine in ten inside T_MODES, T_EDITOR, T_RUN, T_SOLVE or T_ALG,
+   three values in four small (0, 1, 2, 0xFF, 0xFE, or below 32); the checksum made right. An image accepted must save
+   and load again with nothing dropped, and then take 40 keys (the walk's and random_key's): under ASan and UBSan, what a
+   position left in reach would reach. abacus's hunt found three holes this way that the whole-image damage above, which
+   rarely lands on these bytes, didn't */
+static void aim_start(ab_calc *c, int start)
+{
+    if (start < 9) {
+        walk_start(c, start);
+        return;
+    }
+    static const int M[3] = {33, 35, AB_MODEL_STU};
+    ab_init(c);
+    ab_do_arg(c, AB_MODEL, M[below(3)]);
+    ab_do(c, AB_PRGM);                  /* LBL A: INPUT B, VIEW C, PSE, RCL X, RCL B, -, RTN */
+    ab_do_arg(c, AB_LBL, 0);
+    if (start != 12 && start != 13) ab_do_arg(c, AB_INPUT, AB_VAR_A + 1);
+    if (start != 9 && start != 10) {
+        ab_do_arg(c, AB_VIEW, AB_VAR_A + 2);
+        if (start == 13) ab_do(c, AB_PSE);
+    }
+    ab_do_arg(c, AB_RCL, AB_VAR_A + 23);
+    ab_do_arg(c, AB_RCL, AB_VAR_A + 1);
+    ab_do(c, AB_SUB);
+    ab_do(c, AB_RTN);
+    ab_do(c, AB_PRGM);
+    ab_do_arg(c, AB_FN, 0);
+    ab_do(c, AB_K7), ab_do(c, AB_ENTER), ab_do(c, AB_K3);
+    c->budget = 2000;
+    if (start == 9) ab_do_arg(c, AB_SOLVE, AB_VAR_A + 23);       /* the SOLVE waiting at B */
+    else if (start == 10) ab_do_arg(c, AB_INTEG, AB_VAR_A + 23); /* the integral waiting at B */
+    else ab_do_arg(c, AB_XEQ, 0);                                /* at INPUT B (11), VIEW C (12), PSE after it (13) */
+}
+
+static size_t aim_section(const uint8_t *p, size_t n, unsigned tag, size_t *len)
+{
+    for (size_t at = 12; at + 6 <= n - 4;) {
+        unsigned t = p[at] | p[at + 1] << 8;
+        size_t l = (size_t)p[at + 2] | (size_t)p[at + 3] << 8 | (size_t)p[at + 4] << 16 | (size_t)p[at + 5] << 24;
+        if (at + 6 + l > n - 4) return 0;
+        if (t == tag) {
+            *len = l;
+            return at + 6;
+        }
+        at += 6 + l;
+    }
+    return 0;
+}
+
+static int aim(long cases)
+{
+    static ab_calc c, d;
+    static uint8_t img[1 << 17];
+    static const unsigned T[5] = {1, 9, 10, 11, 13};    /* T_MODES, T_EDITOR, T_RUN, T_SOLVE, T_ALG */
+    static const uint8_t SMALL[5] = {0, 1, 2, 0xFF, 0xFE};
+    long accepted = 0, refused = 0, dropped = 0, bad = 0;
+    for (long it = 0; it < cases; it++) {
+        int start = (int)below(14);
+        aim_start(&c, start);
+        size_t n = ab_state_save(&c, img, sizeof img);
+        if (!n || n > sizeof img) return 2;
+        for (unsigned k = 1 + below(3); k > 0; k--) {
+            size_t at, len = 0, b = below(10) ? aim_section(img, n, T[below(5)], &len) : 0;
+            at = b && len ? b + below((unsigned)len) : 12 + below((unsigned)(n - 16));
+            img[at] = below(4) ? (below(2) ? SMALL[below(5)] : (uint8_t)below(32)) : (uint8_t)next();
+        }
+        uint32_t crc = ab_crc32(img, n - 4);
+        for (int i = 0; i < 4; i++) img[n - 4 + (size_t)i] = (uint8_t)(crc >> (8 * i));
+        ab_init(&d);
+        if (ab_state_load(&d, img, n) != ABN_OK) {
+            refused++;
+            continue;
+        }
+        accepted++;
+        if (d.load_dropped) dropped++;
+        size_t m = ab_state_save(&d, img, sizeof img);
+        ab_init(&c);
+        if (!m || ab_state_load(&c, img, m) != ABN_OK || c.load_dropped) {
+            if (bad++ < 12) fprintf(stderr, "aim: case %ld (start %d): the accepted image's own save %s\n", it, start,
+                                    c.load_dropped ? "needed a repair" : "was refused");
+            continue;
+        }
+        for (int k = 0; k < 40; k++) walk_key(&d);
+    }
+    printf("load_fuzz aim: %ld images (1 to 3 bytes in the modes and positions, the checksum right): %ld refused, %ld "
+           "accepted (%ld repaired), then 40 keys each; %ld violations\n", cases, refused, accepted, dropped, bad);
+    return bad != 0;
+}
+
 int main(int argc, char **argv)
 {
+    if (argc > 1 && strcmp(argv[1], "aim") == 0) {
+        if (argc > 3) rng = (strtoull(argv[3], NULL, 0) * 0x9E3779B97F4A7C15ull) | 1;
+        return aim(argc > 2 ? atol(argv[2]) : 20000);
+    }
     if (argc > 1 && strcmp(argv[1], "walk") == 0) {
         if (argc > 3) rng = (strtoull(argv[3], NULL, 0) * 0x9E3779B97F4A7C15ull) | 1;
         return walk(argc > 2 ? atol(argv[2]) : 20000);

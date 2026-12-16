@@ -1526,6 +1526,51 @@ static void drops112(void)
     expect(poke_load(T_RUN, 9 + 2 * ca.rdepth, 2, 9, false, NULL) == ABN_OK && cb.load_dropped == AB_DROP_RUN && !cb.susp.kind &&
                !cb.active && cb.stop == AB_STOP_NONE && is_int(&cb.x.re, 3) && is_int(&cb.y.re, 7),
            "112: that, a stale line too: loads, the SOLVE abandoned, the stack as before it (3, 7)");
+    /* abacus #24799 (the docker replay, UBSan): a run or solver position that can't be, loaded as it was, and a key then
+       followed it out of bounds. From the same waiting SOLVE, saved with one field made impossible: each loads, the
+       position dropped (the SOLVE abandoned: 3, 7), and the keys that followed it before (R/S, C, ENTER) are safe */
+    {
+        static const struct {
+            const char *what;
+            int field, v;
+            bool restored;                      /* dropped after the load, by ab_run_drop: a phase 1 restores the stack;
+                                                   dropped in sec_solve's own check: the solver at its defaults, no restore */
+        } H[] = {
+            {"an INPUT with no variable (stop_var -1)", 0, -1, true},
+            {"a VIEW with no variable (stop_var -2)", 1, -2, true},
+            {"the SOLVE's first evaluation with no function (FN none, no equation)", 2, -1, true},
+            {"the SOLVE's first evaluation with FN's label gone (FN B, no LBL B)", 2, 1, true},
+            {"the SOLVE's unknown a statistics register (-27)", 3, -27, false},
+            {"the SOLVE's unknown an indirect register (1005)", 3, 1005, false},
+            {"the SOLVE's unknown none (-1) in its first evaluation", 3, -1, true},
+            {"a later evaluation (phase 2) with no function", 4, -1, false},
+            {"a later evaluation (phase 2) with its unknown none (-1)", 5, -1, false},
+        };
+        static ab_calc cs;
+        for (size_t i = 0; i < sizeof H / sizeof H[0]; i++) {
+            char what[200];
+            cs = ca;
+            if (H[i].field == 0) cs.stop_var = H[i].v;
+            if (H[i].field == 1) cs.stop = AB_STOP_VIEW, cs.stop_var = H[i].v;
+            if (H[i].field == 2) cs.fn = H[i].v;
+            if (H[i].field == 3) cs.susp.var = H[i].v;
+            if (H[i].field == 4) cs.solve_phase = 2, cs.stop = AB_STOP_SLICE, cs.fn = H[i].v;
+            if (H[i].field == 5) cs.solve_phase = 2, cs.stop = AB_STOP_SLICE, cs.susp.var = H[i].v;
+            size_t n = ab_state_save(&cs, dimg, sizeof dimg);
+            ab_init(&cb);
+            abn_status st = ab_state_load(&cb, dimg, n);
+            bool ok = st == ABN_OK && (cb.load_dropped & (AB_DROP_RUN | AB_DROP_SOLVE)) && !cb.susp.kind && !cb.active &&
+                      cb.stop == AB_STOP_NONE &&
+                      (!H[i].restored || (is_int(&cb.x.re, 3) && is_int(&cb.y.re, 7)));
+            snprintf(what, sizeof what, "112 (#24799): %s: loads, dropped %u, the SOLVE abandoned (3 and 7 as before it, where restored)", H[i].what,
+                     (unsigned)cb.load_dropped);
+            expect(ok, what);
+            ab_do(&cb, AB_RS);
+            ab_do(&cb, AB_CANCEL);
+            ab_do(&cb, AB_ENTER);
+            ab_do(&cb, AB_RS);
+        }
+    }
     /* the real path: images 0.110 (5545ec7) and 0.112 as pushed (83282f0) wrote, each refused by its own build: an
        error on line 2, C, CLEAR ALL, then 5 in A, 2 in B, LBL B, RTN, A+B listed. They load, the line dropped */
     {

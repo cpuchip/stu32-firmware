@@ -2768,9 +2768,8 @@ static void susp_begin(ab_calc *c, int kind, int var, int code, ab_val var0)
  * evaluation. */
 static void susp_abort(ab_calc *c)
 {
-    slot sl;
-    slot_of_id(c, c->susp.var, &sl);
-    if (sl.val) *sl.val = c->susp.var0;
+    if (c->susp.var >= 0 && c->susp.var <= 26) c->var[c->susp.var] = c->susp.var0;  /* the unknown, a letter (#24799: a
+                                                   load drops one that isn't through here; slot_of_id(-1) was stat[-26]) */
     c->x = c->susp.x;
     c->y = c->susp.y;
     c->z = c->susp.z;
