@@ -1,0 +1,30 @@
+# T396 close (abacus #24913) on board 0001 at 0.115: a program longer than a slice. state.sh boot writes
+# tests/golden-v29-0115-longprog.img (LBL A: 300 STO N, 0 STO S, LBL B, RCL N, STO+ S, DSE N, GTO B, RCL S, RTN; LBL C
+# the same with 1/x, the control), the chip unreset; this script's reset boots it. XEQ C runs 1,500 lines through the
+# app's 200-line slices (APP_SLICE_LINES), the board's own path. SAVE writes the state; state.sh read then gives the
+# image to the host (store_img --get), which reads X's bit and the mark X's line draws: the control: the sum of 1/n for n = 300 to 1, rounded: the host reads ≈ from the saved image.
+# Ends with a control that must FAIL.
+reset 30
+expect-since-reset load: 947 bytes ok 10
+expect-since-reset ver=0.115 10
+sleep 2
+send X
+expect state: X= 5
+say XEQ, the letter, then ENTER: STU's XEQ waits for a line number or ENTER (app.c, 35s p.14-6)
+send K24
+sleep 0.25
+send K8
+sleep 0.25
+send X
+expect prompt=XEQ 5
+send K18
+sleep 5
+send X
+expect state: X=6.28 5
+send X
+expect stop=DONE lines=25 prgm=0 running=0 shift=0 prompt=- 5
+send SAVE
+expect save: 10
+say CONTROL (must FAIL): an X no key made
+send X
+expect state: X=12345 stop 3

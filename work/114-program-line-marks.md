@@ -340,3 +340,37 @@ reg_done) are the files that call the round flag, which is now inline.
 
 **The stand-in** is on 0.115: boot line `ver=0.115 core=463a8d8`, the image 0x260680 B. If H258 (abacus's replay) fails,
 it goes back to 0.113. Board 0001 stays on 0.113 until abacus accepts.
+
+## 0.115 on board 0001 (T396's close, abacus #24913; basecamp H261)
+
+Board 0001 (44:B1:76:C5:14:78), under a chillacks lease, on Michael's standing yes, by T395's steps (work/t395-0001.md).
+Board 0005 and casim's board were not touched. Evidence: 114-evidence/0001-*.txt.
+
+1. **Package:** device/reva/package.sh 463a8d8, SHA256SUMS 11 of 11 OK; the image is 2,487,584 bytes.
+2. **Two reads before any write:** identical, sha256 `dc7aa8e781b9f0ca86717764bfe6f97e23a69768a1d73b31c11ba812ef3d0afe`,
+   T395's backup's.
+3. **0.115 flashed** (state.sh app, verified). Its own memory (device/reva/t396-own.txt; 0001-own-after-flash.txt):
+   boot line `ver=0.115 core=463a8d8`, `load: 842 bytes ok`, X 254. The control FAILs.
+4. **A program longer than a slice** (tests/golden-v29-0115-longprog.img, from the host's SAVEFILE; scripts
+   device/reva/t396-long-A.txt and -C.txt). LBL A sums 1 to 300 (45,150, exact). LBL C sums 1/n for the same n
+   (rounded), as the control. Each run is 1,500 lines through the app's 200-line slices (APP_SLICE_LINES).
+   - state.sh boot writes the image. The script boots it (`load: 947 bytes ok`), runs XEQ, the letter and ENTER, then
+     SAVE, and state.sh read takes the board's own save. On the board: `X=45150 stop=DONE` and
+     `X=6.282663880299503461919485541047288 stop=DONE`.
+   - The host reads the saved images (store_img --get, cut to the core's length at bytes 8-11): A is exact with no
+     ≈, and C is rounded with ≈. Each reversed expectation fails (0001-host-verdict.txt). The bit is the board's: a
+     loader only reads it.
+   - On the host, 0.114's core marks the same A run rounded with ≈ (the rehearsal), so the check tells the two apart.
+5. **Its own state put back** (state.sh write of the first read, verified): read at once, dc7aa8e7...; the own check
+   again (0001-own-restored.txt), `load: 842 bytes ok`, X 254, the control FAILs; read after it, dc7aa8e7... 0001 is
+   left on 0.115 with its own memory.
+6. **Stack:** the lowest stack-free (the uxTaskGetStackHighWaterMark the state line prints) over the 37 readings was 26,588 B, in the
+   long-program runs. The own-memory sessions read 26,924 at the lowest.
+
+**My script's misses, each fixed and rerun** (0001-long-A-first, -second and -third.txt are kept):
+- The first run typed XEQ and A without ENTER. STU's XEQ then waits for a line number (app.c, 35s p.14-6), so nothing
+  ran. Its `running=0` check passed anyway, because that was already true before XEQ. The rewrite checks the prompt
+  opened and that X is the answer.
+- The second run expected `stop=NONE`. A finished run reports DONE, which is what the host rehearsal had shown.
+- The third run had a second expect after the first had consumed the state line it matched.
+X was 45150 in the second and third runs.

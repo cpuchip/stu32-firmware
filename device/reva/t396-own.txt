@@ -1,0 +1,14 @@
+# T396 close (abacus #24913) on board 0001: its own saved memory on 0.115, as t395-own.txt on 0.113. Read before any
+# write (device/reva/state.sh read, twice): 0.67's image (385ca62), 842 bytes as stored, X, Y, Z and T 254 (T395). Run
+# after the flash and again after state.sh write puts the saved state back. Ends with a control that must FAIL.
+reset 30
+expect-since-reset load: 842 bytes ok 10
+expect-since-reset ver=0.115 10
+sleep 2
+send X
+expect state: X=254 stop=NONE lines=0 5
+send X
+expect stack-free= 5
+say CONTROL (must FAIL): an X no key made
+send X
+expect state: X=12345 stop 3

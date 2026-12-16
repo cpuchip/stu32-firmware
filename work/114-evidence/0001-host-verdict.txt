@@ -1,0 +1,7 @@
+build/t396-host.txt: 2/2 vectors, 7/7 expectations
+-- reversed (must fail):
+FAIL NA: expected %ROUNDED-X=R, got E
+FAIL NA: expected %XMARK=≈, got _
+FAIL NC: expected %ROUNDED-X=E, got R
+FAIL NC: expected %XMARK=_, got ≈
+build/t396-host-neg.txt: 0/2 vectors, 0/4 expectations
