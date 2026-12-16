@@ -96,3 +96,28 @@ u109-make-test.txt: rc 0, 23,185/23,185 vectors and 63,139/63,139 expectations. 
 moved: the version line, tests/108's expectations (84 -> 86: R14 and R17 now also check %ROWS), the two 109 files,
 and the device check's time (1.2 -> 1.3 s). 0 ignored errors. (The first run stopped at standin_replay on cas088's
 frame, above.)
+
+## D68, clang-check, casim-build
+
+**D68,** `scripts/resources.py static 6725557 30e3437` (u109-d68.txt): unit 109 alone, against 0.109's code.
+
+| board | flash (.bin) | internal RAM | IRAM code | calc_task's frame |
+|---|---|---|---|---|
+| stand-in | 2,482,896 -> 2,484,064 (+1,168) | +0 | +0 | +0 |
+| Rev A | 2,412,128 -> 2,413,376 (+1,248) | +0 | +0 | +0 |
+
+- No internal-RAM symbol changed. The new fields (cas_rep_rnd, step_src_rnd, step_dec, mat_rnd, mat_src, mark_sel,
+  rowctx.view0) are in ab_calc, which is PSRAM on both boards.
+- **40 sections moved outside the changed sources** (u109-d68-moved-full.txt, the uncut list; stand-in 4, Rev A 36):
+  - **36 have identical objects, and all are relaxation** (u109-relax.txt): stand-in 3 of 3, Rev A 33 of 33, no
+    library pool.
+  - **3 have changed objects,** each a literal pool in a file this unit didn't touch: state.c's sec_rows (stand-in),
+    screen.c's draw_mated and screen_page_window (Rev A). They read ab_calc's fields, and calc.h's new fields move
+    those fields' offsets, which Xtensa code loads from its literal pool.
+- **The control** (u109-relax-plant.txt): .literal.ab_state_load's size before relaxing, planted 4 B larger in a copy
+  of Rev A's map, reads NOT relaxation, 32 of 33. Only it does.
+- **clang-check** (u109-clang-check.txt): 76 files, 0 failing, the control refused.
+- **casim-build** (u109-casim-build.txt): casim 21de0a5 against core 30e3437, its binary, libcore.a (no AB_CASIM) and
+  21 developer test binaries.
+- **The containers** (u109-container-peak.txt): 5 through the shim, 28 samples, summed peak 908.6 MiB, none left.
+- **Not run: the board.** cas088's script changed only its expected CRC, which the host replay checks.

@@ -1,0 +1,48 @@
+# every loaded section D68 (resources.py static 6725557 30e3437) found moved outside the changed sources, uncut
+# (resources.py prints 40; obj_section.moved called with the same build trees and targets)
+
+### standin: 6725557 -> 30e3437 (4 sections)
+
+- .literal.ab_state_label_bytes esp-idf/main/libmain.a(state.c.obj): 8 -> 12 (+4): object identical
+- .literal.hp_exp esp-idf/main/libmain.a(hp.c.obj): 48 -> 52 (+4): object identical
+- .literal.hp_sincos esp-idf/main/libmain.a(hp.c.obj): 80 -> 76 (-4): object identical
+- .literal.sec_rows esp-idf/main/libmain.a(state.c.obj): 8 -> 0 (-8): object changed
+
+### reva: 6725557 -> 30e3437 (36 sections)
+
+- .literal.ab_state_load esp-idf/main/libmain.a(state.c.obj): 40 -> 44 (+4): object identical
+- .literal.bid_handle_UF_128_rem$isra$0 /project/build/intel-esp32s3/libbid.a(bid128_div.o): 4 -> 0 (-4): object identical
+- .literal.bid_rounding_correction /project/build/intel-esp32s3/libbid.a(bid128_fma.o): 12 -> 24 (+12): object identical
+- .literal.canon_ofn esp-idf/main/libmain.a(casim.c.obj): 4 -> 12 (+8): object identical
+- .literal.do_collect esp-idf/main/libmain.a(casim.c.obj): 0 -> 8 (+8): object identical
+- .literal.do_factor esp-idf/main/libmain.a(casim.c.obj): 48 -> 32 (-16): object identical
+- .literal.draw esp-idf/main/libmain.a(tbook.c.obj): 20 -> 52 (+32): object identical
+- .literal.draw_mated esp-idf/main/libmain.a(screen.c.obj): 52 -> 48 (-4): object changed
+- .literal.handle_UF_128$isra$0 /project/build/intel-esp32s3/libbid.a(bid128_div.o): 12 -> 16 (+4): object identical
+- .literal.ind_text esp-idf/main/libmain.a(screen.c.obj): 4 -> 8 (+4): object identical
+- .literal.irs_answer esp-idf/main/libmain.a(casim.c.obj): 8 -> 4 (-4): object identical
+- .literal.irs_lin esp-idf/main/libmain.a(casim.c.obj): 4 -> 0 (-4): object identical
+- .literal.is_fn esp-idf/main/libmain.a(tbook.c.obj): 4 -> 8 (+4): object identical
+- .literal.layout esp-idf/main/libmain.a(tbook.c.obj): 12 -> 0 (-12): object identical
+- .literal.mat_ev esp-idf/main/libmain.a(casim.c.obj): 16 -> 24 (+8): object identical
+- .literal.mono_pow esp-idf/main/libmain.a(casim.c.obj): 16 -> 8 (-8): object identical
+- .literal.pf_work esp-idf/main/libmain.a(casim.c.obj): 64 -> 56 (-8): object identical
+- .literal.poly_of esp-idf/main/libmain.a(casim.c.obj): 0 -> 4 (+4): object identical
+- .literal.pp_fix esp-idf/main/libmain.a(casim.c.obj): 44 -> 40 (-4): object identical
+- .literal.put_sum_template esp-idf/main/libmain.a(casim.c.obj): 0 -> 8 (+8): object identical
+- .literal.pw esp-idf/main/libmain.a(casim.c.obj): 0 -> 12 (+12): object identical
+- .literal.raw_print$isra$0 esp-idf/main/libmain.a(casim.c.obj): 12 -> 4 (-8): object identical
+- .literal.raw_side esp-idf/main/libmain.a(casim.c.obj): 0 -> 8 (+8): object identical
+- .literal.screen_drawn esp-idf/main/libmain.a(screen.c.obj): 4 -> 20 (+16): object identical
+- .literal.screen_drawn_text$part$0 esp-idf/main/libmain.a(screen.c.obj): 16 -> 12 (-4): object identical
+- .literal.screen_page_window esp-idf/main/libmain.a(screen.c.obj): 4 -> 8 (+4): object changed
+- .literal.screen_render esp-idf/main/libmain.a(screen.c.obj): 0 -> 4 (+4): object identical
+- .literal.screen_render$part$0 esp-idf/main/libmain.a(screen.c.obj): 184 -> 188 (+4): object identical
+- .literal.slice esp-idf/main/libmain.a(tbook.c.obj): 8 -> 4 (-4): object identical
+- .literal.stroke esp-idf/main/libmain.a(tbook.c.obj): 0 -> 4 (+4): object identical
+- .literal.text esp-idf/main/libmain.a(tbook.c.obj): 88 -> 56 (-32): object identical
+- .rodata.__esp_system_init_fn_init_show_app_info.str1.4 esp-idf/esp_app_format/libesp_app_format.a(esp_app_desc.c.obj): 75,794 -> 75,798 (+4): object identical
+- .text.fn_cosh esp-idf/main/libmain.a(fn.c.obj): 90 -> 94 (+4): object identical
+- .text.fn_rmdr esp-idf/main/libmain.a(fn.c.obj): 315 -> 319 (+4): object identical
+- .text.fn_tan esp-idf/main/libmain.a(fn.c.obj): 838 -> 842 (+4): object identical
+- .text.fn_xroot esp-idf/main/libmain.a(fn.c.obj): 651 -> 655 (+4): object identical

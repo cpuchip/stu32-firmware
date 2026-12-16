@@ -1,0 +1,44 @@
+# relax.py over the full list (u109-d68-moved-full.txt), standin
+.literal.ab_state_label_bytes (state.c.obj): relaxed 8 -> 12, before relaxing 44 -> 44: relaxation
+.literal.hp_exp (hp.c.obj): relaxed 48 -> 52, before relaxing 140 -> 140: relaxation
+.literal.hp_sincos (hp.c.obj): relaxed 80 -> 76, before relaxing 364 -> 364: relaxation
+standin: 3 .text and .literal sections, 3 relaxation only, 0 not
+# relax-lib.py, standin
+standin: 0 library .literal pools, 0 relaxation only, 0 not
+# relax.py over the full list (u109-d68-moved-full.txt), reva
+.literal.ab_state_load (state.c.obj): relaxed 40 -> 44, before relaxing 196 -> 196: relaxation
+.literal.bid_handle_UF_128_rem$isra$0 (bid128_div.o): relaxed 4 -> 0, before relaxing 20 -> 20: relaxation
+.literal.bid_rounding_correction (bid128_fma.o): relaxed 12 -> 24, before relaxing 72 -> 72: relaxation
+.literal.canon_ofn (casim.c.obj): relaxed 4 -> 12, before relaxing 28 -> 28: relaxation
+.literal.do_collect (casim.c.obj): relaxed 0 -> 8, before relaxing 48 -> 48: relaxation
+.literal.do_factor (casim.c.obj): relaxed 48 -> 32, before relaxing 224 -> 224: relaxation
+.literal.draw (tbook.c.obj): relaxed 20 -> 52, before relaxing 196 -> 196: relaxation
+.literal.handle_UF_128$isra$0 (bid128_div.o): relaxed 12 -> 16, before relaxing 20 -> 20: relaxation
+.literal.ind_text (screen.c.obj): relaxed 4 -> 8, before relaxing 8 -> 8: relaxation
+.literal.irs_answer (casim.c.obj): relaxed 8 -> 4, before relaxing 40 -> 40: relaxation
+.literal.irs_lin (casim.c.obj): relaxed 4 -> 0, before relaxing 100 -> 100: relaxation
+.literal.is_fn (tbook.c.obj): relaxed 4 -> 8, before relaxing 8 -> 8: relaxation
+.literal.layout (tbook.c.obj): relaxed 12 -> 0, before relaxing 84 -> 84: relaxation
+.literal.mat_ev (casim.c.obj): relaxed 16 -> 24, before relaxing 88 -> 88: relaxation
+.literal.mono_pow (casim.c.obj): relaxed 16 -> 8, before relaxing 40 -> 40: relaxation
+.literal.pf_work (casim.c.obj): relaxed 64 -> 56, before relaxing 496 -> 496: relaxation
+.literal.poly_of (casim.c.obj): relaxed 0 -> 4, before relaxing 8 -> 8: relaxation
+.literal.pp_fix (casim.c.obj): relaxed 44 -> 40, before relaxing 108 -> 108: relaxation
+.literal.put_sum_template (casim.c.obj): relaxed 0 -> 8, before relaxing 32 -> 32: relaxation
+.literal.pw (casim.c.obj): relaxed 0 -> 12, before relaxing 56 -> 56: relaxation
+.literal.raw_print$isra$0 (casim.c.obj): relaxed 12 -> 4, before relaxing 68 -> 68: relaxation
+.literal.raw_side (casim.c.obj): relaxed 0 -> 8, before relaxing 24 -> 24: relaxation
+.literal.screen_drawn (screen.c.obj): relaxed 4 -> 20, before relaxing 68 -> 68: relaxation
+.literal.screen_drawn_text$part$0 (screen.c.obj): relaxed 16 -> 12, before relaxing 44 -> 44: relaxation
+.literal.screen_render (screen.c.obj): relaxed 0 -> 4, before relaxing 12 -> 12: relaxation
+.literal.screen_render$part$0 (screen.c.obj): relaxed 184 -> 188, before relaxing 588 -> 588: relaxation
+.literal.slice (tbook.c.obj): relaxed 8 -> 4, before relaxing 12 -> 12: relaxation
+.literal.stroke (tbook.c.obj): relaxed 0 -> 4, before relaxing 8 -> 8: relaxation
+.literal.text (tbook.c.obj): relaxed 88 -> 56, before relaxing 216 -> 216: relaxation
+.text.fn_cosh (fn.c.obj): relaxed 90 -> 94, before relaxing 110 -> 110: relaxation
+.text.fn_rmdr (fn.c.obj): relaxed 315 -> 319, before relaxing 347 -> 347: relaxation
+.text.fn_tan (fn.c.obj): relaxed 838 -> 842, before relaxing 914 -> 914: relaxation
+.text.fn_xroot (fn.c.obj): relaxed 651 -> 655, before relaxing 699 -> 699: relaxation
+reva: 33 .text and .literal sections, 33 relaxation only, 0 not
+# relax-lib.py, reva
+reva: 0 library .literal pools, 0 relaxation only, 0 not

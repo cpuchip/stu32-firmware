@@ -1,0 +1,4 @@
+ar: creating libbid.a
+ar: creating libbid.a
+casim-build: casim 21de0a5 built against core 30e3437: build/casim, build/libcore.a (the core without AB_CASIM) and 21 developer test binaries
+rc=0
