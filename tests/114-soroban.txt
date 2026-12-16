@@ -124,3 +124,17 @@ LS3 | a program SOLVE's, as before | STU PRGM CLPGM LBL:B RCL:X SQ 2 - RTN PRGM 
 GM1 | the image loads mid-run, nothing dropped | STU LOADFILE:tests/golden-v29-0114-midrun.img | %STOP=SLICE %DROPPED=0 X=5
 GM2 | new: continued: 2 ENTER 3 + 7 exact (e50db25: rounded) | STU LOADFILE:tests/golden-v29-0114-midrun.img SLICE:0 CONT | X=7 Y=5 %ROUNDED-X=E %ROUNDED-Y=E %STOP=DONE
 GM3 | B keeps the bit e50db25 gave it | STU LOADFILE:tests/golden-v29-0114-midrun.img SLICE:0 CONT RCL:B | X=5 %ROUNDED-X=R
+# The built-in 2×2 and 3×3 solvers (abacus #24845, #24892; a separate commit): each solution by its own one division
+# (lin_solve's bit), or rounded when any coefficient was; X, Y, Z on the stack and in the letters alike. 096 marked every
+# solution rounded. The determinants never round: exact, or OVERFLOW (the working store) with nothing written
+LN1 | new: x+y=45, x-y=-29: 8 and 37 exact | STU EQN SST SOLVE:X 1 RS 1 RS 45 RS 1 RS 1 CHS RS 29 CHS RS | X=8 Y=37 %ROUNDED-X=E %ROUNDED-Y=E
+LN2 | new: the letters X and Y carry the same bits | STU EQN SST SOLVE:X 1 RS 1 RS 45 RS 1 RS 1 CHS RS 29 CHS RS RCL:Y RCL:X | X=8 Y=37 %ROUNDED-X=E %ROUNDED-Y=E
+LN3 | 3x=1, 3y=2: both rounded | STU EQN SST SOLVE:X 3 RS 0 RS 1 RS 0 RS 3 RS 2 RS | %ROUNDED-X=R %ROUNDED-Y=R
+LN4 | new: a 3×3, 7x=1, y=2, z=3: x rounded, y and z exact | STU EQN SST SST SOLVE:X 7 RS 0 RS 0 RS 1 RS 0 RS 1 RS 0 RS 2 RS 0 RS 0 RS 1 RS 3 RS | Y=2 Z=3 %ROUNDED-X=R %ROUNDED-Y=E %ROUNDED-Z=E
+LN5 | new: the same, its letters | STU EQN SST SST SOLVE:X 7 RS 0 RS 0 RS 1 RS 0 RS 1 RS 0 RS 2 RS 0 RS 0 RS 1 RS 3 RS RCL:Z RCL:Y RCL:X | Y=2 Z=3 %ROUNDED-X=R %ROUNDED-Y=E %ROUNDED-Z=E
+LN6 | a rounded coefficient: (1/3)x = 1/3, y = 1: both rounded, though x is 1 | STU EQN SST SOLVE:X 3 INV RS 0 RS 3 INV RS 0 RS 1 RS 1 RS | X=1 Y=1 %ROUNDED-X=R %ROUNDED-Y=R
+LN7 | new: an overflowing solution, the largest number: rounded; y exact | STU EQN SST SOLVE:X 1 E 6000 CHS RS 0 RS 1 E 6000 RS 0 RS 1 RS 1 RS | Y=1 %ROUNDED-X=R %ROUNDED-Y=E
+LN8 | an underflowing solution, 0: rounded | STU EQN SST SOLVE:X 1 E 6000 RS 0 RS 1 E 6000 CHS RS 0 RS 1 RS 1 RS | X=0 %ROUNDED-X=R
+LN9 | the working store exhausted: OVERFLOW, nothing written | STU 5 STO:X EQN SST SOLVE:X 1 E 6000 CHS RS 1 E 6000 RS 1 RS 1 RS 1 CHS RS 0 RS RCL:X | ERR %ERR=RANGE X=5
+LT01 | new: tutor sys-02 T01 (stu32-tutor e75df8d) in STU: the tickets, 2x+3y=37, x+y=15: 8 and 7 exact | STU EQN EQTOP BST BST SOLVE 2 RS 3 RS 37 RS 1 RS 1 RS 15 RS | X=8 Y=7 %ROUNDED-X=E %ROUNDED-Y=E
+LF01 | new: tutor sys-02 F01's system in STU: 0.75x+1.25y=6.5, x+y=6: 2 and 4 exact | STU EQN EQTOP BST BST SOLVE 0.75 RS 1.25 RS 6.5 RS 1 RS 1 RS 6 RS | X=2 Y=4 %ROUNDED-X=E %ROUNDED-Y=E

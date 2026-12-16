@@ -88,13 +88,14 @@ static int rank(const abn *m, int w, int n, int cols)
     return 0;
 }
 
-abn_status lin_solve(int n, const abn *coef, abn *out)
+abn_status lin_solve(int n, const abn *coef, abn *out, unsigned *rounded)
 {
     int mk = ar_mark(), w = n + 1, all[3] = {0, 1, 2};
     xnum *det, *num;
     abn res[3];
     abn_status st = ABN_OK;
-    bool over = false;
+    bool over = false, was = abn_round_seen();
+    unsigned rb = 0;
     if (n < 2 || n > 3) return ABN_DOMAIN;
     if (!ar_xn(2, &det, &num) || !minor(det, coef, w, all, all, n)) {
         ar_release(mk);
@@ -110,8 +111,10 @@ abn_status lin_solve(int n, const abn *coef, abn *out)
     for (int i = 0; i < n && st == ABN_OK; i++) {
         int cols[3];
         for (int j = 0; j < n; j++) cols[j] = j == i ? n : j;
+        abn_round_clear();                      /* (unit 114: this solution's own rounding) */
         if (!minor(num, coef, w, all, cols, n)) st = ABN_RANGE;
         else st = xn_div_to_abn(&res[i], num, det);
+        if (abn_round_seen() || st == ABN_UNDERFLOW || st == ABN_OVERFLOW) rb |= 1u << i;
         /* a solution beyond the range: the largest number with its sign; below it 0 (unit 026) */
         if (st == ABN_UNDERFLOW) {
             res[i] = abn_zero();
@@ -124,7 +127,10 @@ abn_status lin_solve(int n, const abn *coef, abn *out)
         }
     }
     ar_release(mk);
+    if (was || rb) abn_round_note();            /* (the key's flag as it was, and these solutions') */
+    else abn_round_clear();
     if (st != ABN_OK) return st;
     for (int i = 0; i < n; i++) out[i] = res[i];
+    if (rounded) *rounded = rb;
     return over ? ABN_OVERFLOW : ABN_OK;
 }

@@ -11,7 +11,10 @@
 /* coef holds n * (n + 1) numbers; out receives n. ABN_OK, ABN_NO_SOLUTION, ABN_MULT_SOLUTION,
    or ABN_RANGE when an exact value would not fit (out untouched for these); ABN_OVERFLOW when a
    solution lies beyond the range, out written with it as the largest number with its sign (and a
-   solution below the range is 0; unit 026). */
-abn_status lin_solve(int n, const abn *coef, abn *out);
+   solution below the range is 0; unit 026). Unit 114 (abacus #24892): *rounded (when not NULL) gets bit i set when
+   solution i was rounded: its one division rounded, or it was put at the largest number or at 0. The determinants
+   never round: they are exact, or the solve is ABN_RANGE with nothing written. The sticky flag (abn.h) is left set
+   when any solution rounded, as before */
+abn_status lin_solve(int n, const abn *coef, abn *out, unsigned *rounded);
 
 #endif

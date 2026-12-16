@@ -3924,18 +3924,26 @@ static abn_status lin_key(ab_calc *c, int n)
 {
     abn coef[12], sol[3];
     abn_status st;
+    unsigned rb = 0;
+    bool in = false;
     for (int i = 0; i < n * (n + 1); i++) {
         if (ab_is_sym(&c->var[i])) return ABN_NOT_NUMBER;     /* 082 */
         if (c->var[i].kind != AB_REAL) return ABN_DOMAIN;
         coef[i] = c->var[i].re;
+        in = in || c->var[i].rounded;
     }
-    if ((st = lin_solve(n, coef, sol)) == ABN_OVERFLOW) note_overflow(c);  /* written (unit 026) */
+    if ((st = lin_solve(n, coef, sol, &rb)) == ABN_OVERFLOW) note_overflow(c);  /* written (unit 026) */
     else if (st != ABN_OK) return st;
+    /* unit 114 (abacus #24892; 096 marked every solution rounded, an untracked path): each solution by its own
+       division (lin_solve's bit), or rounded when any coefficient was; X, Y, Z on the stack and in the letters alike */
     c->var['X' - 'A'] = c->x = ab_real(sol[0]);
     c->var['Y' - 'A'] = c->y = ab_real(sol[1]);
-    if (n == 3) c->var['Z' - 'A'] = c->z = ab_real(sol[2]);
-    c->var['X' - 'A'].rounded = c->var['Y' - 'A'].rounded = c->x.rounded = c->y.rounded = 1;   /* (096: untracked) */
-    if (n == 3) c->var['Z' - 'A'].rounded = c->z.rounded = 1;
+    c->var['X' - 'A'].rounded = c->x.rounded = in || (rb & 1u);
+    c->var['Y' - 'A'].rounded = c->y.rounded = in || (rb >> 1 & 1u);
+    if (n == 3) {
+        c->var['Z' - 'A'] = c->z = ab_real(sol[2]);
+        c->var['Z' - 'A'].rounded = c->z.rounded = in || (rb >> 2 & 1u);
+    }
     c->lift = true;
     return ABN_OK;
 }

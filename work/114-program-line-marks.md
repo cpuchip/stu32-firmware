@@ -272,3 +272,36 @@ figures stay those above: below layout's swing. D68's stack figure for line_mark
 - **A line that clamps or flushes to 0:** rounded both ways (CL1-CL3, CK1, CK2).
 - **A program image saved by e50db25 mid-run:** the old bits load as they are, and the lines after mark themselves
   (GM1-GM3).
+
+## The 2×2 and 3×3 solvers (the second commit; abacus #24892 point 4)
+
+lin_solve gets `unsigned *rounded`: bit i set when solution i's one division rounded, or the solution was put at the
+largest number or at 0. The flag is cleared before each division, and left set at the end when the key's flag was set
+before or any solution rounded. In lin_key, each solution's bit is its own, or rounded when any coefficient letter is.
+X, Y and Z on the stack and in the letters get the same bits. 096 marked every solution rounded.
+
+**(a) The determinants can't leave the exact path.** They are exact numbers (xnum, from the arena). When one won't fit,
+the solve is ABN_RANGE (OVERFLOW on the screen) with nothing written.
+- Measured with lin-probe: 1E-6000 and 1E6000 in one equation give ABN_RANGE and no answer.
+- 1E300 beside 1E-300 in a 3×3 solves on the exact path.
+- So a solution's bit only ever reflects its own one division, or its clamp. Row LN9: OVERFLOW, and X keeps the 5 it held.
+
+**(b) The stack and the letters alike:** LN2 and LN5 recall the letters and check their bits.
+
+**(c) A 3×3 where one rounds and two don't:** 7x=1, y=2, z=3. x is rounded, y and z exact (LN4, LN5). Before the
+per-solution clear, the one flag would have marked all three.
+
+**The rows:** LN1-LN9, and tutor's sys-02 T01 and F01's systems in STU, with 8 and 7, and 2 and 4, exact. Exactly the
+rows tagged new among them (LN1, LN2, LN4, LN5, LN7, LT01, LF01) fail on b29629e.
+
+**Mutants:**
+- The flag not cleared per solution: LN4, LN5 and LN7 fail.
+- A coefficient's bit ignored: LN6 fails.
+- A clamp not counted (the flag alone): equivalent, because a clamped or flushed division already raises the flag (the
+  probe's overflow and underflow lines). The explicit check stays as a statement of the rule.
+
+The work file's lin-probe.c calls the old three-argument lin_solve. It is the measurement of 5dd2cd2's core and isn't
+built.
+
+**make test with it:** exit 0, 24,534/24,534 vectors and 66,133/66,133 expectations, 0 FAIL lines
+(114-evidence/make-test-lin.txt). That is b29629e's totals plus 11 rows and 39 expectations, run five ways.
