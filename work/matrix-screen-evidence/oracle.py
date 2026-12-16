@@ -8,7 +8,8 @@ factors pulled out. Printed in casim's forms (docs/language.md's matrix at 21de0
 INVERSE's and LINSOLVE's answer as integers over one positive number (no ÷1), a root as k×SQRT(m).
 
     python3 oracle.py           the test lines (tests/matrix-screen-soroban.txt's M lines), one per case
-    python3 oracle.py --check FILE   each M line's expectation in FILE is this oracle's answer for its text
+    python3 oracle.py --check FILE   each M line's expectation in FILE is this oracle's answer for its text, and each
+                                     eigenvector the file expects is one: A×v = λ×v exactly, v not 0 (step 8, §12)
 """
 import sys
 from fractions import Fraction as F
@@ -227,6 +228,108 @@ def stack_line(cid, what, keys, ans):
     return f"{cid} | {what} (oracle.py) | STU {k} | %XEXPR={ans()}"
 
 
+class Q:
+    """a + b×u, u² = D (D 33 for SQRT(33), -1 for i): the field the eigenvectors' entries live in, exactly"""
+    def __init__(self, a, b=0, d=None):
+        self.a, self.b, self.d = F(a), F(b), d
+
+    def _q(self, o):
+        return o if isinstance(o, Q) else Q(o, 0, self.d)
+
+    def _dd(self, o):
+        return self.d if self.d is not None else o.d
+
+    def __add__(self, o):
+        o = self._q(o)
+        return Q(self.a + o.a, self.b + o.b, self._dd(o))
+    __radd__ = __add__
+
+    def __neg__(self):
+        return Q(-self.a, -self.b, self.d)
+
+    def __sub__(self, o):
+        return self + -self._q(o)
+
+    def __rsub__(self, o):
+        return self._q(o) - self
+
+    def __mul__(self, o):
+        o = self._q(o)
+        d = self._dd(o)
+        if self.b and o.b and d is None:
+            raise ValueError("u² unknown")
+        return Q(self.a * o.a + (self.b * o.b * d if self.b and o.b else 0), self.a * o.b + self.b * o.a, d)
+    __rmul__ = __mul__
+
+    def __truediv__(self, o):
+        o = self._q(o)
+        d = self._dd(o)
+        conj = Q(o.a, -o.b, d)
+        n = (o * conj).a
+        r = self * conj
+        return Q(r.a / n, r.b / n, d)
+
+    def __rtruediv__(self, o):
+        return self._q(o) / self
+
+    def zero(self):
+        return self.a == 0 and self.b == 0
+
+    def __eq__(self, o):
+        return (self - o).zero()
+
+
+def entry(t):
+    """one entry of casim's vector text, in Q: integers, p÷q, SQRT(m) (one m a vector), aib (a + b×i)"""
+    import re
+    m = re.fullmatch(r"(-?\d+)i(-?\d+)", t)
+    if m:
+        return Q(int(m.group(1)), int(m.group(2)), -1)
+    roots = set(re.findall(r"SQRT\((\d+)\)", t))
+    assert len(roots) <= 1, t
+    d = int(roots.pop()) if roots else None
+    e = re.sub(r"SQRT\(\d+\)", "R", t).replace("\u00f7", "/")
+    assert re.fullmatch(r"[-+*/()R0-9]*", e), t
+    e = re.sub(r"\d+", lambda m: f"F({m.group(0)})", e)
+    x = eval(e, {"F": F, "R": Q(0, 1, d)})
+    return x if isinstance(x, Q) else Q(x, 0, d)
+
+
+def column(t):
+    """[[a],[b],...] in Q, split at the top level's commas"""
+    assert t.startswith("[[") and t.endswith("]]"), t
+    return [entry(x) for x in t[2:-2].split("],[")]
+
+
+def eigen_ok(a, v):
+    """A×v = λ×v exactly for one λ, and v not 0; λ as Q, or None"""
+    av = [sum((Q(x) * y for x, y in zip(r, v)), Q(0)) for r in a]
+    k = next((i for i, x in enumerate(v) if not x.zero()), None)
+    if k is None:
+        return None
+    lam = av[k] / v[k]
+    return lam if all(p == lam * x for p, x in zip(av, v)) else None
+
+
+def eigen_lines(path):
+    """each line that opens EIGVC's pages and expects a vector (%EIGVEC=k:v, or X after ENTER): its A, its vector"""
+    out = []
+    for l in open(path).read().split("\n"):
+        f = l.split(" | ")
+        if len(f) != 4 or ("MATEIGVC" not in f[2] and "EIGENVECTORS(" not in f[2]):
+            continue
+        a = f[2].split("EQ:", 1)[1].split()[0]
+        a = a[len("EIGENVECTORS("):-1] if a.startswith("EIGENVECTORS(") else a
+        vs = [ex.split(":", 1)[1] for ex in f[3].split() if ex.startswith("%EIGVEC=") and ex != "%EIGVEC=-"]
+        vs += [ex[len("%XEXPR="):] for ex in f[3].split() if ex.startswith("%XEXPR=[[") and "ENTER" in f[2].split()
+               and not any("," in r for r in ex[len("%XEXPR=[["):-2].split("],["))]   # (X a column: ENTER copied a
+                                                # vector; V11's X is A, nothing copied)
+        if vs:                                  # (the refusals' lines expect no vector, and their A isn't one)
+            rows = [[int(x) for x in r.split(",")] for r in a[2:-2].split("],[")]
+            out += [(f[0], rows, v) for v in vs]
+    return out
+
+
 def line(cid, what, name, a, b):
     t = text(name, a, b)
     return f"{cid} | {what} (oracle.py) | STU EQ:{t} CASSIMP | %EQ={answer(name, a, b)} %ERRMSG=none %EQN=2"
@@ -241,7 +344,11 @@ def main():
         bad = [k for k in want if got.get(k) != want[k]]
         print(f"oracle --check: {len(want) - len(bad)}/{len(want)} M, K and G lines are the oracle's" +
               (": differ " + " ".join(bad) if bad else ""))
-        return 1 if bad else 0
+        eig = eigen_lines(sys.argv[2])
+        ebad = [cid for cid, a, v in eig if eigen_ok(a, column(v)) is None]
+        print(f"oracle --check: {len(eig) - len(ebad)}/{len(eig)} expected eigenvectors are A's (A×v = λ×v, v not 0)" +
+              (": not " + " ".join(ebad) if ebad else ""))
+        return 1 if bad or ebad or not eig else 0
     for c in CASES:
         print(line(*c))
     for c in STACK:

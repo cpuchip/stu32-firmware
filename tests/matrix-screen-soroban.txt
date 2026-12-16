@@ -185,3 +185,12 @@ V18 | the typed EIGENVECTORS( opens the same pages from the list | STU EQ:EIGENV
 V19 | ...and ENTER there copies the vector, the list left | STU EQ:EIGENVECTORS([[2,1],[1,2]]) CASSIMP SST ENTER | %XEXPR=[[1],[-1]] %STEPK=-
 V20 | C leaves, nothing changed | STU EQ:[[2,1],[1,2]] EQDROP MATEIGVC SST C | %STEPK=- %XEXPR=[[2,1],[1,2]]
 V21 | STEPS doesn't reopen them (no steps of its own) | STU EQ:[[2,1],[1,2]] EQDROP MATEIGVC C CASSTEPS | %STEPK=-
+# Step 8's fix (§5.1: MATRIX is reached from EQN's list too): from the list the MATRIX keys act on the stack, as from
+# X's bar; done, the list is left (083's →X); refused, nothing changed. Found preparing the board run: with a number in
+# X there is no bar, so the list's CAS ring was the only way to NEW, and it said NOT IN EQN
+Q01 | NEW from the list (a number in X): the editor, the list left; DONE puts the matrix on X | STU EQ:X^2 MATNEW 1 2 3 ENTER 4 ENTER | %EQNMODE=0 %XEXPR=[[3,4]] %EQN=1
+Q02 | DET from the list on X's matrix: the answer in X, the list left | STU EQ:[[1,2],[3,4]] EQDROP EQN MATDET | %EQNMODE=0 X=-2
+Q03 | refused from the list: its message, the list kept, nothing changed | STU 5 EQN MATDET | ERR %ERRMSG=SIZE_MISMATCH %EQNMODE=1 X=5
+Q04 | while an equation is typed, nothing | STU EQ:X^2 1 MATNEW | %EQNMODE=1 %MATED=none
+Q05 | EIGVC from the list: its pages, the list left | STU EQ:[[2,1],[1,2]] EQDROP EQN MATEIGVC | %EQNMODE=0 %STEPK=1 %STEPN=3
+Q06 | the editor's bar keys from the list still say NOT IN EQN | STU EQ:X^2 MATDONE | ERR %ERR=NOT_IN_EQN %EQNMODE=1

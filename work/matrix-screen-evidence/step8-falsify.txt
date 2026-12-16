@@ -1,0 +1,32 @@
+# step 8's falsify runs
+## 1. the eigenvector check (oracle.py --check), on a copy of the file with three vectors planted wrong:
+##    V05 (3-SQRT(33))÷4 -> ÷2, V15 0i1 -> 0i2, V19 [[1],[-1]] -> [[1],[0]]
+oracle --check: 45/45 M, K and G lines are the oracle's
+oracle --check: 7/10 expected eigenvectors are A's (A×v = λ×v, v not 0): not V05 V15 V19
+rc=1
+## restored (the file itself):
+oracle --check: 45/45 M, K and G lines are the oracle's
+oracle --check: 10/10 expected eigenvectors are A's (A×v = λ×v, v not 0)
+rc=0
+## 2. the list fix: the list kept after a matrix key succeeds (core/calc.c eqn_key, eqn_mode not cleared)
+FAIL Q01: expected %EQNMODE=0, got 1
+FAIL Q02: expected %EQNMODE=0, got 1
+FAIL Q05: expected %EQNMODE=0, got 1
+tests/matrix-screen-soroban.txt: 172/175 vectors, 323/326 expectations
+## 3. the list fix undone: the matrix keys not allowed in Equation mode (NOT IN EQN, as before; the case labels removed, the return kept)
+FAIL Q01: 1 operation(s) returned an error
+FAIL Q01: expected %EQNMODE=0, got 1
+FAIL Q01: expected %XEXPR=[[3,4]], got none
+FAIL Q01: expected %EQN=1, got 3
+FAIL Q02: 1 operation(s) returned an error
+FAIL Q02: expected %EQNMODE=0, got 1
+FAIL Q02: expected real X=-2, got a complex number
+FAIL Q03: expected %ERRMSG=SIZE_MISMATCH, got none
+FAIL Q04: 1 operation(s) returned an error
+FAIL Q05: 1 operation(s) returned an error
+FAIL Q05: expected %EQNMODE=0, got 1
+FAIL Q05: expected %STEPK=1, got -
+FAIL Q05: expected %STEPN=3, got -
+tests/matrix-screen-soroban.txt: 170/175 vectors, 317/326 expectations
+## restored:
+tests/matrix-screen-soroban.txt: 175/175 vectors, 326/326 expectations

@@ -11,7 +11,7 @@
  * CRC of rows 21-205 of the frame screen_render draws, as the board's; each `expect framecrc` reads the latest one. A
  * current script matches at least one frame and has a control: a "# CONTROL" line, then a framecrc expect before the next
  * send, which must differ. A retirement names its unit (digits) and a reason after the colon (abacus #12105).
- * X, BENCH and the waits and expects other than framecrc read the board and change nothing; a current script that sends
+ * X, BENCH (T371: FRAMEBENCH, KEYTIME) and the waits and expects other than framecrc read the board and change nothing; a current script that sends
  * anything else can't be replayed and fails. `expect ver=` is ignored: the header carries the status. */
 #include <stdio.h>
 #include <stdlib.h>
@@ -142,7 +142,8 @@ static int replay(const char *path)
         } else if (!strcmp(s, "FRAMECRC")) {
             got = frame_crc();
             framed = 1;
-        } else if (strcmp(s, "X") && strcmp(s, "BENCH")) {
+        } else if (strcmp(s, "X") && strcmp(s, "BENCH") && strcmp(s, "FRAMEBENCH") && strcmp(s, "KEYTIME")) {   /* (T371:
+                                                   the board's timings, which change nothing) */
             printf("standin_replay: %s:%d: FAIL: can't replay \"%s\"\n", path, n, line);
             bad++;
         }

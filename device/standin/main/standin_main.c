@@ -57,6 +57,7 @@
 #define EXIO_LCD_RST (1u << 3)
 #define GT911_ADDR 0x5D
 
+static volatile bool keytime;          /* T371: the console's KEYTIME, each key's time printed */
 enum { EV_KEY = 0, EV_OP, EV_DUMP, EV_SAVE, EV_WIPE, EV_RESTART, EV_TOUCHED, EV_BENCH, EV_TIME, EV_POWBENCH,
        EV_KEYUP, EV_TBLBENCH, EV_GRBENCH, EV_FRAMEBENCH, EV_FRAMECRC,
        EV_POLBENCH, EV_ZOOMBENCH, EV_CASBENCH, EV_DIFFBENCH, EV_FNBENCH, EV_HPBENCH, EV_PROGBENCH, EV_EQNBENCH, EV_OPBENCH,
@@ -1135,6 +1136,11 @@ static void console_task(void *arg)
             e = (event){EV_KEYUP, atoi(line + 1), 0};
         } else if (!strcmp(line, "PRGM")) e = (event){EV_OP, AB_PRGM, 0};   /* until the menus: #3866 */
         else if (!strcmp(line, "X")) e.kind = EV_DUMP;
+        else if (!strcmp(line, "KEYTIME")) {    /* T371: each key's time printed after it, on or off */
+            keytime = !keytime;
+            printf("keytime: %s\n", keytime ? "on" : "off");
+            continue;
+        }
         else if (!strcmp(line, "SAVE")) e.kind = EV_SAVE;
         else if (!strcmp(line, "WIPE")) e.kind = EV_WIPE;
         else if (!strcmp(line, "RESTART")) e.kind = EV_RESTART;
@@ -1184,7 +1190,10 @@ static void calc_task(void *arg)
         if (got && ev.kind == EV_KEY) {
             printf("key %d\n", ev.a);
             memory_clear_msg = false;
+            int64_t k0 = esp_timer_get_time();
             app_key(&app, ev.a, now);
+            if (keytime)                        /* T371 (§10, §11): each key's own time, the app's and the core's (no draw) */
+                printf("keytime %d: %lld us\n", ev.a, (long long)(esp_timer_get_time() - k0));
         } else if (got && ev.kind == EV_KEYUP) {
             printf("key %d up\n", ev.a);
             app_key_up(&app, ev.a, now);

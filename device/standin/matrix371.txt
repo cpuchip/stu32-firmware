@@ -1,0 +1,222 @@
+# T371 on the stand-in (work/matrix-screen.md §12, its build's step 8): the matrix screen through the keys, and its
+# times. From MEMORY CLEAR, STU set (C C, MODE, STU, C, as 095), KEYTIME on (each key's time after it: the app's and
+# the core's work, without the draw; FRAMEBENCH times 50 full frames, the draw and the blit):
+# - EQN, the list's CAS, ▸ ▸ ▸ to MATRIX, NEW (the list left), 2 2, the cells 2 1 1 2 with ENTER: [[2,1],[1,2]] on X,
+#   MATRIX's bar (soft1=NEW), the frame; FRAMEBENCH (X's matrix drawn);
+# - X's bar ▸ ▸ EIGVC: page 1 (soft1=▲), its frame; ▼ to page 2, its frame; FRAMEBENCH (a vector page); ENTER: the
+#   vector [[1],[-1]] in X;
+# - NEW from X's bar, 4 4, the 4×4 of two 2×2 blocks, each cell with ENTER (the last one DONE, through the matrix call);
+#   ▸ ▸ EIGVC and ▼ ▼ (each page's time: casim works the whole answer again for each), ▼ back to page 1, ▼ and ▶: page
+#   2 with the second vector chosen, its frame (screen_test's 82, rows 21-205); C;
+# - INV from MATRIX's bar on the 4×4 (§11: a 4×4 inverse end to end), its answer; LASTx, ▸ ▸ EIGEN on the 4×4, its
+#   report; C;
+# - EDIT on the 4×4: the editor's 16 cells, its frame and FRAMEBENCH (§11: the editor's draw on a 4×4); C, X kept;
+# - the calc task's stack low-water mark, no lower than the deep paths' (8,188 B free), and a control that must FAIL.
+# replay: current
+wait : heap internal 30
+sleep 3
+send WIPE
+expect wipe: both slots erased
+send RESTART
+expect load: no image: MEMORY CLEAR 30
+wait READY 30
+send KEYTIME
+expect keytime: on 10
+send K42
+sleep 0.25
+send K42
+sleep 0.25
+send K36
+sleep 0.25
+send K18
+sleep 0.25
+send K2
+sleep 0.25
+send K42
+sleep 0.25
+send K30
+sleep 0.25
+send K43
+sleep 0.25
+send K4
+sleep 0.25
+send K5
+sleep 0.25
+send K5
+sleep 0.25
+send K5
+sleep 0.25
+send K0
+sleep 0.25
+send K38
+sleep 0.25
+send K38
+sleep 0.25
+send K38
+sleep 0.25
+send K18
+sleep 0.25
+send K37
+sleep 0.25
+send K18
+sleep 0.25
+send K37
+sleep 0.25
+send K18
+sleep 0.25
+send K38
+sleep 0.25
+send K18
+sleep 0.25
+send X
+expect state: X='[[2,1],[1,2]]' 10
+expect soft1=NEW 10
+send FRAMECRC
+expect framecrc: rows 21-205 BE9F37E1 10
+send FRAMEBENCH
+wait framebench: 30
+send K5
+sleep 0.25
+send K5
+sleep 0.25
+send K3
+sleep 0.25
+send X
+expect soft1=▲ 10
+send FRAMECRC
+expect framecrc: rows 21-205 FD53EF9E 10
+send K1
+sleep 0.25
+send FRAMECRC
+expect framecrc: rows 21-205 A37B8CD8 10
+send FRAMEBENCH
+wait framebench: 30
+send K18
+sleep 0.25
+send X
+expect state: X='[[1],[-1]]' 10
+send K0
+sleep 0.25
+send K31
+sleep 0.25
+send K31
+sleep 0.25
+send K37
+sleep 0.25
+send K18
+sleep 0.25
+send K38
+sleep 0.25
+send K18
+sleep 0.25
+send K43
+sleep 0.25
+send K18
+sleep 0.25
+send K43
+sleep 0.25
+send K18
+sleep 0.25
+send K39
+sleep 0.25
+send K18
+sleep 0.25
+send K31
+sleep 0.25
+send K18
+sleep 0.25
+send K43
+sleep 0.25
+send K18
+sleep 0.25
+send K43
+sleep 0.25
+send K18
+sleep 0.25
+send K43
+sleep 0.25
+send K18
+sleep 0.25
+send K43
+sleep 0.25
+send K18
+sleep 0.25
+send K37
+sleep 0.25
+send K18
+sleep 0.25
+send K38
+sleep 0.25
+send K18
+sleep 0.25
+send K43
+sleep 0.25
+send K18
+sleep 0.25
+send K43
+sleep 0.25
+send K18
+sleep 0.25
+send K39
+sleep 0.25
+send K18
+sleep 0.25
+send K31
+sleep 0.25
+send K18
+sleep 0.25
+send X
+expect state: X='[[1,2,0,0],[3,4,0,0],[0,0,1,2],[0,0,3,4]]' 10
+send K5
+sleep 0.25
+send K5
+sleep 0.25
+send K3
+sleep 0.25
+send K1
+sleep 0.25
+send K1
+sleep 0.25
+send K1
+sleep 0.25
+send K1
+sleep 0.25
+send K3
+sleep 0.25
+send FRAMECRC
+expect framecrc: rows 21-205 BC7550E3 10
+send K42
+sleep 0.25
+send X
+expect state: X='[[1,2,0,0],[3,4,0,0],[0,0,1,2],[0,0,3,4]]' 10
+send K4
+sleep 0.25
+send X
+expect state: X='[[-4,2,0,0],[3,-1,0,0],[0,0,-4,2],[0,0,3,-1]]÷2' 10
+send K30
+sleep 0.25
+send K18
+sleep 0.25
+send K5
+sleep 0.25
+send K5
+sleep 0.25
+send K2
+sleep 0.25
+send X
+expect rep=SOLVED: X=(5-SQRT(33))÷2 (MULT 2); X=(5+SQRT(33))÷2 (MULT 2) | 10
+send K42
+sleep 0.25
+send K1
+sleep 0.25
+send FRAMECRC
+expect framecrc: rows 21-205 B43A69B3 10
+send FRAMEBENCH
+wait framebench: 30
+send K42
+sleep 0.25
+send X
+expect state: X='[[1,2,0,0],[3,4,0,0],[0,0,1,2],[0,0,3,4]]' 10
+expect-min stack-free 8188 10
+# CONTROL: must FAIL
+expect framecrc: rows 21-205 00000000 3

@@ -396,3 +396,43 @@ the new checks and frames. **Measured:** `make test` rc 0, 23,062/23,062 vectors
 - **▶ not moving** failed V05, V06 and V08. V07 can't fail that way: it goes ▶ then ◀ ◀ and ends on the first.
 - **ENTER copying λ** failed V03, V08 and V19.
 - **The box not drawn** failed frame 82.
+
+### Step 8: the checks, the board
+
+**A fix found writing the board script (§5.1):** MATRIX is the CAS ring's fourth page, and the ring is reached from
+X's bar *and* from EQN's list. From the list, every matrix key said NOT IN EQN. With a number in X there is no matrix
+bar, so the list's ring was the only way to NEW, and it was shut. Now, from the list, the fourteen matrix keys act on the
+stack as from X's bar. When one succeeds, the list is left so the answer is seen in X (083's →X rule). A refusal shows
+its message and keeps the list, nothing changed. While an equation is being typed they do nothing. The editor's own bar
+keys (◀ ▶ ▲ ▼ DONE, the size keys) still say NOT IN EQN. Q01-Q06; falsified twice (step8-falsify.txt 2 and 3).
+
+**§12's eigenvector check (oracle.py, new):**
+- Every vector the file expects (each `%EIGVEC`, and X after ENTER copies one) is checked: A×v = λ×v exactly, v not 0.
+  The arithmetic is in Q(√d), with d from the vector's own text (33, or −1 for `aib`), and no casim.
+- **10/10.** λ comes out (5−√33)/2 on V05-V08, (5+√33)/2 on V10, 1 or 3 on the 2×2, −i on V15.
+- **Falsified** (step8-falsify.txt 1): three planted wrong vectors (V05, V15, V19) failed exactly those three.
+- **Its limit:** a true eigenvector of A filed under the wrong page's λ would pass. That pairing rests on the V lines'
+  own expectations (V02's page text, V09's EVAL).
+- §12's other checks ran at their steps: the M lines' fractions oracle and the plant of four (step 1), CASIM_COMPLEX
+  dropped (step 1), the Y/X swap in LSOLV (step 4).
+
+**The board script, device/standin/matrix371.txt** (`# replay: current`, so `make test` replays its five frames on the
+host):
+- the keys from MEMORY CLEAR;
+- NEW from the list's ring, 2×2 typed;
+- EIGVC's pages, ENTER of a vector;
+- a 4×4 typed, its pages, ▼ around and ▶ to the second vector;
+- INV of the 4×4, LASTx, EIGEN of the 4×4;
+- EDIT of the 4×4.
+- Its 4×4 vector page's CRC (BC7550E3) is screen_test's frame 82, computed from the PNG apart from the replay.
+- **New on the stand-in's console:** `KEYTIME` (each key's time printed after it: the app's and the core's work, not the
+  draw). The host replay skips it, as it does X and BENCH, and now FRAMEBENCH too.
+
+**Census** against step 7's (step8-make-test.txt):
+- the matrix file, 169 -> 175 vectors (Q01-Q06), and oracle.py's new eigenvector line (10/10);
+- standin_replay, 53 -> 54 scripts (matrix371.txt, 5 of 5 frames and its control);
+- **help_test 903,068 -> 903,008 checks (−60), the list fix's.** Its sweep reaches different states, since a matrix
+  key from the list now acts where it refused. Measured, not inferred: with the fix's case labels taken out,
+  help_test gives 903,068 again; put back, 903,008. Its 339 entries are all still reached.
+- Nothing else moved; 0 ignored errors. **Measured:** `make test` rc 0, 23,068/23,068 vectors and 62,866/62,866
+  expectations.

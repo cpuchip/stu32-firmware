@@ -4379,6 +4379,9 @@ static bool eqn_handles(ab_op op)
     case AB_SST: case AB_BST: case AB_KBKSP: case AB_KLEFT: case AB_KRIGHT: case AB_EQDROP: case AB_EQSTORE:
     case AB_CASEVAL:                            /* (094: outside the report, nothing) */
     case AB_CASSTEPS:                           /* (095) */
+    case AB_MATNEW: case AB_MATEDIT: case AB_MATDET: case AB_MATTRN: case AB_MATINV: case AB_MATRANK:    /* (T371) */
+    case AB_MATRREF: case AB_MATLSOLVE: case AB_MATDOT: case AB_MATCROSS: case AB_MATNORM: case AB_MATPROJ:
+    case AB_MATEIGEN: case AB_MATEIGVC:
         return true;
     default:
         return false;
@@ -4432,6 +4435,14 @@ static abn_status eqn_key(ab_calc *c, ab_op op, int arg)
     case AB_CASQUOT: case AB_CASGCD: case AB_CASCANCL: case AB_CASSUM:
         if (c->eqn_typing) return ABN_OK;           /* the list's keys (CAS 004, 048, 056, 070) */
         return cas_key(c, op, arg);
+    case AB_MATNEW: case AB_MATEDIT: case AB_MATDET: case AB_MATTRN: case AB_MATINV: case AB_MATRANK:
+    case AB_MATRREF: case AB_MATLSOLVE: case AB_MATDOT: case AB_MATCROSS: case AB_MATNORM: case AB_MATPROJ:
+    case AB_MATEIGEN: case AB_MATEIGVC:
+        /* T371 (§5.1: MATRIX is reached from the list's CAS too): the keys act on the stack, as from X's bar; done,
+           the list is left so the answer is seen in X (083's →X); refused, nothing changed. While typed, nothing */
+        if (c->eqn_typing) return ABN_OK;
+        if ((st = do_key(c, op, arg)) == ABN_OK) c->eqn_mode = false;
+        return st;
     case AB_KINF:                               /* unit 070: ∞, only as Σ's upper bound (the bar shows it there) */
         if (c->eqn_typing && c->cas_def && c->cas_def_sum && c->cas_def_step == 2) ed_insert(c, "\xe2\x88\x9e", 0);
         return ABN_OK;
