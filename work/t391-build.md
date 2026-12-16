@@ -121,3 +121,29 @@ frame, above.)
   21 developer test binaries.
 - **The containers** (u109-container-peak.txt): 5 through the shim, 28 samples, summed peak 908.6 MiB, none left.
 - **Not run: the board.** cas088's script changed only its expected CRC, which the host replay checks.
+
+## After abacus's read (#24685): a prompt's X carries the prompted letter's bit
+
+**The fault, a false exact:** a rounded letter kept at an equation's prompt (no value typed) read exact. The key that
+brings a prompt up (XEQ, ENTER or SOLVE on an equation, R/S to the next letter, a program stopping at INPUT) puts the
+letter's value in X. Then that key's own mark took over: the evaluation's flag on the equation route, a run's end, a
+solver's. R/S stored the wrong bit back into the letter, and the answer read exact (STU 3 INV IP 2 + STO:X CLX EQ:4×X
+XEQ RS: 8, E). On 2454e31 the bit was lost the same way, but the run's-end mark made the answer rounded, hiding it.
+- The other direction, also measured: an exact letter at SOLVE's or INPUT's prompt came back rounded after an R/S with
+  nothing typed. That's a false ≈ (G12, G15).
+- **Now** mark_end, after the key's own mark, gives X the prompted letter's bit when this key brought the prompt up
+  (no prompt before it, or R/S). A key typed at a prompt marks X as any key does: E07, the rounded 2 worked out at the
+  prompt, stays R.
+- **Tests:** G01-G15 cover both directions, the first and the second letter of two, ENTER for XEQ, INPUT and SOLVE.
+  Which fail where: u109b-fails-before.txt.
+- **Mutation h** (u109-falsify.txt): the override removed fails G01-G06, G12, G14 and G15, exactly the lines that fail
+  on f3fcb3e. Restored, all pass.
+- **make test** (u109b-make-test.txt): rc 0, 23,200/23,200 vectors and 63,161/63,161 expectations; only the 109 file
+  moved, and the device check's time. clang-check (u109b-clang-check.txt): 76 files, 0 failing.
+- **No calc field added.** mark_pre, on ab_do_arg's stack, gained a bool (prompt0). It is 176 B before and after on the
+  host, because the fourth bool sits in the padding after the other three. D68 was not rerun, as abacus allowed for a
+  fix that adds no field.
+
+**Recorded, not changed (abacus #24685):** the equation list holds text and no bit. So a rounded matrix or number sent
+there with →EQN comes back exact when it's brought back or worked from the list. 096 already had that for numbers;
+with unit 109 it now reaches DET, SOLVE and the other CAS keys worked from the list.

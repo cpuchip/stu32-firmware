@@ -23,3 +23,9 @@
 ## restored
   tests/109-soroban.txt: 51/51 vectors, 99/99 expectations
   tests/109-decimal.txt: 15/15 vectors, 24/24 expectations
+
+## mutation h: the prompt's X marked by the key again (mark_end's override removed)
+FAIL G01 FAIL G02 FAIL G03 FAIL G04 FAIL G05 FAIL G06 FAIL G12 FAIL G14 FAIL G15 
+tests/109-soroban.txt: 57/66 vectors, 112/121 expectations
+## restored
+tests/109-soroban.txt: 66/66 vectors, 121/121 expectations

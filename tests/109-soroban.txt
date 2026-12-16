@@ -62,3 +62,24 @@ C03 | SIMP on a selected rounded row reads the copy's bit | STU 3 INV IP 1 + EQ:
 C04 | SIMP on a selected exact row, with a rounded X: exact | STU EQ:X+X EQDROP 3 INV SEL 2 CASSIMP | %XEXPR=2×X %ROUNDED-X=E
 C05 | ENTER on EIGVC's eigenvalue page changes nothing: X keeps its bit (it became R) | STU EQ:[[2,1],[1,2]] EQDROP MATEIGVC ENTER | %STEPK=1 %ROUNDED-X=E
 C06 | the same with a rounded X and pages opened from the list: X keeps R (the guard; without it the page's exact origin made X exact) | STU 3 INV EQ:EIGENVECTORS([[2,1],[1,2]]) CASSIMP ENTER | %STEPK=1 %ROUNDED-X=R
+# abacus #24685: a prompt's X carries the prompted letter's bit. The key that brings a prompt up (XEQ, ENTER or SOLVE on
+# an equation, R/S to the next letter, a program stopping at INPUT) marked X by its own flag, a run's end or a solver's,
+# so a rounded letter read exact at its prompt, R/S stored that back, and the answer read exact (the false exact); an
+# exact letter at SOLVE's or INPUT's prompt came back rounded. G01-G06, G12, G14 and G15 fail on f3fcb3e; G07 and G08
+# (the second letter) passed there already, as unit 109's R/S between prompts kept the letter's bit. On 2454e31 G01,
+# G03, G09-G12, G14 and G15 fail (there the run's-end mark made G02's answer R, hiding the lost bit).
+G01 | a rounded X kept at its prompt: X reads R | STU 3 INV IP 2 + STO:X CLX EQ:4×X XEQ | %STOP=INPUT:X %ROUNDED-X=R
+G02 | then R/S: 8, rounded | STU 3 INV IP 2 + STO:X CLX EQ:4×X XEQ RS | %ROUNDED-X=R
+G03 | and the letter keeps its bit | STU 3 INV IP 2 + STO:X CLX EQ:4×X XEQ RS RCL:X | %ROUNDED-X=R
+G04 | 3×X at a kept 1÷3: rounded | STU 3 INV STO:X CLX EQ:3×X XEQ RS | %ROUNDED-X=R
+G05 | A+B, the first letter rounded and kept, B typed 1: rounded | STU 3 INV IP 2 + STO:A CLX EQ:A+B XEQ RS 1 RS | %ROUNDED-X=R
+G06 | ENTER in place of XEQ: the same | STU 3 INV IP 2 + STO:X CLX EQ:4×X ENTER RS | %ROUNDED-X=R
+G07 | A+B, the second letter rounded and kept: its prompt R, the answer R | STU 3 INV IP 2 + STO:B CLX EQ:A+B XEQ 1 RS | %STOP=INPUT:B %ROUNDED-X=R
+G08 | the same, then R/S: rounded | STU 3 INV IP 2 + STO:B CLX EQ:A+B XEQ 1 RS RS | %ROUNDED-X=R
+G09 | the other way: an exact X kept, a rounded X on the stack: 8, exact, and X stays exact | STU 2 STO:X 3 INV EQ:4×X XEQ RS RCL:X | %ROUNDED-X=E %ROUNDED-Y=E
+G10 | the second letter exact and kept, the first typed: exact | STU 2 STO:B 3 INV EQ:A+B XEQ 1 RS RS | X=3 %ROUNDED-X=E
+G11 | a rounded letter's prompt answered by typing 2: exact, and the letter exact | STU 3 INV IP 2 + STO:X CLX EQ:4×X XEQ 2 RS RCL:X | %ROUNDED-X=E %ROUNDED-Y=E
+G12 | a program's INPUT, R/S with nothing typed: an exact letter stays exact (it became R) | STU 2 STO:A CLX PRGM CLPGM LBL:C INPUT:A RTN PRGM XEQ:C RS RCL:A | %ROUNDED-X=E
+G13 | the same with a rounded letter: stays rounded | STU 3 INV IP 2 + STO:A CLX PRGM CLPGM LBL:C INPUT:A RTN PRGM XEQ:C RS RCL:A | %ROUNDED-X=R
+G14 | INPUT's prompt shows the letter's bit | STU 2 STO:A CLX PRGM CLPGM LBL:C INPUT:A RTN PRGM XEQ:C | %STOP=INPUT:A %ROUNDED-X=E
+G15 | SOLVE's prompt, R/S with nothing typed: an exact letter stays exact (it became R); the root stays rounded | STU 2 STO:A CLX EQ:A×X=6 SOLVE:X RS RCL:A | %ROUNDED-X=E %ROUNDED-Y=R

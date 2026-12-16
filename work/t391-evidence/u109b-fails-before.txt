@@ -1,0 +1,4 @@
+## 2454e31's vectors binary (a scratch worktree) on tests/109-soroban.txt: the G lines
+FAIL G01 FAIL G03 FAIL G09 FAIL G10 FAIL G11 FAIL G12 FAIL G14 FAIL G15 
+## f3fcb3e's vectors binary (a scratch worktree) on tests/109-soroban.txt: the G lines
+FAIL G01 FAIL G02 FAIL G03 FAIL G04 FAIL G05 FAIL G06 FAIL G12 FAIL G14 FAIL G15 

@@ -5498,6 +5498,8 @@ typedef struct {
     ab_val x, y;
     bool view, rep_rnd, eqn_eval;   /* unit 109: a report or EIGVC's pages open, their answers' bit; an equation's prompt
                                        from the keyboard (ENTER's or XEQ's evaluation, not SOLVE's, ∫'s or a program's) */
+    bool prompt0;                   /* unit 109 (abacus #24685): a prompt (an equation's, SOLVE's, ∫'s or INPUT's) was
+                                       showing when the key began */
 } mark_pre;
 
 static void mark_begin(const ab_calc *c, mark_pre *m)
@@ -5511,6 +5513,7 @@ static void mark_begin(const ab_calc *c, mark_pre *m)
     m->view = c->cas_rep[0] || pages;
     m->rep_rnd = pages ? c->step_src_rnd || c->step_dec : c->cas_rep_rnd;
     m->eqn_eval = c->stop == AB_STOP_INPUT && (c->eqn_pending == 1 || c->eqn_pending == 2) && !c->running && !c->active;
+    m->prompt0 = c->stop == AB_STOP_INPUT;
     abn_round_clear();
 }
 
@@ -5593,7 +5596,21 @@ static bool same_val(const ab_val *a, const ab_val *b)
            !memcmp(&a->im, &b->im, sizeof a->im) && !memcmp(&a->p3, &b->p3, sizeof a->p3);
 }
 
+static void mark_end_key(ab_calc *c, ab_op op, int arg, abn_status st, const mark_pre *m);
+
+/* Unit 109 (abacus #24685): a key that brings a prompt up (XEQ, ENTER or SOLVE on an equation, R/S to the next letter, a
+   program stopping at INPUT) shows the prompted letter's value in X, and that value carries the letter's bit. The key's
+   own mark (an evaluation's flag, a run's or a solver's end) said nothing about it, and R/S then stored the wrong bit
+   back: a rounded letter came back exact, and an exact one rounded. A key typed at a prompt marks X as any key does */
 static void mark_end(ab_calc *c, ab_op op, int arg, abn_status st, const mark_pre *m)
+{
+    mark_end_key(c, op, arg, st, m);
+    if ((st != ABN_OK && st != ABN_CLAMPED) || c->prgm || c->entry.active || c->cpart || c->vlen) return;
+    if (c->stop == AB_STOP_INPUT && (!m->prompt0 || op == AB_RS) && c->stop_var >= 0 && c->stop_var <= 26)
+        c->x.rounded = c->var[c->stop_var].rounded;
+}
+
+static void mark_end_key(ab_calc *c, ab_op op, int arg, abn_status st, const mark_pre *m)
 {
     if ((st != ABN_OK && st != ABN_CLAMPED) || c->prgm || c->entry.active || c->cpart || c->vlen) return;
     bool seen = abn_round_seen() || st == ABN_CLAMPED;
