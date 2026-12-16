@@ -4032,6 +4032,7 @@ static void cas_report_open(ab_calc *c, const char *out, bool eig, int model, bo
                                                    complex numbers, so not there) */
     snprintf(c->cas_rep, sizeof c->cas_rep, "%s", out);
     c->cas_row = 0;
+    c->cas_rep_eig = eig;
     c->cas_rep_row = onx ? c->x.row : 0;       /* unit 094: what the answer's row links to (none from the list) */
 }
 #endif
@@ -6037,6 +6038,9 @@ static int cas_cplx_at(const char *r, int len)
 bool ab_cas_row(const ab_calc *c, int i, char *out, int size)
 {
     const char *r = c->cas_rep, *p = strstr(r, ": ");
+    if (!p && !strncmp(r, "PARTIAL", 7)) p = strstr(r, "; ");     /* T371 (§9): EIGENVALUES's "PARTIAL, DEGREE 3 LEFT;
+                                                   X^3-…=0" has no ": ", its polynomial a row of its own (solve's own
+                                                   PARTIAL lines have no "; " either: none moves) */
     if (!r[0] || i < 0) return false;
     int len = p ? (int)(p - r) : (int)strlen(r), d = cas_cplx_at(r, len);
     bool own = d >= 0 && !(d == 8 && strncmp(r, "SOLVED", 6) == 0);     /* the note on a row of its own */
@@ -6126,6 +6130,14 @@ static bool casrep_key(ab_calc *c, ab_op op, abn_status *st)
         int pos;
         if (c->cas_row == 0 || !ab_cas_row(c, c->cas_row, row, sizeof row) || (eq = strchr(row, '=')) == NULL)
             return true;
+        if (c->cas_rep_eig && strncmp(row, "X=", 2)) {  /* T371 (§9, A8): the characteristic polynomial's row: ENTER puts
+                                                   it in the equation list as →EQN does (STU's, after the shown entry,
+                                                   the stack shown), for the numeric SOLVE; EVAL has no value there */
+            if (op != AB_ENTER) return true;
+            if ((*st = eqn_insert(c, row)) != ABN_OK) return true;
+            c->cas_rep[0] = '\0';
+            return true;
+        }
         if ((mult = strstr(eq, " (MULT")) != NULL) *mult = '\0';
 #ifdef AB_CASIM
         if (op == AB_ENTER) {                   /* unit 094: the copy (MEMORY FULL: nothing changed, the view stays) */

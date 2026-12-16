@@ -1,0 +1,8 @@
+# step 6's falsify runs (each a mutation of core/calc.c, then restored)
+# a: ab_cas_row without the PARTIAL split (the whole line one row)
+# b: ENTER and EVAL on the polynomial's row as on a root's (its =0 read as a value)
+## mutation a
+FAIL R01 FAIL R02 FAIL R03 FAIL R04 FAIL R05 FAIL R08 FAIL R09 tests/matrix-screen-soroban.txt: 141/148 vectors, 258/267 expectations
+## mutation b
+FAIL R04 FAIL R05 FAIL R07 FAIL R08 tests/matrix-screen-soroban.txt: 144/148 vectors, 260/267 expectations
+## restored: matrix-screen-soroban 148/148, 267/267

@@ -421,6 +421,8 @@ typedef struct {
     char cas_rep[AB_EQN_LEN];   /* unit 048: SOLVE's report, casim's line, while its view is open, else ""; not in the
                                image (abacus #5267) */
     int8_t cas_row;         /* unit 048: the report's row under the cursor: 0 the status, then a root each */
+    bool cas_rep_eig;       /* T371 (§9): the report is EIGENVALUES's (its rows are roots, or the characteristic
+                               polynomial, which ENTER puts in the list); set as each report opens */
     uint32_t cas_rep_row;   /* unit 094: the row the report's SOLVE read (X's on the stack, 0 from the list), which the
                                answer's row links to; with the report, not in the image */
     uint8_t eqn_note[AB_EQN_MAX + 2];   /* unit 057 (#5670 rule 1): each equation's label (AB_NOTE_*, 0 none), moved

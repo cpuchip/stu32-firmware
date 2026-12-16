@@ -151,3 +151,14 @@ P32 | other keys do nothing in the editor | STU 7 MATNEW 1 1 SIN + PI | %MATED=1
 P33 | an image's load closes it (its draft is RAM only) | STU 7 MATNEW 2 2 5 SAVE LOAD | %MATED=none X=7
 P34 | 35s mode: STU ONLY, nothing opened | MODE35 MATNEW | ERR %ERR=STU_ONLY %MATED=none
 P35 | the bar's keys outside the editor do nothing | STU 7 MATDONE MATLEFT MAT+ROW | X=7 %MATED=none
+# Step 6, EIGEN's report (§9, A8): the PARTIAL line's rows; ENTER on the characteristic polynomial puts it in the list
+R01 | PARTIAL with no root: the status, then the polynomial, two rows | STU EQ:[[1,2,3],[4,5,6],[7,8,10]] EQDROP MATEIGEN | %CASROW=PARTIAL,_DEGREE_3_LEFT %CASREP=PARTIAL,_DEGREE_3_LEFT;_X^3-16×X^2-12×X+3=0
+R02 | ▼ to the polynomial's row | STU EQ:[[1,2,3],[4,5,6],[7,8,10]] EQDROP MATEIGEN SST | %CASROW=X^3-16×X^2-12×X+3=0
+R03 | ▼ again wraps to the status: two rows only | STU EQ:[[1,2,3],[4,5,6],[7,8,10]] EQDROP MATEIGEN SST SST | %CASROW=PARTIAL,_DEGREE_3_LEFT
+R04 | ENTER on it: the equation in the list, the report closed, X the matrix still | STU EQ:[[1,2,3],[4,5,6],[7,8,10]] EQDROP MATEIGEN SST ENTER | %CASREP=none %EQ=X^3-16×X^2-12×X+3=0 %EQN=2 %XEXPR=[[1,2,3],[4,5,6],[7,8,10]]
+R05 | EVAL on it: nothing (it has no value), the report open | STU EQ:[[1,2,3],[4,5,6],[7,8,10]] EQDROP MATEIGEN SST CASEVAL | %CASROW=X^3-16×X^2-12×X+3=0 %EQN=1
+R06 | a root, then the polynomial (": " already split it): ENTER on the root copies it | STU EQ:[[1,0,0,0],[0,1,2,3],[0,4,5,6],[0,7,8,10]] EQDROP MATEIGEN SST ENTER | X=1 %CASREP=none
+R07 | ...and ENTER on the polynomial's row puts it in the list, not its 0 into X | STU EQ:[[1,0,0,0],[0,1,2,3],[0,4,5,6],[0,7,8,10]] EQDROP MATEIGEN SST SST ENTER | %EQ=X^4-17×X^3+4×X^2+15×X-3=0 %XEXPR=[[1,0,0,0],[0,1,2,3],[0,4,5,6],[0,7,8,10]]
+R08 | the list's equation: the numeric SOLVE finds a root from a guess of 17 | STU EQ:[[1,2,3],[4,5,6],[7,8,10]] EQDROP MATEIGEN SST ENTER 17 STO:X EQN SOLVE:X | X~16.70749331612
+R09 | the typed EIGENVALUES( gives the same rows (its report from the list) | STU EQ:EIGENVALUES([[1,2,3],[4,5,6],[7,8,10]]) CASSIMP SST | %CASROW=X^3-16×X^2-12×X+3=0
+R10 | SOLVE's own PARTIAL line is one row, as before | STU EQ:X^5-3×X+1 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_5_LEFT %CASROW=PARTIAL,_DEGREE_5_LEFT

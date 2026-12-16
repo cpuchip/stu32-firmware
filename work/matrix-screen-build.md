@@ -303,3 +303,36 @@ ignored. **Measured:** `make test` rc 0, 23,031/23,031 vectors and 62,785/62,785
 - The first key appending to a cell failed P18 and P19.
 - The cursor's cell drawn light failed frames 78 and 80. The first try of this one didn't compile, so it ran the old
   binary and passed; it was rerun.
+
+### Step 6: EIGEN's report
+
+**What it does (§9, A8):**
+- **The PARTIAL line's rows.** EIGENVALUES's `PARTIAL, DEGREE 3 LEFT; X^3-16×X^2-12×X+3=0` has no `: `, so it was one
+  row, past 31 cells. ab_cas_row now splits a PARTIAL line with no `: ` at its first `; `: the status, then the
+  polynomial. SOLVE's own PARTIAL lines (`PARTIAL, DEGREE 5 LEFT`) have no `; `, so none moves; R10 pins that.
+- **The polynomial's row.** In EIGEN's report (a new RAM flag, `cas_rep_eig`, set as each report opens), a row that is
+  an equation and not a root (`X=…`) is the characteristic polynomial:
+  - ENTER puts it in the equation list as →EQN does: STU's, after the shown entry, the report closed, the stack
+    shown, X still the matrix. From there the numeric SOLVE finds the roots one at a time.
+  - EVAL does nothing there, since the row has no value.
+  - Before this, ENTER and EVAL read the row's `=0`, and would have placed 0 in X.
+- **Measured before the fix (probe):** a 4×4 with one rational root gives `PARTIAL, DEGREE 3 LEFT: X=1; X^4-…=0`.
+  That line is already split by its `: `, but its last row is the polynomial, so the ENTER rule above is what keeps a 0
+  out of X (R07).
+
+**Tests:** R01-R10 by hand:
+- the two rows, ▼ to the polynomial, and the wrap;
+- ENTER into the list, with X kept;
+- EVAL doing nothing;
+- the mixed line's root and polynomial;
+- the numeric SOLVE on the inserted equation from a guess of 17: 16.70749331612, which an independent bisection
+  agrees with (16.707493316124747);
+- the typed EIGENVALUES( giving the same rows;
+- SOLVE's own PARTIAL line unchanged.
+
+**Census** against step 5's: only the matrix file's count moved. **Measured:** `make test` rc 0, 23,041/23,041
+vectors and 62,803/62,803 expectations (step6-make-test.txt).
+
+**Falsified (step6-falsify.txt):**
+- **Without the split,** R01-R05, R08 and R09 fail.
+- **Without the polynomial's rule,** R04, R05, R07 and R08 fail: ENTER copies its 0, and EVAL places it.
