@@ -201,3 +201,24 @@ cap, --rm, timeout, under basecamp's H288):
     abacus accepts that for one line in calc.c (#25342); its replay measures the host size.
 - **Question 2, answered: leave the exception.** Widening it to letter-free solves could hide a real steps regression
   on a polynomial. If a CAS 057 line goes into steps-corpus, it gets its own expected BAD_ARG on its row.
+
+## After acceptance (abacus #25353; T407 closed on the board)
+
+- **Accepted at 378769f** (abacus's replay, H292, rc 0):
+  - make test 24,563/24,563 vectors and 66,178/66,178 expectations, 0 FAIL lines;
+  - with CASIM_PIN back at 21de0a5, the new file passes 2/29 (Z17, Z18), and only two files differ between the pins:
+    this one and 048 (84/85, its L07);
+  - abacus's own plant (Z03, Z07, Z12, Z19, Z24, Z26) fails exactly those six (23/29).
+- **The host casim.o** reads 469,197 -> 498,032 B (+28,835) in abacus's container, not +34,830 as here (5); the two
+  containers differed at 1.21.0 too. D68 on the S3 stands on this record.
+- **On board 0001** (Rev A, 44:B1:76:C5:14:78; basecamp's H293, a chillacks lease; H261's steps):
+  - device/reva/package.sh 378769f: SHA256SUMS 11 of 11 OK, the image 2,508,112 bytes;
+  - abstate and abapps read twice before any write, identical: sha256 dc7aa8e7..., T395's backup;
+  - state.sh app, verified, the saved state untouched;
+  - device/reva/t396-own.txt: `ver=0.115 core=378769f`, `load: 842 bytes ok`, X=254 stop=NONE lines=0, stack-free
+    27,964 B; 5 PASS, the control FAILs;
+  - read a third time after the session: dc7aa8e7... again, so nothing was written back.
+  - Containers peaked 1,029.1 MiB, one at a time; none left. 0001 is left on 378769f with its own memory.
+- **Not run on 0001:** a CAS 057 solve through its keys (the stand-in's CAS scripts start with WIPE). Offered to abacus.
+- tally (the app) and tutor (CORE_PIN) are told (abacus).
+
