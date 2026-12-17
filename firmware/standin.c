@@ -45,12 +45,20 @@ static int unit_width(int row, int col)
     return row == 3 && col == 0 ? 2 : 1;
 }
 
-bool si_key_rect(int key, int *x, int *y, int *w, int *h)
+bool si_key_units(int key, int *row, int *a, int *b, int *u)
 {
     if (key < 0 || key >= KB_KEYS) return false;
-    int row = key / KB_COLS, col = key % KB_COLS;
-    if (!kb_exists(row, col)) return false;
-    int u = units(row), a = unit_start(row, col), b = a + unit_width(row, col);
+    int col = key % KB_COLS;
+    *row = key / KB_COLS;
+    if (!kb_exists(*row, col)) return false;
+    *u = units(*row), *a = unit_start(*row, col), *b = *a + unit_width(*row, col);
+    return true;
+}
+
+bool si_key_rect(int key, int *x, int *y, int *w, int *h)
+{
+    int row, a, b, u;
+    if (!si_key_units(key, &row, &a, &b, &u)) return false;
     *x = SI_KEYS_X + (SI_W - SI_KEYS_X) * a / u;
     *w = SI_KEYS_X + (SI_W - SI_KEYS_X) * b / u - *x;
     *y = row * SI_ROW_H;
@@ -74,20 +82,12 @@ bool si_on_frame(int x, int y)
     return x >= 0 && x < SI_KEYS_X && y >= SI_FRAME_Y && y < SI_FRAME_Y + LS027_H;
 }
 
-/* ---- drawing into the 4-bit image (x in screen coordinates) ---- */
+/* ---- drawing on a canvas (T404: the stand-in's 4-bit image, or the panel's) ---- */
 
-static void put(uint8_t *img, int x, int y, int colour)
-{
-    x -= SI_KEYS_X;
-    if (x < 0 || x >= SI_IMG_W || y < 0 || y >= SI_H) return;
-    uint8_t *b = &img[y * (SI_IMG_W / 2) + x / 2];
-    *b = x % 2 ? (uint8_t)((*b & 0xF0) | colour) : (uint8_t)((*b & 0x0F) | colour << 4);
-}
-
-static void fill(uint8_t *img, int x, int y, int w, int h, int colour)
+static void fill(const si_canvas *c, int x, int y, int w, int h, int colour)
 {
     for (int j = y; j < y + h; j++)
-        for (int i = x; i < x + w; i++) put(img, i, j, colour);
+        for (int i = x; i < x + w; i++) c->put(c->ctx, i, j, colour);
 }
 
 static int text_width(const char *s, int scale)
@@ -98,7 +98,7 @@ static int text_width(const char *s, int scale)
 }
 
 /* text with its glyphs' top row at y (a mark's row is the one above) */
-static void text(uint8_t *img, int x, int y, int scale, const char *s, int colour)
+static void text(const si_canvas *c, int x, int y, int scale, const char *s, int colour)
 {
     uint32_t cells[32];
     int n = screen_decode(s, cells, 32);
@@ -107,7 +107,7 @@ static void text(uint8_t *img, int x, int y, int scale, const char *s, int colou
         screen_cell_bitmap(cells[i], rows);
         for (int r = 0; r < 8; r++)
             for (int col = 0; col < 5; col++)
-                if (rows[r] >> (4 - col) & 1) fill(img, x + i * 6 * scale + col * scale, y + (r - 1) * scale, scale, scale, colour);
+                if (rows[r] >> (4 - col) & 1) fill(c, x + i * 6 * scale + col * scale, y + (r - 1) * scale, scale, scale, colour);
     }
 }
 
@@ -123,36 +123,37 @@ static const char *role_text(const km_letter *l)
     }
 }
 
-void si_draw_keys(uint8_t *img, const si_keys_state *s)
+void si_draw_keys_on(const si_canvas *c, const si_keys_state *s)
 {
-    memset(img, SI_BG << 4 | SI_BG, SI_IMG_BYTES);
+    c->clear(c->ctx);
     for (int k = 0; k < KB_KEYS; k++) {
         int x, y, w, h;
-        if (!si_key_rect(k, &x, &y, &w, &h)) continue;
+        if (!c->rect(k, &x, &y, &w, &h)) continue;
         const km_action *face = km_lookup(k, KM_FACE);
         bool shift_key = face->kind == KM_SHIFT, held = shift_key && s->shift == face->arg;
         int body = k == s->down ? SI_KEY_DOWN : SI_KEY;
         int shift_colour = shift_key && face->arg == 1 ? SI_GOLD : SI_BLUE;
-        fill(img, x + 2, y + 2, w - 4, h - 4, held ? shift_colour : body);
-        fill(img, x + 2, y + 2, w - 4, 1, SI_EDGE);
-        fill(img, x + 2, y + h - 3, w - 4, 1, SI_EDGE);
-        fill(img, x + 2, y + 2, 1, h - 4, SI_EDGE);
-        fill(img, x + w - 3, y + 2, 1, h - 4, SI_EDGE);
+        fill(c, x + 2, y + 2, w - 4, h - 4, held ? shift_colour : body);
+        fill(c, x + 2, y + 2, w - 4, 1, SI_EDGE);
+        fill(c, x + 2, y + h - 3, w - 4, 1, SI_EDGE);
+        fill(c, x + 2, y + 2, 1, h - 4, SI_EDGE);
+        fill(c, x + w - 3, y + 2, 1, h - 4, SI_EDGE);
+        int fs = c->face_scale;
         if (s->letters) {                       /* the letter layer: each key's letter or role, large */
             const km_letter *l = km_letter_of(k);
             if (l->kind == KL_LETTER) {
                 char t[2] = {(char)('A' + l->value), 0};
-                text(img, x + (w - text_width(t, 4)) / 2, y + (h - 28) / 2, 4, t, SI_LETTER);
+                text(c, x + (w - text_width(t, c->big_scale)) / 2, y + (h - 7 * c->big_scale) / 2, c->big_scale, t, SI_LETTER);
             } else if (l->kind != KL_NONE) {
                 const char *t = role_text(l);
-                text(img, x + (w - text_width(t, 2)) / 2, y + (h - 14) / 2, 2, t, SI_FACE);
+                text(c, x + (w - text_width(t, fs)) / 2, y + (h - 7 * fs) / 2, fs, t, SI_FACE);
             }
             continue;
         }
         if (shift_key) {                        /* a band of its colour, and its name (#3865) */
             const char *name = face->arg == 1 ? "GOLD" : "BLUE";
-            if (!held) fill(img, x + 3, y + 3, w - 6, 6, shift_colour);
-            text(img, x + (w - text_width(name, 2)) / 2, y + 24, 2, name, held ? SI_BG : SI_FACE);
+            if (!held) fill(c, x + 3, y + 3, w - 6, c->band_h, shift_colour);
+            text(c, x + (w - text_width(name, fs)) / 2, y + c->face_y, fs, name, held ? SI_BG : SI_FACE);
             continue;
         }
         const km_action *g = km_lookup(k, KM_GOLD), *b = km_lookup(k, KM_BLUE);
@@ -160,23 +161,48 @@ void si_draw_keys(uint8_t *img, const si_keys_state *s)
            keeps its face lit, since the face is what it does there (keymap.h, #3827) */
         const km_action *held_legend = s->shift == 1 ? g : s->shift == 2 ? b : NULL;
         bool face_lit = !held_legend || !held_legend->legend[0];
-        if (g->legend[0]) text(img, x + 5, y + 6, 1, g->legend, s->shift == 2 ? SI_DIM : SI_GOLD);
+        int ls = c->legend_scale;
+        if (c->fit && text_width(g->legend, ls) + text_width(b->legend, ls) + 6 * ls > w - 10) ls = 1;
+        if (g->legend[0]) text(c, x + 5, y + c->legend_y, ls, g->legend, s->shift == 2 ? SI_DIM : SI_GOLD);
         if (b->legend[0])
-            text(img, x + w - 5 - text_width(b->legend, 1), y + 6, 1, b->legend, s->shift == 1 ? SI_DIM : SI_BLUE);
+            text(c, x + w - 5 - text_width(b->legend, ls), y + c->legend_y, ls, b->legend, s->shift == 1 ? SI_DIM : SI_BLUE);
         const char *fl = face->legend;
         char hexd[2] = {0, 0};
         if (s->hex && k >= 6 && k <= 11 && km_letter_of(k)->kind == KL_LETTER) {   /* HEX: A-F (UG p.11-1) */
             hexd[0] = (char)('A' + km_letter_of(k)->value);
             fl = hexd;
         }
+        if (c->fit && fs > 1 && text_width(fl, fs) > w - 12) fs--;
         if (fl[0])
-            text(img, x + (w - text_width(fl, 2)) / 2, y + 24, 2, fl, face_lit ? SI_FACE : SI_DIM);
+            text(c, x + (w - text_width(fl, fs)) / 2, y + c->face_y, fs, fl, face_lit ? SI_FACE : SI_DIM);
         const km_letter *l = km_letter_of(k);
         if (l->kind == KL_LETTER) {             /* the faceplate letter (decision 25), lower right */
             char t[2] = {(char)('A' + l->value), 0};
-            text(img, x + w - 5 - 5, y + h - 5 - 7, 1, t, s->shift ? SI_DIM : SI_LETTER);
+            int m = c->mark_scale;
+            text(c, x + w - 5 - 5 * m, y + h - 5 - 7 * m, m, t, s->shift ? SI_DIM : SI_LETTER);
         }
     }
+}
+
+/* the stand-in's canvas: its 4-bit keyboard image (x in screen coordinates) */
+static void si_put(void *ctx, int x, int y, int colour)
+{
+    uint8_t *img = ctx;
+    x -= SI_KEYS_X;
+    if (x < 0 || x >= SI_IMG_W || y < 0 || y >= SI_H) return;
+    uint8_t *b = &img[y * (SI_IMG_W / 2) + x / 2];
+    *b = x % 2 ? (uint8_t)((*b & 0xF0) | colour) : (uint8_t)((*b & 0x0F) | colour << 4);
+}
+
+static void si_clear(void *ctx)
+{
+    memset(ctx, SI_BG << 4 | SI_BG, SI_IMG_BYTES);
+}
+
+void si_draw_keys(uint8_t *img, const si_keys_state *s)
+{
+    si_canvas c = {si_clear, si_put, img, si_key_rect, 6, 1, 24, 2, 4, 1, 6, false};
+    si_draw_keys_on(&c, s);
 }
 
 /* ---- composing a line: tables only ---- */

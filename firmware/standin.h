@@ -48,6 +48,9 @@ typedef struct {
     bool x2;                                    /* the x2 view */
 } si_view;
 
+/* Key k's row of the layout (0 the soft keys) and its units across that row: from a to b of u (T404: the panel's
+   portrait keys share them); false for a number that is not a key. */
+bool si_key_units(int key, int *row, int *a, int *b, int *u);
 /* Where key k is (x, y, w, h on the screen); false for a number that is not a key. */
 bool si_key_rect(int key, int *x, int *y, int *w, int *h);
 /* The key under a touch at (x, y), -1 for none (the frame, or between keys). */
@@ -56,6 +59,24 @@ int si_key_at(int x, int y);
 bool si_on_frame(int x, int y);
 
 void si_draw_keys(uint8_t *img, const si_keys_state *s);
+
+/* The keys drawn on any canvas (T404): the stand-in's keyboard above and the 10.1" panel's portrait one
+   (firmware/portrait.c) share one drawing, so what a key shows can't drift between them. Scales are whole numbers of the
+   5x7 face; with fit, a legend pair drawn at legend_scale that won't fit the key drops to 1, and a face that won't
+   fit drops one scale. */
+typedef struct {
+    void (*clear)(void *ctx);                   /* the canvas cleared to SI_BG */
+    void (*put)(void *ctx, int x, int y, int colour);   /* a pixel, in the canvas's coordinates */
+    void *ctx;
+    bool (*rect)(int key, int *x, int *y, int *w, int *h);      /* where key k is on the canvas */
+    int legend_y, legend_scale;                 /* the shift legends: top (from the key's top) and scale */
+    int face_y, face_scale;                     /* the face legend, centred across the key */
+    int big_scale;                              /* the letter layer's letter (its role text at face_scale) */
+    int mark_scale;                             /* the faceplate letter, lower right */
+    int band_h;                                 /* a shift key's band of its colour */
+    bool fit;
+} si_canvas;
+void si_draw_keys_on(const si_canvas *c, const si_keys_state *s);
 void si_line(const si_view *v, int y, uint16_t *out);
 extern const uint16_t SI_PALETTE[SI_COLOURS];
 void si_init(void);                             /* builds si_line's tables (once, before it runs) */

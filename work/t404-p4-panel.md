@@ -172,3 +172,34 @@ and the store is on abstate and abapps. The console is the stand-in's, plus FRAM
    `-DP4PANEL_DPI_EK79007=1` builds with Espressif's as the fallback; it compiles, at the same image size.
 3. No flash until Michael answers A313.
 4. dev_common.h's S3 guard stands (Rev A 2,422,048 B).
+
+## Portrait (Michael's A313: "I want to try portrait. I kept accidentally covering my screen when using my left hand")
+
+- **firmware/portrait.c:** a 600x1024 canvas with the frame at 1x at (100, 24), and the 43 keys below it in the layout's
+  8 rows of 92 px from y 288 across x 12..588, by the stand-in's width units (si_key_units). It is turned a quarter
+  onto the 1024x600 panel: flip 0 puts the panel's left edge at the top, flip 1 its right. The console's FLIP command
+  toggles it, kept in NVS.
+- **One key drawing for both:** standin.c's si_draw_keys now draws on a canvas (si_canvas: a pixel function, key
+  rects, scales), so the panel's keys are the stand-in's code at larger scales: legends at 2 (1 where a pair won't
+  fit), faces at 3.
+  - The stand-in's keyboard image is byte-identical: 588 states (each shift, the letter layer, HEX, every key held)
+    hash 31AA400C before and after, and a one-pixel change gives 346D0E04.
+  - standin_test passes 349/349. The stand-in's image is 96 bytes smaller (0x260620 against 0x260680).
+- **tests/portrait_test.c in make test:**
+  - Both rotations go there and back at every sampled point, and every key's centre maps to it, touched on the panel
+    in both rotations.
+  - The keys tile their band, and pt_key_at agrees with the rects at every pixel.
+  - The frame's corner pixels land where the canvas says.
+  - Four screens are CRC-checked (tests/frames/portrait.crc) and written upright to build/portrait/*.png: the stack,
+    gold held, the letter layer, and HEX in flip 1. 248/248 checks.
+- **The panel's copy:** after a key, only the frame's 240x400 rectangle is composed. Everything is composed when the
+  keys change. IDF 5.4.2's DPI draw_bitmap, given the framebuffer's own memory, only writes the cache back
+  (esp_lcd_panel_dpi.c:483-499, read). FRAMEBENCH times both copies.
+- **No x2 view on the panel:** 800 px doesn't fit 600, so a touch on the frame does nothing.
+- **Built under H272:**
+  - stu32_p4panel.bin 0x26EE50 = 2,551,376 bytes, 65% free.
+  - Rev A unchanged (2,422,048).
+  - The stand-in compiles.
+  - make test exit 0: 24,534/24,534 vectors, 66,133/66,133 expectations.
+- **Held, not pushed:** A315 asks Michael about the Espressif component and the timing's source (my charter: a
+  third-party library is his call, and vendor code is not an input).

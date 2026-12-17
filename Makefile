@@ -21,7 +21,7 @@ LIBS := -lm
 # make accuracy needs a python with mpmath: make all-checks PYTHON=...
 PYTHON ?= python3
 KEYV := $(filter-out work/002-vectors.txt work/016-vectors.txt work/017-vectors.txt work/018-vectors.txt,$(filter-out %-fmt-vectors.txt,$(wildcard work/*-vectors.txt))) tests/021-soroban.txt tests/019-soroban.txt tests/003-soroban.txt tests/018-soroban.txt tests/029-soroban.txt tests/034-soroban.txt tests/harness-soroban.txt tests/046-soroban.txt tests/047-soroban.txt tests/050-soroban.txt tests/054-soroban.txt tests/fc-soroban.txt tests/067-soroban.txt tests/082-soroban.txt tests/084-soroban.txt tests/085-soroban.txt tests/086-soroban.txt
-all: build/vectors-dec build/device_host build/rows_test build/standin_test build/app_test build/standin_replay build/keymap_test build/help_test build/power_test build/offscreen_test build/screen_test build/tbook_test build/keys_test build/ls027_test build/draw_test build/store_test build/store_sim build/store_img build/steps_test build/mark_drive build/load_fuzz build/markrun build/expr_test build/eqn_say_test build/vectors build/fmt_vectors build/fmt_drive build/fn_drive build/cx_drive build/xnum_test build/abn_test build/diff_test build/bi_drive build/hp_drive build/deep_test build/eqn_depth build/eqn_stack build/stackkeys build/namedrive
+all: build/vectors-dec build/device_host build/rows_test build/standin_test build/portrait_test build/app_test build/standin_replay build/keymap_test build/help_test build/power_test build/offscreen_test build/screen_test build/tbook_test build/keys_test build/ls027_test build/draw_test build/store_test build/store_sim build/store_img build/steps_test build/mark_drive build/load_fuzz build/markrun build/expr_test build/eqn_say_test build/vectors build/fmt_vectors build/fmt_drive build/fn_drive build/cx_drive build/xnum_test build/abn_test build/diff_test build/bi_drive build/hp_drive build/deep_test build/eqn_depth build/eqn_stack build/stackkeys build/namedrive
 
 # every build/ target is order-only on the directory: a fresh clone has none (abacus #3803)
 build:
@@ -89,6 +89,10 @@ build/stackkeys: $(CORE) $(HDRS) $(ENGINE) $(SCREEN) $(APP) $(GAMES_O) build/gam
 
 build/standin_test: $(CORE) $(HDRS) $(ENGINE) $(SCREEN) $(APP) $(GAMES_O) build/games/games.h firmware/standin.c firmware/standin.h firmware/app.h firmware/keymap.h firmware/screen.h tests/standin_test.c | build
 	$(CC) $(CFLAGS) -Icore -Ifirmware -Ibuild/games -o $@ $(CORE) $(SCREEN) $(APP) $(GAMES_O) firmware/standin.c tests/standin_test.c $(ENGINE) $(LIBS)
+
+# T404: the 10.1" panel's portrait screen and touch map (firmware/portrait.c over standin.c's drawing)
+build/portrait_test: $(CORE) $(HDRS) $(ENGINE) $(SCREEN) $(APP) $(GAMES_O) build/games/games.h firmware/standin.c firmware/standin.h firmware/portrait.c firmware/portrait.h firmware/app.h firmware/keymap.h firmware/screen.h tests/portrait_test.c | build
+	$(CC) $(CFLAGS) -Icore -Ifirmware -Ibuild/games -o $@ $(CORE) $(SCREEN) $(APP) $(GAMES_O) firmware/standin.c firmware/portrait.c tests/portrait_test.c $(ENGINE) $(LIBS)
 
 build/offscreen_test: firmware/offscreen.c firmware/offscreen.h tests/offscreen_test.c | build
 	$(CC) $(CFLAGS) -Ifirmware -o $@ firmware/offscreen.c tests/offscreen_test.c
@@ -421,6 +425,8 @@ test: all
 	./build/standin_replay device/standin/*.txt
 	@mkdir -p build/standin
 	./build/standin_test tests/frames/standin.crc
+	@mkdir -p build/portrait
+	./build/portrait_test tests/frames/portrait.crc
 	python3 scripts/gen_keymap.py --check
 	python3 device/reva/gen_bringup.py --check
 	@mkdir -p build/frames

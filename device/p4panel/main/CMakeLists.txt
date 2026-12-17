@@ -24,11 +24,11 @@ endif()
 
 idf_component_register(
     SRCS p4panel_main.c ${CORE_SRCS} "${FW}/screen.c" "${FW}/tbook.c" "${FW}/font5x7.c" "${FW}/draw.c" "${FW}/app.c" "${FW}/apps.c"
-         "${FW}/keymap.c" "${FW}/keys.c" "${FW}/power.c" "${FW}/store.c" "${FW}/ls027.c" "${FW}/settings.c" "${FW}/piezo.c" "${FW}/standin.c"
+         "${FW}/keymap.c" "${FW}/keys.c" "${FW}/power.c" "${FW}/store.c" "${FW}/ls027.c" "${FW}/settings.c" "${FW}/piezo.c" "${FW}/standin.c" "${FW}/portrait.c"
          "${FW}/help.c" "${FW}/help_text.c" ${GAMES_SRCS} "${CASIM}/casim.c"
     EMBED_FILES ${GAMES_EMBED}
     INCLUDE_DIRS . "${REPO}/core" "${FW}" "${REPO}/device" "${REPO}/build/games" "${CASIM}"
-    REQUIRES esp_lcd esp_driver_i2c esp_driver_gpio esp_driver_uart esp_psram esp_partition spi_flash esp_timer esp_hw_support vfs)
+    REQUIRES esp_lcd esp_driver_i2c esp_driver_gpio esp_driver_uart nvs_flash esp_psram esp_partition spi_flash esp_timer esp_hw_support vfs)
 
 if(NOT EXISTS "${BID_LIB}")
     message(FATAL_ERROR "no ${BID_LIB}: run TARGET=esp32p4 scripts/fetch-intel-dfp.sh")

@@ -1,7 +1,9 @@
 /* p4panel_main: the calculator on Elecrow's CrowPanel Advance 10.1 (ESP32-P4, 1024x600 MIPI-DSI IPS, GT911 touch),
- * a desk calculator for development (T404). It is the stand-in's calculator: firmware/standin.c composes the
- * LS027's 400x240 frame and the 43 keys drawn from layout/stu32-v0.json into 800x480, placed here in the middle of
- * the 1024x600 panel, and app.c does everything a key does. So the panel is the firmware at this commit.
+ * a desk calculator for development (T404). It is the stand-in's calculator stood on its side (Michael's A313:
+ * portrait): firmware/portrait.c lays out the LS027's 400x240 frame over the 43 keys from layout/stu32-v0.json on a
+ * 600x1024 canvas, drawn by the stand-in's own key drawing, turned a quarter onto the 1024x600 panel; app.c does
+ * everything a key does. So the panel is the firmware at this commit. Which edge is up is FLIP (the console), kept
+ * in NVS.
  *
  * Board facts: the panel's controller is an EK79007 on 2 DSI lanes, driven through Espressif's esp_lcd_ek79007
  * component (Apache-2.0) and its timing for this 1024x600 panel. The DSI PHY takes the P4's LDO 3 at 2.5 V and the
@@ -39,15 +41,15 @@
 #include "calc.h"
 #include "keymap.h"
 #include "screen.h"
-#include "standin.h"
+#include "portrait.h"
+#include "nvs.h"
+#include "nvs_flash.h"
 #include "state.h"
 #include "store.h"
 #include "dev_common.h"
 
 #define PANEL_W 1024
 #define PANEL_H 600
-#define OX ((PANEL_W - SI_W) / 2)               /* the stand-in's 800x480, centred */
-#define OY ((PANEL_H - SI_H) / 2)
 #define PIN_BACKLIGHT 31
 #define PIN_SDA 45
 #define PIN_SCL 46
@@ -57,7 +59,7 @@
 
 static volatile bool keytime;
 enum { EV_KEY = 0, EV_OP, EV_DUMP, EV_SAVE, EV_WIPE, EV_RESTART, EV_TOUCHED, EV_TIME, EV_KEYUP, EV_FRAMEBENCH,
-       EV_FRAMECRC, EV_FRAME };
+       EV_FRAMECRC, EV_FRAME, EV_FLIP };
 static char time_text[16];
 
 typedef struct {
@@ -71,8 +73,8 @@ static uint16_t *fbuf;                          /* the DPI framebuffer, PANEL_W 
 static QueueHandle_t events;
 
 static ls027_frame frame;
-static bool x2;
-static uint8_t *keys_img;
+static uint8_t *keys_img;                       /* the keyboard image, panel orientation (PT_IMG_BYTES), in PSRAM */
+static int flip;                                /* which edge is up (portrait.h), from NVS */
 
 static ab_calc *calc;
 static app_state app;
@@ -219,13 +221,46 @@ static void screen_init(void)
     backlight(true);
 }
 
-/* the frame and the keys composed into the framebuffer's middle (si_line, the stand-in's composer), then the rows the
-   composition covers written back from the cache (draw_bitmap of the framebuffer's own memory only syncs it) */
-static void blit(void)
+/* the framebuffer composed in a rectangle (portrait.c), then those rows written back from the cache: draw_bitmap of
+   the framebuffer's own memory only syncs it */
+static void blit(int x, int y, int w, int h)
 {
-    si_view v = {&frame, keys_img, x2};
-    for (int y = 0; y < SI_H; y++) si_line(&v, y, fbuf + (size_t)(OY + y) * PANEL_W + OX);
-    esp_lcd_panel_draw_bitmap(panel, 0, OY, PANEL_W, OY + SI_H, fbuf + (size_t)OY * PANEL_W);
+    pt_view v = {&frame, keys_img, flip};
+    pt_compose(&v, fbuf, x, y, w, h);
+    esp_lcd_panel_draw_bitmap(panel, 0, y, PANEL_W, y + h, fbuf + (size_t)y * PANEL_W);
+}
+
+static void blit_all(void)
+{
+    blit(0, 0, PANEL_W, PANEL_H);
+}
+
+static void blit_frame(void)
+{
+    int x, y, w, h;
+    pt_frame_on_panel(flip, &x, &y, &w, &h);
+    blit(x, y, w, h);
+}
+
+/* FLIP: which edge is up, kept across boots */
+static int flip_load(void)
+{
+    nvs_handle_t h;
+    uint8_t v = 0;
+    if (nvs_open("p4panel", NVS_READONLY, &h) == ESP_OK) {
+        nvs_get_u8(h, "flip", &v);
+        nvs_close(h);
+    }
+    return v ? 1 : 0;
+}
+
+static void flip_save(int v)
+{
+    nvs_handle_t h;
+    if (nvs_open("p4panel", NVS_READWRITE, &h) != ESP_OK) return;
+    nvs_set_u8(h, "flip", (uint8_t)v);
+    nvs_commit(h);
+    nvs_close(h);
 }
 
 /* ---- the store on abstate and abapps (as the stand-in's) ---- */
@@ -323,11 +358,13 @@ static void render(int busy)
     if (memory_clear_msg) ui.prompt = "MEMORY CLEAR";
     if (!app_draw(&app, &frame)) screen_render(calc, &ui, &frame);
     si_keys_state ks = {app.shift, app.prompt_op >= 0, -1, calc->base == 16};
-    if (memcmp(&ks, &keys_drawn, sizeof ks)) {
-        si_draw_keys(keys_img, &ks);
+    if (memcmp(&ks, &keys_drawn, sizeof ks)) {  /* the keys changed: everything; else the frame's rectangle only */
+        pt_draw_keys(keys_img, flip, &ks);
         keys_drawn = ks;
+        blit_all();
+    } else {
+        blit_frame();
     }
-    blit();
 }
 
 static void on_busy(void *ctx, int op)
@@ -379,19 +416,12 @@ static void touch_task(void *arg)
                 down_key = -1;
             }
             if (down && !was_down) {
-                int sx = x - OX, sy = y - OY;   /* the panel's point in the stand-in's 800x480 */
-                int key = si_key_at(sx, sy);
-                printf("touch: %d,%d key %d\n", x, y, key);
+                int px, py;                     /* the panel's point on the portrait canvas */
+                pt_from_panel(flip, x, y, &px, &py);
+                int key = pt_key_at(px, py);
+                printf("touch: %d,%d canvas %d,%d key %d\n", x, y, px, py, key);
                 if (app.off) {
                     event e = {EV_TOUCHED, -1, 0};      /* any touch wakes it */
-                    xQueueSend(events, &e, 0);
-                } else if (x2) {
-                    x2 = false;
-                    event e = {EV_TOUCHED, -1, 0};
-                    xQueueSend(events, &e, 0);
-                } else if (si_on_frame(sx, sy)) {
-                    x2 = true;
-                    event e = {EV_TOUCHED, -1, 0};
                     xQueueSend(events, &e, 0);
                 } else if (key >= 0) {
                     key_pressed(key);
@@ -438,6 +468,7 @@ static void console_task(void *arg)
         else if (!strcmp(line, "FRAMEBENCH")) e.kind = EV_FRAMEBENCH;
         else if (!strcmp(line, "FRAMECRC")) e.kind = EV_FRAMECRC;
         else if (!strcmp(line, "FRAME")) e.kind = EV_FRAME;
+        else if (!strcmp(line, "FLIP")) e.kind = EV_FLIP;  /* the other edge up, kept */
         else if (!strncmp(line, "TIME ", 5)) {
             snprintf(time_text, sizeof time_text, "%.15s", line + 5);
             e.kind = EV_TIME;
@@ -481,21 +512,30 @@ static void calc_task(void *arg)
             printf("wipe: %s\n", flash.ctx && esp_partition_erase_range(flash.ctx, 0, 2 * flash.slot_size) == ESP_OK
                                      ? "both slots erased" : "FAILED");
         } else if (got && ev.kind == EV_FRAMEBENCH) {
-            /* the full-frame path (the frame drawn, then composed into the framebuffer and written back), 50 timed,
-               and the copy alone, 50 timed */
+            /* the usual path (the frame drawn, its rectangle composed and written back), 50 timed; the frame's copy
+               alone, 50; the whole panel's copy (a keys change), 10 */
             int64_t t0 = esp_timer_get_time();
             for (int i = 0; i < 50; i++) render(0);
             int64_t t1 = esp_timer_get_time();
-            for (int i = 0; i < 50; i++) blit();
+            for (int i = 0; i < 50; i++) blit_frame();
             int64_t t2 = esp_timer_get_time();
-            printf("framebench: 50 frames %lld ms (%.1f a second); the copy alone %lld us a frame\n",
-                   (long long)(t1 - t0) / 1000, 50.0e6 / (double)(t1 - t0), (long long)(t2 - t1) / 50);
+            for (int i = 0; i < 10; i++) blit_all();
+            int64_t t3 = esp_timer_get_time();
+            printf("framebench: 50 frames %lld ms (%.1f a second); the frame's copy %lld us; the whole panel %lld us\n",
+                   (long long)(t1 - t0) / 1000, 50.0e6 / (double)(t1 - t0), (long long)(t2 - t1) / 50,
+                   (long long)(t3 - t2) / 10);
         } else if (got && ev.kind == EV_FRAMECRC) {
             render(0);
             printf("framecrc: rows 21-205 %08lX\n",
                    (unsigned long)ab_crc32((const uint8_t *)frame.px[21], (205 - 21 + 1) * LS027_ROW_BYTES));
         } else if (got && ev.kind == EV_FRAME) {
             frame_print();
+        } else if (got && ev.kind == EV_FLIP) {
+            flip = !flip;
+            flip_save(flip);
+            pt_draw_keys(keys_img, flip, &keys_drawn);
+            blit_all();
+            printf("flip: %d (%s edge up)\n", flip, flip ? "the panel's right" : "the panel's left");
         } else if (got && ev.kind == EV_TIME) {
             int64_t w;
             if (dev_parse_time(&app, now, time_text, &w)) {
@@ -567,16 +607,21 @@ void app_main(void)
     static StaticTask_t calc_tcb;
     StackType_t *calc_stack = heap_caps_malloc(CALC_STACK, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
     events = xQueueCreate(32, sizeof(event));
-    keys_img = heap_caps_malloc(SI_IMG_BYTES, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
+    keys_img = heap_caps_malloc(PT_IMG_BYTES, MALLOC_CAP_SPIRAM);
     calc = heap_caps_calloc(1, sizeof *calc, MALLOC_CAP_SPIRAM);
     image = heap_caps_malloc(IMAGE_CAP, MALLOC_CAP_SPIRAM);
     if (!calc_stack || !keys_img || !calc || !image) {
         printf("p4panel: out of memory\n");
         return;
     }
+    if (nvs_flash_init() != ESP_OK) {           /* FLIP's NVS: a full or changed partition is started again */
+        nvs_flash_erase();
+        nvs_flash_init();
+    }
+    flip = flip_load();
     si_init();
     si_keys_state ks = {0, false, -1, false};
-    si_draw_keys(keys_img, &ks);
+    pt_draw_keys(keys_img, flip, &ks);
     keys_drawn = ks;
     screen_init();
     touch_init();
