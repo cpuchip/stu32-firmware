@@ -1,0 +1,4 @@
+sections in both maps outside ['casim.c.obj']: 3852; size moved 60; size before relaxing moved 2
+only in old: 0; only in new: 0
+  NOT relaxation: ('.text.fn_fact', 'libmain.a(fn.c.obj)') (478, 570) (486, 574)
+  NOT relaxation: ('.literal', 'libc.a(libc_a-dtoa.o)') (116, 484) (144, 488)

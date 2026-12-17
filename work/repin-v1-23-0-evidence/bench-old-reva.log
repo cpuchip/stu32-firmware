@@ -1,0 +1,124 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x16d0
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xec8
+load:0x403cb700,len:0x3160
+entry 0x403c8950
+I (27) boot: ESP-IDF v5.4.2 2nd stage bootloader
+I (27) boot: compile time Dec 17 2026 19:02:52
+I (27) boot: Multicore bootloader
+I (27) boot: chip revision: v0.1
+I (30) boot: efuse block revision: v1.2
+I (33) qio_mode: Enabling default flash chip QIO
+I (38) boot.esp32s3: Boot SPI Speed : 80MHz
+I (42) boot.esp32s3: SPI Mode       : QIO
+I (45) boot.esp32s3: SPI Flash Size : 8MB
+I (49) boot: Enabling RNG early entropy source...
+I (54) boot: Partition Table:
+I (56) boot: ## Label            Usage          Type ST Offset   Length
+I (63) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (69) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (76) boot:  2 factory          factory app      00 00 00010000 00700000
+I (82) boot:  3 abstate          Unknown data     01 40 00710000 00080000
+I (89) boot:  4 abapps           Unknown data     01 41 00790000 00012000
+I (95) boot: End of partition table
+I (98) esp_image: segment 0: paddr=00010020 vaddr=3c0f0020 size=1399bch (1284540) map
+I (297) esp_image: segment 1: paddr=001499e4 vaddr=3fc98c00 size=06634h ( 26164) load
+I (301) esp_image: segment 2: paddr=00150020 vaddr=42000020 size=efb04h (981764) map
+I (447) esp_image: segment 3: paddr=0023fb2c vaddr=3fc9f234 size=0463ch ( 17980) load
+I (451) esp_image: segment 4: paddr=00244170 vaddr=40378000 size=10be8h ( 68584) load
+I (464) esp_image: segment 5: paddr=00254d60 vaddr=50001000 size=00004h (     4) load
+I (465) esp_image: segment 6: paddr=00254d6c vaddr=600fe000 size=0004ch (    76) load
+I (476) boot: Loaded app from partition at offset 0x10000
+I (476) boot: Disabling RNG early entropy source...
+I (490) octal_psram: ECC is enabled
+I (490) octal_psram: vendor id    : 0x0d (AP)
+I (490) octal_psram: dev id       : 0x02 (generation 3)
+I (491) octal_psram: density      : 0x03 (64 Mbit)
+I (495) octal_psram: good-die     : 0x01 (Pass)
+I (500) octal_psram: Latency      : 0x01 (Fixed)
+I (504) octal_psram: VCC          : 0x01 (3V)
+I (508) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (513) octal_psram: BurstType    : 0x00 ( Wrap)
+I (517) octal_psram: BurstLen     : 0x03 (1024 Byte)
+I (522) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (527) octal_psram: DriveStrength: 0x00 (1/1)
+I (532) MSPI Timing: PSRAM timing tuning index: 4
+I (536) esp_psram: Found 8MB PSRAM device
+I (539) esp_psram: Speed: 80MHz
+I (542) cpu_start: Multicore app
+I (963) esp_psram: SPI SRAM memory test OK
+I (975) cpu_start: Pro cpu start user code
+I (975) cpu_start: cpu freq: 240000000 Hz
+I (975) app_init: Application information:
+I (975) app_init: Project name:     abacus_reva
+I (979) app_init: App version:      1
+I (982) app_init: Compile time:     Dec 17 2026 19:02:45
+I (987) app_init: ELF file SHA256:  192699127...
+I (992) app_init: ESP-IDF:          v5.4.2
+I (996) efuse_init: Min chip rev:     v0.0
+I (999) efuse_init: Max chip rev:     v0.99 
+I (1003) efuse_init: Chip rev:         v0.1
+I (1007) heap_init: Initializing. RAM available for dynamic allocation:
+I (1014) heap_init: At 3FCBA420 len 0002F2F0 (188 KiB): RAM
+I (1019) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (1024) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (1029) heap_init: At 600FE04C len 00001F9C (7 KiB): RTCRAM
+I (1035) esp_psram: Adding pool of 7588K of PSRAM memory to heap allocator
+I (1042) spi_flash: detected chip: gd
+I (1045) spi_flash: flash io: qio
+I (1048) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (1054) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (1072) main_task: Started on CPU0
+I (1073) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (1073) main_task: Calling app_main()
+gauge: head-less
+load: 751 bytes ok
+reva: heap internal 189215 (largest block 94208), PSRAM 6437504
+I (1102) main_task: Returned from app_main()
+boot: boots=1 reason=POWERON new=1 wake=none pins=0x0 ver=0.115 core=04f79b6 id=dd54bd0b
+REVA READY
+tone: 4000 Hz 30 ms level 4
+stepbench: solve quadratic      op 0 steps 0 4 open 1752 us page max 1752 us all 6659 us stack-free 25420
+stepbench: solve V=IxR          op 0 steps 0 3 open 2550 us page max 2550 us all 7336 us stack-free 24940
+stepbench: solve sextic         op 0 steps 0 13 open 61402 us page max 61402 us all 797214 us stack-free 24940
+stepbench: derive product       op 0 steps 0 5 open 1036 us page max 1036 us all 3803 us stack-free 24940
+stepbench: derive quotient      op 0 steps 0 13 open 1072 us page max 1173 us all 11145 us stack-free 24940
+stepbench: integrate X^2        op 0 steps 0 2 open 1255 us page max 1255 us all 2317 us stack-free 24940
+stepbench: integrate e^x sin    op 0 steps 0 7 open 5947 us page max 7333 us all 42010 us stack-free 24940
+stepbench: integrate ATAN       op 0 steps 0 7 open 24587 us page max 39685 us all 214737 us stack-free 23948
+stepbench: integrate XATAN      op 0 steps 0 13 open 32590 us page max 56002 us all 591253 us stack-free 23948
+stepbench: integrate XATAN+pf   op 0 steps 0 28 open 97643 us page max 132396 us all 3029462 us stack-free 23788
+stepbench: integrate pf4        op 0 steps 0 22 open 310560 us page max 372909 us all 6175790 us stack-free 23788
+stepbench: done
+talk.py: PASS line 6: expect 'stepbench: done'
+stepbench: solve quadratic      op 0 steps 0 4 open 1747 us page max 1747 us all 6655 us stack-free 23788
+stepbench: solve V=IxR          op 0 steps 0 3 open 2551 us page max 2551 us all 7338 us stack-free 23788
+stepbench: solve sextic         op 0 steps 0 13 open 61411 us page max 61411 us all 797110 us stack-free 23788
+stepbench: derive product       op 0 steps 0 5 open 1031 us page max 1031 us all 3799 us stack-free 23788
+stepbench: derive quotient      op 0 steps 0 13 open 1054 us page max 1174 us all 11114 us stack-free 23788
+stepbench: integrate X^2        op 0 steps 0 2 open 1225 us page max 1225 us all 2281 us stack-free 23788
+stepbench: integrate e^x sin    op 0 steps 0 7 open 5955 us page max 7313 us all 41988 us stack-free 23788
+stepbench: integrate ATAN       op 0 steps 0 7 open 24553 us page max 39712 us all 214636 us stack-free 23788
+stepbench: integrate XATAN      op 0 steps 0 13 open 32619 us page max 55971 us all 591426 us stack-free 23788
+stepbench: integrate XATAN+pf   op 0 steps 0 28 open 97590 us page max 132424 us all 3029590 us stack-free 23788
+stepbench: integrate pf4        op 0 steps 0 22 open 310529 us page max 372887 us all 6175612 us stack-free 23788
+stepbench: done
+talk.py: PASS line 8: expect 'stepbench: done'
+stepbench: solve quadratic      op 0 steps 0 4 open 1751 us page max 1751 us all 6644 us stack-free 23788
+stepbench: solve V=IxR          op 0 steps 0 3 open 2548 us page max 2548 us all 7332 us stack-free 23788
+stepbench: solve sextic         op 0 steps 0 13 open 61410 us page max 61410 us all 797116 us stack-free 23788
+stepbench: derive product       op 0 steps 0 5 open 1031 us page max 1031 us all 3799 us stack-free 23788
+stepbench: derive quotient      op 0 steps 0 13 open 1058 us page max 1173 us all 11120 us stack-free 23788
+stepbench: integrate X^2        op 0 steps 0 2 open 1229 us page max 1229 us all 2283 us stack-free 23788
+stepbench: integrate e^x sin    op 0 steps 0 7 open 5955 us page max 7313 us all 41982 us stack-free 23788
+stepbench: integrate ATAN       op 0 steps 0 7 open 24551 us page max 39712 us all 214637 us stack-free 23788
+stepbench: integrate XATAN      op 0 steps 0 13 open 32619 us page max 55971 us all 591426 us stack-free 23788
+stepbench: integrate XATAN+pf   op 0 steps 0 28 open 97590 us page max 132424 us all 3029590 us stack-free 23788
+stepbench: integrate pf4        op 0 steps 0 22 open 310529 us page max 372887 us all 6175612 us stack-free 23788
+stepbench: done
+talk.py: PASS line 10: expect 'stepbench: done'

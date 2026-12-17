@@ -1,0 +1,13 @@
+case                       old us     new us  new/old  same answer  spread old/new  stack-free min old/new
+solve quadratic             6,655      6,654    1.000  True         0.2%/0.6%  23788/23788
+solve V=IxR                 7,336      7,334    1.000  True         0.1%/0.3%  23788/23788
+solve sextic              797,116    797,704    1.001  True         0.0%/0.0%  23788/23788
+derive product              3,799      4,216    1.110  True         0.1%/0.4%  23788/23788
+derive quotient            11,120     11,892    1.069  True         0.3%/0.4%  23788/23788
+integrate X^2               2,283      2,233    0.978  True         1.6%/0.3%  23788/23788
+integrate e^x sin          41,988     40,687    0.969  True         0.1%/0.0%  23788/23788
+integrate ATAN            214,637    211,317    0.985  True         0.0%/0.1%  23788/23788
+integrate XATAN           591,426    579,482    0.980  True         0.0%/0.0%  23788/23788
+integrate XATAN+pf      3,029,590  2,979,905    0.984  True         0.0%/0.0%  23788/23788
+integrate pf4           6,175,612  6,169,503    0.999  True         0.0%/0.0%  23788/23788
+cases 11 passes 3/3: median 0.999 min 0.969 max 1.110

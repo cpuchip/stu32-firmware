@@ -1,0 +1,2 @@
+standin: casim.c.obj loaded (.text/.literal/.rodata/.data at nonzero addresses) 299,842 -> 319,575 (+19,733)
+reva: casim.c.obj loaded (.text/.literal/.rodata/.data at nonzero addresses) 299,610 -> 319,335 (+19,725)

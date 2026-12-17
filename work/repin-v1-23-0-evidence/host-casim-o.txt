@@ -1,0 +1,8 @@
+old pin 21de0a5:
+   text	   data	    bss	    dec	    hex	filename
+ 495472	   1832	      0	 497304	  79698	<old-pin worktree>/build/casim.o
+1.22.0
+new pin 35d4b57:
+   text	   data	    bss	    dec	    hex	filename
+ 530302	   1832	      0	 532134	  81ea6	../stu32-firmware/build/casim.o
+1.23.0

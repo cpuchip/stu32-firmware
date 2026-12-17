@@ -1,0 +1,47 @@
+FAIL Z01: 1 operation(s) returned an error
+FAIL Z01: expected %CASREP=SOLVED:_X=6, got none
+FAIL Z01: expected %CASROW=SOLVED, got none
+FAIL Z02: 1 operation(s) returned an error
+FAIL Z02: expected X=6, got +0E-6176
+FAIL Z03: expected %ERRMSG=UNSUPPORTED, got none
+FAIL Z03: expected %STEPREQ=S:X, got -
+FAIL Z04: 1 operation(s) returned an error
+FAIL Z04: expected %CASREP=SOLVED:_X=(2-SQRT(2))÷2;_X=(2+SQRT(2))÷2, got none
+FAIL Z05: 1 operation(s) returned an error
+FAIL Z05: expected %CASREP=SOLVED:_X=-2;_X=3, got none
+FAIL Z06: 1 operation(s) returned an error
+FAIL Z06: expected %CASREP=SOLVED:_X=0;_X=LN(2), got none
+FAIL Z07: 1 operation(s) returned an error
+FAIL Z07: expected %CASREP=SOLVED:_X=SQRT(4×EXP(2)+1)÷2+1÷2, got none
+FAIL Z08: 1 operation(s) returned an error
+FAIL Z08: expected %CASREP=SOLVED:_X=-4;_X=-2;_X=0;_X=2;_X=4, got none
+FAIL Z09: 1 operation(s) returned an error
+FAIL Z09: expected %CASREP=SOLVED:_X=EXP(EXP(EXP(EXP(1)))), got none
+FAIL Z10: 1 operation(s) returned an error
+FAIL Z10: expected %CASREP=SOLVED:_X=-LN(2)÷LN(2÷3), got none
+FAIL Z11: 1 operation(s) returned an error
+FAIL Z11: expected %CASREP=SOLVED:_X=LN(5)÷LN(4), got none
+FAIL Z12: 1 operation(s) returned an error
+FAIL Z12: expected %CASREP=NO_SOLUTION, got none
+FAIL Z12: expected %CASROW=NO_SOLUTION, got none
+FAIL Z13: 1 operation(s) returned an error
+FAIL Z13: expected %CASREP=NO_SOLUTION, got none
+FAIL Z14: 1 operation(s) returned an error
+FAIL Z14: expected %CASREP=EVERY_X;_X≠0, got none
+FAIL Z14: expected %CASROW=EVERY_X;_X≠0, got none
+FAIL Z15: 1 operation(s) returned an error
+FAIL Z15: expected %CASREP=EVERY_X, got none
+FAIL Z16: expected %ERRMSG=CAN'T_DECIDE, got NOT_A_POLYNOMIAL
+FAIL Z19: 1 operation(s) returned an error
+FAIL Z19: expected %CASREP=SOLVED:_T=-C×R×LN(V÷U);_C≠0;_R≠0;_U≠0;_V÷U>0, got none
+FAIL Z20: 1 operation(s) returned an error
+FAIL Z20: expected %CASROW=V÷U>0, got none
+FAIL Z21: 1 operation(s) returned an error
+FAIL Z21: expected %CASREP=NO_SOLUTION, got none
+FAIL Z22: 1 operation(s) returned an error
+FAIL Z22: expected %CASREP=SOLVED:_X=A;_A≠0, got none
+FAIL Z22: expected %CASROW=A≠0, got none
+FAIL Z23: 1 operation(s) returned an error
+FAIL Z23: expected %CASREP=SOLVED:_X=1÷A;_A≠0, got none
+FAIL Z24: expected %CASREP=SOLVED:_X=EXP(B);_X=-EXP(B), got SOLVED:_X=SQRT(EXP(B)^2);_X=-SQRT(EXP(B)^2);_EXP(B)^2≥0
+tests/repin-v1-23-0-soroban.txt: 2/24 vectors, 9/36 expectations

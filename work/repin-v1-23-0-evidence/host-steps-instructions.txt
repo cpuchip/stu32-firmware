@@ -1,0 +1,13 @@
+old dp casim_step Collected : 556296
+old dp casim_run Collected : 55742
+old dq casim_step Collected : 1956588
+old dq casim_run Collected : 97619
+old sq casim_step Collected : 503439
+old sq casim_run Collected : 28999
+new dp casim_step Collected : 556272
+new dp casim_run Collected : 55742
+new dq casim_step Collected : 1956532
+new dq casim_run Collected : 97619
+new sq casim_step Collected : 503489
+new sq casim_run Collected : 29005
+rerun old dp casim_step Collected : 556296

@@ -1,0 +1,10 @@
+# T407: STEPBENCH three times a boot
+sleep 3
+wait : heap internal 30
+sleep 2
+send STEPBENCH
+expect stepbench: done 300
+send STEPBENCH
+expect stepbench: done 300
+send STEPBENCH
+expect stepbench: done 300

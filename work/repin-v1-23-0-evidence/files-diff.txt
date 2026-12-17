@@ -1,0 +1,16 @@
+# every result line of base-test.txt (old pin, 04f79b6) against census.txt (new pin, before any new file): diff
+81c81,84
+< tests/048-soroban.txt: 85/85 vectors, 184/184 expectations
+---
+> FAIL L07: expected an error, none returned
+> FAIL L07: expected %ERR=CAS_NOT_NUMERIC, got OK
+> FAIL L07: expected %CASREP=none, got SOLVED:_U=-F×V÷(F-V);_F≠0;_V≠0;_-F+V≠0
+> tests/048-soroban.txt: 84/85 vectors, 182/184 expectations
+247c250
+< steps_test: 75 cases, 63 paged, 11 refused as their ops refuse, 1 letter solves' steps refused (CAS 041); the most arena 10 KiB of 16, the most steps 28, the longest page 123 cells; 0 bad
+---
+> steps_test: 75 cases, 63 paged, 10 refused as their ops refuse, 2 letter solves' steps refused (CAS 041); the most arena 10 KiB of 16, the most steps 28, the longest page 123 cells; 0 bad
+345c348
+< tests/golden-v1.img: 833 bytes; load 27 us, save 15 us
+---
+> tests/golden-v1.img: 833 bytes; load 28 us, save 15 us

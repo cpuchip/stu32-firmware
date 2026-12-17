@@ -1,0 +1,34 @@
+# The Casimir 1.23.0 repin (CASIM_PIN 35d4b57, the v1.23.0 tag e85e90c; T407, abacus #25299). CAS 057: solve answers the
+# equations it refused, with the variable in a denominator, under at most two square roots, in ABS, or in one function
+# of it (EXP, ALOG, a base power, LN, LOG, u^(p÷q)); each candidate kept only where the equation as typed is shown 0.
+# New on solve's lines: NO SOLUTION and EVERY X with the typed conditions as rows, and UNDECIDED (a status, out ""). Show
+# steps is BAD_ARG on these lines; UNDECIDED's steps are UNDECIDED. No status is added and no firmware code changes:
+# casim_run's UNDECIDED was already CAN'T DECIDE (cas_refusal, CAS 015), a steps BAD_ARG already UNSUPPORTED with the
+# report open (1.8.0's P04), and the report's rows already split "; " after the status's ": ". Expected texts are
+# casim's examples at the pin (work/057-examples.txt, cited by line) or its release notes (work/release-1.23.0.md), each
+# checked by hand here; the census (make -i test on the new pin before this file) moved 048's L07 alone, amended there.
+# ID | description | keys | expected
+Z01 | a square root (057-examples:21): X+3=(X-3)^2 gives 1 and 6, and 1 is dropped, since SQRT(4) isn't -2 | STU EQ:SQRT(X+3)=X-3 CASSOLVE:X | %CASREP=SOLVED:_X=1;_X=6 %CASROW=SOLVED
+Z02 | its root's row, EVAL'd (unit 094): the answer stored as typed | STU EQ:SQRT(X+3)=X-3 CASSOLVE:X SST CASEVAL | X=6 %CASREP=none
+Z03 | its steps are BAD_ARG (057-examples:165): UNSUPPORTED, the report still open, as 1.8.0's P04 | STU EQ:SQRT(X+3)=X-3 CASSOLVE:X CASSTEPS | ERR %ERRMSG=UNSUPPORTED %STEPREQ=S:X %STEPSON=0
+Z04 | the variable in denominators (057-examples:15): (X-1)+X=2×X×(X-1), 2×X^2-4×X+1=0 | STU EQ:1÷X+1÷(X-1)=2 CASSOLVE:X | %CASREP=SOLVED:_X=(2-SQRT(2))÷2;_X=(2+SQRT(2))÷2
+Z05 | ABS (057-examples:27): 2×X-1 is 5 or -5 | STU EQ:ABS(2×X-1)=5 CASSOLVE:X | %CASREP=SOLVED:_X=-2;_X=3
+Z06 | one function, EXP (the notes): EXP(X) is 1 or 2 | STU EQ:EXP(2×X)-3×EXP(X)+2=0 CASSOLVE:X | %CASREP=SOLVED:_X=0;_X=LN(2)
+Z07 | a sum of logs, casim's slowest CAS 057 line on the S3 (057-examples:44; abacus #25299): X×(X-1)=EXP(2) and X>1 | STU EQ:LN(X)+LN(X-1)=2 CASSOLVE:X | %CASREP=SOLVED:_X=SQRT(4×EXP(2)+1)÷2+1÷2
+Z08 | ABS four deep, CAS 057's most arena on the S3 (13,176 of 16,384 B; casim scripts/measure.py "eq57 abs 4 deep"): the inner ABS is 0 or 2, so ABS(X) is 0, 2 or 4 | STU EQ:ABS(ABS(ABS(ABS(X)-1)-1)-1)=1 CASSOLVE:X | %CASREP=SOLVED:_X=-4;_X=-2;_X=0;_X=2;_X=4
+Z09 | LN five deep, CAS 057's deepest stack on the S3 (5,392 B; measure.py "eq57 ln 5 deep"): LN(X)=EXP(EXP(EXP(1))) | STU EQ:LN(LN(LN(LN(LN(X)))))=0 CASSOLVE:X | %CASREP=SOLVED:_X=EXP(EXP(EXP(EXP(1))))
+Z10 | two bases (the notes): (X+1)×LN(2)=X×LN(3) | STU EQ:2^(X+1)=3^X CASSOLVE:X | %CASREP=SOLVED:_X=-LN(2)÷LN(2÷3)
+Z11 | a base power's answer is LN over LN (the notes) | STU EQ:4^X=5 CASSOLVE:X | %CASREP=SOLVED:_X=LN(5)÷LN(4)
+Z12 | NO SOLUTION (the notes): X=2 has no value there | STU EQ:X÷(X-2)=2÷(X-2) CASSOLVE:X | %CASREP=NO_SOLUTION %CASROW=NO_SOLUTION
+Z13 | NO SOLUTION with CPLX on too (the notes: the complex bit reaches the rational shape only) | STU CASCPLX EQ:SQRT(X)=-2 CASSOLVE:X | %CASREP=NO_SOLUTION
+Z14 | EVERY X with its condition (057-examples:64). The report's rows split after a ": ", and this line has none, so the condition stays on the status's row, one row (a question for abacus, work/repin-v1-23-0.md) | STU EQ:1÷X=1÷X CASSOLVE:X SST | %CASREP=EVERY_X;_X≠0 %CASROW=X≠0
+Z15 | EVERY X with no row (the notes): EXP(X)×EXP(-X) is 1 everywhere | STU EQ:EXP(X)×EXP(-X)=1 CASSOLVE:X | %CASREP=EVERY_X
+Z16 | UNDECIDED (057-examples:68: the answer, 10^10000, is past a decimal128): CAN'T DECIDE, no report | STU EQ:LOG(LOG(X))=4 CASSOLVE:X | ERR %ERRMSG=CAN'T_DECIDE %CASREP=UNDECIDED
+Z17 | and STEPS after it opens nothing | STU EQ:LOG(LOG(X))=4 CASSOLVE:X CASSTEPS | ERR %STEPREQ=- %STEPSON=0 %STEPN=-
+Z18 | still refused (057-examples:109): X inside and outside a function | STU EQ:X×EXP(X)=3 CASSOLVE:X | ERR %ERR=CAS_NOT_POLY %ERRMSG=NOT_A_POLYNOMIAL %CASREP=none
+Z19 | letters (057-examples:82): T=-C×R×LN(V÷U) and its rows | STU EQ:V=U×EXP(-T÷(R×C)) CASSOLVE:T | %CASREP=SOLVED:_T=-C×R×LN(V÷U);_C≠0;_R≠0;_U≠0;_V÷U>0
+Z20 | its last row | STU EQ:V=U×EXP(-T÷(R×C)) CASSOLVE:T SST SST SST SST SST | %CASROW=V÷U>0
+Z21 | moved, abacus #25299 (3): X^2÷X was NOT_POLYNOMIAL; X^2÷X is X where X≠0, 0 nowhere it has a value | STU EQ:X^2÷X CASSOLVE:X | %CASREP=NO_SOLUTION
+Z22 | moved: A÷X=1 was NOT_NUMERIC | STU EQ:A÷X=1 CASSOLVE:X SST SST | %CASREP=SOLVED:_X=A;_A≠0 %CASROW=X=A
+Z23 | moved: X^2÷X×A=1 was NOT_POLYNOMIAL | STU EQ:X^2÷X×A=1 CASSOLVE:X | %CASREP=SOLVED:_X=1÷A;_A≠0
+Z24 | moved: CAS 041's root of a function's power is the root itself (the notes) | STU EQ:X^2=EXP(B)^2 CASSOLVE:X | %CASREP=SOLVED:_X=EXP(B);_X=-EXP(B)

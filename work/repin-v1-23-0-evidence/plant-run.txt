@@ -1,0 +1,5 @@
+FAIL Z01: expected %CASREP=SOLVED:_X=1;_X=6, got SOLVED:_X=6
+FAIL Z14: expected %CASROW=X≠0, got EVERY_X;_X≠0
+FAIL Z16: expected %CASREP=UNDECIDED, got none
+FAIL Z22: expected %CASROW=X=A, got A≠0
+plant.txt: 20/24 vectors, 32/36 expectations
