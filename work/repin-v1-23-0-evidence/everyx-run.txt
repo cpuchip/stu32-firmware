@@ -1,0 +1,2 @@
+FAIL Z29: expected %CASROW=T≠0, got EVERY_T;_T≠0
+tests/repin-v1-23-0-soroban.txt: 28/29 vectors, 45/46 expectations

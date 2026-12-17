@@ -1,4 +1,5 @@
+# make-test.txt (3f3d48d, before any split) against make-test3.txt (the EVERY-prefix split): diff of every result line
 158c158
 < tests/repin-v1-23-0-soroban.txt: 24/24 vectors, 36/36 expectations
 ---
-> tests/repin-v1-23-0-soroban.txt: 28/28 vectors, 44/44 expectations
+> tests/repin-v1-23-0-soroban.txt: 29/29 vectors, 46/46 expectations

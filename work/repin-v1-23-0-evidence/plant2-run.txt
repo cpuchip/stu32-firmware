@@ -1,5 +1,6 @@
 FAIL Z14: expected %CASROW=EVERY_X;_X≠0, got X≠0
 FAIL Z25: expected %CASROW=EVERY_X;_2×X+X^2+1≥0, got 2×X+X^2+1≥0
 FAIL Z26: expected %CASROW=X≠0, got X≠1
+FAIL Z29: expected %CASROW=EVERY_T;_T≠0, got T≠0
 FAIL Z15: expected %CASROW=none, got EVERY_X
-plant2.txt: 24/28 vectors, 40/44 expectations
+plant2.txt: 24/29 vectors, 41/46 expectations

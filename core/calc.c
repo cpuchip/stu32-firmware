@@ -6641,10 +6641,11 @@ bool ab_cas_row(const ab_calc *c, int i, char *out, int size)
     if (!p && !strncmp(r, "PARTIAL", 7)) p = strstr(r, "; ");     /* T371 (§9): EIGENVALUES's "PARTIAL, DEGREE 3 LEFT;
                                                    X^3-…=0" has no ": ", its polynomial a row of its own (solve's own
                                                    PARTIAL lines have no "; " either: none moves) */
-    if (!p && !strncmp(r, "EVERY X", 7)) p = strstr(r, "; ");     /* T407 (the Casimir 1.23.0 repin; Michael's A317
-                                                   item 4, "EVERY X with the typed conditions as rows"; abacus #25334):
-                                                   CAS 057's "EVERY X; X≠0" has no ": ", each condition a row of its
-                                                   own as SOLVED's are; plain EVERY X stays one row */
+    if (!p && !strncmp(r, "EVERY ", 6)) p = strstr(r, "; ");      /* T407 (the Casimir 1.23.0 repin; Michael's A317
+                                                   item 4, "EVERY X with the typed conditions as rows"; abacus #25334,
+                                                   #25342): CAS 057's "EVERY X; X≠0" has no ": ", each condition a row
+                                                   of its own as SOLVED's are; casim prints the variable's own name
+                                                   ("EVERY T; T≠0"); plain EVERY X stays one row */
     if (!r[0] || i < 0) return false;
     int len = p ? (int)(p - r) : (int)strlen(r), d = cas_cplx_at(r, len);
     bool own = d >= 0 && !(d == 8 && strncmp(r, "SOLVED", 6) == 0);     /* the note on a row of its own */

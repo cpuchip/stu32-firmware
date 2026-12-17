@@ -5,8 +5,8 @@
 # steps is BAD_ARG on these lines; UNDECIDED's steps are UNDECIDED. No status is added. casim_run's UNDECIDED was already
 # CAN'T DECIDE (cas_refusal, CAS 015), and a steps BAD_ARG already UNSUPPORTED with the report open (1.8.0's P04). One
 # firmware line changes, inside T407 (abacus #25334): the report's rows split "; " after the status's ": ", and EVERY X's
-# line has none, so ab_cas_row splits it after "EVERY X" too, each condition a row of its own (Michael's A317 item 4);
-# Z14 and Z25-Z28. Expected texts are casim's examples at the pin (work/057-examples.txt, cited by line) or its release
+# line has none, so ab_cas_row splits it after "EVERY " and the variable too, each condition a row of its own (Michael's A317 item 4);
+# Z14 and Z25-Z29. Expected texts are casim's examples at the pin (work/057-examples.txt, cited by line) or its release
 # notes (work/release-1.23.0.md), each checked by hand here; the census (make -i test on the new pin before this file)
 # moved 048's L07 alone, amended there.
 # ID | description | keys | expected
@@ -28,6 +28,7 @@ Z25 | the notes' EVERY X with a ≥ row (work/release-1.23.0.md, "Not yet": the 
 Z26 | two conditions, two rows (by hand: both sides are the same where X and X-1 aren't 0): the second, and SST past it wraps to EVERY X | STU EQ:1÷X+1÷(X-1)=1÷X+1÷(X-1) CASSOLVE:X SST SST | %CASREP=EVERY_X;_X≠0;_X≠1 %CASROW=X≠0
 Z27 | and the wrap | STU EQ:1÷X+1÷(X-1)=1÷X+1÷(X-1) CASSOLVE:X SST SST SST | %CASROW=EVERY_X
 Z28 | ENTER on a condition row does nothing, the report stays (no "=" on it, as CAS 038's rows) | STU EQ:1÷X=1÷X CASSOLVE:X SST ENTER | %CASREP=EVERY_X;_X≠0 %CASROW=X≠0
+Z29 | solving for another letter: casim prints "EVERY " and the variable's name (abacus #25342), and its condition is a row of its own too | STU EQ:1÷T=1÷T CASSOLVE:T SST | %CASREP=EVERY_T;_T≠0 %CASROW=EVERY_T;_T≠0
 Z15 | EVERY X with no row (the notes): EXP(X)×EXP(-X) is 1 everywhere; one row, SST stays on it | STU EQ:EXP(X)×EXP(-X)=1 CASSOLVE:X SST | %CASREP=EVERY_X %CASROW=none
 Z16 | UNDECIDED (057-examples:68: the answer, 10^10000, is past a decimal128): CAN'T DECIDE, no report | STU EQ:LOG(LOG(X))=4 CASSOLVE:X | ERR %ERRMSG=CAN'T_DECIDE %CASREP=none
 Z17 | and STEPS after it opens nothing | STU EQ:LOG(LOG(X))=4 CASSOLVE:X CASSTEPS | ERR %STEPREQ=- %STEPSON=0 %STEPN=-
