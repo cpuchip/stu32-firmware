@@ -46,9 +46,18 @@ target_compile_definitions(${COMPONENT_LIB} PRIVATE
 target_link_libraries(${COMPONENT_LIB} PRIVATE "${BID_LIB}")
 set_source_files_properties("${REPO}/core/arena.c" PROPERTIES COMPILE_OPTIONS "-include;${REPO}/device/pool_attr.h")
 set_source_files_properties("${FW}/tbook.c" PROPERTIES COMPILE_OPTIONS "-include;${REPO}/device/pool_attr.h")
-# T404 step 1, a measurement only: -DP4_FRAME_WARN=1 turns the games' 1,024-byte frame guard into a warning, so the
-# image links and its size can be read. On the P4, babal's bb_player_tick (player.c:378) takes a 1,328-byte frame and
-# fails the guard, which the S3 passes; a product build (build.sh) keeps the guard and fails there until that is settled.
-if(P4_FRAME_WARN)
-    set_property(SOURCE ${GAMES_SRCS} APPEND PROPERTY COMPILE_OPTIONS "-Wno-error=frame-larger-than=")
+# abacus #25048 ruling 1: babal's bb_player_tick (player.c:361) takes a 1,328-byte frame on the P4 (the guard's figure;
+# -fstack-usage says 1,392), over the games' 1,024-byte guard, which is the S3's stack budget and which the S3 passes.
+# On this panel only, player.c's limit is that measured 1,328, still an error: the function may not grow, and the
+# file's next largest frame is 112 bytes. Every other file in the games and Casimir keeps 1,024. The calc task's stack
+# carries the difference (p4panel_main.c CALC_STACK).
+set(P4_PLAYER "${REPO}/build/games/babal/games/babal/core/player.c")
+if(NOT P4_PLAYER IN_LIST GAMES_SRCS)
+    message(FATAL_ERROR "babal's player.c is not where the frame exception names it: ${P4_PLAYER}")
+endif()
+set_property(SOURCE "${P4_PLAYER}" APPEND PROPERTY COMPILE_OPTIONS "-Werror=frame-larger-than=1328")
+# abacus #25048 ruling 2: -DP4PANEL_DPI_EK79007=1 takes Espressif's EK79007 timing instead of the panel's measured one,
+# the fallback if the first boot shows no picture
+if(P4PANEL_DPI_EK79007)
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE P4PANEL_DPI_EK79007=1)
 endif()

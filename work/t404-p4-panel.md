@@ -155,3 +155,20 @@ and the store is on abstate and abapps. The console is the stand-in's, plus FRAM
   abacus_reva.bin 0x24F520 = 2,422,048 bytes, D68's figure for 463a8d8, so the S3's code is unchanged.
 - Espressif's components are Apache-2.0: esp_lcd_ek79007 1.0.4 and the cmake_utilities it pulls, pinned by
   device/p4panel/dependencies.lock.
+
+## abacus's rulings on step 1 (#25048), built under H270
+
+1. **babal stays, arcade doesn't change.** On device/p4panel only, babal's player.c gets its own frame limit, the
+   measured 1,328, still an error. GCC sets the limit per file, and without editing arcade's source that's as narrow
+   as it goes. By -fstack-usage on the P4, bb_player_tick is 1,392 and the file's next largest frame is 112, so only
+   this function passes 1,024, and it may not grow. Every other file in the games and Casimir keeps 1,024. The calc
+   task's stack is the stand-in's 32 KB plus 2 KB (CALC_STACK); step 4 plays BABAL and reports the high-water mark.
+   The -DP4_FRAME_WARN measuring build is gone.
+   - Product build (device/p4panel/build.sh): exit 0. stu32_p4panel.bin is 0x269EA0 = 2,531,000 bytes, 66% of the
+     partition free.
+   - The control: player.c's limit set to 1,327 for one build fails with "the frame size of 1328 bytes is larger than
+     1327 bytes" at player.c:378, and nothing else. Put back to 1,328.
+2. **Timing:** the panel's own numbers, in our code: 51 MHz, hsync 160/70/160, vsync 23/10/12, with no Elecrow code.
+   `-DP4PANEL_DPI_EK79007=1` builds with Espressif's as the fallback; it compiles, at the same image size.
+3. No flash until Michael answers A313.
+4. dev_common.h's S3 guard stands (Rev A 2,422,048 B).

@@ -78,7 +78,10 @@ static ab_calc *calc;
 static app_state app;
 static uint8_t *image;
 #define IMAGE_CAP (256u * 1024u)
-#define CALC_STACK 32768
+/* The stand-in's 32 KB (the core's deepest use measured 27 KB on the S3, unit 016), plus 2 KB: on the P4, babal's
+   bb_player_tick takes a 1,328-byte frame (1,392 by -fstack-usage) where the games' budget is 1,024 (abacus #25048
+   ruling 1). The P4's own high-water mark is step 4's to measure, BABAL played. */
+#define CALC_STACK (32768 + 2048)
 static ab_flash flash, apps_flash;
 static ab_store_ring state_ring, apps_ring;
 static bool memory_clear_msg;
@@ -179,7 +182,24 @@ static void screen_init(void)
     esp_lcd_panel_io_handle_t io;
     esp_lcd_dbi_io_config_t io_cfg = EK79007_PANEL_IO_DBI_CONFIG();
     ESP_ERROR_CHECK(esp_lcd_new_panel_io_dbi(dsi, &io_cfg, &io));
+#if P4PANEL_DPI_EK79007
+    /* the fallback: Espressif's timing for the EK79007 (esp_lcd_ek79007 1.0.4: 52 MHz, hsync pulse 10, vsync pulse 1) */
     esp_lcd_dpi_panel_config_t dpi = EK79007_1024_600_PANEL_60HZ_CONFIG(LCD_COLOR_PIXEL_FORMAT_RGB565);
+#else
+    /* abacus #25048 ruling 2: the timing this panel ran for months under its old build, a measurement of the panel
+       (work/t404-p4-panel.md): a 51 MHz DPI clock, hsync 160/70/160 and vsync 23/10/12 (back porch, pulse, front
+       porch), about 55.9 frames a second; one framebuffer, RGB565 */
+    esp_lcd_dpi_panel_config_t dpi = {
+        .virtual_channel = 0,
+        .dpi_clk_src = MIPI_DSI_DPI_CLK_SRC_DEFAULT,
+        .dpi_clock_freq_mhz = 51,
+        .pixel_format = LCD_COLOR_PIXEL_FORMAT_RGB565,
+        .num_fbs = 1,
+        .video_timing = {.h_size = PANEL_W, .v_size = PANEL_H,
+                         .hsync_back_porch = 160, .hsync_pulse_width = 70, .hsync_front_porch = 160,
+                         .vsync_back_porch = 23, .vsync_pulse_width = 10, .vsync_front_porch = 12},
+    };
+#endif
     printf("panel: DPI %u MHz, %u x %u, h %u/%u/%u, v %u/%u/%u (back porch, pulse, front porch)\n",
            (unsigned)dpi.dpi_clock_freq_mhz, (unsigned)dpi.video_timing.h_size, (unsigned)dpi.video_timing.v_size,
            (unsigned)dpi.video_timing.hsync_back_porch, (unsigned)dpi.video_timing.hsync_pulse_width,
