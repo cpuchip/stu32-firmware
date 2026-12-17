@@ -72,7 +72,7 @@ static i2c_master_dev_handle_t tp;
 static esp_lcd_panel_handle_t panel;
 static uint16_t *fbs[2];                        /* the DPI's two framebuffers, PANEL_W x PANEL_H RGB565, in PSRAM */
 static int front;                               /* the one being scanned out; the other is drawn into */
-static int stale_y0, stale_y1;                  /* the rows the back buffer is behind the front by */
+static int stale[4];                            /* the rectangle the back buffer is behind the front by: x, y, w, h */
 static volatile uint32_t refreshes;             /* the DPI's end-of-frame callbacks, counted (DPISTAT) */
 static SemaphoreHandle_t vsync;                 /* given at every end of frame */
 
@@ -209,9 +209,21 @@ static void screen_init(void)
     dpi.video_timing.hsync_pulse_width = 70;
     dpi.video_timing.vsync_pulse_width = 10;
 #endif
+    /* The clock: IDF 5.4.2 makes the DPI clock as a source over an integer (mipi_dsi_hal.c:253-258), and the sources
+       are XTAL 40, PLL_F160M and PLL_F240M (the default). So 52 or 51 asked of 240 truncate to 240/4 = 60 MHz, which is
+       what the panel ran at (abacus's DPISTAT, 69.73 and 65.74 Hz). Neither can be made at all; 160/3 = 53.33 is the
+       nearest above both (basecamp's ruling on T404, under Michael's A319 note, "Try whatever you like on the
+       calculator p4"). The boot line prints what is made. */
+    dpi.dpi_clk_src = MIPI_DSI_DPI_CLK_SRC_PLL_F160M;
+    dpi.dpi_clock_freq_mhz = 53;
     dpi.num_fbs = 2;                            /* drawn into the one not scanned, swapped at the end of a frame */
-    printf("panel: DPI %u MHz, %u x %u, h %u/%u/%u, v %u/%u/%u (back porch, pulse, front porch)\n",
-           (unsigned)dpi.dpi_clock_freq_mhz, (unsigned)dpi.video_timing.h_size, (unsigned)dpi.video_timing.v_size,
+    /* the clock IDF 5.4.2 makes: its source divided by an integer, src / (src / asked), truncating
+       (mipi_dsi_hal.c:253-258); PLL_F240M is the default source, PLL_F160M the other PLL */
+    unsigned src_mhz = dpi.dpi_clk_src == MIPI_DSI_DPI_CLK_SRC_PLL_F160M ? 160 : 240;
+    unsigned div = src_mhz / (unsigned)dpi.dpi_clock_freq_mhz;
+    printf("panel: DPI asked %u MHz, made %u/%u = %.2f MHz (%s), %u x %u, h %u/%u/%u, v %u/%u/%u (back porch, pulse, front porch)\n",
+           (unsigned)dpi.dpi_clock_freq_mhz, src_mhz, div, (double)src_mhz / div,
+           src_mhz == 160 ? "PLL_F160M" : "PLL_F240M", (unsigned)dpi.video_timing.h_size, (unsigned)dpi.video_timing.v_size,
            (unsigned)dpi.video_timing.hsync_back_porch, (unsigned)dpi.video_timing.hsync_pulse_width,
            (unsigned)dpi.video_timing.hsync_front_porch, (unsigned)dpi.video_timing.vsync_back_porch,
            (unsigned)dpi.video_timing.vsync_pulse_width, (unsigned)dpi.video_timing.vsync_front_porch);
@@ -234,32 +246,32 @@ static void screen_init(void)
     }
     esp_lcd_panel_draw_bitmap(panel, 0, 0, PANEL_W, PANEL_H, fbs[0]);      /* fbs[0] scanned first */
     front = 0;
-    stale_y0 = stale_y1 = 0;
+    memset(stale, 0, sizeof stale);
     backlight(true);
 }
 
-/* A change is composed (portrait.c) into the buffer not being scanned: its own rows, and the rows it is still behind
-   by from the last change. Those rows are written back from the cache; draw_bitmap of a framebuffer's own memory only
-   syncs it and names it the next frame's (esp_lcd_panel_dpi.c, IDF 5.4.2). Then one end of frame is waited for, so
-   the old front is no longer being read before it is drawn into. The screen changes between frames, never during one
-   (the tear Michael saw on a full redraw, #25093). */
+/* A change is composed (portrait.c) into the buffer not being scanned: the bounding box of its own rectangle and the
+   one that buffer is still behind by from the last change (the frame's 240x400 twice is just the frame's, once). Those
+   rows are written back from the cache; draw_bitmap of a framebuffer's own memory only syncs it and names it the next
+   frame's (esp_lcd_panel_dpi.c, IDF 5.4.2). Then one end of frame is waited for, so the old front is no longer being
+   read before it is drawn into. The screen changes between frames, never during one (Michael's tear, #25093). */
 static void blit(int x, int y, int w, int h)
 {
     int back = !front;
-    pt_view v = {&frame, keys_img, flip};
-    int y0 = y, y1 = y + h;
-    if (stale_y1 > stale_y0) {                  /* the last change's rows, whole: they're behind in this buffer */
-        pt_compose(&v, fbs[back], 0, stale_y0, PANEL_W, stale_y1 - stale_y0);
-        if (stale_y0 < y0) y0 = stale_y0;
-        if (stale_y1 > y1) y1 = stale_y1;
+    int x0 = x, y0 = y, x1 = x + w, y1 = y + h;
+    if (stale[2] > 0 && stale[3] > 0) {
+        if (stale[0] < x0) x0 = stale[0];
+        if (stale[1] < y0) y0 = stale[1];
+        if (stale[0] + stale[2] > x1) x1 = stale[0] + stale[2];
+        if (stale[1] + stale[3] > y1) y1 = stale[1] + stale[3];
     }
-    pt_compose(&v, fbs[back], x, y, w, h);
+    pt_view v = {&frame, keys_img, flip};
+    pt_compose(&v, fbs[back], x0, y0, x1 - x0, y1 - y0);
     esp_lcd_panel_draw_bitmap(panel, 0, y0, PANEL_W, y1, fbs[back] + (size_t)y0 * PANEL_W);
     xSemaphoreTake(vsync, 0);                   /* an end of frame from before the swap doesn't count */
     xSemaphoreTake(vsync, pdMS_TO_TICKS(50));
     front = back;
-    stale_y0 = y;
-    stale_y1 = y + h;
+    stale[0] = x, stale[1] = y, stale[2] = w, stale[3] = h;
 }
 
 static void blit_all(void)

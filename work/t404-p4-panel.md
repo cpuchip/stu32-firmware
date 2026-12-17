@@ -262,3 +262,32 @@ control has made the instrument fire: PSRAMSTRESS, below.
 - **Two images:** Espressif's timing (the default, A315), and `P4PANEL_PANEL_TIMING=1`, the panel's own timing (51 MHz,
   hsync 160/70/160, vsync 23/10/12), by Michael's word: "Yes, try both". He's asleep, so tonight's evidence is the
   console's. He picks the one that looks steady in the morning.
+
+## The clock, measured (abacus H279, 6b789e3) and read (IDF 5.4.2)
+
+- **DPISTAT:**
+  - Espressif's timing ran at 69.73 Hz, which is 69.73 x 1354 x 636 = 60.05 MHz.
+  - The panel's timing ran at 65.74 Hz, which is 65.74 x 1414 x 645 = 59.96 MHz.
+  - Both were the same three times: at boot, after 2 minutes idle, and after the stress. Neither image ran the clock it
+    asked for.
+- **Why, from the source:**
+  - mipi_dsi_hal.c:253-258 computes `div = clk_src_mhz / expect_dpi_clk_mhz`, an integer that truncates.
+  - The DPI's sources are XTAL, PLL_F160M and PLL_F240M (clk_tree_defs.h:415-424), and PLL_F240M is the default.
+  - 240/52 and 240/51 both give a divider of 4, which is 60 MHz. Neither 52 nor 51 can be made.
+  - IDF's DSI page: "Higher pixel clock frequency results in higher refresh rate, but may cause flickering".
+- **The change (basecamp's ruling, under Michael's A319 note "Try whatever you like on the calculator p4"):** both
+  images take PLL_F160M and ask for 53, which makes 160/3 = 53.33 MHz. Expected rates: Espressif's timing 61.9 Hz,
+  the panel's 58.5 Hz. The next control, if it still flickers, is 48 MHz (240/5).
+- **The boot line** now prints the clock asked for and the clock made, e.g. "DPI asked 53 MHz, made 160/3 = 53.33 MHz
+  (PLL_F160M)".
+- **PSRAMSTRESS** gave 0 underrun lines in both images: 190+182 and 192+184 MB, 701 and 660 frames. The positive
+  control didn't fire, so the underrun log is still unproven. Bandwidth is neither cleared nor convicted.
+- **The double buffer's cost, my regression:** the frame copy went from 9.8 ms to 57.4-60.8 ms, and the whole panel to
+  113-120 ms. blit composed the last change's rows at full panel width (409,600 pixels) on top of the new rectangle.
+  - It now composes the bounding box of the two rectangles once. For the frame's update that's the frame's 240x400,
+    once.
+  - pt_compose's frame path walks the frame's column with the per-pixel rotation call unrolled.
+  - portrait_test has a new check: a partial compose equals the whole one inside the rectangle and touches nothing
+    outside it, for 6 rectangles in each flip. 260/260.
+  - Falsified: a wrong walk direction fails the screen CRC; a frame run one pixel short fails the CRC and 3 rectangle
+    checks. Both restored green.

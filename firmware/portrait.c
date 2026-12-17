@@ -91,21 +91,30 @@ void pt_compose(const pt_view *v, uint16_t *fb, int x, int y, int w, int h)
     int fx0, fy0, fw, fh;
     pt_frame_on_panel(v->flip, &fx0, &fy0, &fw, &fh);
     uint16_t dark = SI_PALETTE[SI_LCD_DARK], light = SI_PALETTE[SI_LCD_LIGHT];
-    for (int j = y; j < y + h && j < PT_PANEL_H; j++) {
+    int x1 = x + w < PT_PANEL_W ? x + w : PT_PANEL_W, y1 = y + h < PT_PANEL_H ? y + h : PT_PANEL_H;
+    for (int j = y; j < y1; j++) {
         uint16_t *out = fb + (size_t)j * PT_PANEL_W;
         const uint8_t *k = v->keys + (size_t)j * (PT_PANEL_W / 2);
-        bool frame_row = j >= fy0 && j < fy0 + fh;
-        for (int i = x; i < x + w && i < PT_PANEL_W; i++) {
-            if (frame_row && i >= fx0 && i < fx0 + fw) {
+        /* the frame's columns in this row: a panel row is one canvas column, so the frame's bit is fixed and its
+           row walks with i (pt_from_panel unrolled: flip 0 py = i, flip 1 py = PANEL_W-1-i) */
+        int f0 = x1, f1 = x1;
+        if (j >= fy0 && j < fy0 + fh) {
+            f0 = fx0 > x ? fx0 : x;
+            f1 = fx0 + fw < x1 ? fx0 + fw : x1;
+            if (f1 < f0) f0 = f1 = x1;
+        }
+        for (int i = x; i < x1; i++) {
+            if (i == f0) {
                 int px, py;
-                pt_from_panel(v->flip, i, j, &px, &py);
-                int cx = px - PT_FRAME_X, cy = py - PT_FRAME_Y;
-                out[i] = v->frame->px[cy][cx >> 3] >> (cx & 7) & 1 ? dark : light;
-            } else {
-                uint8_t b = k[i / 2];
-                int n = i % 2 ? b & 15 : b >> 4;
-                out[i] = SI_PALETTE[n < SI_COLOURS ? n : SI_BG];
+                pt_from_panel(v->flip, f0, j, &px, &py);
+                int cx = px - PT_FRAME_X, cy = py - PT_FRAME_Y, step = v->flip ? -1 : 1;
+                int byte = cx >> 3, bit = cx & 7;
+                for (; i < f1; i++, cy += step) out[i] = v->frame->px[cy][byte] >> bit & 1 ? dark : light;
+                if (i >= x1) break;
             }
+            uint8_t b = k[i / 2];
+            int n = i % 2 ? b & 15 : b >> 4;
+            out[i] = SI_PALETTE[n < SI_COLOURS ? n : SI_BG];
         }
     }
 }

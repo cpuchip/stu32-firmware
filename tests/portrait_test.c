@@ -222,6 +222,39 @@ int main(int argc, char **argv)
         expect(fb[y * PT_PANEL_W + x] == SI_PALETTE[SI_BG], "the margin is background");
     }
 
+    /* a part composed equals the whole composed, inside the part, and nothing outside it is touched (the panel
+       composes the frame's rectangle, and rectangles that cut it) */
+    {
+        static uint16_t whole[PT_PANEL_W * PT_PANEL_H];
+        static const int rects[][4] = {{0, 0, 1, 1}, {311, 5, 400, 77}, {400, 100, 300, 450}, {1000, 590, 50, 50},
+                                       {0, 0, PT_PANEL_W, PT_PANEL_H}};
+        for (int flip = 0; flip < 2; flip++) {
+            si_keys_state ks = {1, false, -1, false};
+            pt_draw_keys(keys, flip, &ks);
+            for (int i = 0; i < 240 * 50; i++) ((uint8_t *)frame.px)[i] = (uint8_t)(i * 37 + i / 50);
+            pt_view v = {&frame, keys, flip};
+            pt_compose(&v, whole, 0, 0, PT_PANEL_W, PT_PANEL_H);
+            int fr[4];
+            pt_frame_on_panel(flip, &fr[0], &fr[1], &fr[2], &fr[3]);
+            for (int r = 0; r < 6; r++) {
+                const int *q = r < 5 ? rects[r] : fr;
+                int bad_in = 0, bad_out = 0;
+                for (int i = 0; i < PT_PANEL_W * PT_PANEL_H; i++) fb[i] = 0x1234;
+                pt_compose(&v, fb, q[0], q[1], q[2], q[3]);
+                for (int y = 0; y < PT_PANEL_H; y++)
+                    for (int x = 0; x < PT_PANEL_W; x++) {
+                        int in = x >= q[0] && x < q[0] + q[2] && y >= q[1] && y < q[1] + q[3];
+                        uint16_t got = fb[y * PT_PANEL_W + x];
+                        if (in) bad_in += got != whole[y * PT_PANEL_W + x];
+                        else bad_out += got != 0x1234;
+                    }
+                snprintf(m, sizeof m, "flip %d, rect %d: a part equals the whole inside it (%d off), touches nothing else (%d)",
+                         flip, r, bad_in, bad_out);
+                expect(!bad_in && !bad_out, m);
+            }
+        }
+    }
+
     /* the screens, for review by eye */
     {
         static app_state a;
