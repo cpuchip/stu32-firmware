@@ -88,7 +88,7 @@ L03 | CAS 038: three rows (abacus #13754's A≠0; B≠0; A×B≥0), the cursor d
 L04 | CAS 038: abacus #13754's -B÷2-C÷2 as a row | STU EQ:X×SQRT(-B÷2-C÷2)=1 CASSOLVE:X SST SST | %CASROW=-B÷2-C÷2>0
 L05 | CAS 038: the longest measured row that fits, 31 cells | STU EQ:X×(A^2+B^2-C^2-D^2)=(A+B)×(C+D) CASSOLVE:X SST | %CASROW=X=(A+B)×(C+D)÷(A^2+B^2-C^2-D^2)
 L06 | CAS 038: an answer of 37 cells (drawn as 30 and an ellipsis); ENTER reads it whole (by hand: (1+2)×(1+1+1)÷(1+4-1-1-1)=4.5) (EVAL since 094, ENTER before) | 1 STO:A 2 STO:B 1 STO:C 1 STO:D 1 STO:E CLX STU EQ:X×(A^2+B^2-C^2-D^2-E^2)=(A+B)×(C+D+E) CASSOLVE:X SST CASEVAL | X=4.5 %CASREP=none
-L07 | CAS 038 declines a reciprocal (U in a denominator): 1.5.0's refusal stands | STU EQ:1÷F=1÷U+1÷V CASSOLVE:U | ERR %ERR=CAS_NOT_NUMERIC %CASREP=none
+L07 | CAS 038 declines a reciprocal (U in a denominator): 1.5.0's refusal stands. Amended by the Casimir 1.23.0 repin (work/repin-v1-23-0.md; CAS 057 clears the denominators: 1÷U=1÷F-1÷V=(V-F)÷(F×V), so U=F×V÷(V-F), with F, V and V-F not 0). Until then it expected ERR %ERR=CAS_NOT_NUMERIC %CASREP=none | STU EQ:1÷F=1÷U+1÷V CASSOLVE:U | %CASREP=SOLVED:_U=-F×V÷(F-V);_F≠0;_V≠0;_-F+V≠0
 # ENTER on the answer (abacus #13771): the answer holds only where its rows hold. Each condition row is read at the
 # stored values first, and one that fails places nothing: CONDITION FAILS, the cursor on that row, the view open. A row
 # with no value there doesn't fail (Casimir's reading, abacus #9687 (2)); the answer's own evaluation decides.

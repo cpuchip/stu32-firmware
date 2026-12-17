@@ -362,6 +362,7 @@ test: all
 	./build/vectors tests/repin-v1-20-0-soroban.txt    # (amended by T371, each line saying so; the Casimir 1.20.0 repin: CAS 054's names are not reached; DOT(, CROSS(, NORM(, PROJ(, a two-argument closer and unlike roots, through the CAS keys; every line passes on e2ba73f too)
 	./build/vectors tests/repin-v1-21-0-soroban.txt    # (amended by T371, each line saying so; the Casimir 1.21.0 repin: CAS 055's EIGENVALUES( is not reached; the name, a two-argument closer and SUBST's count of a draw, through the CAS keys; every line passes on 9515b3a too)
 	./build/vectors tests/repin-v1-22-0-soroban.txt    # (amended by T371, each line saying so; the Casimir 1.22.0 repin: CAS 056's EIGENVECTORS( and its step rule are not reached; the name, a two-argument closer, a refused SOLVE that leaves no steps, and SOLVE's root list (fac_roots, sort_roots), through the CAS keys; every line passes on 929f272 too)
+	./build/vectors tests/repin-v1-23-0-soroban.txt    # (the Casimir 1.23.0 repin: CAS 057's solve through the CAS keys: roots, ABS, denominators, one function, two bases, NO SOLUTION, EVERY X, UNDECIDED as CAN'T DECIDE, steps BAD_ARG as UNSUPPORTED, letters' rows, and abacus's moved lines)
 	python3 work/matrix-screen-evidence/oracle.py --check tests/matrix-screen-soroban.txt    # (T371: the M lines are the fractions oracle's)
 	./build/vectors tests/matrix-screen-soroban.txt    # (T371, the matrix screen: work/matrix-screen-build.md)
 	python3 work/matrix-screen-evidence/oracle.py --eigen tests/107-soroban.txt    # (unit 107: its vectors are A's)
