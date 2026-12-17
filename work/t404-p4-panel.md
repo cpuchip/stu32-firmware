@@ -211,5 +211,15 @@ and the store is on abstate and abapps. The console is the stand-in's, plus FRAM
   code (51 MHz, hsync pulse 70, vsync pulse 10), and the build flag that chose between them, are out of the code.
   They stay in the step 1 table above only as the record of that comparison.
 - Built under H274: exit 0, stu32_p4panel.bin 0x26EE50 = 2,551,376 bytes.
-- If the first boot shows no picture or a DSI underrun, the vendor's numbers would be option B. That's a new question
-  for Michael, not a fallback already in the code.
+- ~~If the first boot shows no picture or a DSI underrun, the vendor's numbers would be option B, a new question for
+  Michael.~~ Corrected: option A as Michael was asked reads "Espressif's own screen driver ... and its timing; if the
+  screen stays blank, try the timing Elecrow used on this exact panel" (A315, read on the ticket). So a fallback
+  build with the panel's own numbers is within his A. It isn't in the code; it gets built only if abacus asks after
+  a blank first boot (abacus #25078).
+- **The flash files** (abacus #25078), built from a clean tree at 6ba97de (core stamp "6ba97de"), are in one folder
+  for basecamp to copy to fermion. sha256: bootloader.bin 11de97d8..., partition-table.bin 85d2f03a... (Rev A's
+  table, the same hash), stu32_p4panel.bin ecfd760f... (2,551,376 B), flash_args 93600dc6..., build_commit 708209eb....
+  The offsets are 0x2000, 0x8000 and 0x10000, in DIO at 80 MHz, 16 MB.
+- **The panel, as abacus read it:** ESP32-P4 v1.3, MAC 30:ed:a0:e2:e3:9d, 16 MB. Its old table was nvs, phy_init and
+  an 8 MB factory app at 0x10000, with no state partition, so the first flash's new table loses nothing of Michael's.
+  The whole copy is kept on fermion (sha256 a7232c16...).
