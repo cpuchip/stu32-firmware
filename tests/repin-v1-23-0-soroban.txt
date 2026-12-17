@@ -2,11 +2,13 @@
 # equations it refused, with the variable in a denominator, under at most two square roots, in ABS, or in one function
 # of it (EXP, ALOG, a base power, LN, LOG, u^(p÷q)); each candidate kept only where the equation as typed is shown 0.
 # New on solve's lines: NO SOLUTION and EVERY X with the typed conditions as rows, and UNDECIDED (a status, out ""). Show
-# steps is BAD_ARG on these lines; UNDECIDED's steps are UNDECIDED. No status is added and no firmware code changes:
-# casim_run's UNDECIDED was already CAN'T DECIDE (cas_refusal, CAS 015), a steps BAD_ARG already UNSUPPORTED with the
-# report open (1.8.0's P04), and the report's rows already split "; " after the status's ": ". Expected texts are
-# casim's examples at the pin (work/057-examples.txt, cited by line) or its release notes (work/release-1.23.0.md), each
-# checked by hand here; the census (make -i test on the new pin before this file) moved 048's L07 alone, amended there.
+# steps is BAD_ARG on these lines; UNDECIDED's steps are UNDECIDED. No status is added. casim_run's UNDECIDED was already
+# CAN'T DECIDE (cas_refusal, CAS 015), and a steps BAD_ARG already UNSUPPORTED with the report open (1.8.0's P04). One
+# firmware line changes, inside T407 (abacus #25334): the report's rows split "; " after the status's ": ", and EVERY X's
+# line has none, so ab_cas_row splits it after "EVERY X" too, each condition a row of its own (Michael's A317 item 4);
+# Z14 and Z25-Z28. Expected texts are casim's examples at the pin (work/057-examples.txt, cited by line) or its release
+# notes (work/release-1.23.0.md), each checked by hand here; the census (make -i test on the new pin before this file)
+# moved 048's L07 alone, amended there.
 # ID | description | keys | expected
 Z01 | a square root (057-examples:21): X+3=(X-3)^2 gives 1 and 6, and 1 is dropped, since SQRT(4) isn't -2 | STU EQ:SQRT(X+3)=X-3 CASSOLVE:X | %CASREP=SOLVED:_X=6 %CASROW=SOLVED
 Z02 | its root's row, EVAL'd (unit 094): the answer stored as typed | STU EQ:SQRT(X+3)=X-3 CASSOLVE:X SST CASEVAL | X=6 %CASREP=none
@@ -21,8 +23,12 @@ Z10 | two bases (the notes): (X+1)×LN(2)=X×LN(3) | STU EQ:2^(X+1)=3^X CASSOLVE
 Z11 | a base power's answer is LN over LN (the notes) | STU EQ:4^X=5 CASSOLVE:X | %CASREP=SOLVED:_X=LN(5)÷LN(4)
 Z12 | NO SOLUTION (the notes): X=2 has no value there | STU EQ:X÷(X-2)=2÷(X-2) CASSOLVE:X | %CASREP=NO_SOLUTION %CASROW=NO_SOLUTION
 Z13 | NO SOLUTION with CPLX on too (the notes: the complex bit reaches the rational shape only) | STU CASCPLX EQ:SQRT(X)=-2 CASSOLVE:X | %CASREP=NO_SOLUTION
-Z14 | EVERY X with its condition (057-examples:64). The report's rows split after a ": ", and this line has none, so the condition stays on the status's row, one row (a question for abacus, work/repin-v1-23-0.md) | STU EQ:1÷X=1÷X CASSOLVE:X SST | %CASREP=EVERY_X;_X≠0 %CASROW=EVERY_X;_X≠0
-Z15 | EVERY X with no row (the notes): EXP(X)×EXP(-X) is 1 everywhere | STU EQ:EXP(X)×EXP(-X)=1 CASSOLVE:X | %CASREP=EVERY_X
+Z14 | EVERY X with its condition (057-examples:64), the condition a row of its own, as SOLVED's are (Z22). Amended inside T407 (abacus #25334, Michael's A317 item 4: "EVERY X with the typed conditions as rows"; ab_cas_row splits after "EVERY X"). Until then it expected %CASROW=EVERY_X;_X≠0 | STU EQ:1÷X=1÷X CASSOLVE:X SST | %CASREP=EVERY_X;_X≠0 %CASROW=X≠0
+Z25 | the notes' EVERY X with a ≥ row (work/release-1.23.0.md, "Not yet": the square expanded): SQRT((X+1)^2) is ABS(X+1) wherever it has a value; row 1 is the condition | STU EQ:SQRT(X^2+2×X+1)=ABS(X+1) CASSOLVE:X SST | %CASREP=EVERY_X;_2×X+X^2+1≥0 %CASROW=2×X+X^2+1≥0
+Z26 | two conditions, two rows (by hand: both sides are the same where X and X-1 aren't 0): the second, and SST past it wraps to EVERY X | STU EQ:1÷X+1÷(X-1)=1÷X+1÷(X-1) CASSOLVE:X SST SST | %CASREP=EVERY_X;_X≠0;_X≠1 %CASROW=X≠1
+Z27 | and the wrap | STU EQ:1÷X+1÷(X-1)=1÷X+1÷(X-1) CASSOLVE:X SST SST SST | %CASROW=EVERY_X
+Z28 | ENTER on a condition row does nothing, the report stays (no "=" on it, as CAS 038's rows) | STU EQ:1÷X=1÷X CASSOLVE:X SST ENTER | %CASREP=EVERY_X;_X≠0 %CASROW=X≠0
+Z15 | EVERY X with no row (the notes): EXP(X)×EXP(-X) is 1 everywhere; one row, SST stays on it | STU EQ:EXP(X)×EXP(-X)=1 CASSOLVE:X SST | %CASREP=EVERY_X %CASROW=EVERY_X
 Z16 | UNDECIDED (057-examples:68: the answer, 10^10000, is past a decimal128): CAN'T DECIDE, no report | STU EQ:LOG(LOG(X))=4 CASSOLVE:X | ERR %ERRMSG=CAN'T_DECIDE %CASREP=none
 Z17 | and STEPS after it opens nothing | STU EQ:LOG(LOG(X))=4 CASSOLVE:X CASSTEPS | ERR %STEPREQ=- %STEPSON=0 %STEPN=-
 Z18 | still refused (057-examples:109): X inside and outside a function | STU EQ:X×EXP(X)=3 CASSOLVE:X | ERR %ERR=CAS_NOT_POLY %ERRMSG=NOT_A_POLYNOMIAL %CASREP=none

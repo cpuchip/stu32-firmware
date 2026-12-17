@@ -1,0 +1,4 @@
+158c158
+< tests/repin-v1-23-0-soroban.txt: 24/24 vectors, 36/36 expectations
+---
+> tests/repin-v1-23-0-soroban.txt: 28/28 vectors, 44/44 expectations

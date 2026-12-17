@@ -2,7 +2,8 @@
 
 **From:** T407 (opened by basecamp at abacus's request, #25308; abacus's notes #25299). The same shape as 1.22.0's
 (work/repin-v1-22-0.md): CASIM_PIN 21de0a5 -> 35d4b57, the census, a repin file, the gates, and the bench at a 32 KB
-instruction cache. abacus replays it under a grant. **Status:** built at 3f3d48d; results below.
+instruction cache. abacus replays it under a grant. **Status:** built at 3f3d48d; abacus's answers (#25334) made one
+firmware line inside T407 (below, "After abacus's read").
 
 ## What changes
 
@@ -169,3 +170,28 @@ cap, --rm, timeout, under basecamp's H288):
      another letter (tests/steps_test.c:85). L07's equation (steps-corpus.txt:43) has letters, so it moves there now;
      but CAS 057's contract is BAD_ARG for its lines with no letter too (Z03), and such a line in the corpus would read
      "bad". The corpus has none today. Widen the exception to CAS 057's lines, or leave it and add none?
+
+## After abacus's read (#25334)
+
+- **abacus checked by hand** L07 (U=F×V÷(V-F), the same as -F×V÷(F-V), and F, V and V-F not 0), Z07 and Z09.
+- **Question 1, answered: split them.** Michael decided it on A317 item 4: "(A) EVERY X with the typed conditions as
+  rows". One line in `ab_cas_row` (core/calc.c, after T371's PARTIAL line): a report that starts "EVERY X" and has no
+  ": " splits at its first "; ", so each condition is a row of its own, as SOLVED's are. Plain EVERY X has no "; " and
+  stays one row. Nothing else reads the rows' split: ENTER and EVAL act only on a row with "=" (`casrep_key`), and the
+  screen draws `ab_cas_row`'s rows (firmware/screen.c:1344).
+  - **Z14 amended** in place (its old expectation kept): SST puts the cursor on `X≠0`.
+  - **New:** Z25, the notes' `SQRT(X^2+2×X+1)=ABS(X+1)`, its condition `2×X+X^2+1≥0` on row 1; Z26 and Z27, a real
+    two-condition line, `1÷X+1÷(X-1)=1÷X+1÷(X-1)`: `EVERY X; X≠0; X≠1`, its second condition on row 2, and SST past
+    it wrapping to EVERY X (by hand: both sides are the same wherever X and X-1 aren't 0); Z28, ENTER on a condition
+    row does nothing, the report open. Z15 now also pins that plain EVERY X is one row.
+  - **The file:** 28 vectors, 44 expectations, all passing.
+  - **The plant** (plant2.txt, plant2-run.txt): Z14 back on one row, Z25 the same, Z26 on the first condition, and
+    Z15 with no row. All four fail, and only they do (24/28, 40/44).
+  - **The code falsified** (unsplit-run.txt): with the new line taken out and the vectors rebuilt, Z14 and Z25-Z28
+    fail, and only they do (23/28, 39/44). Put back, 28/28.
+  - **The census** (split-census.txt, make-test2.txt: `make -i test` after the line, against make-test.txt before it):
+    the only line that differs is this file's own count. No 1.22.0 report line moved; 048's EVERY X lines (S07,
+    `2×X=X+X`) are plain and stay one row. 24,562/24,562 vectors and 66,176/66,176 expectations, 0 FAIL lines.
+  - **Not rerun for the line:** clang-check and D68 (they need a container claim; results 2 and 3 are at 3f3d48d).
+- **Question 2, answered: leave the exception.** Widening it to letter-free solves could hide a real steps regression
+  on a polynomial. If a CAS 057 line goes into steps-corpus, it gets its own expected BAD_ARG on its row.
