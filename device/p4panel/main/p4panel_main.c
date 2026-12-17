@@ -6,7 +6,7 @@
  * in NVS.
  *
  * Board facts: the panel's controller is an EK79007 on 2 DSI lanes, driven through Espressif's esp_lcd_ek79007
- * component (Apache-2.0) and its timing for this 1024x600 panel. The DSI PHY takes the P4's LDO 3 at 2.5 V and the
+ * component (Apache-2.0; Michael's A315) and its timing for this 1024x600 panel. The DSI PHY takes the P4's LDO 3 at 2.5 V and the
  * panel LDO 4 at 3.3 V; the backlight is GPIO 31. The GT911 is on I2C SDA 45 / SCL 46, reset GPIO 40 (free with 2 DSI
  * lanes), INT 42; its registers are read as the stand-in reads them (Goodix's Programming Guide). No Elecrow code.
  *
@@ -184,24 +184,9 @@ static void screen_init(void)
     esp_lcd_panel_io_handle_t io;
     esp_lcd_dbi_io_config_t io_cfg = EK79007_PANEL_IO_DBI_CONFIG();
     ESP_ERROR_CHECK(esp_lcd_new_panel_io_dbi(dsi, &io_cfg, &io));
-#if P4PANEL_DPI_EK79007
-    /* the fallback: Espressif's timing for the EK79007 (esp_lcd_ek79007 1.0.4: 52 MHz, hsync pulse 10, vsync pulse 1) */
+    /* Michael's A315 (A): Espressif's EK79007 driver and its timing for this 1024x600 panel (esp_lcd_ek79007 1.0.4:
+       52 MHz, hsync 160/10/160, vsync 23/1/12, back porch, pulse, front porch); the boot line prints it */
     esp_lcd_dpi_panel_config_t dpi = EK79007_1024_600_PANEL_60HZ_CONFIG(LCD_COLOR_PIXEL_FORMAT_RGB565);
-#else
-    /* abacus #25048 ruling 2: the timing this panel ran for months under its old build, a measurement of the panel
-       (work/t404-p4-panel.md): a 51 MHz DPI clock, hsync 160/70/160 and vsync 23/10/12 (back porch, pulse, front
-       porch), about 55.9 frames a second; one framebuffer, RGB565 */
-    esp_lcd_dpi_panel_config_t dpi = {
-        .virtual_channel = 0,
-        .dpi_clk_src = MIPI_DSI_DPI_CLK_SRC_DEFAULT,
-        .dpi_clock_freq_mhz = 51,
-        .pixel_format = LCD_COLOR_PIXEL_FORMAT_RGB565,
-        .num_fbs = 1,
-        .video_timing = {.h_size = PANEL_W, .v_size = PANEL_H,
-                         .hsync_back_porch = 160, .hsync_pulse_width = 70, .hsync_front_porch = 160,
-                         .vsync_back_porch = 23, .vsync_pulse_width = 10, .vsync_front_porch = 12},
-    };
-#endif
     printf("panel: DPI %u MHz, %u x %u, h %u/%u/%u, v %u/%u/%u (back porch, pulse, front porch)\n",
            (unsigned)dpi.dpi_clock_freq_mhz, (unsigned)dpi.video_timing.h_size, (unsigned)dpi.video_timing.v_size,
            (unsigned)dpi.video_timing.hsync_back_porch, (unsigned)dpi.video_timing.hsync_pulse_width,

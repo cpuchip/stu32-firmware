@@ -168,7 +168,7 @@ and the store is on abstate and abapps. The console is the stand-in's, plus FRAM
      partition free.
    - The control: player.c's limit set to 1,327 for one build fails with "the frame size of 1328 bytes is larger than
      1327 bytes" at player.c:378, and nothing else. Put back to 1,328.
-2. **Timing:** the panel's own numbers, in our code: 51 MHz, hsync 160/70/160, vsync 23/10/12, with no Elecrow code.
+2. **Timing:** the panel's own numbers, in our code: 51 MHz, hsync 160/70/160, vsync 23/10/12, with no Elecrow code. (Superseded by Michael's A315, below: those numbers came from reading vendor code, which the charter excludes.)
    `-DP4PANEL_DPI_EK79007=1` builds with Espressif's as the fallback; it compiles, at the same image size.
 3. No flash until Michael answers A313.
 4. dev_common.h's S3 guard stands (Rev A 2,422,048 B).
@@ -203,3 +203,13 @@ and the store is on abstate and abapps. The console is the stand-in's, plus FRAM
   - make test exit 0: 24,534/24,534 vectors, 66,133/66,133 expectations.
 - **Held, not pushed:** A315 asks Michael about the Espressif component and the timing's source (my charter: a
   third-party library is his call, and vendor code is not an input).
+
+## Michael's A315: "A: Espressif's driver"
+
+- esp_lcd_ek79007 1.0.4 (and the cmake_utilities it pulls) are allowed, by Michael's word as the charter requires.
+- The panel takes the component's timing: 52 MHz, hsync 160/10/160, vsync 23/1/12. The numbers read from Elecrow's
+  code (51 MHz, hsync pulse 70, vsync pulse 10), and the build flag that chose between them, are out of the code.
+  They stay in the step 1 table above only as the record of that comparison.
+- Built under H274: exit 0, stu32_p4panel.bin 0x26EE50 = 2,551,376 bytes.
+- If the first boot shows no picture or a DSI underrun, the vendor's numbers would be option B. That's a new question
+  for Michael, not a fallback already in the code.

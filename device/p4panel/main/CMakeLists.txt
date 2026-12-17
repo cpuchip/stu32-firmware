@@ -56,8 +56,3 @@ if(NOT P4_PLAYER IN_LIST GAMES_SRCS)
     message(FATAL_ERROR "babal's player.c is not where the frame exception names it: ${P4_PLAYER}")
 endif()
 set_property(SOURCE "${P4_PLAYER}" APPEND PROPERTY COMPILE_OPTIONS "-Werror=frame-larger-than=1328")
-# abacus #25048 ruling 2: -DP4PANEL_DPI_EK79007=1 takes Espressif's EK79007 timing instead of the panel's measured one,
-# the fallback if the first boot shows no picture
-if(P4PANEL_DPI_EK79007)
-    target_compile_definitions(${COMPONENT_LIB} PRIVATE P4PANEL_DPI_EK79007=1)
-endif()
