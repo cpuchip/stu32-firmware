@@ -291,3 +291,19 @@ control has made the instrument fire: PSRAMSTRESS, below.
     outside it, for 6 rectangles in each flip. 260/260.
   - Falsified: a wrong walk direction fails the screen CRC; a frame run one pixel short fails the CRC and 3 rectangle
     checks. Both restored green.
+
+## 7f287ad on the panel (abacus H281, ended 06:29Z)
+
+| | Espressif timing (left on the panel) | the panel's timing |
+|---|---|---|
+| boot line | "made 160/3 = 53.33 MHz ... h 160/10/160, v 23/1/12" | "made 160/3 = 53.33 MHz ... h 160/70/160, v 23/10/12" |
+| DPISTAT | 61.94 Hz x3 (predicted 61.9) | 58.34, 58.34, 58.54 Hz (predicted 58.5; the window counts whole frames) |
+| FRAMEBENCH | 62.1, 62.4 a second; frame copy 16,146 us; whole panel 48,439 us | 58.7, 58.9; 17,100 us; 51,302 us |
+| PSRAMSTRESS | 196+188 MB, 621 frames, 0 underrun lines | 198+190 MB, 588 frames, 0 |
+
+- **The divider reading holds:** both rates match the prediction within the whole-frame count.
+- **The frame copy went from 57-61 ms to 16-17 ms.** Espressif's 16,146 us is 1/61.94 Hz within 0.1%, so the copy is now
+  one vsync wait, and the compose is no longer the limit.
+- **Unchanged:** GT911 found on both; 742 typed reads back; stack-free 29,728 and 29,808.
+- **Open:** whether it still flickers is for Michael's eyes; Espressif's timing is on the panel for him. The underrun
+  log is still unproven (no positive control has fired). If it still flickers, the next control is 48 MHz (240/5).
