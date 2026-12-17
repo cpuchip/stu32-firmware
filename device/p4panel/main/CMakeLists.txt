@@ -56,3 +56,10 @@ if(NOT P4_PLAYER IN_LIST GAMES_SRCS)
     message(FATAL_ERROR "babal's player.c is not where the frame exception names it: ${P4_PLAYER}")
 endif()
 set_property(SOURCE "${P4_PLAYER}" APPEND PROPERTY COMPILE_OPTIONS "-Werror=frame-larger-than=1328")
+
+# T404, the flicker: Michael's "Yes, try both". ON builds the test image with the timing this panel ran on under its
+# old build (51 MHz, hsync pulse 70, vsync pulse 10); OFF (the default) is Espressif's EK79007 timing (A315).
+option(P4PANEL_PANEL_TIMING "the panel's own timing, the flicker test build" OFF)
+if(P4PANEL_PANEL_TIMING)
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE P4PANEL_PANEL_TIMING=1)
+endif()

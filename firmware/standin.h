@@ -42,6 +42,13 @@ typedef struct {
     bool hex;                                   /* HEX: keys 6-11 show A-F on their faces (UG p.11-1) */
 } si_keys_state;
 
+/* two key states equal, field by field (memcmp would compare the padding after the bools, which a local's
+   initializer leaves unspecified) */
+static inline bool si_keys_same(const si_keys_state *a, const si_keys_state *b)
+{
+    return a->shift == b->shift && a->letters == b->letters && a->down == b->down && a->hex == b->hex;
+}
+
 typedef struct {
     const ls027_frame *frame;                   /* the frame to show */
     const uint8_t *keys;                        /* the keyboard image, SI_IMG_BYTES */

@@ -16,5 +16,7 @@
   keeps 1,024. The calc task's stack is the stand-in's 32 KB plus 2 KB for it.
 - Espressif's EK79007 driver and its timing are used by Michael's word (A315, option A: "Espressif's driver"), as
   third-party libraries are his call under the clean-room charter.
+- The flicker test build (`P4PANEL_PANEL_TIMING=1 device/p4panel/build.sh`) uses the timing this panel ran on under
+  its old build (51 MHz, hsync pulse 70, vsync pulse 10), by Michael's word on T404: "Yes, try both".
 
 Nothing from Elecrow (its board-support demo has no licence), and no Wi-Fi, HTTP or secret on the device.

@@ -287,7 +287,7 @@ static void render(int busy)
     if (!app_draw(&app, &fb[back])) screen_render(calc, &ui, &fb[back]);   /* an app's frame (unit 037) */
     front = back;
     si_keys_state ks = {app.shift, app.prompt_op >= 0, -1, calc->base == 16};
-    if (memcmp(&ks, &keys_drawn, sizeof ks)) {
+    if (!si_keys_same(&ks, &keys_drawn)) {
         si_draw_keys(keys_img, &ks);
         keys_drawn = ks;
     }

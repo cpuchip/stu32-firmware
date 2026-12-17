@@ -35,6 +35,7 @@
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
+#include "freertos/semphr.h"
 #include "freertos/task.h"
 
 #include "app.h"
@@ -59,7 +60,7 @@
 
 static volatile bool keytime;
 enum { EV_KEY = 0, EV_OP, EV_DUMP, EV_SAVE, EV_WIPE, EV_RESTART, EV_TOUCHED, EV_TIME, EV_KEYUP, EV_FRAMEBENCH,
-       EV_FRAMECRC, EV_FRAME, EV_FLIP };
+       EV_FRAMECRC, EV_FRAME, EV_FLIP, EV_DPISTAT, EV_PSRAMSTRESS };
 static char time_text[16];
 
 typedef struct {
@@ -69,7 +70,21 @@ typedef struct {
 static i2c_master_bus_handle_t bus;
 static i2c_master_dev_handle_t tp;
 static esp_lcd_panel_handle_t panel;
-static uint16_t *fbuf;                          /* the DPI framebuffer, PANEL_W x PANEL_H RGB565, in PSRAM */
+static uint16_t *fbs[2];                        /* the DPI's two framebuffers, PANEL_W x PANEL_H RGB565, in PSRAM */
+static int front;                               /* the one being scanned out; the other is drawn into */
+static int stale_y0, stale_y1;                  /* the rows the back buffer is behind the front by */
+static volatile uint32_t refreshes;             /* the DPI's end-of-frame callbacks, counted (DPISTAT) */
+static SemaphoreHandle_t vsync;                 /* given at every end of frame */
+
+/* the DMA's end of frame (esp_lcd_panel_dpi.c: the next frame starts from the buffer draw_bitmap last named) */
+static IRAM_ATTR bool on_refresh(esp_lcd_panel_handle_t p, esp_lcd_dpi_panel_event_data_t *d, void *ctx)
+{
+    (void)p, (void)d, (void)ctx;
+    refreshes++;
+    BaseType_t woke = pdFALSE;
+    xSemaphoreGiveFromISR(vsync, &woke);
+    return woke == pdTRUE;
+}
 static QueueHandle_t events;
 
 static ls027_frame frame;
@@ -187,6 +202,14 @@ static void screen_init(void)
     /* Michael's A315 (A): Espressif's EK79007 driver and its timing for this 1024x600 panel (esp_lcd_ek79007 1.0.4:
        52 MHz, hsync 160/10/160, vsync 23/1/12, back porch, pulse, front porch); the boot line prints it */
     esp_lcd_dpi_panel_config_t dpi = EK79007_1024_600_PANEL_60HZ_CONFIG(LCD_COLOR_PIXEL_FORMAT_RGB565);
+#if P4PANEL_PANEL_TIMING
+    /* the test build Michael allowed for the flicker (T404, "Yes, try both"): the timing this panel ran on under its
+       old build, 51 MHz, hsync 160/70/160, vsync 23/10/12 (the step 1 table, work/t404-p4-panel.md) */
+    dpi.dpi_clock_freq_mhz = 51;
+    dpi.video_timing.hsync_pulse_width = 70;
+    dpi.video_timing.vsync_pulse_width = 10;
+#endif
+    dpi.num_fbs = 2;                            /* drawn into the one not scanned, swapped at the end of a frame */
     printf("panel: DPI %u MHz, %u x %u, h %u/%u/%u, v %u/%u/%u (back porch, pulse, front porch)\n",
            (unsigned)dpi.dpi_clock_freq_mhz, (unsigned)dpi.video_timing.h_size, (unsigned)dpi.video_timing.v_size,
            (unsigned)dpi.video_timing.hsync_back_porch, (unsigned)dpi.video_timing.hsync_pulse_width,
@@ -198,21 +221,45 @@ static void screen_init(void)
     ESP_ERROR_CHECK(esp_lcd_new_panel_ek79007(io, &pc, &panel));
     ESP_ERROR_CHECK(esp_lcd_panel_reset(panel));
     ESP_ERROR_CHECK(esp_lcd_panel_init(panel));
-    void *fb = NULL;
-    ESP_ERROR_CHECK(esp_lcd_dpi_panel_get_frame_buffer(panel, 1, &fb));
-    fbuf = fb;
-    for (int i = 0; i < PANEL_W * PANEL_H; i++) fbuf[i] = SI_PALETTE[SI_BG];
-    esp_lcd_panel_draw_bitmap(panel, 0, 0, PANEL_W, PANEL_H, fbuf);    /* in the framebuffer: the cache written back */
+    void *fb0 = NULL, *fb1 = NULL;
+    ESP_ERROR_CHECK(esp_lcd_dpi_panel_get_frame_buffer(panel, 2, &fb0, &fb1));
+    fbs[0] = fb0;
+    fbs[1] = fb1;
+    vsync = xSemaphoreCreateBinary();
+    esp_lcd_dpi_panel_event_callbacks_t cbs = {.on_refresh_done = on_refresh};
+    ESP_ERROR_CHECK(esp_lcd_dpi_panel_register_event_callbacks(panel, &cbs, NULL));
+    for (int b = 0; b < 2; b++) {
+        for (int i = 0; i < PANEL_W * PANEL_H; i++) fbs[b][i] = SI_PALETTE[SI_BG];
+        esp_lcd_panel_draw_bitmap(panel, 0, 0, PANEL_W, PANEL_H, fbs[b]);  /* the cache written back */
+    }
+    esp_lcd_panel_draw_bitmap(panel, 0, 0, PANEL_W, PANEL_H, fbs[0]);      /* fbs[0] scanned first */
+    front = 0;
+    stale_y0 = stale_y1 = 0;
     backlight(true);
 }
 
-/* the framebuffer composed in a rectangle (portrait.c), then those rows written back from the cache: draw_bitmap of
-   the framebuffer's own memory only syncs it */
+/* A change is composed (portrait.c) into the buffer not being scanned: its own rows, and the rows it is still behind
+   by from the last change. Those rows are written back from the cache; draw_bitmap of a framebuffer's own memory only
+   syncs it and names it the next frame's (esp_lcd_panel_dpi.c, IDF 5.4.2). Then one end of frame is waited for, so
+   the old front is no longer being read before it is drawn into. The screen changes between frames, never during one
+   (the tear Michael saw on a full redraw, #25093). */
 static void blit(int x, int y, int w, int h)
 {
+    int back = !front;
     pt_view v = {&frame, keys_img, flip};
-    pt_compose(&v, fbuf, x, y, w, h);
-    esp_lcd_panel_draw_bitmap(panel, 0, y, PANEL_W, y + h, fbuf + (size_t)y * PANEL_W);
+    int y0 = y, y1 = y + h;
+    if (stale_y1 > stale_y0) {                  /* the last change's rows, whole: they're behind in this buffer */
+        pt_compose(&v, fbs[back], 0, stale_y0, PANEL_W, stale_y1 - stale_y0);
+        if (stale_y0 < y0) y0 = stale_y0;
+        if (stale_y1 > y1) y1 = stale_y1;
+    }
+    pt_compose(&v, fbs[back], x, y, w, h);
+    esp_lcd_panel_draw_bitmap(panel, 0, y0, PANEL_W, y1, fbs[back] + (size_t)y0 * PANEL_W);
+    xSemaphoreTake(vsync, 0);                   /* an end of frame from before the swap doesn't count */
+    xSemaphoreTake(vsync, pdMS_TO_TICKS(50));
+    front = back;
+    stale_y0 = y;
+    stale_y1 = y + h;
 }
 
 static void blit_all(void)
@@ -225,6 +272,33 @@ static void blit_frame(void)
     int x, y, w, h;
     pt_frame_on_panel(flip, &x, &y, &w, &h);
     blit(x, y, w, h);
+}
+
+/* PSRAMSTRESS: 1 MB blocks copied back and forth in PSRAM until stress_until, on the calling core */
+static int64_t stress_until;
+static SemaphoreHandle_t stress_done;
+static volatile uint64_t stress_mb0;
+
+static uint64_t stress_copy(void)
+{
+    uint8_t *a = heap_caps_malloc(2u << 20, MALLOC_CAP_SPIRAM);
+    uint64_t mb = 0;
+    if (!a) return 0;
+    while (esp_timer_get_time() < stress_until) {
+        memcpy(a, a + (1u << 20), 1u << 20);
+        memcpy(a + (1u << 20), a, 1u << 20);
+        mb += 2;
+    }
+    free(a);
+    return mb;
+}
+
+static void stress_task(void *arg)
+{
+    (void)arg;
+    stress_mb0 = stress_copy();
+    xSemaphoreGive(stress_done);
+    vTaskDelete(NULL);
 }
 
 /* FLIP: which edge is up, kept across boots */
@@ -343,7 +417,7 @@ static void render(int busy)
     if (memory_clear_msg) ui.prompt = "MEMORY CLEAR";
     if (!app_draw(&app, &frame)) screen_render(calc, &ui, &frame);
     si_keys_state ks = {app.shift, app.prompt_op >= 0, -1, calc->base == 16};
-    if (memcmp(&ks, &keys_drawn, sizeof ks)) {  /* the keys changed: everything; else the frame's rectangle only */
+    if (!si_keys_same(&ks, &keys_drawn)) {  /* the keys changed: everything; else the frame's rectangle only */
         pt_draw_keys(keys_img, flip, &ks);
         keys_drawn = ks;
         blit_all();
@@ -454,6 +528,8 @@ static void console_task(void *arg)
         else if (!strcmp(line, "FRAMECRC")) e.kind = EV_FRAMECRC;
         else if (!strcmp(line, "FRAME")) e.kind = EV_FRAME;
         else if (!strcmp(line, "FLIP")) e.kind = EV_FLIP;  /* the other edge up, kept */
+        else if (!strcmp(line, "DPISTAT")) e.kind = EV_DPISTAT;  /* the DPI's frames counted over 5 s */
+        else if (!strcmp(line, "PSRAMSTRESS")) e.kind = EV_PSRAMSTRESS;  /* PSRAM loaded from both cores, 10 s */
         else if (!strncmp(line, "TIME ", 5)) {
             snprintf(time_text, sizeof time_text, "%.15s", line + 5);
             e.kind = EV_TIME;
@@ -515,6 +591,27 @@ static void calc_task(void *arg)
                    (unsigned long)ab_crc32((const uint8_t *)frame.px[21], (205 - 21 + 1) * LS027_ROW_BYTES));
         } else if (got && ev.kind == EV_FRAME) {
             frame_print();
+        } else if (got && ev.kind == EV_DPISTAT) {
+            /* the scan-out's real rate: 52 MHz over (1024+160+10+160) x (600+23+1+12) is 60.38 Hz */
+            uint32_t n0 = refreshes;
+            int64_t t0 = esp_timer_get_time();
+            vTaskDelay(pdMS_TO_TICKS(5000));
+            uint32_t n1 = refreshes;
+            int64_t t1 = esp_timer_get_time();
+            printf("dpistat: %lu frames in %lld ms = %.2f Hz; %lu since boot\n", (unsigned long)(n1 - n0),
+                   (long long)(t1 - t0) / 1000, (double)(n1 - n0) * 1e6 / (double)(t1 - t0), (unsigned long)n1);
+        } else if (got && ev.kind == EV_PSRAMSTRESS) {
+            /* the underrun log's positive control: both cores copying 1 MB blocks in PSRAM for 10 s, while the DPI
+               reads its frame from the same PSRAM. IDF logs "underrun happens" for each frame it catches one in. */
+            uint32_t n0 = refreshes;
+            stress_until = esp_timer_get_time() + 10000000;
+            stress_done = xSemaphoreCreateBinary();
+            xTaskCreatePinnedToCore(stress_task, "stress", 4096, NULL, 1, NULL, 0);
+            uint64_t mb = stress_copy();
+            xSemaphoreTake(stress_done, portMAX_DELAY);
+            vSemaphoreDelete(stress_done);
+            printf("psramstress: 10 s, core 1 copied %llu MB, core 0 %llu MB; %lu frames\n", (unsigned long long)mb,
+                   (unsigned long long)stress_mb0, (unsigned long)(refreshes - n0));
         } else if (got && ev.kind == EV_FLIP) {
             flip = !flip;
             flip_save(flip);
@@ -606,8 +703,7 @@ void app_main(void)
     flip = flip_load();
     si_init();
     si_keys_state ks = {0, false, -1, false};
-    pt_draw_keys(keys_img, flip, &ks);
-    keys_drawn = ks;
+    pt_draw_keys(keys_img, flip, &ks);         /* keys_drawn stays {-1, ...}: the first render draws everything */
     screen_init();
     touch_init();
     store_init();

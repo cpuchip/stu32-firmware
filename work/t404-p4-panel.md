@@ -223,3 +223,42 @@ and the store is on abstate and abapps. The console is the stand-in's, plus FRAM
 - **The panel, as abacus read it:** ESP32-P4 v1.3, MAC 30:ed:a0:e2:e3:9d, 16 MB. Its old table was nvs, phy_init and
   an 8 MB factory app at 0x10000, with no state partition, so the first flash's new table loses nothing of Michael's.
   The whole copy is kept on fermion (sha256 a7232c16...).
+
+## The flicker (Michael, about 05:5xZ, through basecamp #25093)
+
+His report: "Picture and touch work on the calc firmware, but the display is flashy lightly, probably low fps? With
+blue flashes sometime. Like its drawing half the screen the the othrr half". He saw it while the panel sat idle
+(abacus #25098). In his second photo the whole picture is shifted left and the status band is torn.
+
+**What's measured (abacus, H277, 6ba97de):**
+- framebench: the frame's 240x400 compose plus write-back takes 9.8 ms; the whole panel takes 55.5 ms.
+- 4x4 EIGVC vector pages take 141.6-165.5 ms; page 1 and EIGEN about 26 ms.
+- BABAL's calc task stack-free is 29,216 of 34,816 while playing.
+- **0 underrun lines** in about 1,700 console lines over about 6 minutes, including 150 full redraws.
+
+**The instrument:** IDF 5.4.2 checks the DSI bridge's underrun flag at every end of frame and logs "can't fetch data
+from external memory fast enough, underrun happens" (esp_lcd_panel_dpi.c:88-95, read). Espressif's comment there
+reads "when an underrun happens, the LCD display may already becomes blue". The 0 counts for nothing until a positive
+control has made the instrument fire: PSRAMSTRESS, below.
+
+**Two hypotheses, neither a cause yet:**
+- H1, ours: the drawing tears. The single buffer is drawn into while it's scanned. That's real on a full redraw
+  (55.5 ms is more than 3 frames), but it can't move an idle picture.
+- H2, the scanout: bandwidth (an underrun) or timing. Idle flicker, the blue, and the shift point here. If PSRAMSTRESS
+  makes underruns fire and Michael's idle flicker still logs none, bandwidth is out, and timing is left.
+
+**This build (both images from one commit):**
+- **Two framebuffers.** A change is composed into the one not scanned (its rows plus the rows it is behind by), named
+  by draw_bitmap, and then one end of frame is waited for. IDF's frame-done ISR starts each frame from the buffer last
+  named (esp_lcd_panel_dpi.c:501, and the ISR at 84-104), so the screen changes only between frames. This fixes H1.
+- **DPISTAT** counts the end-of-frame callbacks over 5 s. Expected 60.38 Hz for Espressif's timing (52 MHz over
+  1354 x 636) and 55.92 Hz for the panel's (51 MHz over 1414 x 645).
+- **PSRAMSTRESS** copies 1 MB blocks in PSRAM on both cores for 10 s while the DPI reads, then prints MB copied and
+  frames. It's the underrun log's positive control.
+- **A latent bug fixed in both boards:** render compared the key states with memcmp, which also compares the padding
+  after the bools, and a local's initializer leaves that unspecified. Whether the keys were redrawn depended on stack
+  garbage; on the panel a false "changed" is a 55 ms full redraw. Now si_keys_same compares field by field, and the
+  panel's first render draws everything on purpose (keys_drawn starts at {-1, ...}).
+- **Two images:** Espressif's timing (the default, A315), and `P4PANEL_PANEL_TIMING=1`, the panel's own timing (51 MHz,
+  hsync 160/70/160, vsync 23/10/12), by Michael's word: "Yes, try both". He's asleep, so tonight's evidence is the
+  console's. He picks the one that looks steady in the morning.
