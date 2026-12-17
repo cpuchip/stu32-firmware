@@ -219,6 +219,31 @@ cap, --rm, timeout, under basecamp's H288):
     27,964 B; 5 PASS, the control FAILs;
   - read a third time after the session: dc7aa8e7... again, so nothing was written back.
   - Containers peaked 1,029.1 MiB, one at a time; none left. 0001 is left on 378769f with its own memory.
-- **Not run on 0001:** a CAS 057 solve through its keys (the stand-in's CAS scripts start with WIPE). Offered to abacus.
+  - The session's log: 0001-t407-own.log.
 - tally (the app) and tutor (CORE_PIN) are told (abacus).
+
+## CAS 057 through 0001's keys (abacus #25379; basecamp's H295)
+
+CAS 057's heaviest lines had run only on casim's bench task, never in calc_task on Rev A. device/reva/t407-cas057.txt
+runs three, without WIPE. Each starts from a hard reset, which loads 0001's own state (0.67's image) and saves nothing.
+The keys are tests/stackkeys.c's `cas s TEXT`: C C, MODE STU, EQN, the text, ENTER, then CAS's second page, SOLVE
+and X. A scratch copy of stackkeys that prints the report gives the same three answers on the host, from MEMORY
+CLEAR. After each line, X dumps the state; the state line's stack-free= is calc_task's least free stack since that
+boot (0001-t407-cas057.log).
+
+| line | rep= | calc_task stack-free | below boot |
+|---|---|---:|---:|
+| boot (0001's own state) | | 27,964 B | |
+| Z09, LN five deep | SOLVED: X=EXP(EXP(EXP(EXP(1)))) | 21,804 B | 6,160 B |
+| Z08, ABS four deep | SOLVED: X=-4; X=-2; X=0; X=2; X=4 | 22,876 B | 5,088 B |
+| Z01 | SOLVED: X=6 | 24,572 B | 3,392 B |
+
+- **Every answer is right, and the control FAILs.** X reads 0 after the keys, since they start with C C.
+- **Z09's 21,804 B is the lowest calc_task reading on 0001 so far.** T395's lowest over 57 readings was 26,580, and the
+  stand-in's at 0.113 was 23,876 (cas088). It is 13,616 B above the 8,188 B floor the board scripts check. casim's
+  bench measured 5,392 B for the same line in casim's own frames; the 6,160 B here includes the firmware's frames
+  above casim, not split.
+- **The state:** read before the run, after it, and after state.sh wrote back the backup (verified), all sha256
+  dc7aa8e7.... The run saved nothing.
+- **The containers:** one at a time, peak 46.9 MiB; none left. The lease was released.
 
