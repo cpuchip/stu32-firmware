@@ -3,7 +3,7 @@
 # netlib (and nowhere else), verifies the pinned size and sha256, and builds libbid.a.
 #
 #   scripts/fetch-intel-dfp.sh                  -> build/intel/libbid.a, headers in third_party/
-#   TARGET=esp32s3 scripts/fetch-intel-dfp.sh   -> build/intel-esp32s3/libbid.a (also esp32c6),
+#   TARGET=esp32s3 scripts/fetch-intel-dfp.sh   -> build/intel-esp32s3/libbid.a (also esp32c6, esp32p4),
 #                                                  cross-built in its own tree with the ESP-IDF
 #                                                  toolchain on PATH (tests/device/run.sh)
 #
@@ -35,7 +35,13 @@ esp32s3) CC=xtensa-esp32s3-elf-gcc; TREE="$DEST/$TARGET"; OUT="$ROOT/build/intel
 esp32c6) CC=riscv32-esp-elf-gcc; TREE="$DEST/$TARGET"; OUT="$ROOT/build/intel-$TARGET"
          CROSS=(CC_NAME=gcc "AR_CMD=riscv32-esp-elf-ar rv" CFLAGS_ARCH=-Dia32 CFLAGS_OS=-DLINUX
                 "CFLAGS_OPT=-O2 -march=rv32imac_zicsr_zifencei -mabi=ilp32" "CFLAGS_AUX=-include $ROOT/scripts/fenv-nearest.h") ;;
-*)       echo "fetch-intel-dfp: unknown TARGET '$TARGET' (esp32s3, esp32c6)" >&2; exit 2 ;;
+# The P4 (T404, the 10.1" panel): IDF 5.4's own -march/-mabi for it (tools/cmake/toolchain-esp32p4.cmake), hard
+# single-precision float (ilp32f), so the library links with the app; in sections as the S3's
+esp32p4) CC=riscv32-esp-elf-gcc; TREE="$DEST/$TARGET"; OUT="$ROOT/build/intel-$TARGET"
+         CROSS=(CC_NAME=gcc "AR_CMD=riscv32-esp-elf-ar rv" CFLAGS_ARCH=-Dia32 CFLAGS_OS=-DLINUX
+                "CFLAGS_OPT=-O2 -march=rv32imafc_zicsr_zifencei_xesppie -mabi=ilp32f -ffunction-sections -fdata-sections"
+                "CFLAGS_AUX=-include $ROOT/scripts/fenv-nearest.h") ;;
+*)       echo "fetch-intel-dfp: unknown TARGET '$TARGET' (esp32s3, esp32c6, esp32p4)" >&2; exit 2 ;;
 esac
 SRC="$TREE/IntelRDFPMathLib20U5"
 

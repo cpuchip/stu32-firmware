@@ -1,0 +1,598 @@
+/* p4panel_main: the calculator on Elecrow's CrowPanel Advance 10.1 (ESP32-P4, 1024x600 MIPI-DSI IPS, GT911 touch),
+ * a desk calculator for development (T404). It is the stand-in's calculator: firmware/standin.c composes the
+ * LS027's 400x240 frame and the 43 keys drawn from layout/stu32-v0.json into 800x480, placed here in the middle of
+ * the 1024x600 panel, and app.c does everything a key does. So the panel is the firmware at this commit.
+ *
+ * Board facts: the panel's controller is an EK79007 on 2 DSI lanes, driven through Espressif's esp_lcd_ek79007
+ * component (Apache-2.0) and its timing for this 1024x600 panel. The DSI PHY takes the P4's LDO 3 at 2.5 V and the
+ * panel LDO 4 at 3.3 V; the backlight is GPIO 31. The GT911 is on I2C SDA 45 / SCL 46, reset GPIO 40 (free with 2 DSI
+ * lanes), INT 42; its registers are read as the stand-in reads them (Goodix's Programming Guide). No Elecrow code.
+ *
+ * Unlike the calculator: mains powered, so no deep sleep (OFF turns the backlight off until a touch), no piezo (the
+ * console says what would sound, as on the stand-in), no gauge, and a wall clock lost at a power cut. The memory is
+ * saved in abstate and the apps' saves in abapps, as on Rev A (partitions.csv); an update writes the app only.
+ *
+ * Tasks, as the stand-in's: touch (polls the GT911, queues the key under a press), console (K<n>, X, SAVE, ...), and
+ * calc (app.c's keys, slices, saves; draws into the framebuffer). */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+
+#include "driver/gpio.h"
+#include "driver/i2c_master.h"
+#include "esp_heap_caps.h"
+#include "esp_lcd_ek79007.h"
+#include "esp_lcd_mipi_dsi.h"
+#include "esp_lcd_panel_ops.h"
+#include "esp_ldo_regulator.h"
+#include "esp_partition.h"
+#include "esp_random.h"
+#include "esp_rom_sys.h"
+#include "esp_system.h"
+#include "esp_timer.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/queue.h"
+#include "freertos/task.h"
+
+#include "app.h"
+#include "calc.h"
+#include "keymap.h"
+#include "screen.h"
+#include "standin.h"
+#include "state.h"
+#include "store.h"
+#include "dev_common.h"
+
+#define PANEL_W 1024
+#define PANEL_H 600
+#define OX ((PANEL_W - SI_W) / 2)               /* the stand-in's 800x480, centred */
+#define OY ((PANEL_H - SI_H) / 2)
+#define PIN_BACKLIGHT 31
+#define PIN_SDA 45
+#define PIN_SCL 46
+#define PIN_TP_RST 40
+#define PIN_TP_INT 42
+#define GT911_ADDR 0x5D
+
+static volatile bool keytime;
+enum { EV_KEY = 0, EV_OP, EV_DUMP, EV_SAVE, EV_WIPE, EV_RESTART, EV_TOUCHED, EV_TIME, EV_KEYUP, EV_FRAMEBENCH,
+       EV_FRAMECRC, EV_FRAME };
+static char time_text[16];
+
+typedef struct {
+    int kind, a, b;
+} event;
+
+static i2c_master_bus_handle_t bus;
+static i2c_master_dev_handle_t tp;
+static esp_lcd_panel_handle_t panel;
+static uint16_t *fbuf;                          /* the DPI framebuffer, PANEL_W x PANEL_H RGB565, in PSRAM */
+static QueueHandle_t events;
+
+static ls027_frame frame;
+static bool x2;
+static uint8_t *keys_img;
+
+static ab_calc *calc;
+static app_state app;
+static uint8_t *image;
+#define IMAGE_CAP (256u * 1024u)
+#define CALC_STACK 32768
+static ab_flash flash, apps_flash;
+static ab_store_ring state_ring, apps_ring;
+static bool memory_clear_msg;
+
+static uint32_t now_ms(void)
+{
+    return (uint32_t)(esp_timer_get_time() / 1000);
+}
+
+/* ---- touch ---- */
+
+/* The GT911 bus recovery, from the old panel build (stu32-hardware devices/p4-panel main/touch.c at ef82d74, ours): an
+   MCU reset doesn't reset the GT911, which can be left holding SDA low, and the I2C master then waits for an idle bus
+   forever. With this, 3 of 3 boots were clean; without it, 2 of 3 hung. The line levels are logged (the instrument),
+   SCL is clocked nine times while SDA is low, and the GT911's reset is pulsed with INT held low, so it takes 0x5D
+   (GT911 datasheet 6.1, as the stand-in does it). */
+static void i2c_recover(void)
+{
+    gpio_config_t in = {.pin_bit_mask = (1ULL << PIN_SDA) | (1ULL << PIN_SCL), .mode = GPIO_MODE_INPUT,
+                        .pull_up_en = GPIO_PULLUP_ENABLE};
+    gpio_config(&in);
+    esp_rom_delay_us(50);
+    int sda0 = gpio_get_level(PIN_SDA), scl0 = gpio_get_level(PIN_SCL);
+    gpio_config_t scl = {.pin_bit_mask = 1ULL << PIN_SCL, .mode = GPIO_MODE_OUTPUT_OD, .pull_up_en = GPIO_PULLUP_ENABLE};
+    gpio_config(&scl);
+    for (int i = 0; i < 9 && gpio_get_level(PIN_SDA) == 0; i++) {
+        gpio_set_level(PIN_SCL, 0);
+        esp_rom_delay_us(10);
+        gpio_set_level(PIN_SCL, 1);
+        esp_rom_delay_us(10);
+    }
+    gpio_config_t out = {.pin_bit_mask = (1ULL << PIN_TP_RST) | (1ULL << PIN_TP_INT), .mode = GPIO_MODE_OUTPUT};
+    gpio_config(&out);
+    gpio_set_level(PIN_TP_INT, 0);
+    gpio_set_level(PIN_TP_RST, 0);
+    esp_rom_delay_us(20000);
+    gpio_set_level(PIN_TP_RST, 1);
+    esp_rom_delay_us(60000);
+    gpio_set_direction(PIN_TP_INT, GPIO_MODE_INPUT);
+    gpio_config(&in);
+    esp_rom_delay_us(50);
+    printf("touch: i2c lines before recovery SDA=%d SCL=%d, after SDA=%d SCL=%d\n", sda0, scl0, gpio_get_level(PIN_SDA),
+           gpio_get_level(PIN_SCL));
+}
+
+static void touch_init(void)
+{
+    i2c_recover();
+    vTaskDelay(pdMS_TO_TICKS(100));
+    i2c_master_bus_config_t bc = {.i2c_port = 0, .sda_io_num = PIN_SDA, .scl_io_num = PIN_SCL,
+                                  .clk_source = I2C_CLK_SRC_DEFAULT, .glitch_ignore_cnt = 7,
+                                  .flags.enable_internal_pullup = true};
+    ESP_ERROR_CHECK(i2c_new_master_bus(&bc, &bus));
+    i2c_device_config_t d = {.dev_addr_length = I2C_ADDR_BIT_LEN_7, .device_address = GT911_ADDR, .scl_speed_hz = 400000};
+    ESP_ERROR_CHECK(i2c_master_bus_add_device(bus, &d, &tp));
+    uint8_t reg[2] = {0x81, 0x40}, id[4] = {0};
+    esp_err_t e = i2c_master_transmit_receive(tp, reg, 2, id, 4, 100);
+    printf("touch: GT911 id '%.3s' (%s)\n", (char *)id, esp_err_to_name(e));
+}
+
+/* the GT911's first point, if it has new data (Programming Guide 3.3, 5): false when not ready */
+static bool tp_read(int *x, int *y, int *n)
+{
+    uint8_t reg[2] = {0x81, 0x4E}, st = 0, p[8];
+    if (i2c_master_transmit_receive(tp, reg, 2, &st, 1, 50) != ESP_OK || !(st & 0x80)) return false;
+    *n = st & 0x0F;
+    if (*n > 0) {
+        uint8_t preg[2] = {0x81, 0x4F};
+        if (i2c_master_transmit_receive(tp, preg, 2, p, 8, 50) != ESP_OK) return false;
+        *x = p[1] | p[2] << 8;
+        *y = p[3] | p[4] << 8;
+    }
+    uint8_t clr[3] = {0x81, 0x4E, 0x00};
+    i2c_master_transmit(tp, clr, 3, 50);
+    return true;
+}
+
+/* ---- the panel ---- */
+
+static void backlight(bool on)
+{
+    gpio_set_level(PIN_BACKLIGHT, on);
+}
+
+static void screen_init(void)
+{
+    esp_ldo_channel_handle_t ldo3 = NULL, ldo4 = NULL;     /* the DSI PHY at 2.5 V, the panel at 3.3 V */
+    esp_ldo_channel_config_t c3 = {.chan_id = 3, .voltage_mv = 2500}, c4 = {.chan_id = 4, .voltage_mv = 3300};
+    ESP_ERROR_CHECK(esp_ldo_acquire_channel(&c3, &ldo3));
+    ESP_ERROR_CHECK(esp_ldo_acquire_channel(&c4, &ldo4));
+    gpio_config_t bl = {.pin_bit_mask = 1ULL << PIN_BACKLIGHT, .mode = GPIO_MODE_OUTPUT};
+    gpio_config(&bl);
+    backlight(false);
+
+    esp_lcd_dsi_bus_handle_t dsi;
+    esp_lcd_dsi_bus_config_t bus_cfg = EK79007_PANEL_BUS_DSI_2CH_CONFIG();
+    ESP_ERROR_CHECK(esp_lcd_new_dsi_bus(&bus_cfg, &dsi));
+    esp_lcd_panel_io_handle_t io;
+    esp_lcd_dbi_io_config_t io_cfg = EK79007_PANEL_IO_DBI_CONFIG();
+    ESP_ERROR_CHECK(esp_lcd_new_panel_io_dbi(dsi, &io_cfg, &io));
+    esp_lcd_dpi_panel_config_t dpi = EK79007_1024_600_PANEL_60HZ_CONFIG(LCD_COLOR_PIXEL_FORMAT_RGB565);
+    printf("panel: DPI %u MHz, %u x %u, h %u/%u/%u, v %u/%u/%u (back porch, pulse, front porch)\n",
+           (unsigned)dpi.dpi_clock_freq_mhz, (unsigned)dpi.video_timing.h_size, (unsigned)dpi.video_timing.v_size,
+           (unsigned)dpi.video_timing.hsync_back_porch, (unsigned)dpi.video_timing.hsync_pulse_width,
+           (unsigned)dpi.video_timing.hsync_front_porch, (unsigned)dpi.video_timing.vsync_back_porch,
+           (unsigned)dpi.video_timing.vsync_pulse_width, (unsigned)dpi.video_timing.vsync_front_porch);
+    ek79007_vendor_config_t vc = {.mipi_config = {.dsi_bus = dsi, .dpi_config = &dpi, .lane_num = 2}};
+    esp_lcd_panel_dev_config_t pc = {.reset_gpio_num = -1, .rgb_ele_order = LCD_RGB_ELEMENT_ORDER_RGB,
+                                     .bits_per_pixel = 16, .vendor_config = &vc};
+    ESP_ERROR_CHECK(esp_lcd_new_panel_ek79007(io, &pc, &panel));
+    ESP_ERROR_CHECK(esp_lcd_panel_reset(panel));
+    ESP_ERROR_CHECK(esp_lcd_panel_init(panel));
+    void *fb = NULL;
+    ESP_ERROR_CHECK(esp_lcd_dpi_panel_get_frame_buffer(panel, 1, &fb));
+    fbuf = fb;
+    for (int i = 0; i < PANEL_W * PANEL_H; i++) fbuf[i] = SI_PALETTE[SI_BG];
+    esp_lcd_panel_draw_bitmap(panel, 0, 0, PANEL_W, PANEL_H, fbuf);    /* in the framebuffer: the cache written back */
+    backlight(true);
+}
+
+/* the frame and the keys composed into the framebuffer's middle (si_line, the stand-in's composer), then the rows the
+   composition covers written back from the cache (draw_bitmap of the framebuffer's own memory only syncs it) */
+static void blit(void)
+{
+    si_view v = {&frame, keys_img, x2};
+    for (int y = 0; y < SI_H; y++) si_line(&v, y, fbuf + (size_t)(OY + y) * PANEL_W + OX);
+    esp_lcd_panel_draw_bitmap(panel, 0, OY, PANEL_W, OY + SI_H, fbuf + (size_t)OY * PANEL_W);
+}
+
+/* ---- the store on abstate and abapps (as the stand-in's) ---- */
+
+static int fl_erase(void *ctx, uint32_t off, uint32_t len)
+{
+    return esp_partition_erase_range(ctx, off, len) == ESP_OK ? 0 : -1;
+}
+
+static int fl_write(void *ctx, uint32_t off, const void *src, uint32_t len)
+{
+    return esp_partition_write(ctx, off, src, len) == ESP_OK ? 0 : -1;
+}
+
+static int fl_read(void *ctx, uint32_t off, void *dst, uint32_t len)
+{
+    return esp_partition_read(ctx, off, dst, len) == ESP_OK ? 0 : -1;
+}
+
+static void store_init(void)
+{
+    const esp_partition_t *p = esp_partition_find_first(ESP_PARTITION_TYPE_DATA, 0x40, "abstate");
+    if (!p) {
+        printf("store: no abstate partition\n");
+        return;
+    }
+    flash = (ab_flash){(void *)p, 4096, p->size / 2, fl_erase, fl_write, fl_read, &state_ring};
+    const esp_partition_t *q = esp_partition_find_first(ESP_PARTITION_TYPE_DATA, 0x41, "abapps");
+    if (q) apps_flash = (ab_flash){(void *)q, 4096, q->size / 2, fl_erase, fl_write, fl_read, &apps_ring};
+    else printf("store: no abapps partition\n");
+}
+
+static uint8_t *apps_buf;
+
+static void apps_save(void)
+{
+    if (!app.apps_dirty || !apps_flash.ctx || !apps_buf) return;
+    size_t n = app_saves_image(&app, apps_buf, APP_SAVES_IMG_MAX);
+    int rc = n ? ab_store_save(&apps_flash, apps_buf, (uint32_t)n) : -1;
+    printf("apps: saves %u bytes, %s\n", (unsigned)n, rc == 0 ? "ok" : "FAILED");
+    if (rc == 0) app.apps_dirty = false;
+}
+
+static void apps_load(void)
+{
+    uint32_t n = apps_flash.ctx && apps_buf ? ab_store_load(&apps_flash, apps_buf, APP_SAVES_IMG_MAX) : 0;
+    printf("apps: %s\n", n && app_saves_load(&app, apps_buf, n) ? "saves loaded" : "no saves");
+}
+
+static uint32_t last_image;
+
+static void save(void)
+{
+    size_t n = dev_image_save(calc, &app.set, NULL, 0);
+    if (!flash.ctx || n == 0 || n > IMAGE_CAP) {
+        printf("save: not saved (%u bytes)\n", (unsigned)n);
+        return;
+    }
+    dev_image_save(calc, &app.set, image, IMAGE_CAP);
+    int64_t t0 = esp_timer_get_time();
+    int rc = ab_store_save(&flash, image, (uint32_t)n);
+    printf("save: %u bytes, %s, %lld ms\n", (unsigned)n, rc == 0 ? "ok" : "FAILED",
+           (long long)((esp_timer_get_time() - t0) / 1000));
+    if (rc == 0) {
+        app_saved(&app);
+        last_image = (uint32_t)n;
+    }
+}
+
+static dev_settings loaded;
+
+static void load(void)
+{
+    uint32_t n = flash.ctx ? ab_store_load(&flash, image, IMAGE_CAP) : 0;
+    abn_status st = n ? dev_image_load(calc, &loaded, image, n) : ABN_BAD_IMAGE;
+    if (st == ABN_OK) {
+        printf("load: %u bytes ok\n", (unsigned)n);
+    } else {
+        ab_memory_clear(calc);
+        dev_settings_default(&loaded);
+        memory_clear_msg = true;
+        printf("load: %s: MEMORY CLEAR\n", n ? "image refused" : "no image");
+    }
+}
+
+/* ---- drawing ---- */
+
+static si_keys_state keys_drawn = {-1, false, -1, false};
+
+static void render(int busy)
+{
+    screen_ui ui;
+    app_ui(&app, &ui);
+    if (busy) ui.busy = busy;
+    if (memory_clear_msg) ui.prompt = "MEMORY CLEAR";
+    if (!app_draw(&app, &frame)) screen_render(calc, &ui, &frame);
+    si_keys_state ks = {app.shift, app.prompt_op >= 0, -1, calc->base == 16};
+    if (memcmp(&ks, &keys_drawn, sizeof ks)) {
+        si_draw_keys(keys_img, &ks);
+        keys_drawn = ks;
+    }
+    blit();
+}
+
+static void on_busy(void *ctx, int op)
+{
+    (void)ctx;
+    render(op);
+}
+
+/* FRAME (T404): the 400x240 frame as 240 lines of 100 hex digits, so a host can draw the picture with no camera */
+static __attribute__((noinline)) void frame_print(void)
+{
+    render(0);
+    printf("frame: 400 240\n");
+    for (int y = 0; y < LS027_H; y++) {
+        char line[LS027_ROW_BYTES * 2 + 1];
+        for (int i = 0; i < LS027_ROW_BYTES; i++) snprintf(line + 2 * i, 3, "%02X", frame.px[y][i]);
+        printf("f%03d %s\n", y, line);
+    }
+    printf("frame: end\n");
+}
+
+/* ---- keys ---- */
+
+static void key_pressed(int key)
+{
+    const km_action *f = km_lookup(key, KM_FACE);
+    if ((app.running || app.computing) && f->kind == KM_OP && (f->op == AB_CANCEL || f->op == AB_RS)) {
+        app_interrupt(&app);
+        event e = {EV_TOUCHED, key, 0};
+        xQueueSend(events, &e, 0);
+        return;
+    }
+    event e = {EV_KEY, key, 0};
+    xQueueSend(events, &e, 0);
+}
+
+static void touch_task(void *arg)
+{
+    (void)arg;
+    bool was_down = false;
+    int down_key = -1;
+    for (;;) {
+        int x = 0, y = 0, n = 0;
+        if (tp_read(&x, &y, &n)) {
+            bool down = n > 0;
+            if (!down && was_down && down_key >= 0) {
+                event e = {EV_KEYUP, down_key, 0};
+                xQueueSend(events, &e, 0);
+                down_key = -1;
+            }
+            if (down && !was_down) {
+                int sx = x - OX, sy = y - OY;   /* the panel's point in the stand-in's 800x480 */
+                int key = si_key_at(sx, sy);
+                printf("touch: %d,%d key %d\n", x, y, key);
+                if (app.off) {
+                    event e = {EV_TOUCHED, -1, 0};      /* any touch wakes it */
+                    xQueueSend(events, &e, 0);
+                } else if (x2) {
+                    x2 = false;
+                    event e = {EV_TOUCHED, -1, 0};
+                    xQueueSend(events, &e, 0);
+                } else if (si_on_frame(sx, sy)) {
+                    x2 = true;
+                    event e = {EV_TOUCHED, -1, 0};
+                    xQueueSend(events, &e, 0);
+                } else if (key >= 0) {
+                    key_pressed(key);
+                    down_key = key;
+                }
+            }
+            was_down = down;
+        }
+        vTaskDelay(pdMS_TO_TICKS(20));
+    }
+}
+
+static void console_task(void *arg)
+{
+    (void)arg;
+    char line[64];
+    int n = 0;
+    for (;;) {
+        char ch;
+        if (read(STDIN_FILENO, &ch, 1) != 1) {
+            vTaskDelay(pdMS_TO_TICKS(10));
+            continue;
+        }
+        if (ch != '\n' && ch != '\r') {
+            if (n < (int)sizeof line - 1) line[n++] = ch;
+            continue;
+        }
+        line[n] = 0;
+        n = 0;
+        event e = {-1, 0, 0};
+        if (!strcmp(line, "KEYTIME")) {
+            keytime = !keytime;
+            printf("keytime: %s\n", keytime ? "on" : "off");
+            continue;
+        } else if (line[0] == 'K' && line[1] >= '0' && line[1] <= '9') {
+            key_pressed(atoi(line + 1));
+            continue;
+        } else if (line[0] == 'U' && line[1] >= '0' && line[1] <= '9') {
+            e = (event){EV_KEYUP, atoi(line + 1), 0};
+        } else if (!strcmp(line, "X")) e.kind = EV_DUMP;
+        else if (!strcmp(line, "SAVE")) e.kind = EV_SAVE;
+        else if (!strcmp(line, "WIPE")) e.kind = EV_WIPE;
+        else if (!strcmp(line, "RESTART")) e.kind = EV_RESTART;
+        else if (!strcmp(line, "FRAMEBENCH")) e.kind = EV_FRAMEBENCH;
+        else if (!strcmp(line, "FRAMECRC")) e.kind = EV_FRAMECRC;
+        else if (!strcmp(line, "FRAME")) e.kind = EV_FRAME;
+        else if (!strncmp(line, "TIME ", 5)) {
+            snprintf(time_text, sizeof time_text, "%.15s", line + 5);
+            e.kind = EV_TIME;
+        }
+        if (e.kind >= 0) xQueueSend(events, &e, portMAX_DELAY);
+        else if (line[0]) printf("console: ? %s\n", line);
+    }
+}
+
+static void calc_task(void *arg)
+{
+    (void)arg;
+    pwr_inputs in = {true, true, -1, false};    /* on USB: no charger pins and no gauge, as the stand-in */
+    bool was_running = false;
+    render(0);
+    dev_boot_print();
+    printf("P4PANEL READY\n");
+    for (;;) {
+        event ev;
+        uint32_t ms = app_next_wake(&app, &in, now_ms());
+        TickType_t wait = ms >= 3600000u ? portMAX_DELAY : pdMS_TO_TICKS(ms);
+        bool got = xQueueReceive(events, &ev, wait) == pdTRUE;
+        uint32_t now = now_ms();
+        if (got && ev.kind == EV_KEY) {
+            printf("key %d\n", ev.a);
+            memory_clear_msg = false;
+            int64_t k0 = esp_timer_get_time();
+            app_key(&app, ev.a, now);
+            if (keytime) printf("keytime %d: %lld us\n", ev.a, (long long)(esp_timer_get_time() - k0));
+        } else if (got && ev.kind == EV_KEYUP) {
+            printf("key %d up\n", ev.a);
+            app_key_up(&app, ev.a, now);
+        } else if (got && ev.kind == EV_TOUCHED) {
+            app.last_key_ms = now;
+            pwr_activity(&app.pwr, now);
+        } else if (got && ev.kind == EV_DUMP) {
+            dev_dump(calc, &app);
+        } else if (got && ev.kind == EV_SAVE) {
+            save();
+        } else if (got && ev.kind == EV_WIPE) {
+            printf("wipe: %s\n", flash.ctx && esp_partition_erase_range(flash.ctx, 0, 2 * flash.slot_size) == ESP_OK
+                                     ? "both slots erased" : "FAILED");
+        } else if (got && ev.kind == EV_FRAMEBENCH) {
+            /* the full-frame path (the frame drawn, then composed into the framebuffer and written back), 50 timed,
+               and the copy alone, 50 timed */
+            int64_t t0 = esp_timer_get_time();
+            for (int i = 0; i < 50; i++) render(0);
+            int64_t t1 = esp_timer_get_time();
+            for (int i = 0; i < 50; i++) blit();
+            int64_t t2 = esp_timer_get_time();
+            printf("framebench: 50 frames %lld ms (%.1f a second); the copy alone %lld us a frame\n",
+                   (long long)(t1 - t0) / 1000, 50.0e6 / (double)(t1 - t0), (long long)(t2 - t1) / 50);
+        } else if (got && ev.kind == EV_FRAMECRC) {
+            render(0);
+            printf("framecrc: rows 21-205 %08lX\n",
+                   (unsigned long)ab_crc32((const uint8_t *)frame.px[21], (205 - 21 + 1) * LS027_ROW_BYTES));
+        } else if (got && ev.kind == EV_FRAME) {
+            frame_print();
+        } else if (got && ev.kind == EV_TIME) {
+            int64_t w;
+            if (dev_parse_time(&app, now, time_text, &w)) {
+                dev_set_wall(NULL, w);
+                app_set_wall(&app, w, now);
+                printf("time: set %02d:%02d:%02d\n", (int)(w % 86400 / 3600), (int)(w % 3600 / 60), (int)(w % 60));
+            } else {
+                printf("time: ? %s (hh:mm or hh:mm:ss)\n", time_text);
+            }
+        } else if (got && ev.kind == EV_RESTART) {
+            fflush(stdout);
+            esp_restart();
+        }
+        app_action act = app_tick(&app, &in, now);
+        if (app.tone >= 0) {                    /* no buzzer: the console says what would sound */
+            printf("tone: use %d level %d\n", app.tone_use, app.tone);
+            app.tone = -1;
+        }
+        apps_save();
+        if (app.running != was_running) {
+            char stop[32];
+            ab_stop_text(calc, stop);
+            printf(app.running ? "run: started\n" : "run: stopped (%s)\n", stop);
+            was_running = app.running;
+        }
+        if (act == APP_SAVE) {
+            save();
+        } else if (act == APP_OFF) {
+            save();
+            printf("off\n");
+            backlight(false);                   /* the panel's off: backlight off until a touch */
+            do xQueueReceive(events, &ev, portMAX_DELAY);
+            while (ev.kind == EV_KEYUP);
+            backlight(true);
+            app.off = false;
+            pwr_activity(&app.pwr, now_ms());
+            printf("on\n");
+        }
+        if (act == APP_RENDER || got) render(0);
+    }
+}
+
+static uint32_t clock_cb(void *ctx)
+{
+    (void)ctx;
+    return now_ms();
+}
+
+static uint32_t rng_cb(void *ctx)
+{
+    (void)ctx;
+    return esp_random();
+}
+
+static void sysinfo_cb(void *ctx, app_sysinfo *o)
+{
+    (void)ctx;
+    o->soc = -1;
+    o->chg_n = true;
+    o->pgood_n = false;
+    o->vbat_uv = 0;
+    dev_sysinfo_common(o, flash.ctx && last_image <= flash.slot_size ? flash.slot_size - last_image : 0,
+                       flash.ctx ? flash.slot_size : 0);
+}
+
+void app_main(void)
+{
+    dev_boot_count_up();
+    static StaticTask_t calc_tcb;
+    StackType_t *calc_stack = heap_caps_malloc(CALC_STACK, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
+    events = xQueueCreate(32, sizeof(event));
+    keys_img = heap_caps_malloc(SI_IMG_BYTES, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
+    calc = heap_caps_calloc(1, sizeof *calc, MALLOC_CAP_SPIRAM);
+    image = heap_caps_malloc(IMAGE_CAP, MALLOC_CAP_SPIRAM);
+    if (!calc_stack || !keys_img || !calc || !image) {
+        printf("p4panel: out of memory\n");
+        return;
+    }
+    si_init();
+    si_keys_state ks = {0, false, -1, false};
+    si_draw_keys(keys_img, &ks);
+    keys_drawn = ks;
+    screen_init();
+    touch_init();
+    store_init();
+    ab_init(calc);
+    load();
+    app_init(&app, calc, now_ms());
+    app.busy = on_busy;
+    app.set = loaded;
+    app_set_wall(&app, dev_wall_now(), now_ms());
+    app.set_wall = dev_set_wall;
+    app.clock_ms = clock_cb;
+    app.sysinfo = sysinfo_cb;
+    app.rng = rng_cb;
+    app_powered_on(&app);
+    {
+        uint8_t *u0 = heap_caps_malloc(IMAGE_CAP, MALLOC_CAP_SPIRAM), *u1 = heap_caps_malloc(IMAGE_CAP, MALLOC_CAP_SPIRAM);
+        if (!u0 || !u1) {
+            heap_caps_free(u0);
+            heap_caps_free(u1);
+            u0 = u1 = NULL;
+        }
+        app_undo_buffers(&app, u0, u1, IMAGE_CAP);
+        app_graph_buffer(&app, heap_caps_malloc(sizeof(app_graph), MALLOC_CAP_SPIRAM));
+        app_ctx_buffer(&app, heap_caps_malloc(APP_CTX_MAX, MALLOC_CAP_SPIRAM), APP_CTX_MAX);
+        app_save_buffers(&app, heap_caps_malloc(APP_SAVES_IMG_MAX, MALLOC_CAP_SPIRAM), APP_SAVES_IMG_MAX,
+                         heap_caps_malloc(APP_SAVE_MAX, MALLOC_CAP_SPIRAM), APP_SAVE_MAX);
+        apps_buf = heap_caps_malloc(APP_SAVES_IMG_MAX, MALLOC_CAP_SPIRAM);
+        apps_load();
+    }
+    printf("p4panel: heap internal %u (largest block %u), PSRAM %u\n",
+           (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL),
+           (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL),
+           (unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
+    bool ok = xTaskCreateStaticPinnedToCore(calc_task, "calc", CALC_STACK, NULL, 4, calc_stack, &calc_tcb, 1);
+    ok = ok && xTaskCreatePinnedToCore(touch_task, "touch", 4096, NULL, 5, NULL, 0) == pdPASS;
+    ok = ok && xTaskCreatePinnedToCore(console_task, "console", 4096, NULL, 3, NULL, 0) == pdPASS;
+    if (!ok) printf("p4panel: a task could not be created\n");
+}

@@ -1,0 +1,4 @@
+# Espressif's EK79007 panel driver (Apache-2.0), the panel's DSI controller; the lock (dependencies.lock) pins it
+dependencies:
+  idf: ">=5.4.2"
+  espressif/esp_lcd_ek79007: "^1.0.2"

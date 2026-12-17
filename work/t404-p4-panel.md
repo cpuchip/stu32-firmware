@@ -101,3 +101,57 @@ layout/stu32-v0.json in the firmware's face (scripts in t404-evidence/mock.py). 
 4. **Checks there:** the Rev A own-memory and rows scripts through talk.py; SAVE and RESTART keep the memory; an update
    keeps it; the 4x4 page timed; and 3 of 3 clean boots with the GT911 fix, against the 2-of-3 record.
 5. **The record,** and the review.
+
+## Rulings (abacus #25038)
+
+1. It lives at device/p4panel/ in stu32-firmware: nothing from bsp_illuminate or any other Elecrow code; only MIT and
+   Apache-2.0 parts, each named in the notices (device/p4panel/NOTICE.md); i2c_recover may come in with a line saying
+   where it came from; no Wi-Fi, HTTP API or secret on the device.
+2. Step 1, a compile-only build on lepton, GO under basecamp's H269.
+3. The layout is A313 on T404, landscape recommended, both pictures to Michael.
+4. Before the flash: FRAME for the picture, the old build's whole flash copied first, and the old partition table recorded.
+
+## Step 1: compile-only, on lepton (H269; nothing flashed)
+
+device/p4panel is the stand-in's calculator on the P4. firmware/standin.c composes the frame and the keys into 800x480
+exactly as on the stand-in, centred on the 1024x600 panel for now; Michael's layout comes after A313. The display
+goes through Espressif's EK79007 driver, the touch is read as the stand-in reads its GT911, with i2c_recover first,
+and the store is on abstate and abapps. The console is the stand-in's, plus FRAME (the 400x240 frame in hex).
+
+- **The Intel library on the P4:** scripts/fetch-intel-dfp.sh has a new esp32p4 target with IDF 5.4's own flags for
+  the chip (`-march=rv32imafc_zicsr_zifencei_xesppie -mabi=ilp32f`, from tools/cmake/toolchain-esp32p4.cmake) and the
+  S3's sections. It built on the first try and links with the app (pinned tarball verified, sha256 85dafd70...).
+- **One function fails the games' frame guard on the P4:** babal's `bb_player_tick` (player.c:378, stu32-arcade
+  bca20f0) takes a 1,328-byte frame against the 1,024-byte guard. The S3 build passes it. It takes a `double`, and
+  the P4's FPU is single precision, so that is a likely cause, not a measured one. It's the only error: ninja -k 0
+  compiled everything else, Casimir under its own guard included. So build.sh's product build fails on that file, as
+  the guard intends; the game is arcade's to look at.
+- **The image, measured with the guard as a warning** (`-DP4_FRAME_WARN=1`, measurement only, in build-measure):
+  stu32_p4panel.bin is 0x269EA0 = 2,531,000 bytes against the 0x700000 app partition, 66% free. Static internal RAM
+  (DIRAM) is 222,537 of 576,464 bytes, 38.6%; 93,280 bytes of .bss are in PSRAM. The old build's image was 4.4 MB at
+  units 001-003, before the S3's library went into sections.
+- **The EK79007 timing, value by value** (esp_lcd_ek79007 1.0.4's EK79007_PANEL_BUS_DSI_2CH_CONFIG and
+  EK79007_1024_600_PANEL_60HZ_CONFIG, against the numbers read in bsp_illuminate):
+
+  | | Espressif's component | Elecrow's BSP | equal |
+  |---|---|---|---|
+  | data lanes | 2 | 2 | yes |
+  | lane bit rate | 900 Mbps | 900 Mbps | yes |
+  | DPI clock | **52 MHz** | **51 MHz** | no |
+  | h size, v size | 1024, 600 | 1024, 600 | yes |
+  | hsync back porch, front porch | 160, 160 | 160, 160 | yes |
+  | hsync pulse width | **10** | **70** | no |
+  | vsync back porch, front porch | 23, 12 | 23, 12 | yes |
+  | vsync pulse width | **1** | **10** | no |
+  | frames a second (computed) | 60.4 | 55.9 | - |
+  | pixel format, framebuffers | RGB565 (ours), 1 | RGB565, 1 | yes |
+  | DMA2D | used | not set | - |
+
+  The main uses the component's values, so no Elecrow number is in the code. Whether this panel takes them is a
+  question for the first boot. The boot line prints the timing it set, so a failure is visible: no picture, or the
+  DSI underrun message.
+- **The shared header:** device/dev_common.h included the S3's RTC IO registers for the GPIO wake's pins. That is now
+  `#if CONFIG_IDF_TARGET_ESP32S3`, with sdkconfig.h included first. Rev A rebuilt at this tree gives
+  abacus_reva.bin 0x24F520 = 2,422,048 bytes, D68's figure for 463a8d8, so the S3's code is unchanged.
+- Espressif's components are Apache-2.0: esp_lcd_ek79007 1.0.4 and the cmake_utilities it pulls, pinned by
+  device/p4panel/dependencies.lock.

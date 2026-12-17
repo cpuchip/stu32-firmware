@@ -16,7 +16,10 @@
 #include "esp_heap_caps.h"
 #include "esp_random.h"
 #include "esp_sleep.h"
+#include "sdkconfig.h"
+#if CONFIG_IDF_TARGET_ESP32S3                   /* the S3's RTC IO pads (dev_boot_print's GPIO wake); the P4 panel never sleeps */
 #include "soc/rtc_io_reg.h"
+#endif
 #include "soc/soc.h"
 #include "esp_system.h"
 #include "freertos/FreeRTOS.h"
@@ -106,7 +109,9 @@ static void dev_boot_print(void)
 {
     esp_sleep_wakeup_cause_t w = esp_sleep_get_wakeup_cause();
     uint64_t pins = w == ESP_SLEEP_WAKEUP_EXT1 ? esp_sleep_get_ext1_wakeup_status()
+#if CONFIG_IDF_TARGET_ESP32S3
                   : w == ESP_SLEEP_WAKEUP_GPIO ? (REG_READ(RTC_GPIO_STATUS_REG) >> RTC_GPIO_STATUS_INT_S) & RTC_GPIO_STATUS_INT
+#endif
                   : 0;   /* (GPIO on the S3: the RTC IO pads' wake, RTC GPIO n = GPIO n for 0-21) */
     printf("boot: boots=%lu reason=%s new=%d wake=%s pins=0x%llx ver=%s core=%s id=%08lx\n", (unsigned long)dev_boot_count,
            dev_reset_name(esp_reset_reason()), !dev_boot_shown, dev_wake_name(w), (unsigned long long)pins,
