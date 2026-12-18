@@ -1,0 +1,6 @@
+== standin
+sections in both maps outside ['casim.c.obj']: 3852; size moved 3; size before relaxing moved 0
+only in old: 0; only in new: 0
+== reva
+sections in both maps outside ['casim.c.obj']: 3746; size moved 0; size before relaxing moved 0
+only in old: 0; only in new: 0

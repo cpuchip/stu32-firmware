@@ -1,0 +1,13 @@
+# the Makefile's casim.o rule on each pin's src (git archive), 2026-12-18
+cc -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror -DAB_CASIM -I<pin>/src -Wframe-larger-than=1024 -Icore -c
+old (35d4b57):
+   text	   data	    bss	    dec	    hex	filename
+ 530302	   1832	      0	 532134	  81ea6	old.o
+new (5214e42):
+   text	   data	    bss	    dec	    hex	filename
+ 530313	   1832	      0	 532145	  81eb1	new.o
+build/casim.o (make test at 346610b):
+   text	   data	    bss	    dec	    hex	filename
+ 530313	   1832	      0	 532145	  81eb1	build/casim.o
+objdump -d new.o vs build/casim.o: identical
+strings build/casim.o: 1.23.1

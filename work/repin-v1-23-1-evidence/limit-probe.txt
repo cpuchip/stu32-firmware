@@ -1,0 +1,8 @@
+# limit-probe.c linked as make test links casim.o (core/*.c, build/abn_intel.o, libbid), each pin's casim.o from host-casim-o.txt; 16,384 B arena
+# status numbers: 5 CASIM_NO_ROOM, 12 CASIM_UNDECIDED, 0 CASIM_OK
+1.23.0 12 [UNDECIDED] 1÷(2+1÷(2+1÷(2+1÷(2+1÷(2+1÷(2+1÷(... at π÷2
+1.23.0 12 [UNDECIDED] SQRT(1+SQRT(1+SQRT(1+SQRT(1+SQRT(1+SQRT(... at π÷2
+1.23.0 0 [1] SIN(X)÷X... at 0
+1.23.1 5 [NO_ROOM] 1÷(2+1÷(2+1÷(2+1÷(2+1÷(2+1÷(2+1÷(... at π÷2
+1.23.1 5 [NO_ROOM] SQRT(1+SQRT(1+SQRT(1+SQRT(1+SQRT(1+SQRT(... at π÷2
+1.23.1 0 [1] SIN(X)÷X... at 0

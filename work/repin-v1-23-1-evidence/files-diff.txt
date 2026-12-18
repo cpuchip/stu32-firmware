@@ -1,0 +1,8 @@
+241c241
+<   ok: GAMES_PINS_ID 93843f3, the list's digest by sha256sum; GAMES_PINS both pins
+---
+>   ok: GAMES_PINS_ID 8db1851, the list's digest by sha256sum; GAMES_PINS both pins
+469c469
+< DEVICE PASS: 42/42 steps passed, 3 skipped, 1.3 s
+---
+> DEVICE PASS: 42/42 steps passed, 3 skipped, 1.2 s
