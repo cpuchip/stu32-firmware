@@ -1,0 +1,8 @@
+241c241
+<   ok: GAMES_PINS_ID 06b69cf, the list's digest by sha256sum; GAMES_PINS both pins
+---
+>   ok: GAMES_PINS_ID abb72d9, the list's digest by sha256sum; GAMES_PINS both pins
+456c456
+< tests/golden-v1.img: 833 bytes; load 27 us, save 16 us
+---
+> tests/golden-v1.img: 833 bytes; load 27 us, save 15 us

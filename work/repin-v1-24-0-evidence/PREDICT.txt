@@ -1,0 +1,9 @@
+# soroban's prediction for the Casimir 1.24.0 repin (CAS 059), written 2026-12-18T19:29:37Z, before any build or test at c990569
+No firmware test line moves.
+Why: CAS 059 moves only solve lines that 1.23.1 left PARTIAL, from a root or ABS equation, to NO SOLUTION.
+- Every root or ABS solve in tests/*.txt and work/*.txt (grep "EQ:... CASSOLVE:" for SQRT, ABS or ^(p÷q)) is 8 lines:
+  ABS(2×X-1)=5, ABS(ABS(ABS(ABS(X)-1)-1)-1)=1, SQRT(A×B)×X=1, SQRT(X^2+2×X+1)=ABS(X+1), SQRT(X+3)=X-3, SQRT(X)=-2,
+  X×SQRT(A)=SQRT(A), X×SQRT(-B÷2-C÷2)=1. None expects PARTIAL: each is answered or refused otherwise.
+- No test expecting PARTIAL has SQRT, ABS or a fractional power in its equation (grep).
+- tests/steps-corpus.txt has no root or ABS solve; CAS 057's lines have no steps (BAD_ARG) in any case.
+New lines will move: a new vector file will carry 059-examples' NO SOLUTION rows through the keys, and must fail on 5214e42.

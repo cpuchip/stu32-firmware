@@ -1,0 +1,174 @@
+Checking "python3" ...
+Python 3.12.3
+"python3" has been detected
+Activating ESP-IDF 5.4
+Setting IDF_PATH to '/opt/esp/idf'.
+* Checking python version ... 3.12.3
+* Checking python dependencies ... OK
+* Deactivating the current ESP-IDF environment (if any) ... OK
+* Establishing a new ESP-IDF environment ... OK
+* Identifying shell ... bash
+* Detecting outdated tools in system ... OK - no outdated tools found
+warning:  Failed to get username with error: 'getpwuid(): uid not found: 1001'. Using default temporary directory /tmp/esp_idf_activate.
+* Shell completion ... Autocompletion code generated
+
+Done! You can now compile ESP-IDF projects.
+Go to the project directory and run:
+
+  idf.py build
+Activating ESP-IDF 5.4
+Setting IDF_PATH to '/opt/esp/idf'.
+* Checking python version ... 3.12.3
+* Checking python dependencies ... OK
+* Deactivating the current ESP-IDF environment (if any) ... OK
+* Establishing a new ESP-IDF environment ... OK
+* Identifying shell ... bash
+* Detecting outdated tools in system ... OK - no outdated tools found
+warning:  Failed to get username with error: 'getpwuid(): uid not found: 1001'. Using default temporary directory /tmp/esp_idf_activate.
+* Shell completion ... Autocompletion code generated
+esptool.py v4.9.0
+Serial port /dev/ttyACM0
+Connecting...
+Chip is ESP32-S3 (QFN56) (revision v0.2)
+Features: WiFi, BLE, Embedded PSRAM 8MB (AP_3v3)
+Crystal is 40MHz
+USB mode: USB-Serial/JTAG
+MAC: 44:b1:76:c5:14:78
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 460800
+Changed.
+Configuring flash size...
+Flash will be erased from 0x00000000 to 0x00264fff...
+Compressed 2509152 bytes to 2017195...
+Writing at 0x00000000... (0 %)
+Writing at 0x00010f7c... (1 %)
+Writing at 0x0001b44b... (2 %)
+Writing at 0x00025c98... (3 %)
+Writing at 0x0002e5b4... (4 %)
+Writing at 0x00032579... (4 %)
+Writing at 0x00036574... (5 %)
+Writing at 0x0003a56f... (6 %)
+Writing at 0x0003e56a... (7 %)
+Writing at 0x00042565... (8 %)
+Writing at 0x00046560... (8 %)
+Writing at 0x0004a55b... (9 %)
+Writing at 0x0004e556... (10 %)
+Writing at 0x00052551... (11 %)
+Writing at 0x0005654c... (12 %)
+Writing at 0x0005a547... (12 %)
+Writing at 0x0005e542... (13 %)
+Writing at 0x0006253d... (14 %)
+Writing at 0x00066538... (15 %)
+Writing at 0x0006a533... (16 %)
+Writing at 0x0006e52e... (16 %)
+Writing at 0x00072529... (17 %)
+Writing at 0x0007738f... (18 %)
+Writing at 0x0007bea4... (19 %)
+Writing at 0x0007fe9b... (20 %)
+Writing at 0x00083e96... (20 %)
+Writing at 0x00087e91... (21 %)
+Writing at 0x0008be8c... (22 %)
+Writing at 0x0008fe87... (23 %)
+Writing at 0x00093e82... (24 %)
+Writing at 0x00097e7d... (25 %)
+Writing at 0x0009be78... (25 %)
+Writing at 0x0009fe73... (26 %)
+Writing at 0x000a4447... (27 %)
+Writing at 0x000a843d... (28 %)
+Writing at 0x000ac438... (29 %)
+Writing at 0x000b0433... (29 %)
+Writing at 0x000b442e... (30 %)
+Writing at 0x000b8429... (31 %)
+Writing at 0x000bc424... (32 %)
+Writing at 0x000c041f... (33 %)
+Writing at 0x000c441a... (33 %)
+Writing at 0x000c8415... (34 %)
+Writing at 0x000cc410... (35 %)
+Writing at 0x000d040b... (36 %)
+Writing at 0x000d4406... (37 %)
+Writing at 0x000d8401... (37 %)
+Writing at 0x000dc3fc... (38 %)
+Writing at 0x000e03f7... (39 %)
+Writing at 0x000e43f2... (40 %)
+Writing at 0x000e83ed... (41 %)
+Writing at 0x000ec3e8... (41 %)
+Writing at 0x000f09be... (42 %)
+Writing at 0x000f49b3... (43 %)
+Writing at 0x000f89ae... (44 %)
+Writing at 0x000fc9a9... (45 %)
+Writing at 0x001009a4... (45 %)
+Writing at 0x0010499f... (46 %)
+Writing at 0x0010899a... (47 %)
+Writing at 0x0010c995... (48 %)
+Writing at 0x00110990... (49 %)
+Writing at 0x001148c6... (50 %)
+Writing at 0x0011eb0d... (50 %)
+Writing at 0x00122d3b... (51 %)
+Writing at 0x00126fa5... (52 %)
+Writing at 0x0012b1d7... (53 %)
+Writing at 0x0012f3fe... (54 %)
+Writing at 0x0013371e... (54 %)
+Writing at 0x00137941... (55 %)
+Writing at 0x0013bb67... (56 %)
+Writing at 0x0013fd7e... (57 %)
+Writing at 0x00143f71... (58 %)
+Writing at 0x00149aff... (58 %)
+Writing at 0x001514f1... (59 %)
+Writing at 0x00156fa8... (60 %)
+Writing at 0x0015c4a8... (61 %)
+Writing at 0x00161b71... (62 %)
+Writing at 0x00166fcf... (62 %)
+Writing at 0x0016cbe4... (63 %)
+Writing at 0x001721bc... (64 %)
+Writing at 0x00177a65... (65 %)
+Writing at 0x0017d362... (66 %)
+Writing at 0x001824da... (66 %)
+Writing at 0x00187e51... (67 %)
+Writing at 0x0018cdd6... (68 %)
+Writing at 0x00192226... (69 %)
+Writing at 0x0019736a... (70 %)
+Writing at 0x0019c1b3... (70 %)
+Writing at 0x001a14d6... (71 %)
+Writing at 0x001a682b... (72 %)
+Writing at 0x001abdee... (73 %)
+Writing at 0x001b0e86... (74 %)
+Writing at 0x001b5bfc... (75 %)
+Writing at 0x001bab45... (75 %)
+Writing at 0x001bfe01... (76 %)
+Writing at 0x001c4d41... (77 %)
+Writing at 0x001c9f5a... (78 %)
+Writing at 0x001cee6d... (79 %)
+Writing at 0x001d4104... (79 %)
+Writing at 0x001d8ffd... (80 %)
+Writing at 0x001de1de... (81 %)
+Writing at 0x001e33ea... (82 %)
+Writing at 0x001e87cb... (83 %)
+Writing at 0x001eda46... (83 %)
+Writing at 0x001f2e1a... (84 %)
+Writing at 0x001f8327... (85 %)
+Writing at 0x001fdbc5... (86 %)
+Writing at 0x0020365d... (87 %)
+Writing at 0x00209e7c... (87 %)
+Writing at 0x0020f1ce... (88 %)
+Writing at 0x00214687... (89 %)
+Writing at 0x00219887... (90 %)
+Writing at 0x0021ee90... (91 %)
+Writing at 0x00223b2d... (91 %)
+Writing at 0x00228975... (92 %)
+Writing at 0x0022da62... (93 %)
+Writing at 0x0023296e... (94 %)
+Writing at 0x0023b298... (95 %)
+Writing at 0x00243956... (95 %)
+Writing at 0x00248f7f... (96 %)
+Writing at 0x00252450... (97 %)
+Writing at 0x00257bdf... (98 %)
+Writing at 0x0025d8e4... (99 %)
+Writing at 0x00263bf4... (100 %)
+Wrote 2509152 bytes (2017195 compressed) at 0x00000000 in 13.9 seconds (effective 1441.2 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...
+state.sh: build/reva-image-6d9fd8c/abacus_reva-6d9fd8c.bin written at 0x0, verified (abstate and abapps untouched); the board reset

@@ -1,0 +1,12 @@
+# the Makefile's casim.o rule on each pin's src (git archive), 2026-12-18
+old (5214e42):
+   text	   data	    bss	    dec	    hex	filename
+ 530313	   1832	      0	 532145	  81eb1	old.o
+new (c990569):
+   text	   data	    bss	    dec	    hex	filename
+ 531653	   1832	      0	 533485	  823ed	new.o
+build/casim.o (make test):
+   text	   data	    bss	    dec	    hex	filename
+ 531653	   1832	      0	 533485	  823ed	build/casim.o
+objdump -d new.o vs build/casim.o: identical
+strings build/casim.o: 1.24.0

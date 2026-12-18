@@ -1,0 +1,23 @@
+# The Casimir 1.24.0 repin (CASIM_PIN c990569, the v1.24.0 tag 861e0cd; abacus #25678). CAS 059: a solve line with square
+# roots or ABS that 1.23.1 left PARTIAL, DEGREE n LEFT is NO SOLUTION where the polynomial left once its roots are
+# squared away has no real root (counted exactly), the line is one polynomial and no root was found; every other line is
+# as at 1.23.1. No text, form or status is new, so no firmware line changes: NO SOLUTION is already a report line
+# (1.23.0's Z12, Z13). Expected texts are casim's examples at the pin (work/059-examples.txt, cited by line), each
+# checked by hand here (work/repin-v1-24-0.md). The census (make -i test on the new pin before this file) moved nothing.
+# Y01-Y10 are NO SOLUTION and fail on 5214e42; Y11-Y15 are as at 1.23.1 and pass on both pins.
+# ID | description | keys | expected
+Y01 | a root under a quadratic (059-examples:13): SQRT(X)<=1<X^2+1 for X<=1, and SQRT(X)<X<X^2+1 past it | STU EQ:SQRT(X)=X^2+1 CASSOLVE:X | %CASREP=NO_SOLUTION %CASROW=NO_SOLUTION
+Y02 | the same with CPLX on (059-examples:14): the complex bit reaches the rational shape only | STU CASCPLX EQ:SQRT(X)=X^2+1 CASSOLVE:X | %CASREP=NO_SOLUTION
+Y03 | the root typed as a power (059-examples:15) | STU EQ:X^(1÷2)=X^2+1 CASSOLVE:X | %CASREP=NO_SOLUTION
+Y04 | under a cubic (059-examples:18): SQRT(X)<=2<=X^3+2 to X=4, and SQRT(X)<X^3 past it | STU EQ:SQRT(X)=X^3+2 CASSOLVE:X | %CASREP=NO_SOLUTION
+Y05 | a root inside a root (059-examples:20) | STU EQ:SQRT(X+SQRT(X))=X^2+1 CASSOLVE:X | %CASREP=NO_SOLUTION
+Y06 | two roots (059-examples:21): SQRT(X)+SQRT(X+1)<=2×SQRT(X+1)<=X+2<X^2+X+4 | STU EQ:SQRT(X)+SQRT(X+1)=X^2+X+4 CASSOLVE:X | %CASREP=NO_SOLUTION
+Y07 | two roots meeting at X=1 only, where the right side is -3 (059-examples:22, at the calculator's own 16,384 B) | STU EQ:SQRT(3×X-3)+SQRT(-2×X+2)=X^2-4 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_8_LEFT
+Y08 | ABS under a quartic (059-examples:23; 1.23.1: PARTIAL, DEGREE 8 LEFT, the notes) | STU EQ:ABS(X)=X^4+1 CASSOLVE:X | %CASREP=NO_SOLUTION %CASROW=NO_SOLUTION
+Y09 | ABS of a shift (059-examples:24): ABS(X-1)<=ABS(X)+1<X^2+2 | STU EQ:ABS(X-1)=X^4+X^2+2 CASSOLVE:X | %CASREP=NO_SOLUTION
+Y10 | its steps are BAD_ARG, as every CAS 057 line's: UNSUPPORTED, the report still open (1.23.0's Z03) | STU EQ:SQRT(X)=X^2+1 CASSOLVE:X CASSTEPS | ERR %ERRMSG=UNSUPPORTED %STEPSON=0 %CASREP=NO_SOLUTION
+Y11 | a real root not found exactly stays PARTIAL (059-examples:35): SQRT(X)=X^2-1 has one near 1.49 | STU EQ:SQRT(X)=X^2-1 CASSOLVE:X | %CASREP=NO_SOLUTION %CASROW=PARTIAL,_DEGREE_4_LEFT
+Y12 | real roots that are all extraneous stay PARTIAL too, the safe direction (059-examples:36) | STU EQ:SQRT(X+6)=3×X-X^2 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_4_LEFT
+Y13 | a product's factors solved apart stays PARTIAL, though Y01's factor has no root (059-examples:41) | STU EQ:(SQRT(X)-X^2-1)×(X+5)=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_4_LEFT
+Y14 | the same with a root found: X=2 on a row of its own (059-examples:40) | STU EQ:(SQRT(X)-X^2-1)×(X-2)=0 CASSOLVE:X SST | %CASREP=PARTIAL,_DEGREE_4_LEFT:_X=2 %CASROW=PARTIAL,_DEGREE_4_LEFT
+Y15 | not a root line: a plain quartic with no real root stays PARTIAL (059-examples:47; p059 is not this unit) | STU EQ:X^4+X+1 CASSOLVE:X | %CASREP=NO_SOLUTION
