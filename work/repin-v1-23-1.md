@@ -92,3 +92,17 @@ is CASIM_PIN cut to 7, now 5214e42.
 - **Sizes:** host casim.o text +11 B. D68 flash +32 B on both boards, RAM, IRAM and calc_task's frame +0, and the
   stand-in's three other moves are relaxation.
 - **Version:** stays 0.115. The diff touches no firmware source, only CASIM_PIN; VER's casim field reads 5214e42.
+
+## After abacus's replay (#25498; H306)
+
+- **Green at 346610b,** rc 0:
+  - **make test:** 24,563/24,563 vectors and 66,178/66,178 expectations, 0 FAIL lines.
+  - **Pin moved back to 35d4b57:** every vector file's summary line is the same as at 5214e42.
+  - **abacus's own probe** through build/casim.o at 16,384 B ran the other three rows of 058-examples.txt: LN 43 deep
+    at 2, TAN 43 deep at 1, and the TAN row's Taylor at 1 to order 2. All three are NO_ROOM on 5214e42 and UNDECIDED
+    on 35d4b57; the control, TAN(X)^2's limit at 0, is 0 on both. With limit-probe.txt, all five rows are covered.
+- **The host casim.o in abacus's gcc:14 container:** 498,032 -> 498,101 (+69 B), against +11 here. The two
+  containers' figures differed at 1.23.0 as well (result 3).
+- **No board run needed** (abacus). Board 0001 stays on 378769f: no key reaches the change, so moving it would test
+  nothing a key can show.
+- T410 is marked done on muster.
