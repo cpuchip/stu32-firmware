@@ -138,3 +138,18 @@ tell from the work. casim's own S3 run timed all 1,636 of its cases at a median 
 - **0001** carries 6d9fd8c with its own memory unchanged (dc7aa8e7 read three times). CAS 059's four heaviest lines
   answer through its keys, the least stack free 24,368 B.
 - **Version:** stays 0.115. No firmware source changed; VER's casim field reads c990569.
+
+## After abacus's replay (#25693; H320)
+
+- **Green at 6d9fd8c,** rc 0:
+  - **make test:** 24,578/24,578 vectors and 66,199/66,199 expectations, 0 FAIL lines. That is 1.23.1's replay plus
+    this file's 15 and 21.
+  - **Pin moved back to 5214e42:** only this file's summary differs, at 5/15 and 9/21, as here.
+  - **abacus's own probe,** through casim_solve and the firmware's casim.o at 16,384 B, 0 wrong on each pin:
+    - five rows from its hidden sets (a059 AQ4001 and AQ3001, h059 S1L001, S1K001 and S2L001) are NO SOLUTION on
+      c990569 and PARTIAL on 5214e42;
+    - the board run's two degree-12 and degree-8 lines are PARTIAL on both pins;
+    - the control, SQRT(X+3)=X-3, is X=6 on both.
+- **The host casim.o in abacus's gcc:14 container:** 498,101 -> 499,563 (+1,462 B), against +1,340 here. The two
+  containers differ again, as at 1.23.0 and 1.23.1.
+- No ticket was opened for this repin. 0001 stays on 6d9fd8c.
