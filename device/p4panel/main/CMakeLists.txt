@@ -17,8 +17,11 @@ set(CASIM "${REPO}/build/casim")
 if(NOT EXISTS "${CASIM}/.pin" OR NOT EXISTS "${CASIM}/casim_pin.h")
     message(FATAL_ERROR "no ${CASIM}: run scripts/fetch-casim.sh")
 endif()
+# -Wno-error=maybe-uninitialized, casim.c on the P4 only (T404): its riscv gcc 14.2 calls tw_read's t and q (Casimir
+# 1.23.0 on; casim.c:16955 at c990569) maybe uninitialized at the K_POW loop. Read as a false positive (abacus #25791):
+# the loop runs only when ok && m > 0, and that path has set both or left the switch. Still printed, not an error.
 if(NOT CMAKE_SCRIPT_MODE_FILE)
-    set_source_files_properties("${CASIM}/casim.c" PROPERTIES COMPILE_OPTIONS "-Werror=frame-larger-than=1024"
+    set_source_files_properties("${CASIM}/casim.c" PROPERTIES COMPILE_OPTIONS "-Werror=frame-larger-than=1024;-Wno-error=maybe-uninitialized"
                                 OBJECT_DEPENDS "${CASIM}/.pin")
 endif()
 

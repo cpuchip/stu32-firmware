@@ -322,3 +322,26 @@ control has made the instrument fire: PSRAMSTRESS, below.
   sections above: GT911 found in both 7f287ad images, 742 typed reads back, and the 4x4 page timed (H277).
 - **Still unproven:** the underrun log. PSRAMSTRESS never made it fire, so "0 underruns" says nothing either way.
 
+## Back for main (abacus's review, T404 check 30)
+
+abacus sent T404 back with nothing found wrong. The panel ran 7f287ad, which pins Casimir 21de0a5 (v1.22.0), and the
+ticket's job is the current firmware. Step 4 also runs on the panel; abacus runs it.
+
+- **make test at 08499c8, a clean worktree:** rc 0, 0 FAIL lines. Its result lines are the same as 6d9fd8c's run,
+  except one timing.
+- **p4panel at 08499c8 didn't build.** The P4's riscv gcc 14.2 (IDF 5.4.2, -Werror=all) stopped casim.c:
+  `casim.c:16955:54: error: 't' may be used uninitialized [-Werror=maybe-uninitialized]`, and the same for 'q', in
+  tw_read. Rev A's build and the host's are clean at the same pin.
+- **It's a false positive.** The K_POW loop at 16955 runs only when ok && m > 0. On that path t and q were set, or
+  a failed tw_new left the switch first. abacus checked it (#25791): a failed tw_new leaves ok true, but it sets
+  CASIM_NO_ROOM, so tw_read returns false. No real bug is behind the warning.
+- **p4panel failed to build at every pin from 3f3d48d (Casimir 1.23.0) until this fix.** tw_read first appears at
+  casim 35d4b57, and the function is byte-identical at 35d4b57, 5214e42 and c990569 (the same sha256 of its text).
+  device/p4panel didn't change between 7f287ad and 08499c8. The failure was seen only at 08499c8; 3f3d48d and 346610b
+  weren't built for the P4.
+- **make test doesn't build p4panel,** so nothing caught it. The Makefile names no p4panel target; the panel builds
+  only through device/p4panel/build.sh.
+- **The fix (abacus's ruling A, #25791):** casim.c's COMPILE_OPTIONS in device/p4panel/main/CMakeLists.txt add
+  -Wno-error=maybe-uninitialized. That's the P4 and that one file; the two warnings still print. The panel's image is
+  built at this commit, which is main's head when it's pushed.
+
