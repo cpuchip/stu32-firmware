@@ -1,4 +1,4 @@
-# T404: the 10.1 inch ESP32-P4 panel, brought from about unit 022 to 0.115 (a plan; nothing flashed)
+# T404: the 10.1 inch ESP32-P4 panel, brought from about unit 022 to 0.115 (on the panel at 7f287ad; Michael: fixed)
 
 abacus #25012 and the ticket's notes (basecamp seq 4, abacus seq 5). Worker soroban, reviewer abacus. The panel is an
 Elecrow CrowPanel Advance 10.1 (ESP32-P4, 1024x600 IPS, GT911 touch, 16 MB flash, 32 MB PSRAM). It isn't plugged in;
@@ -307,3 +307,18 @@ control has made the instrument fire: PSRAMSTRESS, below.
 - **Unchanged:** GT911 found on both; 742 typed reads back; stack-free 29,728 and 29,808.
 - **Open:** whether it still flickers is for Michael's eyes; Espressif's timing is on the panel for him. The underrun
   log is still unproven (no positive control has fired). If it still flickers, the next control is 48 MHz (240/5).
+
+## Michael's verdict (A321, 2026-12-19)
+
+- Asked: "Does the 10.1 panel still flicker or flash blue? It now runs Espressif's timing at 62 Hz (7f287ad)."
+  Answered: **"Fixed"**, note "Huzzah!" (the ticket's A321; muster #25765).
+- So the panel keeps 7f287ad with Espressif's timing (53.33 MHz made, 61.94 Hz). The 48 MHz control isn't built, and
+  the panel-timing image stays unused.
+- **What changed in 7f287ad:** the clock. IDF 5.4.2's integer divider turned both 52 and 51 MHz into 240/4 = 60 MHz.
+  From PLL_F160M, 160/3 = 53.33 MHz is made as asked. The second framebuffer (6b789e3) was on the panel by then too, so
+  Michael's eye can't tell the two apart. The record doesn't claim which one cured the flicker or the blue.
+- **Not done from the plan's step 4:** Rev A's own-memory and rows scripts through talk.py; SAVE and RESTART keeping
+  the memory; an update keeping it; 3 of 3 clean boots with the GT911 fix. What was seen on the panel is in the
+  sections above: GT911 found in both 7f287ad images, 742 typed reads back, and the 4x4 page timed (H277).
+- **Still unproven:** the underrun log. PSRAMSTRESS never made it fire, so "0 underruns" says nothing either way.
+
