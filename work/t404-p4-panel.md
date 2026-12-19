@@ -359,7 +359,7 @@ abacus's run and numbers; the full END is #25816 to basecamp.
   - abstate and abapps written back from the whole flash copy taken first.
 
   The chip's MD5s were checked before each boot. FRAMECRC was 2C37D1D8 on both builds.
-- **GT911 found at 3 of 3 RTS resets** (ids 075687a5, f6cabf9f, 858cd6e7). That's against the old build's 2 of 3.
+- **GT911 found at 3 of 3 RTS resets** (ids 075687a5, f6cabf9f, 858cd6e7). That's the same as the old build with the fix; without it, 2 of 3 hung (abacus #25830 corrected this line).
 - **Controls:** 5, and every one FAILed, as planned.
 - **Rev A's own-memory and rows scripts weren't run as written.** They're tied to board 0001 (its 842-byte image, the
   ULP's edges). The panel ran its own versions of the same checks: load size, state, resets by id, stack-free and
