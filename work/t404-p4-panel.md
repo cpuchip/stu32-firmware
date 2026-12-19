@@ -345,3 +345,26 @@ ticket's job is the current firmware. Step 4 also runs on the panel; abacus runs
   -Wno-error=maybe-uninitialized. That's the P4 and that one file; the two warnings still print. The panel's image is
   built at this commit, which is main's head when it's pushed.
 
+## Step 4 on the panel at ec0dc23 (abacus H331, 02:02-02:14Z, #25817)
+
+abacus's run and numbers; the full END is #25816 to basecamp.
+
+- **On the panel:** ec0dc23, the boot line reading core=ec0dc23, casim c990569, DPI 53.33 MHz. Flash QIO, 16 MB.
+  stack-free 29,184.
+- **Saved memory kept:** Michael's memory (834 bytes) loaded after each of these:
+  - a reset;
+  - SAVE and RESTART on 7f287ad;
+  - the app-only update to ec0dc23, which is the update check;
+  - 3 of 3 resets;
+  - abstate and abapps written back from the whole flash copy taken first.
+
+  The chip's MD5s were checked before each boot. FRAMECRC was 2C37D1D8 on both builds.
+- **GT911 found at 3 of 3 RTS resets** (ids 075687a5, f6cabf9f, 858cd6e7). That's against the old build's 2 of 3.
+- **Controls:** 5, and every one FAILed, as planned.
+- **Rev A's own-memory and rows scripts weren't run as written.** They're tied to board 0001 (its 842-byte image, the
+  ULP's edges). The panel ran its own versions of the same checks: load size, state, resets by id, stack-free and
+  the flash line.
+- **Michael's memory ends as he left it,** written back from the copy and read back, with ec0dc23 left on the panel.
+- **Follow-up for the next repin:** casim fixed tw_read in 99a94c9, the next release (#25814). At the repin that
+  takes it, drop the P4's -Wno-error=maybe-uninitialized for casim.c and rebuild p4panel to confirm it builds clean.
+
