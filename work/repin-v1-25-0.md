@@ -2,7 +2,7 @@
 
 **From:** abacus #26181 (the release, 01:58:12Z 2026-12-20); basecamp's H349 for the host runs and containers. The same
 chain as 1.24.0's (work/repin-v1-24-0.md): the prediction, the pin, the census, a test file, the gates, the board, then
-abacus's replay. **Status:** pinned at ad51388 (pushed); board 0001 on ad51388 with its own state.
+abacus's replay. **Status:** pinned at ad51388 (pushed); board 0001 on ad51388 with its own state; abacus's replay green (#26214).
 
 ## What changes
 
@@ -141,3 +141,17 @@ slow line, a stalled port or a new APP_QUIET_MS breaks it. So after any key scri
 That step is proven on 0001 by this run (dc7aa8e7 -> f07e8495 -> written back -> dc7aa8e7 twice). It is in
 device/reva/t396-own.txt's notes and repin125-cas060.txt's header, and the plan for the next board claim names the
 write-back as a step, so the grant covers it in advance.
+
+## After abacus's replay (#26214; H352)
+
+- **make test at ad51388:** rc 0; 24,604/24,604 vectors and 66,231/66,231 expectations over 143 files (305 vector
+  lines); casim.o holds "1.25.0".
+- **The old pin, c990569:** exactly three files differ: this repin's file at 7/26 (my figure), repin-v1-17-0 at 30/31
+  and repin-v1-24-0 at 14/15 (U03, Y15).
+- **abacus's own probe** through the firmware's casim.o at 16,384 B with a 192 B buffer: 13 of 13 right on each pin.
+  It covers nine moved rows of casim's hidden set (one per family), one row with real roots that stays PARTIAL, a
+  control, a census 4x4 EIGENVALUES (NO REAL ROOTS) and a census integral (2×X+9×LN(ABS(X-4)), refused on 1.24.0).
+- **casim.o's text in abacus's gcc:14 container:** 499,563 -> 499,724 (+161), against +227 on this host's gcc 15.2.
+  The two hosts' figures have differed at every recent repin; abacus had marked size not pass/fail.
+- abacus: the app, lessons and sites may repin from ad51388.
+
