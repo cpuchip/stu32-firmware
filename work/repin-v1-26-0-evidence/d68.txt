@@ -1,0 +1,109 @@
+Preparing worktree (detached HEAD 7cb3352)
+HEAD is now at 7cb3352 Casimir 1.25.0 repin record: abacus's replay green at ad51388 (H352, #26214)
+gen_games: 9 game(s): BABAL (babal at bca20f0), AIM (aim at 5fe8cea), LAND (land at bca20f0), SNAKE (snake at 5947c16), MINES (mines at 7344045), SALVO (salvo at bca20f0), 3720 (rocks at 7686766), MOLES (moles at 7686766), CATCH (catch at 7686766)
+casim c0d12c8edca45e06a69c04d4651221ab5459c039
+Preparing worktree (detached HEAD 096c2d5)
+HEAD is now at 096c2d5 Repin Casimir 1.26.0 (CAS 061, CAS 062): casim b3abd6b, the v1.26.0 tag (abacus #26568)
+gen_games: 9 game(s): BABAL (babal at bca20f0), AIM (aim at 5fe8cea), LAND (land at bca20f0), SNAKE (snake at 5947c16), MINES (mines at 7344045), SALVO (salvo at bca20f0), 3720 (rocks at 7686766), MOLES (moles at 7686766), CATCH (catch at 7686766)
+casim b3abd6b3b139e5d37e945c889e537eec2a2874dc
+
+### standin: 7cb3352 -> 096c2d5
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,513,168 | 2,518,160 | +4,992 |
+| internal RAM static (DIRAM, of 341,760) | 208,099 | 208,099 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 59,074 | 59,074 | +0 |
+| calc_task's frame (under every deep path's stack), B | 144 | 144 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 948,105 -> 953,005 (+4,900)
+- libesp_driver_gpio.a: 4,133 -> 4,217 (+84)
+- libesp_hw_support.a: 32,194 -> 32,154 (-40)
+- libesp_mm.a: 4,011 -> 4,039 (+28)
+- libspi_flash.a: 14,690 -> 14,702 (+12)
+- libbid.a: 1,440,047 -> 1,440,035 (-12)
+- libesp_lcd.a: 9,205 -> 9,201 (-4)
+- libc.a: 85,564 -> 85,560 (-4)
+- libapp_update.a: 196 -> 192 (-4)
+- libhal.a: 16,742 -> 16,738 (-4)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 161,043 -> 161,043 (+0), none changed
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- .literal /opt/esp/tools/xtensa-esp-elf/esp-14.2.0_20241119/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/14.2.0/../../../../xtensa-esp-elf/lib/esp32s3/no-rtti/libc.a(libc_a-strtod.o): 140 -> 136 (-4): object not in the build tree
+- .literal.__bid128_add /project/build/intel-esp32s3/libbid.a(bid128_add.o): 88 -> 84 (-4): object identical
+- .literal.__bid128_erfc /project/build/intel-esp32s3/libbid.a(bid128_erfc.o): 84 -> 80 (-4): object identical
+- .literal.__dpml_bid_ux_exp_reduce__ /project/build/intel-esp32s3/libbid.a(dpml_ux_exp.o): 4 -> 0 (-4): object identical
+- .literal.esp_clk_tree_src_get_freq_hz esp-idf/esp_hw_support/libesp_hw_support.a(esp_clk_tree.c.obj): 68 -> 40 (-28): object identical
+- .literal.esp_flash_init_default_chip esp-idf/spi_flash/libspi_flash.a(esp_flash_spi_init.c.obj): 52 -> 56 (+4): object identical
+- .literal.esp_mmu_map esp-idf/esp_mm/libesp_mm.a(esp_mmu_map.c.obj): 40 -> 56 (+16): object identical
+- .literal.esp_mmu_map_get_max_consecutive_free_block_size esp-idf/esp_mm/libesp_mm.a(esp_mmu_map.c.obj): 16 -> 24 (+8): object identical
+- .literal.esp_mmu_map_init esp-idf/esp_mm/libesp_mm.a(esp_mmu_map.c.obj): 80 -> 84 (+4): object identical
+- .literal.esp_ota_get_running_partition$part$0 esp-idf/app_update/libapp_update.a(esp_ota_ops.c.obj): 28 -> 24 (-4): object identical
+- .literal.gpio_od_disable esp-idf/esp_driver_gpio/libesp_driver_gpio.a(gpio.c.obj): 4 -> 12 (+8): object identical
+- .literal.gpio_output_disable esp-idf/esp_driver_gpio/libesp_driver_gpio.a(gpio.c.obj): 20 -> 12 (-8): object identical
+- .literal.gpio_set_direction esp-idf/esp_driver_gpio/libesp_driver_gpio.a(gpio.c.obj): 20 -> 28 (+8): object identical
+- .literal.gpio_set_level esp-idf/esp_driver_gpio/libesp_driver_gpio.a(gpio.c.obj): 4 -> 8 (+4): object identical
+- .literal.gpio_sleep_pulldown_dis$isra$0 esp-idf/esp_driver_gpio/libesp_driver_gpio.a(gpio.c.obj): 24 -> 36 (+12): object identical
+- .literal.gpio_sleep_pulldown_en$isra$0 esp-idf/esp_driver_gpio/libesp_driver_gpio.a(gpio.c.obj): 4 -> 12 (+8): object identical
+- .literal.gpio_sleep_pullup_en$isra$0 esp-idf/esp_driver_gpio/libesp_driver_gpio.a(gpio.c.obj): 8 -> 4 (-4): object identical
+- .literal.gpio_sleep_sel_en esp-idf/esp_driver_gpio/libesp_driver_gpio.a(gpio.c.obj): 12 -> 52 (+40): object identical
+- .literal.gpio_sleep_set_direction esp-idf/esp_driver_gpio/libesp_driver_gpio.a(gpio.c.obj): 20 -> 36 (+16): object identical
+- .literal.i2c_hal_master_trans_start esp-idf/hal/libhal.a(i2c_hal.c.obj): 4 -> 0 (-4): object identical
+- .literal.i2c_new_master_bus esp-idf/esp_driver_i2c/libesp_driver_i2c.a(i2c_master.c.obj): 108 -> 104 (-4): object identical
+- .literal.moles_step esp-idf/main/libmain.a(moles_logic.c.obj): 4 -> 12 (+8): object identical
+- .literal.periph_rtc_dig_clk8m_disable esp-idf/esp_hw_support/libesp_hw_support.a(clk_ctrl_os.c.obj): 16 -> 12 (-4): object identical
+- .literal.periph_rtc_dig_clk8m_enable esp-idf/esp_hw_support/libesp_hw_support.a(clk_ctrl_os.c.obj): 32 -> 24 (-8): object identical
+- .literal.refill esp-idf/main/libmain.a(chacha20.c.obj): 20 -> 16 (-4): object identical
+- .literal.rgb_panel_draw_bitmap esp-idf/esp_lcd/libesp_lcd.a(esp_lcd_panel_rgb.c.obj): 20 -> 16 (-4): object identical
+- .literal.rocks_init esp-idf/main/libmain.a(rocks_logic.c.obj): 4 -> 8 (+4): object identical
+- .literal.rocks_step esp-idf/main/libmain.a(rocks_logic.c.obj): 8 -> 16 (+8): object identical
+- .literal.s_esp_flash_choose_correct_mode esp-idf/spi_flash/libspi_flash.a(esp_flash_spi_init.c.obj): 16 -> 24 (+8): object identical
+- .literal.s_i2c_hw_fsm_reset$isra$0 esp-idf/esp_driver_i2c/libesp_driver_i2c.a(i2c_master.c.obj): 20 -> 24 (+4): object identical
+- .literal.s_i2c_send_command_async esp-idf/esp_driver_i2c/libesp_driver_i2c.a(i2c_master.c.obj): 8 -> 12 (+4): object identical
+- .literal.s_i2c_start_end_command esp-idf/esp_driver_i2c/libesp_driver_i2c.a(i2c_master.c.obj): 36 -> 32 (-4): object identical
+
+(192 moved lines of the changed sources, CASIM_PIN, Makefile, casim.c, repin-v1-24-0-soroban.txt, repin-v1-25-0-soroban.txt, repin-v1-26-0-soroban.txt, not listed)
+
+### reva: 7cb3352 -> 096c2d5
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,443,744 | 2,448,704 | +4,960 |
+| internal RAM static (DIRAM, of 341,760) | 215,734 | 215,734 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 78,086 | 78,086 | +0 |
+| calc_task's frame (under every deep path's stack), B | 128 | 128 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 892,222 -> 897,134 (+4,912)
+- libbid.a: 1,393,281 -> 1,393,293 (+12)
+- libfreertos.a: 19,335 -> 19,343 (+8)
+- libesp_hw_support.a: 40,217 -> 40,213 (-4)
+- libheap.a: 10,411 -> 10,415 (+4)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 133,704 -> 133,704 (+0), none changed
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- .literal.__bid128_cos /project/build/intel-esp32s3/libbid.a(bid128_cos.o): 56 -> 60 (+4): object identical
+- .literal.__bid128_tan /project/build/intel-esp32s3/libbid.a(bid128_tan.o): 12 -> 20 (+8): object identical
+- .literal.catch_step esp-idf/main/libmain.a(catch_logic.c.obj): 24 -> 20 (-4): object identical
+- .literal.esp_startup_start_app esp-idf/freertos/libfreertos.a(app_startup.c.obj): 40 -> 48 (+8): object identical
+- .literal.esp_startup_start_app_other_cores esp-idf/freertos/libfreertos.a(app_startup.c.obj): 12 -> 8 (-4): object identical
+- .literal.main_task esp-idf/freertos/libfreertos.a(app_startup.c.obj): 60 -> 68 (+8): object identical
+- .literal.multi_heap_get_info_impl esp-idf/heap/libheap.a(multi_heap.c.obj): 24 -> 28 (+4): object identical
+- .literal.sar_periph_ctrl_power_disable esp-idf/esp_hw_support/libesp_hw_support.a(sar_periph_ctrl.c.obj): 12 -> 8 (-4): object identical
+- .literal.vQueueDeleteWithCaps esp-idf/freertos/libfreertos.a(idf_additions.c.obj): 24 -> 20 (-4): object identical
+- .text.intercept_num esp-idf/main/libmain.a(stat.c.obj): 74 -> 82 (+8): object identical
+- .text.load esp-idf/main/libmain.a(stat.c.obj): 108 -> 112 (+4): object identical
+- .text.ndiff esp-idf/main/libmain.a(stat.c.obj): 74 -> 82 (+8): object identical
+- .text.st_corr_exact esp-idf/main/libmain.a(stat.c.obj): 232 -> 240 (+8): object identical
+- .text.st_mean esp-idf/main/libmain.a(stat.c.obj): 58 -> 62 (+4): object identical
+- .text.st_sdev_exact esp-idf/main/libmain.a(stat.c.obj): 216 -> 224 (+8): object identical
+- .text.st_wmean esp-idf/main/libmain.a(stat.c.obj): 48 -> 52 (+4): object identical
+
+(197 moved lines of the changed sources, CASIM_PIN, Makefile, casim.c, repin-v1-24-0-soroban.txt, repin-v1-25-0-soroban.txt, repin-v1-26-0-soroban.txt, not listed)

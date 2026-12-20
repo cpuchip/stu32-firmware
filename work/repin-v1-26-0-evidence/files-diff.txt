@@ -1,0 +1,18 @@
+5c5
+< casim c0d12c8edca45e06a69c04d4651221ab5459c039
+---
+> casim b3abd6b3b139e5d37e945c889e537eec2a2874dc
+183,184c183,188
+< tests/repin-v1-24-0-soroban.txt: 15/15 vectors, 21/21 expectations
+< tests/repin-v1-25-0-soroban.txt: 26/26 vectors, 32/32 expectations
+---
+> FAIL Y02: expected %CASREP=NO_SOLUTION, got PARTIAL,_DEGREE_4_LEFT
+> tests/repin-v1-24-0-soroban.txt: 14/15 vectors, 20/21 expectations
+> make: [Makefile:366: test] Error 1 (ignored)
+> FAIL K05: expected %CASREP=PARTIAL,_DEGREE_4_LEFT, got NO_SOLUTION
+> tests/repin-v1-25-0-soroban.txt: 25/26 vectors, 31/32 expectations
+> make: [Makefile:367: test] Error 1 (ignored)
+461c465
+< tests/golden-v1.img: 833 bytes; load 28 us, save 16 us
+---
+> tests/golden-v1.img: 833 bytes; load 27 us, save 15 us

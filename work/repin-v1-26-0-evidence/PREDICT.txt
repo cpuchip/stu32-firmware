@@ -1,0 +1,18 @@
+Casimir 1.26.0 repin (CAS 061, CAS 062), soroban's prediction, written 2026-12-20T23:16:25Z before any build or run at b3abd6b.
+Old pin c0d12c8 (1.25.0), new pin b3abd6b (v1.26.0). The firmware's arena is AB_CAS_ARENA 16,384 B (core/arena.h), so
+CAS 062's NO_ROOM at 8,800 B under the bit (the notes call 8,800 B "the calculator's") shouldn't reach the vectors.
+
+The census (make -i test at the new pin against stu32-firmware 7cb3352 at the old), result lines:
+1. tests/repin-v1-25-0-soroban.txt K05, EXP(4×X)-5×EXP(3×X)+4×EXP(2×X)+6×EXP(X)+1=0 (CPLX off): PARTIAL,_DEGREE_4_LEFT
+   moves to NO_SOLUTION (CAS 061; the notes strike this exact line). Its summary line moves by 1.
+2. tests/repin-v1-24-0-soroban.txt Y02, CASCPLX SQRT(X)=X^2+1: NO_SOLUTION moves to PARTIAL,_DEGREE_4_LEFT (CAS 062;
+   the notes list 059-examples' --complex SQRT(X)=X^2+1 as moved). Its summary line moves by 1.
+3. Stay, by reading:
+   - every other exponential solve (degree 2, a root above 0, already NO_SOLUTION, or K06's root beside a rootless rest,
+     which the notes keep as "not yet");
+   - CASCPLX lines with SQRT, LN or LOG: 1.23.0's Z13 SQRT(X)=-2 (NO_SOLUTION either way, the notes), and 1.25.0's K03
+     LN(X^4+1)-LN(X)=0, whose X^4-X+1 has no roots found to test, so still PARTIAL, DEGREE 4 LEFT;
+   - every line without the bit, for CAS 062 ("byte for byte");
+   - K07 LN(X)^4+LN(X)+1=0, without the bit.
+4. tbook_test, glyph_census and the rest: the golden corpus moved nothing, so they stay.
+5. Nothing else moves.
