@@ -32,6 +32,6 @@ K01 | CPLX on: the count is off, PARTIAL (060-examples:58) | STU RAD CASCPLX EQ:
 K02 | CPLX on with a root (060-examples:59) | STU RAD CASCPLX EQ:(X-1)×(X^4+X+1)=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_4_LEFT:_X=1
 K03 | CPLX on, a LN line (060-examples:60) | STU RAD CASCPLX EQ:LN(X^4+1)-LN(X)=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_4_LEFT
 K04 | a quartic with real roots (060-examples:62) | STU RAD EQ:X^4-X-1=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_4_LEFT
-K05 | P(t)'s real roots all below 0, at the calculator's 16,384 B (060-examples:64) | STU RAD EQ:EXP(4×X)-5×EXP(3×X)+4×EXP(2×X)+6×EXP(X)+1=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_4_LEFT
+K05 | P(t)'s real roots all below 0, at the calculator's 16,384 B (060-examples:64). Amended by the Casimir 1.26.0 repin (CAS 061, work/repin-v1-26-0.md): no root above 0, so NO SOLUTION | STU RAD EQ:EXP(4×X)-5×EXP(3×X)+4×EXP(2×X)+6×EXP(X)+1=0 CASSOLVE:X | %CASREP=NO_SOLUTION
 K06 | a root found beside a rootless rest on the exponential path (060-examples:65) | STU RAD EQ:(EXP(X)-2)×(EXP(4×X)+EXP(X)+1)=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_4_LEFT:_X=LN(2)
 K07 | a kernel t = LN(X) (060-examples:66) | STU RAD EQ:LN(X)^4+LN(X)+1=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_4_LEFT

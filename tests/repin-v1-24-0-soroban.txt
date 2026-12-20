@@ -7,7 +7,7 @@
 # Y01-Y10 are NO SOLUTION and fail on 5214e42; Y11-Y15 are as at 1.23.1 and pass on both pins.
 # ID | description | keys | expected
 Y01 | a root under a quadratic (059-examples:13): SQRT(X)<=1<X^2+1 for X<=1, and SQRT(X)<X<X^2+1 past it | STU EQ:SQRT(X)=X^2+1 CASSOLVE:X | %CASREP=NO_SOLUTION %CASROW=NO_SOLUTION
-Y02 | the same with CPLX on (059-examples:14): the complex bit reaches the rational shape only | STU CASCPLX EQ:SQRT(X)=X^2+1 CASSOLVE:X | %CASREP=NO_SOLUTION
+Y02 | the same with CPLX on (059-examples:14). Amended by the Casimir 1.26.0 repin (CAS 062, work/repin-v1-26-0.md): under the bit the quartic's complex roots are candidates now, not found, so PARTIAL | STU CASCPLX EQ:SQRT(X)=X^2+1 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_4_LEFT
 Y03 | the root typed as a power (059-examples:15) | STU EQ:X^(1÷2)=X^2+1 CASSOLVE:X | %CASREP=NO_SOLUTION
 Y04 | under a cubic (059-examples:18): SQRT(X)<=2<=X^3+2 to X=4, and SQRT(X)<X^3 past it | STU EQ:SQRT(X)=X^3+2 CASSOLVE:X | %CASREP=NO_SOLUTION
 Y05 | a root inside a root (059-examples:20) | STU EQ:SQRT(X+SQRT(X))=X^2+1 CASSOLVE:X | %CASREP=NO_SOLUTION
