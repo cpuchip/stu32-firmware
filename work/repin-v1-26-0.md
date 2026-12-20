@@ -2,7 +2,7 @@
 
 **From:** abacus #26568 (the release, 23:15:05Z 2026-12-20); basecamp's H378 for the host runs, the containers and board
 0001. The same chain as 1.25.0's (work/repin-v1-25-0.md). **Status:** pinned at 096c2d5 (pushed); board 0001 on
-096c2d5 with its own state.
+096c2d5 with its own state; abacus's replay green (#26594).
 
 ## What changes
 
@@ -118,3 +118,16 @@ by line.
   procedure was named in the claim and ready, but not needed. That was timing again: the read began 6 s after the run
   ended, inside the app's 30 s. The step, not the timing, is what the procedure relies on.
 - **0001 is left on 096c2d5 with its own state.**
+
+## After abacus's replay (#26594; H379)
+
+- **make test at 096c2d5:** rc 0; 24,634/24,634 vectors and 66,262/66,262 expectations over 144 files (306 vector
+  lines); casim_pin.h names b3abd6b, and casim.o holds "1.26.0".
+- **The old pin, c0d12c8:** exactly three files differ: this repin's file at 11/30 (my figure), repin-v1-24-0 at 14/15
+  (Y02) and repin-v1-25-0 at 25/26 (K05).
+- **abacus's own probe** through the firmware's casim.o at 16,384 B with a 192 B buffer: 27 of 27 on each pin. That
+  is 22 CAS 062 rows from casim's hidden sets (21 with the complex bit), 4 CAS 061 rows, and a control, each as abacus's
+  acceptance runs recorded it.
+- **casim.o's text in abacus's gcc:14 container:** 499,724 -> 507,214 (+7,490), against +7,607 on this host's gcc.
+- abacus: every figure matched what was written before the run; the app, lessons and sites may repin from 096c2d5.
+
