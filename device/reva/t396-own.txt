@@ -1,6 +1,10 @@
 # T396 close (abacus #24913) on board 0001: its own saved memory on 0.115, as t395-own.txt on 0.113. Read before any
 # write (device/reva/state.sh read, twice): 0.67's image (385ca62), 842 bytes as stored, X, Y, Z and T 254 (T395). Run
 # after the flash and again after state.sh write puts the saved state back. Ends with a control that must FAIL.
+# This file presses no key, so it changes nothing the app saves. A key script run after it can: the app saves a changed
+# state after 30 s without a key (APP_QUIET_MS). So the state check after any key script is a restore step, whatever the
+# timing: read; if it isn't the before-read's hash, state.sh write the before-read back and read twice more, each equal
+# to it (the Casimir 1.25.0 repin, work/repin-v1-25-0.md, ran exactly that on 0001).
 reset 30
 expect-since-reset load: 842 bytes ok 10
 expect-since-reset ver=0.115 10

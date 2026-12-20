@@ -1,0 +1,37 @@
+# The Casimir 1.25.0 repin (CASIM_PIN c0d12c8, the v1.25.0 tag de63ab4; abacus #26181). CAS 060: a solve line 1.24.0
+# left PARTIAL, DEGREE n LEFT answers where the polynomial solve already holds has even degree 4 or more and no real
+# root (CAS 059's exact count), off under the complex bit and for a relation: plain solve prints NO REAL ROOTS, or
+# SOLVED, n CPLX with the roots it found; a LN or LOG line and an exponential's P(t) print NO SOLUTION. The same count
+# reaches EIGENVALUES and EIGENVECTORS of a 4x4 and integrate's cancelled factor. No text, form or status is new: NO
+# REAL ROOTS keeps the firmware's CAS3 CPLX hint (076), though CPLX on leaves these PARTIAL, as 1.17.0's H01/H02 did.
+# Expected texts are casim's examples at the pin (work/060-examples.txt, cited by line) and its release notes, each
+# checked by hand here (work/repin-v1-25-0.md). The census (make -i test on the new pin before this file) moved only
+# 1.17.0's U03 and 1.24.0's Y15, each amended in place.
+# Z01-Z19 fail on c990569; K01-K07 are as at 1.24.0 and pass on both pins.
+# ID | description | keys | expected
+Z01 | a quartic with no real root (060-examples:15) | STU RAD EQ:X^4+X+1 CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON %CASROW=NO_REAL_ROOTS._CAS3_CPLX_ON
+Z02 | its mirror (060-examples:16) | STU RAD EQ:X^4-X+1=0 CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON
+Z03 | a rational line cleared of its divisor to X^4+X+1 (060-examples:17) | STU RAD EQ:X^3+1÷X=-1 CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON
+Z04 | a sextic (060-examples:18) | STU RAD EQ:X^6+X+1=0 CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON
+Z05 | two rootless factors (060-examples:19) | STU RAD EQ:(X^4+X+1)×(X^4+3)=0 CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON
+Z06 | degree 12 with large coefficients (060-examples:22) | STU RAD EQ:8648640×X^12+X^11+X+8648640=0 CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON
+Z07 | a root found, the rest counted (060-examples:30) | STU RAD EQ:(X-1)×(X^4+X+1)=0 CASSOLVE:X | %CASREP=SOLVED,_4_CPLX:_X=1
+Z08 | the rest squared: each non-real root with its multiplicity (060-examples:31) | STU RAD EQ:(X-1)×(X^4+X+1)^2=0 CASSOLVE:X | %CASREP=SOLVED,_8_CPLX:_X=1
+Z09 | the root found twice (060-examples:32) | STU RAD EQ:(X-1)^2×(X^4+X+1)=0 CASSOLVE:X | %CASREP=SOLVED,_4_CPLX:_X=1_(MULT_2)
+Z10 | two roots found (060-examples:34) | STU RAD EQ:(X^2-2)×(X^4+X+1)=0 CASSOLVE:X | %CASREP=SOLVED,_4_CPLX:_X=-SQRT(2);_X=SQRT(2)
+Z11 | a LN line read as X^4+1 = X (060-examples:45) | STU RAD EQ:LN(X^4+1)-LN(X)=0 CASSOLVE:X | %CASREP=NO_SOLUTION %CASROW=NO_SOLUTION
+Z12 | the same with LOG (060-examples:46) | STU RAD EQ:LOG(X^4+1)=LOG(X) CASSOLVE:X | %CASREP=NO_SOLUTION
+Z13 | an exponential, P(t) = t^4+t+1 (060-examples:47) | STU RAD EQ:EXP(4×X)+EXP(X)+1=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+Z14 | base 2 (060-examples:48) | STU RAD EQ:2^(4×X)+2^X+1=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+Z15 | a negative power cleared (060-examples:49) | STU RAD EQ:EXP(3×X)+8×EXP(-X)=1 CASSOLVE:X | %CASREP=NO_SOLUTION
+Z16 | a LN line's steps are still UNSUPPORTED (060-examples:67), the report open | STU RAD EQ:LN(X^4+1)-LN(X)=0 CASSOLVE:X CASSTEPS | ERR %ERRMSG=UNSUPPORTED %STEPSON=0 %CASREP=NO_SOLUTION
+Z17 | a 4x4 with no real eigenvalue, its polynomial X^4+X+1 (the notes): MATRIX3's CPLX named, as a 2x2's | STU EQ:[[0,1,0,0],[0,0,1,0],[0,0,0,1],[-1,-1,0,0]] EQDROP MATEIGEN | %CASREP=NO_REAL_ROOTS._MATRIX3_CPLX_ON
+Z18 | its vectors: page 1 only (107's L09 for a 2x2) | STU EQ:[[0,1,0,0],[0,0,1,0],[0,0,0,1],[-1,-1,0,0]] EQDROP MATEIGVC | %STEPN=1 %STEP=NO_REAL_ROOTS._MATRIX3_CPLX_ON
+Z19 | a cancelled factor with no real root no longer refuses (the notes) | STU RAD EQ:((X^4+X+1)×X)÷((X^4+X+1)×(X^2+1)) CASINT:X | %EQ=LN(X^2+1)÷2 %ERRMSG=none
+K01 | CPLX on: the count is off, PARTIAL (060-examples:58) | STU RAD CASCPLX EQ:X^4+X+1 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_5_LEFT
+K02 | CPLX on with a root (060-examples:59) | STU RAD CASCPLX EQ:(X-1)×(X^4+X+1)=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_5_LEFT:_X=1
+K03 | CPLX on, a LN line (060-examples:60) | STU RAD CASCPLX EQ:LN(X^4+1)-LN(X)=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_5_LEFT
+K04 | a quartic with real roots (060-examples:62) | STU RAD EQ:X^4-X-1=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_5_LEFT
+K05 | P(t)'s real roots all below 0, at the calculator's 16,384 B (060-examples:64) | STU RAD EQ:EXP(4×X)-5×EXP(3×X)+4×EXP(2×X)+6×EXP(X)+1=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_5_LEFT
+K06 | a root found beside a rootless rest on the exponential path (060-examples:65) | STU RAD EQ:(EXP(X)-2)×(EXP(4×X)+EXP(X)+1)=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_5_LEFT:_X=LN(2)
+K07 | a kernel t = LN(X) (060-examples:66) | STU RAD EQ:LN(X)^4+LN(X)+1=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_5_LEFT

@@ -1,0 +1,62 @@
+Preparing worktree (detached HEAD be4a4b7)
+HEAD is now at be4a4b7 T404 record: GT911 3 of 3 matches the old build with the fix; 2 of 3 was without it (abacus #25830)
+gen_games: 9 game(s): BABAL (babal at bca20f0), AIM (aim at 5fe8cea), LAND (land at bca20f0), SNAKE (snake at 5947c16), MINES (mines at 7344045), SALVO (salvo at bca20f0), 3720 (rocks at 7686766), MOLES (moles at 7686766), CATCH (catch at 7686766)
+casim c990569c17682d7f439b1dd79c2ac740e38a6c73
+Preparing worktree (detached HEAD ad51388)
+HEAD is now at ad51388 Repin Casimir 1.25.0 (CAS 060): casim c0d12c8, the v1.25.0 tag (abacus #26181)
+gen_games: 9 game(s): BABAL (babal at bca20f0), AIM (aim at 5fe8cea), LAND (land at bca20f0), SNAKE (snake at 5947c16), MINES (mines at 7344045), SALVO (salvo at bca20f0), 3720 (rocks at 7686766), MOLES (moles at 7686766), CATCH (catch at 7686766)
+casim c0d12c8edca45e06a69c04d4651221ab5459c039
+
+### standin: be4a4b7 -> ad51388
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,513,040 | 2,513,168 | +128 |
+| internal RAM static (DIRAM, of 341,760) | 208,099 | 208,099 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 59,074 | 59,074 | +0 |
+| calc_task's frame (under every deep path's stack), B | 144 | 144 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 947,987 -> 948,105 (+118)
+- libesp_driver_gpio.a: 4,125 -> 4,133 (+8)
+- libbid.a: 1,440,051 -> 1,440,047 (-4)
+- libesp_hw_support.a: 32,190 -> 32,194 (+4)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 161,043 -> 161,043 (+0), none changed
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- .literal.bid_add_and_round$constprop$0 /project/build/intel-esp32s3/libbid.a(bid128_fma.o): 20 -> 16 (-4): object identical
+- .literal.esp_clk_tree_src_get_freq_hz esp-idf/esp_hw_support/libesp_hw_support.a(esp_clk_tree.c.obj): 72 -> 68 (-4): object identical
+- .literal.esp_cpu_configure_region_protection esp-idf/esp_hw_support/libesp_hw_support.a(cpu_region_protect.c.obj): 4 -> 8 (+4): object identical
+- .literal.gpio_func_sel esp-idf/esp_driver_gpio/libesp_driver_gpio.a(gpio.c.obj): 12 -> 20 (+8): object identical
+- .literal.gpio_input_disable$isra$0 esp-idf/esp_driver_gpio/libesp_driver_gpio.a(gpio.c.obj): 12 -> 8 (-4): object identical
+- .literal.gpio_output_disable esp-idf/esp_driver_gpio/libesp_driver_gpio.a(gpio.c.obj): 12 -> 20 (+8): object identical
+- .literal.gpio_output_enable esp-idf/esp_driver_gpio/libesp_driver_gpio.a(gpio.c.obj): 20 -> 12 (-8): object identical
+- .literal.gpio_sleep_pullup_en$isra$0 esp-idf/esp_driver_gpio/libesp_driver_gpio.a(gpio.c.obj): 4 -> 8 (+4): object identical
+- .literal.periph_rtc_dig_clk8m_disable esp-idf/esp_hw_support/libesp_hw_support.a(clk_ctrl_os.c.obj): 40 -> 16 (-24): object identical
+- .literal.periph_rtc_dig_clk8m_enable esp-idf/esp_hw_support/libesp_hw_support.a(clk_ctrl_os.c.obj): 4 -> 32 (+28): object identical
+
+(81 moved lines of the changed sources, CASIM_PIN, CMakeLists.txt, Makefile, casim.c, repin-v1-17-0-soroban.txt, repin-v1-24-0-soroban.txt, repin-v1-25-0-soroban.txt, not listed)
+
+### reva: be4a4b7 -> ad51388
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,443,616 | 2,443,744 | +128 |
+| internal RAM static (DIRAM, of 341,760) | 215,734 | 215,734 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 78,086 | 78,086 | +0 |
+| calc_task's frame (under every deep path's stack), B | 128 | 128 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 892,104 -> 892,222 (+118)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 133,704 -> 133,704 (+0), none changed
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- none
+
+(83 moved lines of the changed sources, CASIM_PIN, CMakeLists.txt, Makefile, casim.c, repin-v1-17-0-soroban.txt, repin-v1-24-0-soroban.txt, repin-v1-25-0-soroban.txt, not listed)

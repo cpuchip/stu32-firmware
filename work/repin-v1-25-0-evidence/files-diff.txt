@@ -1,0 +1,24 @@
+5c5
+< casim c990569c17682d7f439b1dd79c2ac740e38a6c73
+---
+> casim c0d12c8edca45e06a69c04d4651221ab5459c039
+176c176,178
+< tests/repin-v1-17-0-soroban.txt: 31/31 vectors, 46/46 expectations
+---
+> FAIL U03: expected %CASREP=PARTIAL,_DEGREE_4_LEFT, got NO_REAL_ROOTS._CAS3_CPLX_ON
+> tests/repin-v1-17-0-soroban.txt: 30/31 vectors, 45/46 expectations
+> make: [Makefile:359: test] Error 1 (ignored)
+183c185,187
+< tests/repin-v1-24-0-soroban.txt: 15/15 vectors, 21/21 expectations
+---
+> FAIL Y15: expected %CASREP=PARTIAL,_DEGREE_4_LEFT, got NO_REAL_ROOTS._CAS3_CPLX_ON
+> tests/repin-v1-24-0-soroban.txt: 14/15 vectors, 20/21 expectations
+> make: [Makefile:366: test] Error 1 (ignored)
+474c478
+< make[1]: Entering directory '<old worktree>'
+---
+> make[1]: Entering directory '<new worktree>'
+616c620
+< make[1]: Leaving directory '<old worktree>'
+---
+> make[1]: Leaving directory '<new worktree>'

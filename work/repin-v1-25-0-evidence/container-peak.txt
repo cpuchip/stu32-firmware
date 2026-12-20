@@ -1,0 +1,2 @@
+host peaks (summed RSS of the run's session, MiB): census 02:14:29Z 478.7, gates 02:17:58Z 409.1
+container peaks (soroban-repin-*, MiB): H349 02:19:07Z 1 1054.7, H351 02:35:40Z 1 62.2

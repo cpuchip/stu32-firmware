@@ -1,0 +1,3 @@
+   text	   data	    bss	    dec	    hex	filename
+ 531653	   1832	      0	 533485	  823ed	c990569.o
+ 531880	   1832	      0	 533712	  824d0	c0d12c8.o
