@@ -20,4 +20,4 @@ Y11 | a real root not found exactly stays PARTIAL (059-examples:35): SQRT(X)=X^2
 Y12 | real roots that are all extraneous stay PARTIAL too, the safe direction (059-examples:36) | STU EQ:SQRT(X+6)=3×X-X^2 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_4_LEFT
 Y13 | a product's factors solved apart stays PARTIAL, though Y01's factor has no root (059-examples:41) | STU EQ:(SQRT(X)-X^2-1)×(X+5)=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_4_LEFT
 Y14 | the same with a root found: X=2 on a row of its own (059-examples:40) | STU EQ:(SQRT(X)-X^2-1)×(X-2)=0 CASSOLVE:X SST | %CASREP=PARTIAL,_DEGREE_4_LEFT:_X=2 %CASROW=X=2
-Y15 | not a root line: a plain quartic with no real root stays PARTIAL (059-examples:47; p059 is not this unit) | STU EQ:X^4+X+1 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_4_LEFT
+Y15 | not a root line: a plain quartic with no real root (059-examples:47). Amended by the Casimir 1.25.0 repin (CAS 060, work/repin-v1-25-0.md): NO REAL ROOTS now | STU EQ:X^4+X+1 CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON

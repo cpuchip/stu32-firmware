@@ -43,6 +43,6 @@ H02 | CPLX on: PARTIAL, as at 1.16.0 | STU RAD CASCPLX EQ:X^4+X^2+2 CASSOLVE:X |
 # Unchanged: what CAS 051 doesn't read, on both pins
 U01 | a cubic | STU RAD EQ:X^3-2×X-5 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_3_LEFT
 U02 | a quadratic in X^3 | STU RAD EQ:X^6-4×X^3+1 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_6_LEFT
-U03 | a quartic with an odd term | STU RAD EQ:X^4+X^3+X^2+X+1 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_4_LEFT
+U03 | a quartic with an odd term. Amended by the Casimir 1.25.0 repin (CAS 060, work/repin-v1-25-0.md): it has no real root, so NO REAL ROOTS now | STU RAD EQ:X^4+X^3+X^2+X+1 CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON
 U04 | a pure power keeps its answer | STU RAD EQ:X^4-2 CASSOLVE:X | %CASREP=SOLVED,_2_CPLX:_X=-2^(1÷4);_X=2^(1÷4)
 U05 | two biquadratics multiplied stay whole | STU RAD EQ:(X^4-10×X^2+1)×(X^4-4×X^2+2) CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_8_LEFT
