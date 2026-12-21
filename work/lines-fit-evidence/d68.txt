@@ -1,0 +1,66 @@
+Preparing worktree (detached HEAD 3ce44ca)
+HEAD is now at 3ce44ca Casimir 1.26.0 repin record: abacus's replay green at 096c2d5 (H379, #26594)
+gen_games: 9 game(s): BABAL (babal at bca20f0), AIM (aim at 5fe8cea), LAND (land at bca20f0), SNAKE (snake at 5947c16), MINES (mines at 7344045), SALVO (salvo at bca20f0), 3720 (rocks at 7686766), MOLES (moles at 7686766), CATCH (catch at 7686766)
+casim b3abd6b3b139e5d37e945c889e537eec2a2874dc
+Preparing worktree (detached HEAD 5459e62)
+HEAD is now at 5459e62 T415: screen_lines_fit, X Y Z T as the frame fits them, for the web calc (abacus #26772, option B)
+gen_games: 9 game(s): BABAL (babal at bca20f0), AIM (aim at 5fe8cea), LAND (land at bca20f0), SNAKE (snake at 5947c16), MINES (mines at 7344045), SALVO (salvo at bca20f0), 3720 (rocks at 7686766), MOLES (moles at 7686766), CATCH (catch at 7686766)
+casim b3abd6b3b139e5d37e945c889e537eec2a2874dc
+
+### standin: 3ce44ca -> 5459e62
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,518,160 | 2,518,224 | +64 |
+| internal RAM static (DIRAM, of 341,760) | 208,099 | 208,099 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 59,074 | 59,074 | +0 |
+| calc_task's frame (under every deep path's stack), B | 144 | 144 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 953,005 -> 953,079 (+74)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 161,043 -> 161,044 (+1)
+- fit_want: 0 -> 1
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- none
+
+(10 moved lines of the changed sources, Makefile, lines-fit-soroban.txt, lines-fit.md, mutants-run.txt, mutants.py, plant-run.txt, plant.txt, screen.c, screen.h, vectors.c, not listed)
+
+### reva: 3ce44ca -> 5459e62
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,448,704 | 2,448,784 | +80 |
+| internal RAM static (DIRAM, of 341,760) | 215,734 | 215,742 | +8 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 78,086 | 78,086 | +0 |
+| calc_task's frame (under every deep path's stack), B | 128 | 128 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 897,134 -> 897,212 (+78)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 133,704 -> 133,705 (+1)
+- fit_want: 0 -> 1
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- .literal.ab_state_load esp-idf/main/libmain.a(state.c.obj): 128 -> 132 (+4): object identical
+- .literal.app_key esp-idf/main/libmain.a(app.c.obj): 60 -> 56 (-4): object identical
+- .literal.app_ui esp-idf/main/libmain.a(app.c.obj): 148 -> 144 (-4): object identical
+- .literal.babal_render esp-idf/main/libmain.a(render.c.obj): 76 -> 72 (-4): object identical
+- .literal.babal_text esp-idf/main/libmain.a(render.c.obj): 12 -> 4 (-8): object identical
+- .literal.cx_prefix esp-idf/main/libmain.a(app.c.obj): 4 -> 0 (-4): object identical
+- .literal.eqn_bar esp-idf/main/libmain.a(app.c.obj): 88 -> 84 (-4): object identical
+- .literal.help_refused esp-idf/main/libmain.a(app.c.obj): 4 -> 0 (-4): object identical
+- .literal.is_fn esp-idf/main/libmain.a(tbook.c.obj): 8 -> 4 (-4): object identical
+- .literal.parse esp-idf/main/libmain.a(state.c.obj): 164 -> 160 (-4): object identical
+- .literal.sm_shift esp-idf/main/libmain.a(casim.c.obj): 16 -> 12 (-4): object identical
+- .literal.stroke esp-idf/main/libmain.a(tbook.c.obj): 4 -> 0 (-4): object identical
+- .literal.unlikely.eq_line esp-idf/main/libmain.a(casim.c.obj): 16 -> 12 (-4): object identical
+- .text.st_sdev esp-idf/main/libmain.a(stat.c.obj): 212 -> 216 (+4): object identical
+- .text.st_wmean esp-idf/main/libmain.a(stat.c.obj): 52 -> 56 (+4): object identical
+
+(14 moved lines of the changed sources, Makefile, lines-fit-soroban.txt, lines-fit.md, mutants-run.txt, mutants.py, plant-run.txt, plant.txt, screen.c, screen.h, vectors.c, not listed)

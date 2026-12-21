@@ -59,3 +59,34 @@ No Y, Z or T line ever carries one, so the +C case is tested on X (L06).
 
   - **M2 exercises the X cross-check:** unit 104's E01 and E02 failed with "screen_lines_fit's X differs" (read
     directly, not inferred from the count).
+
+## The gates (basecamp's grant for T415)
+
+**Each gate at 5459e62, one at a time behind the load and memory gate** (gates-times.txt):
+
+1. **make test** (make-test.txt): rc 0, 0 FAIL lines. The new file is 8/8 and 38/38. screen_test: 9,975/9,975 checks,
+   89/89 frames match, so no pixel of any pinned frame moved.
+2. **make clang-check:** rc 0, 81 files, 0 failing, and the control refused.
+3. **D68,** `scripts/resources.py static 3ce44ca 5459e62` (d68.txt):
+
+   | | flash | DIRAM | internal-RAM symbols |
+   |---|---:|---:|---|
+   | stand-in | +64 B | +0 | fit_want +1 B |
+   | Rev A | +80 B | +8 B | fit_want +1 B |
+
+   - IRAM and calc_task's frame are +0 on both.
+   - Rev A's other 7 B of DIRAM are probably alignment around fit_want; no other symbol there changed, but I haven't
+     read the section to confirm it.
+   - Every other moved section is in an object identical in both builds, which is relaxation.
+4. **The package** (package.txt, package-check.txt): rc 0, SHA256SUMS 11 of 11 OK; abacus_reva-5459e62.bin
+   2,514,320 B (+80).
+5. **The P4 panel** (p4panel-build.txt): rc 0, only the two known getpwuid warnings.
+
+**Peaks:**
+- **Containers:** 991.8 MiB (container-samples.txt).
+- **Host:** my first RSS sampler was given the wrong session id. It found the shell that launched the gates, because
+  that shell's command line held the script's name. So the host peak was re-measured on a second make test, whose run
+  wrote its own session id (make-test-2.txt, make-test-2-rss.txt): 445.4 MiB, rc 0 and 0 FAIL again (04:18:10-04:21:49Z).
+
+**No board run.** On the device nobody calls the seam, so draw_line_lead's path differs only by the test of
+fit_seen; the frames above are the screen's check.
