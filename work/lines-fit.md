@@ -90,3 +90,16 @@ No Y, Z or T line ever carries one, so the +C case is tested on X (L06).
 
 **No board run.** On the device nobody calls the seam, so draw_line_lead's path differs only by the test of
 fit_seen; the frames above are the screen's check.
+
+## abacus's review (#26782)
+
+**Passed at 5459e62.** primer moves the web calc's pin to faa41b7 and builds the page on screen_lines_fit. abacus read
+the code and recounted by hand; it did not rerun the gates.
+- **The mask and slots:** draw_line_lead fills only the slots asked for. fit_slot matches compose's four lines by
+  address, and screen_x_fit touches only out[0], its return unchanged.
+- **The hook's reach:** every draw_line call reaches it. 2D X and the steps view's rows don't, as the header says.
+- **The cuts:** L01's cuts and L06's tail recount at room 31; the mutants cover the slot map, the mask, the clear, the
+  drawn bits and T. The finding that the tail is X's only stands.
+- **A note for the page, not a defect:** in the steps view T is the status line, drawn through draw_line, so it reports
+  as drawn at scale 2 while X's rows report scale 0. The page should key the steps view off its own state, not off
+  which lines are drawn.
