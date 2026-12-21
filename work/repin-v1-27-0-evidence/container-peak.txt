@@ -1,0 +1,2 @@
+host peaks (summed RSS of the run's session, MiB): census 16:26:12Z 458.6, gates 16:36:57Z 399.5
+container peaks (soroban-repin-*, summed MiB, docker stats about every 5 s): gates 16:41:32Z 941.4, board steps 16:46:11Z 22.4 (the four state reads not sampled)

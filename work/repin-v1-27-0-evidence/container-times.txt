@@ -1,0 +1,39 @@
+gate 16:21:00Z: load 1.00, available 41 GiB
+old start 16:21:00Z
+old rc=0 end 16:27:48Z
+gate 16:27:48Z: load 2.87, available 41 GiB
+new start 16:27:48Z
+new rc=0 end 16:34:34Z
+census-done
+gate 16:35:26Z: load 3.00, available 41 GiB
+make-test start 16:35:26Z
+make-test rc=0 end 16:37:36Z
+gate 16:37:36Z: load 4.34, available 40 GiB
+clang-check start 16:37:36Z
+clang-check rc=0 end 16:38:00Z
+gate 16:38:00Z: load 3.73, available 41 GiB
+d68 start 16:38:00Z
+d68 rc=0 end 16:41:44Z
+gate 16:41:44Z: load 3.65, available 41 GiB
+package start 16:41:44Z
+package rc=0 end 16:43:33Z
+gate 16:43:33Z: load 3.96, available 41 GiB
+p4panel start 16:43:33Z
+p4panel rc=0 end 16:44:34Z
+gates-done
+board (H405):
+read1 16:44:54-16:45:12Z rc 0; read2 16:45:12-16:45:29Z rc 0
+gate 16:45:38Z: load 2.66, available 41 GiB
+app start 16:45:38Z
+app rc=0 end 16:46:00Z
+gate 16:46:00Z: load 2.99, available 41 GiB
+own start 16:46:00Z
+own rc=1 end 16:46:11Z
+gate 16:46:11Z: load 2.83, available 41 GiB
+cas start 16:46:11Z
+cas rc=1 end 16:48:17Z
+gate 16:48:17Z: load 1.28, available 41 GiB
+after start 16:48:17Z
+after rc=0 end 16:48:34Z
+board-done
+after2 16:48:50-16:49:07Z rc 0

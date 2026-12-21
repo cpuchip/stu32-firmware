@@ -1,0 +1,25 @@
+Casimir 1.27.0 repin: the prediction, written 16:20:44Z 2026-12-21, before any build or test at c1dcdee.
+
+The source change (git diff b3abd6b c1dcdee -- src): casim.c 4 lines (eq_kern), casim.h the version text.
+- Without the complex bit: a root kernel (SQRT(u), u^(p÷q), a negative power of u) or an ABS kernel at degree >= 3 now
+  counts P(t)'s roots in [0, inf) (ip_nreal(c,&f,true)); with none, NO SOLUTION where 1.26.0 printed PARTIAL.
+- Under the bit: the line that kept an odd root's t real is gone, so an odd root's complex t is counted left (PARTIAL).
+
+The firmware's existing lines that could move (grep of every CASSOLVE line with SQRT, ABS or ^( in its EQ text):
+- Without the bit, PARTIAL: only 1.24.0's Y11-Y14. Y11 SQRT(X)=X^2-1 and Y12 SQRT(X+6)=3X-X^2 are CAS 059's squared
+  lines (a quartic in X, casim's 059-examples:35-36 unchanged at c1dcdee, still PARTIAL, DEGREE 4 LEFT); Y13 and Y14 are
+  typed products, as at 1.26.0 (063-examples Part 2). None moves. Y08 is NO SOLUTION already.
+- Under the bit: every line is SQRT (q = 2, even: B06-B08, K08, Z13, Y02) or a pure power (C06): no odd root kernel.
+  None moves.
+- The golden corpus is unchanged in the range (tests/golden/corpus.txt not in the diff), so tbook doesn't move.
+
+PREDICTION: the census moves no vector line. The one other differing line, as at every repin, is golden-v1.img's
+load and save time.
+
+Added 16:21:48Z, before the old-pin run of the new file: what b3abd6b prints for its lines.
+- 063-examples Part 1 (rows 17-29) and 061-examples:38: PARTIAL, DEGREE n LEFT, n = deg P(t): 4 for rows 20 and 22
+  (t^4+t^3+2t+1, which has a real root in (-1, 0), so 1.26.0's count of real roots found one), 3 for the rest; row 29's
+  t(t^3+t+1) solves t = 0 apart (no real X) and leaves 3.
+- Part 3 rows 47-49 (CPLX, an odd root): 47 and 48 NO SOLUTION (t kept real, t^2-t+1 and t^4+t+1 have no real root);
+  49 SOLVED: X=0.
+- Part 2 (rows 36-40) and Part 3 rows 50-53: the same as at c1dcdee.

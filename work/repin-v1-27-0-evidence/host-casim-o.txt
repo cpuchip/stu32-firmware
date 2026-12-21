@@ -1,0 +1,5 @@
+size build/casim.o, b3abd6b (r127-old) and c1dcdee (r127-new):
+   text	   data	    bss	    dec	    hex	filename
+ 539487	   1832	      0	 541319	  84287	<old worktree>/build/casim.o
+ 539414	   1832	      0	 541246	  8423e	<new worktree>/build/casim.o
+version text: 1.27.0

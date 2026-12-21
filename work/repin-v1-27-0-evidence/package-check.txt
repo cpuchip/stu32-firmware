@@ -1,0 +1,11 @@
+abacus_reva-4dba23c.bin: OK
+abacus_reva-bench-4dba23c.bin: OK
+bootloader.bin: OK
+partition-table.bin: OK
+abacus_reva.bin: OK
+flash_args: OK
+talk.py: OK
+bringup.txt: OK
+speed.txt: OK
+sdkconfig: OK
+FLASH.md: OK

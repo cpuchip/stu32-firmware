@@ -1,0 +1,1 @@
+tests/repin-v1-27-0-soroban.txt: 26/26 vectors, 27/27 expectations

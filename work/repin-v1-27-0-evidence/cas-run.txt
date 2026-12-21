@@ -1,0 +1,924 @@
+Checking "python3" ...
+Python 3.12.3
+"python3" has been detected
+Activating ESP-IDF 5.4
+Setting IDF_PATH to '/opt/esp/idf'.
+* Checking python version ... 3.12.3
+* Checking python dependencies ... OK
+* Deactivating the current ESP-IDF environment (if any) ... OK
+* Establishing a new ESP-IDF environment ... OK
+* Identifying shell ... bash
+* Detecting outdated tools in system ... OK - no outdated tools found
+warning:  Failed to get username with error: 'getpwuid(): uid not found: 1001'. Using default temporary directory /tmp/esp_idf_activate.
+* Shell completion ... Autocompletion code generated
+
+Done! You can now compile ESP-IDF projects.
+Go to the project directory and run:
+
+  idf.py build
+Activating ESP-IDF 5.4
+Setting IDF_PATH to '/opt/esp/idf'.
+* Checking python version ... 3.12.3
+* Checking python dependencies ... OK
+* Deactivating the current ESP-IDF environment (if any) ... OK
+* Establishing a new ESP-IDF environment ... OK
+* Identifying shell ... bash
+* Detecting outdated tools in system ... OK - no outdated tools found
+warning:  Failed to get username with error: 'getpwuid(): uid not found: 1001'. Using default temporary directory /tmp/esp_idf_activate.
+* Shell completion ... Autocompletion code generated
+>>> A04, CAS 063 at degree 4, t^4+t^3+2t+1, its real roots below 0 (1.26.0: PARTIAL, DEGREE 4 LEFT): X^2+X×SQRT(X)+2×SQRT(X)+1=0
+state: X=254 stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=157679 stack-free=27620
+boot: boots=123 reason=USB new=0 wake=none pins=0x0 ver=0.115 core=4dba23c id=c27dfc26
+flash: io=QIO chip=16MB header=DIO/16MB
+pins: casim=c1dcdee930b62a5ea0040396867f0e255791fd04 games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=- off=0
+app: -
+rows: 0 top=0 next=0 dropped=0 x=0 y=0
+eqn: - | note=- | rep=- | row=- | drawn=-
+ui: show=0 -
+reva: soc=-1 vbat=0 uV ulp-edges=22 chg_n=1 pgood_n=0
+reva: set radix=. off=10 vol=4 h24=0
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40382d1b
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x16d0
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xe24
+load:0x403cb700,len:0x316c
+entry 0x403c893c
+I (26) boot: ESP-IDF v5.4.2 2nd stage bootloader
+I (27) boot: compile time Dec 21 2026 16:42:18
+I (27) boot: Multicore bootloader
+I (27) boot: chip revision: v0.2
+I (27) boot: efuse block revision: v1.4
+I (27) qio_mode: Enabling default flash chip QIO
+I (28) boot.esp32s3: Boot SPI Speed : 80MHz
+I (28) boot.esp32s3: SPI Mode       : QIO
+I (28) boot.esp32s3: SPI Flash Size : 16MB
+I (28) boot: Enabling RNG early entropy source...
+I (28) boot: Partition Table:
+I (28) boot: ## Label            Usage          Type ST Offset   Length
+I (29) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (29) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (30) boot:  2 factory          factory app      00 00 00010000 00700000
+I (30) boot:  3 abstate          Unknown data     01 40 00710000 00080000
+I (30) boot:  4 abapps           Unknown data     01 41 00790000 00012000
+I (31) boot: End of partition table
+I (31) esp_image: segment 0: paddr=00010020 vaddr=3c100020 size=13cc1ch (1297436) map
+I (224) esp_image: segment 1: paddr=0014cc44 vaddr=3fc9b200 size=033d4h ( 13268) load
+I (227) esp_image: segment 2: paddr=00150020 vaddr=42000020 size=fb1ach (1028524) map
+I (380) esp_image: segment 3: paddr=0024b1d4 vaddr=3fc9e5d4 size=079dch ( 31196) load
+I (385) esp_image: segment 4: paddr=00252bb8 vaddr=40378000 size=13108h ( 78088) load
+I (400) esp_image: segment 5: paddr=00265cc8 vaddr=50001000 size=00004h (     4) load
+I (401) esp_image: segment 6: paddr=00265cd4 vaddr=600fe000 size=00054h (    84) load
+I (410) boot: Loaded app from partition at offset 0x10000
+I (410) boot: Disabling RNG early entropy source...
+I (411) octal_psram: ECC is enabled
+I (411) octal_psram: vendor id    : 0x0d (AP)
+I (412) octal_psram: dev id       : 0x02 (generation 3)
+I (412) octal_psram: density      : 0x03 (64 Mbit)
+I (412) octal_psram: good-die     : 0x01 (Pass)
+I (412) octal_psram: Latency      : 0x01 (Fixed)
+I (412) octal_psram: VCC          : 0x01 (3V)
+I (413) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (413) octal_psram: BurstType    : 0x00 ( Wrap)
+I (413) octal_psram: BurstLen     : 0x03 (1024 Byte)
+I (413) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (414) octal_psram: DriveStrength: 0x00 (1/1)
+I (414) MSPI Timing: PSRAM timing tuning index: 4
+I (415) esp_psram: Found 8MB PSRAM device
+I (415) esp_psram: Speed: 80MHz
+I (415) cpu_start: Multicore app
+I (833) esp_psram: SPI SRAM memory test OK
+I (845) cpu_start: Pro cpu start user code
+I (845) cpu_start: cpu freq: 240000000 Hz
+I (845) app_init: Application information:
+I (845) app_init: Project name:     abacus_reva
+I (845) app_init: App version:      1
+I (845) app_init: Compile time:     Dec 21 2026 16:42:03
+I (845) app_init: ELF file SHA256:  8a4b88472...
+I (845) app_init: ESP-IDF:          v5.4.2
+I (846) efuse_init: Min chip rev:     v0.0
+I (846) efuse_init: Max chip rev:     v0.99 
+I (846) efuse_init: Chip rev:         v0.2
+I (846) heap_init: Initializing. RAM available for dynamic allocation:
+I (846) heap_init: At 3FCBCBB8 len 0002CB58 (178 KiB): RAM
+I (846) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (847) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (847) heap_init: At 600FE054 len 00001F94 (7 KiB): RTCRAM
+I (847) esp_psram: Adding pool of 7588K of PSRAM memory to heap allocator
+I (848) spi_flash: detected chip: generic
+I (848) spi_flash: flash io: qio
+I (848) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (848) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (849) main_task: Started on CPU0
+I (850) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (850) main_task: Calling app_main()
+W (857) i2c.master: Please check pull-up resistances whether be connected properly. Otherwise unexpected behavior would happen. For more detailed information, please read docs
+gauge: version 0x0012
+load: 842 bytes ok
+I (885) pm: Frequency switching config: CPU_MAX: 240, APB_MAX: 80, APB_MIN: 40, Light sleep: ENABLED
+I (886) sleep: Code start at 0x42000020, total 1028524, data start at 0x3c000000, total 33554432 Bytes
+reva: heap internal 162135 (largest block 65536), PSRAM 6435960
+I (888) main_task: Returned from app_main()
+boot: boots=124 reason=USB new=1 wake=none pins=0x0 ver=0.115 core=4dba23c id=d5bea613
+REVA READY
+talk.py: PASS line 10: reset (boots 123 -> 124, new boot seen)
+talk.py: PASS line 11: expect-since-reset 'load: 842 bytes ok'
+talk.py: PASS line 12: expect-since-reset 'core=4dba23c'
+state: X=254 stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=157679 stack-free=27956
+boot: boots=124 reason=USB new=1 wake=none pins=0x0 ver=0.115 core=4dba23c id=d5bea613
+flash: io=QIO chip=16MB header=DIO/16MB
+pins: casim=c1dcdee930b62a5ea0040396867f0e255791fd04 games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=- off=0
+app: -
+rows: 0 top=0 next=0 dropped=0 x=0 y=0
+eqn: - | note=- | rep=- | row=- | drawn=-
+ui: show=0 -
+reva: soc=-1 vbat=0 uV ulp-edges=3 chg_n=1 pgood_n=0
+reva: set radix=. off=10 vol=4 h24=0
+state: X=0 stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=157679 stack-free=25092
+boot: boots=124 reason=USB new=0 wake=none pins=0x0 ver=0.115 core=4dba23c id=d5bea613
+flash: io=QIO chip=16MB header=DIO/16MB
+pins: casim=c1dcdee930b62a5ea0040396867f0e255791fd04 games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=▲ off=0
+app: -
+rows: 0 top=0 next=0 dropped=0 x=0 y=0
+eqn: X^2+X×SQRT(X)+2×SQRT(X)+1=0 | note=- | rep=NO SOLUTION | row=NO SOLUTION | drawn=-
+ui: show=0 -
+reva: soc=-1 vbat=0 uV ulp-edges=37 chg_n=1 pgood_n=0
+reva: set radix=. off=10 vol=4 h24=0
+talk.py: PASS line 120: expect 'rep=NO SOLUTION'
+>>> A01, CAS 063's SQRT(X) at degree 3, t^3+t+1 (1.26.0: PARTIAL, DEGREE 3 LEFT): X×SQRT(X)+SQRT(X)+1=0
+state: X=0 stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=157679 stack-free=25092
+boot: boots=124 reason=USB new=0 wake=none pins=0x0 ver=0.115 core=4dba23c id=d5bea613
+flash: io=QIO chip=16MB header=DIO/16MB
+pins: casim=c1dcdee930b62a5ea0040396867f0e255791fd04 games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=▲ off=0
+app: -
+rows: 0 top=0 next=0 dropped=0 x=0 y=0
+eqn: X^2+X×SQRT(X)+2×SQRT(X)+1=0 | note=- | rep=NO SOLUTION | row=NO SOLUTION | drawn=-
+ui: show=0 -
+reva: soc=-1 vbat=0 uV ulp-edges=37 chg_n=1 pgood_n=0
+reva: set radix=. off=10 vol=4 h24=0
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4037f3ea
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x16d0
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xe24
+load:0x403cb700,len:0x316c
+entry 0x403c893c
+I (26) boot: ESP-IDF v5.4.2 2nd stage bootloader
+I (27) boot: compile time Dec 21 2026 16:42:18
+I (27) boot: Multicore bootloader
+I (27) boot: chip revision: v0.2
+I (27) boot: efuse block revision: v1.4
+I (27) qio_mode: Enabling default flash chip QIO
+I (28) boot.esp32s3: Boot SPI Speed : 80MHz
+I (28) boot.esp32s3: SPI Mode       : QIO
+I (28) boot.esp32s3: SPI Flash Size : 16MB
+I (28) boot: Enabling RNG early entropy source...
+I (28) boot: Partition Table:
+I (28) boot: ## Label            Usage          Type ST Offset   Length
+I (29) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (29) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (30) boot:  2 factory          factory app      00 00 00010000 00700000
+I (30) boot:  3 abstate          Unknown data     01 40 00710000 00080000
+I (30) boot:  4 abapps           Unknown data     01 41 00790000 00012000
+I (31) boot: End of partition table
+I (31) esp_image: segment 0: paddr=00010020 vaddr=3c100020 size=13cc1ch (1297436) map
+I (224) esp_image: segment 1: paddr=0014cc44 vaddr=3fc9b200 size=033d4h ( 13268) load
+I (227) esp_image: segment 2: paddr=00150020 vaddr=42000020 size=fb1ach (1028524) map
+I (380) esp_image: segment 3: paddr=0024b1d4 vaddr=3fc9e5d4 size=079dch ( 31196) load
+I (385) esp_image: segment 4: paddr=00252bb8 vaddr=40378000 size=13108h ( 78088) load
+I (400) esp_image: segment 5: paddr=00265cc8 vaddr=50001000 size=00004h (     4) load
+I (401) esp_image: segment 6: paddr=00265cd4 vaddr=600fe000 size=00054h (    84) load
+I (410) boot: Loaded app from partition at offset 0x10000
+I (410) boot: Disabling RNG early entropy source...
+I (411) octal_psram: ECC is enabled
+I (411) octal_psram: vendor id    : 0x0d (AP)
+I (412) octal_psram: dev id       : 0x02 (generation 3)
+I (412) octal_psram: density      : 0x03 (64 Mbit)
+I (412) octal_psram: good-die     : 0x01 (Pass)
+I (412) octal_psram: Latency      : 0x01 (Fixed)
+I (412) octal_psram: VCC          : 0x01 (3V)
+I (413) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (413) octal_psram: BurstType    : 0x00 ( Wrap)
+I (413) octal_psram: BurstLen     : 0x03 (1024 Byte)
+I (413) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (414) octal_psram: DriveStrength: 0x00 (1/1)
+I (414) MSPI Timing: PSRAM timing tuning index: 4
+I (415) esp_psram: Found 8MB PSRAM device
+I (415) esp_psram: Speed: 80MHz
+I (415) cpu_start: Multicore app
+I (833) esp_psram: SPI SRAM memory test OK
+I (845) cpu_start: Pro cpu start user code
+I (845) cpu_start: cpu freq: 240000000 Hz
+I (845) app_init: Application information:
+I (845) app_init: Project name:     abacus_reva
+I (845) app_init: App version:      1
+I (845) app_init: Compile time:     Dec 21 2026 16:42:03
+I (845) app_init: ELF file SHA256:  8a4b88472...
+I (846) app_init: ESP-IDF:          v5.4.2
+I (846) efuse_init: Min chip rev:     v0.0
+I (846) efuse_init: Max chip rev:     v0.99 
+I (846) efuse_init: Chip rev:         v0.2
+I (846) heap_init: Initializing. RAM available for dynamic allocation:
+I (846) heap_init: At 3FCBCBB8 len 0002CB58 (178 KiB): RAM
+I (846) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (847) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (847) heap_init: At 600FE054 len 00001F94 (7 KiB): RTCRAM
+I (847) esp_psram: Adding pool of 7588K of PSRAM memory to heap allocator
+I (848) spi_flash: detected chip: generic
+I (848) spi_flash: flash io: qio
+I (848) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (848) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (849) main_task: Started on CPU0
+I (850) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (850) main_task: Calling app_main()
+W (857) i2c.master: Please check pull-up resistances whether be connected properly. Otherwise unexpected behavior would happen. For more detailed information, please read docs
+gauge: version 0x0012
+load: 842 bytes ok
+I (886) pm: Frequency switching config: CPU_MAX: 240, APB_MAX: 80, APB_MIN: 40, Light sleep: ENABLED
+I (886) sleep: Code start at 0x42000020, total 1028524, data start at 0x3c000000, total 33554432 Bytes
+reva: heap internal 162135 (largest block 65536), PSRAM 6435960
+I (888) main_task: Returned from app_main()
+boot: boots=125 reason=USB new=1 wake=none pins=0x0 ver=0.115 core=4dba23c id=db8d4854
+REVA READY
+talk.py: PASS line 122: reset (boots 124 -> 125, new boot seen)
+talk.py: PASS line 123: expect-since-reset 'load: 842 bytes ok'
+talk.py: PASS line 124: expect-since-reset 'core=4dba23c'
+state: X=254 stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=157679 stack-free=27956
+boot: boots=125 reason=USB new=1 wake=none pins=0x0 ver=0.115 core=4dba23c id=db8d4854
+flash: io=QIO chip=16MB header=DIO/16MB
+pins: casim=c1dcdee930b62a5ea0040396867f0e255791fd04 games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=- off=0
+app: -
+rows: 0 top=0 next=0 dropped=0 x=0 y=0
+eqn: - | note=- | rep=- | row=- | drawn=-
+ui: show=0 -
+reva: soc=-1 vbat=0 uV ulp-edges=3 chg_n=1 pgood_n=0
+reva: set radix=. off=10 vol=4 h24=0
+state: X=0 stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=157679 stack-free=25092
+boot: boots=125 reason=USB new=0 wake=none pins=0x0 ver=0.115 core=4dba23c id=db8d4854
+flash: io=QIO chip=16MB header=DIO/16MB
+pins: casim=c1dcdee930b62a5ea0040396867f0e255791fd04 games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=▲ off=0
+app: -
+rows: 0 top=0 next=0 dropped=0 x=0 y=0
+eqn: X×SQRT(X)+SQRT(X)+1=0 | note=- | rep=NO SOLUTION | row=NO SOLUTION | drawn=-
+ui: show=0 -
+reva: soc=-1 vbat=0 uV ulp-edges=34 chg_n=1 pgood_n=0
+reva: set radix=. off=10 vol=4 h24=0
+talk.py: PASS line 218: expect 'rep=NO SOLUTION'
+>>> A08, a cube root read at or above 0 (1.26.0: PARTIAL, DEGREE 3 LEFT): X+X^(1÷3)+1=0
+state: X=0 stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=157679 stack-free=25092
+boot: boots=125 reason=USB new=0 wake=none pins=0x0 ver=0.115 core=4dba23c id=db8d4854
+flash: io=QIO chip=16MB header=DIO/16MB
+pins: casim=c1dcdee930b62a5ea0040396867f0e255791fd04 games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=▲ off=0
+app: -
+rows: 0 top=0 next=0 dropped=0 x=0 y=0
+eqn: X×SQRT(X)+SQRT(X)+1=0 | note=- | rep=NO SOLUTION | row=NO SOLUTION | drawn=-
+ui: show=0 -
+reva: soc=-1 vbat=0 uV ulp-edges=34 chg_n=1 pgood_n=0
+reva: set radix=. off=10 vol=4 h24=0
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4037f3ea
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x16d0
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xe24
+load:0x403cb700,len:0x316c
+entry 0x403c893c
+I (26) boot: ESP-IDF v5.4.2 2nd stage bootloader
+I (27) boot: compile time Dec 21 2026 16:42:18
+I (27) boot: Multicore bootloader
+I (27) boot: chip revision: v0.2
+I (27) boot: efuse block revision: v1.4
+I (27) qio_mode: Enabling default flash chip QIO
+I (28) boot.esp32s3: Boot SPI Speed : 80MHz
+I (28) boot.esp32s3: SPI Mode       : QIO
+I (28) boot.esp32s3: SPI Flash Size : 16MB
+I (28) boot: Enabling RNG early entropy source...
+I (28) boot: Partition Table:
+I (28) boot: ## Label            Usage          Type ST Offset   Length
+I (29) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (29) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (30) boot:  2 factory          factory app      00 00 00010000 00700000
+I (30) boot:  3 abstate          Unknown data     01 40 00710000 00080000
+I (30) boot:  4 abapps           Unknown data     01 41 00790000 00012000
+I (31) boot: End of partition table
+I (31) esp_image: segment 0: paddr=00010020 vaddr=3c100020 size=13cc1ch (1297436) map
+I (224) esp_image: segment 1: paddr=0014cc44 vaddr=3fc9b200 size=033d4h ( 13268) load
+I (227) esp_image: segment 2: paddr=00150020 vaddr=42000020 size=fb1ach (1028524) map
+I (380) esp_image: segment 3: paddr=0024b1d4 vaddr=3fc9e5d4 size=079dch ( 31196) load
+I (385) esp_image: segment 4: paddr=00252bb8 vaddr=40378000 size=13108h ( 78088) load
+I (400) esp_image: segment 5: paddr=00265cc8 vaddr=50001000 size=00004h (     4) load
+I (401) esp_image: segment 6: paddr=00265cd4 vaddr=600fe000 size=00054h (    84) load
+I (410) boot: Loaded app from partition at offset 0x10000
+I (410) boot: Disabling RNG early entropy source...
+I (411) octal_psram: ECC is enabled
+I (411) octal_psram: vendor id    : 0x0d (AP)
+I (412) octal_psram: dev id       : 0x02 (generation 3)
+I (412) octal_psram: density      : 0x03 (64 Mbit)
+I (412) octal_psram: good-die     : 0x01 (Pass)
+I (412) octal_psram: Latency      : 0x01 (Fixed)
+I (412) octal_psram: VCC          : 0x01 (3V)
+I (413) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (413) octal_psram: BurstType    : 0x00 ( Wrap)
+I (413) octal_psram: BurstLen     : 0x03 (1024 Byte)
+I (413) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (414) octal_psram: DriveStrength: 0x00 (1/1)
+I (414) MSPI Timing: PSRAM timing tuning index: 4
+I (415) esp_psram: Found 8MB PSRAM device
+I (415) esp_psram: Speed: 80MHz
+I (415) cpu_start: Multicore app
+I (833) esp_psram: SPI SRAM memory test OK
+I (845) cpu_start: Pro cpu start user code
+I (845) cpu_start: cpu freq: 240000000 Hz
+I (845) app_init: Application information:
+I (845) app_init: Project name:     abacus_reva
+I (845) app_init: App version:      1
+I (845) app_init: Compile time:     Dec 21 2026 16:42:03
+I (845) app_init: ELF file SHA256:  8a4b88472...
+I (845) app_init: ESP-IDF:          v5.4.2
+I (846) efuse_init: Min chip rev:     v0.0
+I (846) efuse_init: Max chip rev:     v0.99 
+I (846) efuse_init: Chip rev:         v0.2
+I (846) heap_init: Initializing. RAM available for dynamic allocation:
+I (846) heap_init: At 3FCBCBB8 len 0002CB58 (178 KiB): RAM
+I (846) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (846) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (847) heap_init: At 600FE054 len 00001F94 (7 KiB): RTCRAM
+I (847) esp_psram: Adding pool of 7588K of PSRAM memory to heap allocator
+I (848) spi_flash: detected chip: generic
+I (848) spi_flash: flash io: qio
+I (848) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (848) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (849) main_task: Started on CPU0
+I (850) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (850) main_task: Calling app_main()
+W (857) i2c.master: Please check pull-up resistances whether be connected properly. Otherwise unexpected behavior would happen. For more detailed information, please read docs
+gauge: version 0x0012
+load: 842 bytes ok
+I (885) pm: Frequency switching config: CPU_MAX: 240, APB_MAX: 80, APB_MIN: 40, Light sleep: ENABLED
+I (886) sleep: Code start at 0x42000020, total 1028524, data start at 0x3c000000, total 33554432 Bytes
+reva: heap internal 162135 (largest block 65536), PSRAM 6435960
+I (888) main_task: Returned from app_main()
+boot: boots=126 reason=USB new=1 wake=none pins=0x0 ver=0.115 core=4dba23c id=6d0d10c5
+REVA READY
+talk.py: PASS line 220: reset (boots 125 -> 126, new boot seen)
+talk.py: PASS line 221: expect-since-reset 'load: 842 bytes ok'
+talk.py: PASS line 222: expect-since-reset 'core=4dba23c'
+state: X=254 stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=157679 stack-free=27956
+boot: boots=126 reason=USB new=1 wake=none pins=0x0 ver=0.115 core=4dba23c id=6d0d10c5
+flash: io=QIO chip=16MB header=DIO/16MB
+pins: casim=c1dcdee930b62a5ea0040396867f0e255791fd04 games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=- off=0
+app: -
+rows: 0 top=0 next=0 dropped=0 x=0 y=0
+eqn: - | note=- | rep=- | row=- | drawn=-
+ui: show=0 -
+reva: soc=-1 vbat=0 uV ulp-edges=3 chg_n=1 pgood_n=0
+reva: set radix=. off=10 vol=4 h24=0
+state: X=0 stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=157679 stack-free=25092
+boot: boots=126 reason=USB new=0 wake=none pins=0x0 ver=0.115 core=4dba23c id=6d0d10c5
+flash: io=QIO chip=16MB header=DIO/16MB
+pins: casim=c1dcdee930b62a5ea0040396867f0e255791fd04 games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=▲ off=0
+app: -
+rows: 0 top=0 next=0 dropped=0 x=0 y=0
+eqn: X+X^(1÷3)+1=0 | note=- | rep=NO SOLUTION | row=NO SOLUTION | drawn=-
+ui: show=0 -
+reva: soc=-1 vbat=0 uV ulp-edges=25 chg_n=1 pgood_n=0
+reva: set radix=. off=10 vol=4 h24=0
+talk.py: PASS line 282: expect 'rep=NO SOLUTION'
+>>> A10, a negative power, at the calculator's 16,384 B (1.26.0: PARTIAL, DEGREE 3 LEFT): X^(-3÷2)+X^(-1÷2)+1=0
+state: X=0 stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=157679 stack-free=25092
+boot: boots=126 reason=USB new=0 wake=none pins=0x0 ver=0.115 core=4dba23c id=6d0d10c5
+flash: io=QIO chip=16MB header=DIO/16MB
+pins: casim=c1dcdee930b62a5ea0040396867f0e255791fd04 games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=▲ off=0
+app: -
+rows: 0 top=0 next=0 dropped=0 x=0 y=0
+eqn: X+X^(1÷3)+1=0 | note=- | rep=NO SOLUTION | row=NO SOLUTION | drawn=-
+ui: show=0 -
+reva: soc=-1 vbat=0 uV ulp-edges=25 chg_n=1 pgood_n=0
+reva: set radix=. off=10 vol=4 h24=0
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40035531
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x16d0
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xe24
+load:0x403cb700,len:0x316c
+entry 0x403c893c
+I (26) boot: ESP-IDF v5.4.2 2nd stage bootloader
+I (27) boot: compile time Dec 21 2026 16:42:18
+I (27) boot: Multicore bootloader
+I (27) boot: chip revision: v0.2
+I (27) boot: efuse block revision: v1.4
+I (27) qio_mode: Enabling default flash chip QIO
+I (28) boot.esp32s3: Boot SPI Speed : 80MHz
+I (28) boot.esp32s3: SPI Mode       : QIO
+I (28) boot.esp32s3: SPI Flash Size : 16MB
+I (28) boot: Enabling RNG early entropy source...
+I (28) boot: Partition Table:
+I (28) boot: ## Label            Usage          Type ST Offset   Length
+I (29) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (29) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (30) boot:  2 factory          factory app      00 00 00010000 00700000
+I (30) boot:  3 abstate          Unknown data     01 40 00710000 00080000
+I (30) boot:  4 abapps           Unknown data     01 41 00790000 00012000
+I (31) boot: End of partition table
+I (31) esp_image: segment 0: paddr=00010020 vaddr=3c100020 size=13cc1ch (1297436) map
+I (224) esp_image: segment 1: paddr=0014cc44 vaddr=3fc9b200 size=033d4h ( 13268) load
+I (227) esp_image: segment 2: paddr=00150020 vaddr=42000020 size=fb1ach (1028524) map
+I (380) esp_image: segment 3: paddr=0024b1d4 vaddr=3fc9e5d4 size=079dch ( 31196) load
+I (385) esp_image: segment 4: paddr=00252bb8 vaddr=40378000 size=13108h ( 78088) load
+I (400) esp_image: segment 5: paddr=00265cc8 vaddr=50001000 size=00004h (     4) load
+I (401) esp_image: segment 6: paddr=00265cd4 vaddr=600fe000 size=00054h (    84) load
+I (410) boot: Loaded app from partition at offset 0x10000
+I (410) boot: Disabling RNG early entropy source...
+I (411) octal_psram: ECC is enabled
+I (411) octal_psram: vendor id    : 0x0d (AP)
+I (412) octal_psram: dev id       : 0x02 (generation 3)
+I (412) octal_psram: density      : 0x03 (64 Mbit)
+I (412) octal_psram: good-die     : 0x01 (Pass)
+I (412) octal_psram: Latency      : 0x01 (Fixed)
+I (412) octal_psram: VCC          : 0x01 (3V)
+I (413) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (413) octal_psram: BurstType    : 0x00 ( Wrap)
+I (413) octal_psram: BurstLen     : 0x03 (1024 Byte)
+I (413) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (414) octal_psram: DriveStrength: 0x00 (1/1)
+I (414) MSPI Timing: PSRAM timing tuning index: 4
+I (415) esp_psram: Found 8MB PSRAM device
+I (415) esp_psram: Speed: 80MHz
+I (415) cpu_start: Multicore app
+I (833) esp_psram: SPI SRAM memory test OK
+I (845) cpu_start: Pro cpu start user code
+I (845) cpu_start: cpu freq: 240000000 Hz
+I (845) app_init: Application information:
+I (845) app_init: Project name:     abacus_reva
+I (845) app_init: App version:      1
+I (845) app_init: Compile time:     Dec 21 2026 16:42:03
+I (845) app_init: ELF file SHA256:  8a4b88472...
+I (846) app_init: ESP-IDF:          v5.4.2
+I (846) efuse_init: Min chip rev:     v0.0
+I (846) efuse_init: Max chip rev:     v0.99 
+I (846) efuse_init: Chip rev:         v0.2
+I (846) heap_init: Initializing. RAM available for dynamic allocation:
+I (846) heap_init: At 3FCBCBB8 len 0002CB58 (178 KiB): RAM
+I (846) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (847) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (847) heap_init: At 600FE054 len 00001F94 (7 KiB): RTCRAM
+I (847) esp_psram: Adding pool of 7588K of PSRAM memory to heap allocator
+I (848) spi_flash: detected chip: generic
+I (848) spi_flash: flash io: qio
+I (848) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (848) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (849) main_task: Started on CPU0
+I (850) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (850) main_task: Calling app_main()
+W (857) i2c.master: Please check pull-up resistances whether be connected properly. Otherwise unexpected behavior would happen. For more detailed information, please read docs
+gauge: version 0x0012
+load: 842 bytes ok
+I (885) pm: Frequency switching config: CPU_MAX: 240, APB_MAX: 80, APB_MIN: 40, Light sleep: ENABLED
+I (886) sleep: Code start at 0x42000020, total 1028524, data start at 0x3c000000, total 33554432 Bytes
+reva: heap internal 162135 (largest block 65536), PSRAM 6435960
+I (888) main_task: Returned from app_main()
+boot: boots=127 reason=USB new=1 wake=none pins=0x0 ver=0.115 core=4dba23c id=683a30d4
+REVA READY
+talk.py: PASS line 284: reset (boots 126 -> 127, new boot seen)
+talk.py: PASS line 285: expect-since-reset 'load: 842 bytes ok'
+talk.py: PASS line 286: expect-since-reset 'core=4dba23c'
+state: X=254 stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=157679 stack-free=27956
+boot: boots=127 reason=USB new=1 wake=none pins=0x0 ver=0.115 core=4dba23c id=683a30d4
+flash: io=QIO chip=16MB header=DIO/16MB
+pins: casim=c1dcdee930b62a5ea0040396867f0e255791fd04 games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=- off=0
+app: -
+rows: 0 top=0 next=0 dropped=0 x=0 y=0
+eqn: - | note=- | rep=- | row=- | drawn=-
+ui: show=0 -
+reva: soc=-1 vbat=0 uV ulp-edges=3 chg_n=1 pgood_n=0
+reva: set radix=. off=10 vol=4 h24=0
+state: X=0 stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=157679 stack-free=25092
+boot: boots=127 reason=USB new=0 wake=none pins=0x0 ver=0.115 core=4dba23c id=683a30d4
+flash: io=QIO chip=16MB header=DIO/16MB
+pins: casim=c1dcdee930b62a5ea0040396867f0e255791fd04 games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=▲ off=0
+app: -
+rows: 0 top=0 next=0 dropped=0 x=0 y=0
+eqn: X^(-3÷2)+X^(-1÷2)+1=0 | note=- | rep=NO SOLUTION | row=NO SOLUTION | drawn=-
+ui: show=0 -
+reva: soc=-1 vbat=0 uV ulp-edges=29 chg_n=1 pgood_n=0
+reva: set radix=. off=10 vol=4 h24=0
+talk.py: PASS line 362: expect 'rep=NO SOLUTION'
+>>> A13, t(t^3+t+1): t = 0 gives no X, at 16,384 B (1.26.0: PARTIAL, DEGREE 3 LEFT): (X^2+1)^(4÷5)+(X^2+1)^(2÷5)+(X^2+1)^(1÷5)=0
+state: X=0 stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=157679 stack-free=25092
+boot: boots=127 reason=USB new=0 wake=none pins=0x0 ver=0.115 core=4dba23c id=683a30d4
+flash: io=QIO chip=16MB header=DIO/16MB
+pins: casim=c1dcdee930b62a5ea0040396867f0e255791fd04 games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=▲ off=0
+app: -
+rows: 0 top=0 next=0 dropped=0 x=0 y=0
+eqn: X^(-3÷2)+X^(-1÷2)+1=0 | note=- | rep=NO SOLUTION | row=NO SOLUTION | drawn=-
+ui: show=0 -
+reva: soc=-1 vbat=0 uV ulp-edges=29 chg_n=1 pgood_n=0
+reva: set radix=. off=10 vol=4 h24=0
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40382ca5
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x16d0
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xe24
+load:0x403cb700,len:0x316c
+entry 0x403c893c
+I (26) boot: ESP-IDF v5.4.2 2nd stage bootloader
+I (27) boot: compile time Dec 21 2026 16:42:18
+I (27) boot: Multicore bootloader
+I (27) boot: chip revision: v0.2
+I (27) boot: efuse block revision: v1.4
+I (27) qio_mode: Enabling default flash chip QIO
+I (28) boot.esp32s3: Boot SPI Speed : 80MHz
+I (28) boot.esp32s3: SPI Mode       : QIO
+I (28) boot.esp32s3: SPI Flash Size : 16MB
+I (28) boot: Enabling RNG early entropy source...
+I (28) boot: Partition Table:
+I (28) boot: ## Label            Usage          Type ST Offset   Length
+I (29) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (29) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (30) boot:  2 factory          factory app      00 00 00010000 00700000
+I (30) boot:  3 abstate          Unknown data     01 40 00710000 00080000
+I (30) boot:  4 abapps           Unknown data     01 41 00790000 00012000
+I (31) boot: End of partition table
+I (31) esp_image: segment 0: paddr=00010020 vaddr=3c100020 size=13cc1ch (1297436) map
+I (224) esp_image: segment 1: paddr=0014cc44 vaddr=3fc9b200 size=033d4h ( 13268) load
+I (227) esp_image: segment 2: paddr=00150020 vaddr=42000020 size=fb1ach (1028524) map
+I (380) esp_image: segment 3: paddr=0024b1d4 vaddr=3fc9e5d4 size=079dch ( 31196) load
+I (385) esp_image: segment 4: paddr=00252bb8 vaddr=40378000 size=13108h ( 78088) load
+I (401) esp_image: segment 5: paddr=00265cc8 vaddr=50001000 size=00004h (     4) load
+I (401) esp_image: segment 6: paddr=00265cd4 vaddr=600fe000 size=00054h (    84) load
+I (410) boot: Loaded app from partition at offset 0x10000
+I (410) boot: Disabling RNG early entropy source...
+I (411) octal_psram: ECC is enabled
+I (412) octal_psram: vendor id    : 0x0d (AP)
+I (412) octal_psram: dev id       : 0x02 (generation 3)
+I (412) octal_psram: density      : 0x03 (64 Mbit)
+I (412) octal_psram: good-die     : 0x01 (Pass)
+I (412) octal_psram: Latency      : 0x01 (Fixed)
+I (413) octal_psram: VCC          : 0x01 (3V)
+I (413) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (413) octal_psram: BurstType    : 0x00 ( Wrap)
+I (413) octal_psram: BurstLen     : 0x03 (1024 Byte)
+I (414) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (414) octal_psram: DriveStrength: 0x00 (1/1)
+I (415) MSPI Timing: PSRAM timing tuning index: 4
+I (415) esp_psram: Found 8MB PSRAM device
+I (415) esp_psram: Speed: 80MHz
+I (415) cpu_start: Multicore app
+I (833) esp_psram: SPI SRAM memory test OK
+I (845) cpu_start: Pro cpu start user code
+I (845) cpu_start: cpu freq: 240000000 Hz
+I (845) app_init: Application information:
+I (845) app_init: Project name:     abacus_reva
+I (845) app_init: App version:      1
+I (845) app_init: Compile time:     Dec 21 2026 16:42:03
+I (846) app_init: ELF file SHA256:  8a4b88472...
+I (846) app_init: ESP-IDF:          v5.4.2
+I (846) efuse_init: Min chip rev:     v0.0
+I (846) efuse_init: Max chip rev:     v0.99 
+I (846) efuse_init: Chip rev:         v0.2
+I (846) heap_init: Initializing. RAM available for dynamic allocation:
+I (847) heap_init: At 3FCBCBB8 len 0002CB58 (178 KiB): RAM
+I (847) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (847) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (847) heap_init: At 600FE054 len 00001F94 (7 KiB): RTCRAM
+I (847) esp_psram: Adding pool of 7588K of PSRAM memory to heap allocator
+I (848) spi_flash: detected chip: generic
+I (848) spi_flash: flash io: qio
+I (848) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (848) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (849) main_task: Started on CPU0
+I (850) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (850) main_task: Calling app_main()
+W (857) i2c.master: Please check pull-up resistances whether be connected properly. Otherwise unexpected behavior would happen. For more detailed information, please read docs
+gauge: version 0x0012
+load: 842 bytes ok
+I (885) pm: Frequency switching config: CPU_MAX: 240, APB_MAX: 80, APB_MIN: 40, Light sleep: ENABLED
+I (886) sleep: Code start at 0x42000020, total 1028524, data start at 0x3c000000, total 33554432 Bytes
+reva: heap internal 162135 (largest block 65536), PSRAM 6435960
+I (888) main_task: Returned from app_main()
+boot: boots=128 reason=USB new=1 wake=none pins=0x0 ver=0.115 core=4dba23c id=45e8aacd
+REVA READY
+talk.py: PASS line 364: reset (boots 127 -> 128, new boot seen)
+talk.py: PASS line 365: expect-since-reset 'load: 842 bytes ok'
+talk.py: PASS line 366: expect-since-reset 'core=4dba23c'
+state: X=254 stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=157679 stack-free=27956
+boot: boots=128 reason=USB new=1 wake=none pins=0x0 ver=0.115 core=4dba23c id=45e8aacd
+flash: io=QIO chip=16MB header=DIO/16MB
+pins: casim=c1dcdee930b62a5ea0040396867f0e255791fd04 games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=- off=0
+app: -
+rows: 0 top=0 next=0 dropped=0 x=0 y=0
+eqn: - | note=- | rep=- | row=- | drawn=-
+ui: show=0 -
+reva: soc=-1 vbat=0 uV ulp-edges=3 chg_n=1 pgood_n=0
+reva: set radix=. off=10 vol=4 h24=0
+state: X=0 stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=157679 stack-free=25092
+boot: boots=128 reason=USB new=0 wake=none pins=0x0 ver=0.115 core=4dba23c id=45e8aacd
+flash: io=QIO chip=16MB header=DIO/16MB
+pins: casim=c1dcdee930b62a5ea0040396867f0e255791fd04 games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=▲ off=0
+app: -
+rows: 0 top=0 next=0 dropped=0 x=0 y=0
+eqn: (X^2+1)^(4÷5)+(X^2+1)^(2÷5)+(X^2+1)^(1÷5)=0 | note=- | rep=NO SOLUTION | row=NO SOLUTION | drawn=-
+ui: show=0 -
+reva: soc=-1 vbat=0 uV ulp-edges=41 chg_n=1 pgood_n=0
+reva: set radix=. off=10 vol=4 h24=0
+talk.py: PASS line 490: expect 'rep=NO SOLUTION'
+>>> C01, CPLX on: an odd root's complex t counted left (1.26.0: NO SOLUTION): X^(2÷3)-X^(1÷3)+1=0
+state: X=0 stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=157679 stack-free=25092
+boot: boots=128 reason=USB new=0 wake=none pins=0x0 ver=0.115 core=4dba23c id=45e8aacd
+flash: io=QIO chip=16MB header=DIO/16MB
+pins: casim=c1dcdee930b62a5ea0040396867f0e255791fd04 games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=▲ off=0
+app: -
+rows: 0 top=0 next=0 dropped=0 x=0 y=0
+eqn: (X^2+1)^(4÷5)+(X^2+1)^(2÷5)+(X^2+1)^(1÷5)=0 | note=- | rep=NO SOLUTION | row=NO SOLUTION | drawn=-
+ui: show=0 -
+reva: soc=-1 vbat=0 uV ulp-edges=41 chg_n=1 pgood_n=0
+reva: set radix=. off=10 vol=4 h24=0
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4037f3ea
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x16d0
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xe24
+load:0x403cb700,len:0x316c
+entry 0x403c893c
+I (26) boot: ESP-IDF v5.4.2 2nd stage bootloader
+I (27) boot: compile time Dec 21 2026 16:42:18
+I (27) boot: Multicore bootloader
+I (27) boot: chip revision: v0.2
+I (27) boot: efuse block revision: v1.4
+I (27) qio_mode: Enabling default flash chip QIO
+I (28) boot.esp32s3: Boot SPI Speed : 80MHz
+I (28) boot.esp32s3: SPI Mode       : QIO
+I (28) boot.esp32s3: SPI Flash Size : 16MB
+I (28) boot: Enabling RNG early entropy source...
+I (28) boot: Partition Table:
+I (28) boot: ## Label            Usage          Type ST Offset   Length
+I (29) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (29) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (30) boot:  2 factory          factory app      00 00 00010000 00700000
+I (30) boot:  3 abstate          Unknown data     01 40 00710000 00080000
+I (30) boot:  4 abapps           Unknown data     01 41 00790000 00012000
+I (31) boot: End of partition table
+I (31) esp_image: segment 0: paddr=00010020 vaddr=3c100020 size=13cc1ch (1297436) map
+I (224) esp_image: segment 1: paddr=0014cc44 vaddr=3fc9b200 size=033d4h ( 13268) load
+I (227) esp_image: segment 2: paddr=00150020 vaddr=42000020 size=fb1ach (1028524) map
+I (380) esp_image: segment 3: paddr=0024b1d4 vaddr=3fc9e5d4 size=079dch ( 31196) load
+I (385) esp_image: segment 4: paddr=00252bb8 vaddr=40378000 size=13108h ( 78088) load
+I (401) esp_image: segment 5: paddr=00265cc8 vaddr=50001000 size=00004h (     4) load
+I (401) esp_image: segment 6: paddr=00265cd4 vaddr=600fe000 size=00054h (    84) load
+I (410) boot: Loaded app from partition at offset 0x10000
+I (410) boot: Disabling RNG early entropy source...
+I (411) octal_psram: ECC is enabled
+I (412) octal_psram: vendor id    : 0x0d (AP)
+I (412) octal_psram: dev id       : 0x02 (generation 3)
+I (412) octal_psram: density      : 0x03 (64 Mbit)
+I (412) octal_psram: good-die     : 0x01 (Pass)
+I (412) octal_psram: Latency      : 0x01 (Fixed)
+I (413) octal_psram: VCC          : 0x01 (3V)
+I (413) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (413) octal_psram: BurstType    : 0x00 ( Wrap)
+I (413) octal_psram: BurstLen     : 0x03 (1024 Byte)
+I (414) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (414) octal_psram: DriveStrength: 0x00 (1/1)
+I (415) MSPI Timing: PSRAM timing tuning index: 4
+I (415) esp_psram: Found 8MB PSRAM device
+I (415) esp_psram: Speed: 80MHz
+I (415) cpu_start: Multicore app
+I (833) esp_psram: SPI SRAM memory test OK
+I (845) cpu_start: Pro cpu start user code
+I (845) cpu_start: cpu freq: 240000000 Hz
+I (845) app_init: Application information:
+I (845) app_init: Project name:     abacus_reva
+I (845) app_init: App version:      1
+I (845) app_init: Compile time:     Dec 21 2026 16:42:03
+I (845) app_init: ELF file SHA256:  8a4b88472...
+I (846) app_init: ESP-IDF:          v5.4.2
+I (846) efuse_init: Min chip rev:     v0.0
+I (846) efuse_init: Max chip rev:     v0.99 
+I (846) efuse_init: Chip rev:         v0.2
+I (846) heap_init: Initializing. RAM available for dynamic allocation:
+I (846) heap_init: At 3FCBCBB8 len 0002CB58 (178 KiB): RAM
+I (846) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (847) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (847) heap_init: At 600FE054 len 00001F94 (7 KiB): RTCRAM
+I (847) esp_psram: Adding pool of 7588K of PSRAM memory to heap allocator
+I (848) spi_flash: detected chip: generic
+I (848) spi_flash: flash io: qio
+I (848) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (848) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (849) main_task: Started on CPU0
+I (850) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (850) main_task: Calling app_main()
+W (857) i2c.master: Please check pull-up resistances whether be connected properly. Otherwise unexpected behavior would happen. For more detailed information, please read docs
+gauge: version 0x0012
+load: 842 bytes ok
+I (885) pm: Frequency switching config: CPU_MAX: 240, APB_MAX: 80, APB_MIN: 40, Light sleep: ENABLED
+I (886) sleep: Code start at 0x42000020, total 1028524, data start at 0x3c000000, total 33554432 Bytes
+reva: heap internal 162135 (largest block 65536), PSRAM 6435960
+I (888) main_task: Returned from app_main()
+boot: boots=129 reason=USB new=1 wake=none pins=0x0 ver=0.115 core=4dba23c id=8afa7341
+REVA READY
+talk.py: PASS line 492: reset (boots 128 -> 129, new boot seen)
+talk.py: PASS line 493: expect-since-reset 'load: 842 bytes ok'
+talk.py: PASS line 494: expect-since-reset 'core=4dba23c'
+state: X=254 stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=157679 stack-free=27956
+boot: boots=129 reason=USB new=1 wake=none pins=0x0 ver=0.115 core=4dba23c id=8afa7341
+flash: io=QIO chip=16MB header=DIO/16MB
+pins: casim=c1dcdee930b62a5ea0040396867f0e255791fd04 games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=- off=0
+app: -
+rows: 0 top=0 next=0 dropped=0 x=0 y=0
+eqn: - | note=- | rep=- | row=- | drawn=-
+ui: show=0 -
+reva: soc=-1 vbat=0 uV ulp-edges=3 chg_n=1 pgood_n=0
+reva: set radix=. off=10 vol=4 h24=0
+state: X=0 stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=157679 stack-free=25092
+boot: boots=129 reason=USB new=0 wake=none pins=0x0 ver=0.115 core=4dba23c id=8afa7341
+flash: io=QIO chip=16MB header=DIO/16MB
+pins: casim=c1dcdee930b62a5ea0040396867f0e255791fd04 games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=▲ off=0
+app: -
+rows: 0 top=0 next=0 dropped=0 x=0 y=0
+eqn: X^(2÷3)-X^(1÷3)+1=0 | note=- | rep=PARTIAL, DEGREE 2 LEFT | row=PARTIAL, DEGREE 2 LEFT | drawn=-
+ui: show=0 -
+reva: soc=-1 vbat=0 uV ulp-edges=32 chg_n=1 pgood_n=0
+reva: set radix=. off=10 vol=4 h24=0
+talk.py: PASS line 580: expect 'rep=PARTIAL, DEGREE 2 LEFT'
+>>> C03, CPLX on: t = 0 found, the pair counted left (1.26.0: SOLVED: X=0): X+X^(1÷3)=0
+state: X=0 stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=157679 stack-free=25092
+boot: boots=129 reason=USB new=0 wake=none pins=0x0 ver=0.115 core=4dba23c id=8afa7341
+flash: io=QIO chip=16MB header=DIO/16MB
+pins: casim=c1dcdee930b62a5ea0040396867f0e255791fd04 games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=▲ off=0
+app: -
+rows: 0 top=0 next=0 dropped=0 x=0 y=0
+eqn: X^(2÷3)-X^(1÷3)+1=0 | note=- | rep=PARTIAL, DEGREE 2 LEFT | row=PARTIAL, DEGREE 2 LEFT | drawn=-
+ui: show=0 -
+reva: soc=-1 vbat=0 uV ulp-edges=32 chg_n=1 pgood_n=0
+reva: set radix=. off=10 vol=4 h24=0
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4037f3ea
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x16d0
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xe24
+load:0x403cb700,len:0x316c
+entry 0x403c893c
+I (26) boot: ESP-IDF v5.4.2 2nd stage bootloader
+I (27) boot: compile time Dec 21 2026 16:42:18
+I (27) boot: Multicore bootloader
+I (27) boot: chip revision: v0.2
+I (27) boot: efuse block revision: v1.4
+I (27) qio_mode: Enabling default flash chip QIO
+I (28) boot.esp32s3: Boot SPI Speed : 80MHz
+I (28) boot.esp32s3: SPI Mode       : QIO
+I (28) boot.esp32s3: SPI Flash Size : 16MB
+I (28) boot: Enabling RNG early entropy source...
+I (28) boot: Partition Table:
+I (29) boot: ## Label            Usage          Type ST Offset   Length
+I (29) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (29) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (30) boot:  2 factory          factory app      00 00 00010000 00700000
+I (30) boot:  3 abstate          Unknown data     01 40 00710000 00080000
+I (30) boot:  4 abapps           Unknown data     01 41 00790000 00012000
+I (31) boot: End of partition table
+I (31) esp_image: segment 0: paddr=00010020 vaddr=3c100020 size=13cc1ch (1297436) map
+I (224) esp_image: segment 1: paddr=0014cc44 vaddr=3fc9b200 size=033d4h ( 13268) load
+I (227) esp_image: segment 2: paddr=00150020 vaddr=42000020 size=fb1ach (1028524) map
+I (380) esp_image: segment 3: paddr=0024b1d4 vaddr=3fc9e5d4 size=079dch ( 31196) load
+I (386) esp_image: segment 4: paddr=00252bb8 vaddr=40378000 size=13108h ( 78088) load
+I (401) esp_image: segment 5: paddr=00265cc8 vaddr=50001000 size=00004h (     4) load
+I (401) esp_image: segment 6: paddr=00265cd4 vaddr=600fe000 size=00054h (    84) load
+I (410) boot: Loaded app from partition at offset 0x10000
+I (410) boot: Disabling RNG early entropy source...
+I (412) octal_psram: ECC is enabled
+I (412) octal_psram: vendor id    : 0x0d (AP)
+I (412) octal_psram: dev id       : 0x02 (generation 3)
+I (412) octal_psram: density      : 0x03 (64 Mbit)
+I (412) octal_psram: good-die     : 0x01 (Pass)
+I (412) octal_psram: Latency      : 0x01 (Fixed)
+I (413) octal_psram: VCC          : 0x01 (3V)
+I (413) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (413) octal_psram: BurstType    : 0x00 ( Wrap)
+I (413) octal_psram: BurstLen     : 0x03 (1024 Byte)
+I (414) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (414) octal_psram: DriveStrength: 0x00 (1/1)
+I (415) MSPI Timing: PSRAM timing tuning index: 4
+I (415) esp_psram: Found 8MB PSRAM device
+I (415) esp_psram: Speed: 80MHz
+I (415) cpu_start: Multicore app
+I (833) esp_psram: SPI SRAM memory test OK
+I (845) cpu_start: Pro cpu start user code
+I (845) cpu_start: cpu freq: 240000000 Hz
+I (845) app_init: Application information:
+I (845) app_init: Project name:     abacus_reva
+I (845) app_init: App version:      1
+I (845) app_init: Compile time:     Dec 21 2026 16:42:03
+I (845) app_init: ELF file SHA256:  8a4b88472...
+I (846) app_init: ESP-IDF:          v5.4.2
+I (846) efuse_init: Min chip rev:     v0.0
+I (846) efuse_init: Max chip rev:     v0.99 
+I (846) efuse_init: Chip rev:         v0.2
+I (846) heap_init: Initializing. RAM available for dynamic allocation:
+I (846) heap_init: At 3FCBCBB8 len 0002CB58 (178 KiB): RAM
+I (846) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (847) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (847) heap_init: At 600FE054 len 00001F94 (7 KiB): RTCRAM
+I (847) esp_psram: Adding pool of 7588K of PSRAM memory to heap allocator
+I (848) spi_flash: detected chip: generic
+I (848) spi_flash: flash io: qio
+I (848) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (848) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (849) main_task: Started on CPU0
+I (850) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (850) main_task: Calling app_main()
+W (857) i2c.master: Please check pull-up resistances whether be connected properly. Otherwise unexpected behavior would happen. For more detailed information, please read docs
+gauge: version 0x0012
+load: 842 bytes ok
+I (885) pm: Frequency switching config: CPU_MAX: 240, APB_MAX: 80, APB_MIN: 40, Light sleep: ENABLED
+I (886) sleep: Code start at 0x42000020, total 1028524, data start at 0x3c000000, total 33554432 Bytes
+reva: heap internal 162135 (largest block 65536), PSRAM 6435960
+I (888) main_task: Returned from app_main()
+boot: boots=130 reason=USB new=1 wake=none pins=0x0 ver=0.115 core=4dba23c id=5d502099
+REVA READY
+talk.py: PASS line 582: reset (boots 129 -> 130, new boot seen)
+talk.py: PASS line 583: expect-since-reset 'load: 842 bytes ok'
+talk.py: PASS line 584: expect-since-reset 'core=4dba23c'
+state: X=254 stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=157679 stack-free=27956
+boot: boots=130 reason=USB new=1 wake=none pins=0x0 ver=0.115 core=4dba23c id=5d502099
+flash: io=QIO chip=16MB header=DIO/16MB
+pins: casim=c1dcdee930b62a5ea0040396867f0e255791fd04 games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=- off=0
+app: -
+rows: 0 top=0 next=0 dropped=0 x=0 y=0
+eqn: - | note=- | rep=- | row=- | drawn=-
+ui: show=0 -
+reva: soc=-1 vbat=0 uV ulp-edges=3 chg_n=1 pgood_n=0
+reva: set radix=. off=10 vol=4 h24=0
+state: X=0 stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=157679 stack-free=25012
+boot: boots=130 reason=USB new=0 wake=none pins=0x0 ver=0.115 core=4dba23c id=5d502099
+flash: io=QIO chip=16MB header=DIO/16MB
+pins: casim=c1dcdee930b62a5ea0040396867f0e255791fd04 games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=▲ off=0
+app: -
+rows: 0 top=0 next=0 dropped=0 x=0 y=0
+eqn: X+X^(1÷3)=0 | note=- | rep=PARTIAL, DEGREE 2 LEFT: X=0 | row=PARTIAL, DEGREE 2 LEFT | drawn=-
+ui: show=0 -
+reva: soc=-1 vbat=0 uV ulp-edges=28 chg_n=1 pgood_n=0
+reva: set radix=. off=10 vol=4 h24=0
+talk.py: PASS line 654: expect 'rep=PARTIAL, DEGREE 2 LEFT: X=0'
+>>> CONTROL (must FAIL): an answer no key asked for
+state: X=0 stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=157679 stack-free=25012
+boot: boots=130 reason=USB new=0 wake=none pins=0x0 ver=0.115 core=4dba23c id=5d502099
+flash: io=QIO chip=16MB header=DIO/16MB
+pins: casim=c1dcdee930b62a5ea0040396867f0e255791fd04 games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=▲ off=0
+app: -
+rows: 0 top=0 next=0 dropped=0 x=0 y=0
+eqn: X+X^(1÷3)=0 | note=- | rep=PARTIAL, DEGREE 2 LEFT: X=0 | row=PARTIAL, DEGREE 2 LEFT | drawn=-
+ui: show=0 -
+reva: soc=-1 vbat=0 uV ulp-edges=28 chg_n=1 pgood_n=0
+reva: set radix=. off=10 vol=4 h24=0
+talk.py: FAIL line 657: expect 'rep=SOLVED: X=7'
+talk.py: 1 NOT MET
