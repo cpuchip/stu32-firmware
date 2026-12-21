@@ -225,6 +225,13 @@ typedef struct {
     char text[SCREEN_TEXT_MAX];
 } screen_fit;
 bool screen_x_fit(const ab_calc *c, const screen_ui *ui, ls027_frame *f, screen_fit *out);
+/* T415 (abacus #26772, A322's "Match the device"): screen_x_fit for every line the frame draws as a line, out[0..3] X,
+   Y, Z and T, each by its place (compose's: in STU's ALG Y's place is the entry line, in a table the rows, in SHOW the
+   halves), as screen_render fits it through the same fit_line: the window, its ellipses, the cursor's, ≈'s lead and
+   ∫'s +C tail as drawn, the indirect tokens as ⟮I⟯. Renders into f; a line not drawn as a line (2D, the steps view's
+   page, a level the page doesn't draw) has scale 0, and an empty line drawn has its scale and 0 cells. Returns the
+   lines drawn as bits: 1 X, 2 Y, 4 Z, 8 T */
+int screen_lines_fit(const ab_calc *c, const screen_ui *ui, ls027_frame *f, screen_fit out[4]);
 
 /* Drawing, clipped to the frame. A set pixel is dark. */
 void screen_clear(ls027_frame *f);

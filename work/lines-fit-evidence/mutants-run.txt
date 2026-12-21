@@ -1,0 +1,6 @@
+M1 fit_slot swaps Y and Z: 22 FAIL lines
+M2 screen_lines_fit asks for Y Z T only: 60 FAIL lines
+M3 drawn counts every line asked: 10 FAIL lines
+M4 no clearing before the render: 20 FAIL lines
+M5 fit_want ignored for slot 0 test (bit of Y): 76 FAIL lines
+M6 T never matched: 18 FAIL lines

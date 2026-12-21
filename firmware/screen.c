@@ -340,7 +340,8 @@ static int cut_right(const uint32_t *cp, int at)
    shows a window of it (around the cursor, else its start), a cut side marked with an ellipsis. Unit 096: lead, when not
    0, is one cell before the line's own (X's ≈), fitted with it. Unit 104: a cut never shows part of a token: the cells
    of a token a cut would split go with the cut, and the line is a cell or two short. *left, the line's side: a cut
-   line is drawn from the left. Pure; returns the scale (unit 104's test seam, screen_x_fit, reads what it gives). */
+   line is drawn from the left. Pure; returns the scale (unit 104's test seam, screen_x_fit, and T415's screen_lines_fit
+   read what it gives). */
 static int fit_line(const line *l, int max, bool *left, uint32_t lead, uint32_t *cp, int *cells)
 {
     int s = max;
@@ -379,10 +380,12 @@ static int fit_line(const line *l, int max, bool *left, uint32_t lead, uint32_t 
     return s;
 }
 
-/* screen_x_fit's (unit 104): where the fit of compose's X line goes; NULL when nothing asks (unit 105, abacus #17631:
-   the line it watches is always compose's X, so no pointer holds it) */
+/* screen_lines_fit's (unit 104's screen_x_fit, T415 for Y, Z and T): where the fit of compose's lines goes, X Y Z T in
+   order; NULL when nothing asks. fit_want: the lines asked for, as bits (1 X, 2 Y, 4 Z, 8 T), so screen_x_fit's one
+   screen_fit is all it needs (unit 105, abacus #17631: the lines watched are always compose's, so no pointer holds them) */
 static screen_fit *fit_seen;
-static const line *x_line(void);
+static unsigned char fit_want;
+static int fit_slot(const line *l);
 
 static int cell_u8(uint32_t cell, char *b)
 {
@@ -406,11 +409,13 @@ static int draw_line_lead(ls027_frame *f, int bot, int max, const line *l, bool 
     uint32_t cp[LINE_MAX_CP];
     int n, s = fit_line(l, max, &left, lead, cp, &n);
     int x = left ? NUM_X : NUM_R - span(n, s);
-    if (fit_seen && l == x_line()) {
+    int w = fit_seen ? fit_slot(l) : -1;
+    if (w >= 0 && (fit_want >> w & 1)) {
+        screen_fit *o = fit_seen + w;
         int u = 0;
-        fit_seen->scale = s, fit_seen->cells = n;
-        for (int i = 0; i < n && u + 8 < (int)sizeof fit_seen->text; i++) u += cell_u8(cp[i], fit_seen->text + u);
-        fit_seen->text[u] = '\0';
+        o->scale = s, o->cells = n;
+        for (int i = 0; i < n && u + 8 < (int)sizeof o->text; i++) u += cell_u8(cp[i], o->text + u);
+        o->text[u] = '\0';
     }
     draw_cps(f, x, bot - 7 * s, s, cp, n, true);
     return n;
@@ -983,10 +988,11 @@ typedef struct {
 static composed comp;           /* compose's result, shared by screen_render and screen_lines (one at a time:
                                    about 8 KB, kept off the stack) */
 
-/* compose's X line, the one screen_x_fit reads (unit 105: in place of fit_watch's pointer) */
-static const line *x_line(void)
+/* Which of compose's lines l is, 0 X, 1 Y, 2 Z, 3 T; -1 another (screen_lines_fit's; unit 105: in place of fit_watch's
+   pointer) */
+static int fit_slot(const line *l)
 {
-    return &comp.x;
+    return l == &comp.x ? 0 : l == &comp.y ? 1 : l == &comp.z ? 2 : l == &comp.t ? 3 : -1;
 }
 
 /* Unit 080: whether the list's entry shown takes the textbook area: STU mode, not while typing (typing stays one line),
@@ -2020,14 +2026,30 @@ void screen_level_bottoms(const ab_calc *c, int bot[4])
     for (int i = 0; i < 4; i++) bot[i] = k->page && !k->alg && i < k->levels ? k->lvl_bot[i] : -1;
 }
 
-bool screen_x_fit(const ab_calc *c, const screen_ui *ui, ls027_frame *f, screen_fit *out)
+/* T415: one render, each line asked for filled as draw_line_lead fits it; one not drawn as a line keeps scale 0 */
+static int lines_fit(const ab_calc *c, const screen_ui *ui, ls027_frame *f, screen_fit *out, int want)
 {
-    out->scale = out->cells = 0;
-    out->text[0] = '\0';
+    int drawn = 0;
+    for (int i = 0; i < 4; i++)
+        if (want >> i & 1) out[i].scale = out[i].cells = 0, out[i].text[0] = '\0';
     fit_seen = out;
+    fit_want = (unsigned char)want;
     screen_render(c, ui, f);
     fit_seen = NULL;
-    return out->scale != 0;
+    fit_want = 0;
+    for (int i = 0; i < 4; i++)
+        if ((want >> i & 1) && out[i].scale != 0) drawn |= 1 << i;
+    return drawn;
+}
+
+int screen_lines_fit(const ab_calc *c, const screen_ui *ui, ls027_frame *f, screen_fit out[4])
+{
+    return lines_fit(c, ui, f, out, 15);
+}
+
+bool screen_x_fit(const ab_calc *c, const screen_ui *ui, ls027_frame *f, screen_fit *out)
+{
+    return lines_fit(c, ui, f, out, 1) != 0;
 }
 
 /* T371 (work/matrix-screen.md §3, mock-4): the matrix editor in the stack's place. The first line MATRIX r×c (SIZE _×_

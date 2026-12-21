@@ -1,0 +1,21 @@
+# T415 (abacus #26772; primer's #26771, option B): screen_lines_fit, screen_x_fit for every line the frame draws as a
+# line, so the web calc cuts Y, Z and T as the device does. %YDRAW, %ZDRAW and %TDRAW are Y's, Z's and T's line as
+# screen_render fits it, in %XDRAW's form (the scale, then the cells drawn, the window's ellipses, a token's three cells
+# ⟮I⟯; blanks _; none when the line isn't drawn as a line). %LINESDRAWN is the lines it says are drawn, X up (XYZT, - for
+# one that isn't). Every %XDRAW in make test also checks screen_lines_fit's X against screen_x_fit's.
+# At scale 2 a line holds 31 cells (screen.c fit_line: room = (NUM_R - NUM_X + 2) ÷ 12). The cuts, counted by hand:
+# - T, ' then ⒤+ repeated: the eighth token would take cells 29-31, past the cut at cell 30, so it goes whole: 29 cells
+#   and the ellipsis.
+# - Z, 'A+ then ⒤+: the seventh token ends at cell 29, the cut falls on the + after it, and no token is dropped.
+# - Y, 'A×B+ then ⒥+: the seventh token would take cells 29-31, so it goes, and the + before it stays.
+# - ALG's line in Y's place, its cursor at the end: the window's start lands inside a token, so the leading ellipsis
+#   takes the rest of that token too.
+# The +C tail is set on X's line only (screen.c, the shown equation's ∫ answer, tail = 3), so L06 is the tail on X.
+L01 | STU's page: three long expressions on Y, Z and T, each cut at 2 with a token at or near the cut | STU EQ:⒤+⒤+⒤+⒤+⒤+⒤+⒤+⒤+⒤+⒤ EQDROP EQ:A+⒤+⒤+⒤+⒤+⒤+⒤+⒤+⒤+⒤+⒤ EQDROP EQ:AB+⒥+⒥+⒥+⒥+⒥+⒥+⒥+⒥+⒥+⒥ EQDROP 1 | %XDRAW=4:1_ %YDRAW=2:'A×B+⟮J⟯+⟮J⟯+⟮J⟯+⟮J⟯+⟮J⟯+⟮J⟯+… %ZDRAW=2:'A+⟮i⟯+⟮i⟯+⟮i⟯+⟮i⟯+⟮i⟯+⟮i⟯+⟮i⟯… %TDRAW=2:'⟮i⟯+⟮i⟯+⟮i⟯+⟮i⟯+⟮i⟯+⟮i⟯+⟮i⟯+… %LINESDRAWN=XYZT
+L02 | the same lines on the 35's screen, Z and T after ENTER: the same cuts | STU EQ:⒤+⒤+⒤+⒤+⒤+⒤+⒤+⒤+⒤+⒤ EQDROP EQ:A+⒤+⒤+⒤+⒤+⒤+⒤+⒤+⒤+⒤+⒤ EQDROP EQ:AB+⒥+⒥+⒥+⒥+⒥+⒥+⒥+⒥+⒥+⒥ EQDROP MODE35 7 ENTER | %XDRAW=4:7.0000 %YDRAW=2:7.0000 %ZDRAW=2:'A×B+⟮J⟯+⟮J⟯+⟮J⟯+⟮J⟯+⟮J⟯+⟮J⟯+… %TDRAW=2:'A+⟮i⟯+⟮i⟯+⟮i⟯+⟮i⟯+⟮i⟯+⟮i⟯+⟮i⟯… %LINESDRAWN=XYZT
+L03 | ALG: the line typed in Y's place, a window around its cursor; Z and T not drawn | STU ALG RCL:(I) + RCL:(I) + RCL:(I) + RCL:(I) + RCL:(I) + RCL:(I) + RCL:(I) + RCL:(I) + RCL:(I) | %YDRAW=2:…+⟮i⟯+⟮i⟯+⟮i⟯+⟮i⟯+⟮i⟯+⟮i⟯+⟮i⟯_ %XDRAW=4:0.0000 %ZDRAW=none %TDRAW=none %LINESDRAWN=XY--
+L04 | the 35's stack: short numbers, each line whole | MODE35 1 ENTER 2 ENTER 3 ENTER 4 | %XDRAW=4:4_ %YDRAW=2:3.0000 %ZDRAW=2:2.0000 %TDRAW=2:1.0000 %LINESDRAWN=XYZT
+L05 | STU's page with three levels: T isn't drawn | STU 1 ENTER 2 ENTER 3 | %XDRAW=4:3_ %YDRAW=2:2.0000 %ZDRAW=2:1.0000 %TDRAW=none %LINESDRAWN=XYZ-
+L06 | ∫'s +C kept in view: the answer cut before it, on X (an STU equation shown on the 35's screen, so not in 2D) | STU RAD EQ:1÷(X^2-1) CASINT:X MODE35 | %XDRAW=2:LN(ABS(X-1))÷2-LN(ABS(X+1))…_+C %YDRAW=2: %LINESDRAWN=XYZT
+L07 | the same answer in STU: drawn in 2D, so no line is drawn as a line | STU RAD EQ:1÷(X^2-1) CASINT:X | %XDRAW=none %YDRAW=none %ZDRAW=none %TDRAW=none %LINESDRAWN=----
+L08 | Equation mode's own screen: Y, Z and T drawn empty (0 cells at 2), X the equation | MODE35 EQ:⒤+1 | %XDRAW=4:⟮I⟯+1 %YDRAW=2: %ZDRAW=2: %TDRAW=2: %LINESDRAWN=XYZT

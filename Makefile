@@ -368,6 +368,7 @@ test: all
 	./build/vectors tests/repin-v1-26-0-soroban.txt    # (the Casimir 1.26.0 repin: CAS 061, an exponential with no root above 0 NO SOLUTION; CAS 062, complex roots on LN, LOG and SQRT lines under CPLX, on the principal branch; without the bit as at 1.25.0)
 	python3 work/matrix-screen-evidence/oracle.py --check tests/matrix-screen-soroban.txt    # (T371: the M lines are the fractions oracle's)
 	./build/vectors tests/matrix-screen-soroban.txt    # (T371, the matrix screen: work/matrix-screen-build.md)
+	./build/vectors tests/lines-fit-soroban.txt    # (T415: screen_lines_fit, X Y Z T as the frame fits them, for the web calc; abacus #26772)
 	python3 work/matrix-screen-evidence/oracle.py --eigen tests/107-soroban.txt    # (unit 107: its vectors are A's)
 	./build/vectors tests/107-soroban.txt    # (unit 107, abacus #24544: T371's fixes; each L line says whether it fails on 7c28c86)
 	./build/vectors tests/108-soroban.txt    # (unit 108: CAS verbs on a selected number row refuse before the copy; R01-R03 fail on 2454e31)

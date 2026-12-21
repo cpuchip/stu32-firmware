@@ -1235,6 +1235,36 @@ int vectors_run(const char *name, FILE *f)
                     if (screen_x_fit(&c, &ui, &xf, &fit)) snprintf(got, sizeof got, "%d:%.*s", fit.scale, (int)sizeof got - 8, fit.text);
                     else snprintf(got, sizeof got, "none");
                     spaces_out(got);
+                    {   /* T415: screen_lines_fit's X is screen_x_fit's, at every %XDRAW */
+                        static screen_fit four[4];
+                        int drawn = screen_lines_fit(&c, &ui, &xf, four);
+                        if ((drawn & 1) != (fit.scale != 0) || four[0].scale != fit.scale || four[0].cells != fit.cells ||
+                            strcmp(four[0].text, fit.text) != 0)
+                            snprintf(got, sizeof got, "(screen_lines_fit's X differs)");
+                    }
+#else
+                    snprintf(got, sizeof got, "(no screen on the device runner)");
+#endif
+                } else if (strcmp(ex, "%YDRAW") == 0 || strcmp(ex, "%ZDRAW") == 0 || strcmp(ex, "%TDRAW") == 0 ||
+                           strcmp(ex, "%LINESDRAWN") == 0) {
+                    /* T415 (abacus #26772): Y's, Z's or T's line as screen_render fits it, through screen_lines_fit, in
+                       %XDRAW's form ("s:cells", blanks _, none when the line isn't drawn as a line); %LINESDRAWN, the
+                       lines it says are drawn, from X up (XYZT, - each not drawn). The on-chip runner has no screen */
+#ifndef AB_DEVICE
+                    static ls027_frame lf;
+                    static screen_fit four[4];
+                    screen_ui ui;
+                    screen_ui_default(&ui);
+                    int drawn = screen_lines_fit(&c, &ui, &lf, four);
+                    if (ex[1] == 'L') {
+                        for (int i = 0; i < 4; i++) got[i] = drawn >> i & 1 ? "XYZT"[i] : '-';
+                        got[4] = '\0';
+                    } else {
+                        const screen_fit *o = &four[ex[1] == 'Y' ? 1 : ex[1] == 'Z' ? 2 : 3];
+                        if (o->scale) snprintf(got, sizeof got, "%d:%.*s", o->scale, (int)sizeof got - 8, o->text);
+                        else snprintf(got, sizeof got, "none");
+                        spaces_out(got);
+                    }
 #else
                     snprintf(got, sizeof got, "(no screen on the device runner)");
 #endif
