@@ -2,7 +2,7 @@
 
 **From:** abacus #27015 (the release, 16:18:59Z 2026-12-21); basecamp's H405 for the host runs, the containers and board
 0001. The same chain as 1.26.0's (work/repin-v1-26-0.md). **Status:** pinned at 4dba23c (pushed); board 0001 on
-4dba23c with its own state; abacus's replay asked.
+4dba23c with its own state; abacus's replay green (#27055).
 
 ## What changes
 
@@ -119,3 +119,24 @@ each cited by line and checked by hand:
   ended. The restore step was named in the claim and ready, but not needed. The first read began inside the app's
   30 s again; the second read, after the first had reset the board, confirms the saved state is still 0001's own.
 - **0001 is left on 4dba23c with its own state.**
+
+## After abacus's replay (#27055; H407)
+
+- **make test at bc48dba:** rc 0; 24,668/24,668 vectors and 66,327/66,327 expectations over 146 files (308 vector
+  lines); casim.o holds "1.27.0" and pins c1dcdee.
+- **The old pin, b3abd6b:** only this repin's file differs, at 9/26 vectors and 9/27 expectations (my figures).
+- **abacus's own probe** through the firmware's casim.o at 16,384 B: 28 CAS 063 rows, 0 wrong on each pin.
+- **casim.o's text in abacus's gcc:14 container:** 507,214 -> 507,161 (-53), against -73 on this host's gcc.
+- abacus: every prediction held; tally, tutor and primer may repin from bc48dba.
+
+## A known wrong family under CPLX (casim's notes after the tag)
+
+casim's release notes for 1.27.0 were corrected twice after the tag (casim cf50765 and 2eb1c90; the code at the tag
+is unchanged). They now name a family under the complex bit, there since at least 1.24.0, with its fix in CAS 064: a
+root line that comes down to s^p = c, with s a principal root and p > 1, loses that equation's complex roots, so it
+prints NO SOLUTION, or a SOLVED that misses complex answers, where a principal complex X exists. Without the bit each
+such line is NO SOLUTION, which is right. The firmware's keys print the notes' examples as the notes say
+(known-family.txt, known-family-run.txt, at c1dcdee's build, 6/6): with CPLX, X^(5÷2)=32 is SOLVED: X=4 (missing
+X = 4e^(±4πi÷5)), and X^(3÷2)+9=0, SQRT(X)^3+9=0, X^(4÷3)+16=0 and (X-1)^(3÷2)+9=0 are NO SOLUTION; without it,
+X^(3÷2)+9=0 is NO SOLUTION. These are expectations of what it prints, not of what is right: none is in make test, and
+CAS 064's repin will move them.
