@@ -1,0 +1,37 @@
+# The Casimir 1.27.0 repin (CASIM_PIN c1dcdee, the v1.27.0 tag d5ad646; abacus #27015). CAS 063: a root kernel
+# (t = SQRT(u), u^(p÷q), a negative power of u) and an ABS kernel (t = ABS(u)) are at least 0, so without the complex
+# bit only P(t)'s roots in [0, ∞) can give an X: where P has none, at any degree from 3, the line is NO SOLUTION (1.26.0
+# counted P's real roots, and only at an even degree from 4). t = 0 is solved apart; a typed product, a relation, and a
+# line with a root at or above 0 print as at 1.26.0. Under the complex bit an odd root's complex t is counted left
+# (PARTIAL), where 1.26.0 kept it real. No text, form or status is new. Expected texts are casim's examples at the pin
+# (work/063-examples.txt, and 061-examples.txt's moved row, cited by line), each checked by hand here
+# (work/repin-v1-27-0.md). The calculator's arena is 16,384 B, so the rows that name --arena 16384 run as written.
+# The census (make -i test on the new pin before this file) moved no line.
+# A01-A14 and C01-C03 fail on b3abd6b; K01-K09 are as at 1.26.0 and pass on both pins.
+# ID | description | keys | expected
+A01 | SQRT(X) at degree 3: t^3+t+1, positive coefficients (063-examples:17) | STU RAD EQ:X×SQRT(X)+SQRT(X)+1=0 CASSOLVE:X | %CASREP=NO_SOLUTION %CASROW=NO_SOLUTION
+A02 | t^3-t+1, its least value for t ≥ 0 near 0.62 (063-examples:18) | STU RAD EQ:X×SQRT(X)-SQRT(X)+1=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+A03 | t^3+3t^2+2t+1 (063-examples:19) | STU RAD EQ:X×SQRT(X)+3×X+2×SQRT(X)+1=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+A04 | degree 4, t^4+t^3+2t+1, its real roots below 0 (063-examples:20; 1.24.0's struck line) | STU RAD EQ:X^2+X×SQRT(X)+2×SQRT(X)+1=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+A05 | ABS(X) (063-examples:21) | STU RAD EQ:ABS(X)^3+ABS(X)+1=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+A06 | ABS(X) at degree 4 (063-examples:22) | STU RAD EQ:ABS(X)^4+ABS(X)^3+2×ABS(X)+1=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+A07 | ABS(X-1) (063-examples:23) | STU RAD EQ:ABS(X-1)^3+ABS(X-1)+1=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+A08 | a cube root, read at or above 0 (063-examples:24) | STU RAD EQ:X+X^(1÷3)+1=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+A09 | a fourth root (063-examples:25) | STU RAD EQ:X^(3÷4)+X^(1÷4)+1=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+A10 | a negative power, t = X^(-1÷2), at 16,384 B (063-examples:26) | STU RAD EQ:X^(-3÷2)+X^(-1÷2)+1=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+A11 | SQRT of LN(X) (063-examples:27) | STU RAD EQ:SQRT(LN(X))^3+SQRT(LN(X))+1=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+A12 | SQRT of X^2+1, at 16,384 B (063-examples:28) | STU RAD EQ:SQRT(X^2+1)^3+SQRT(X^2+1)+1=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+A13 | t(t^3+t+1) in t = (X^2+1)^(1÷5): t = 0 gives no X, the rest no t ≥ 0, at 16,384 B (063-examples:29) | STU RAD EQ:(X^2+1)^(4÷5)+(X^2+1)^(2÷5)+(X^2+1)^(1÷5)=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+A14 | 061's SQRT(X) row, moved by CAS 063 (061-examples:38) | STU RAD EQ:SQRT(X)^3+SQRT(X)+1=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+C01 | CPLX on: an odd root's complex t counted left, t^2-t+1 (063-examples:47) | STU RAD CASCPLX EQ:X^(2÷3)-X^(1÷3)+1=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_2_LEFT
+C02 | t^4+t+1 (063-examples:48) | STU RAD CASCPLX EQ:X^(4÷3)+X^(1÷3)+1=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_4_LEFT
+C03 | t(t^2+1): t = 0 found, ±i counted left (063-examples:49) | STU RAD CASCPLX EQ:X+X^(1÷3)=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_2_LEFT:_X=0
+K01 | t^3-3t+1 has two roots above 0, not found exactly (063-examples:36) | STU RAD EQ:X×SQRT(X)-3×SQRT(X)+1=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_3_LEFT
+K02 | t(t^2+1): t = 0 found (063-examples:37) | STU RAD EQ:ABS(X)^3+ABS(X)=0 CASSOLVE:X | %CASREP=SOLVED:_X=0
+K03 | P(0) = 0 with an X there prints as at 1.26.0 (063-examples:38) | STU RAD EQ:X^2+X×SQRT(X)+SQRT(X)=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_3_LEFT:_X=0
+K04 | (t-1)(t^3+t+1): a root found beside a rest with none at or above 0 (063-examples:39) | STU RAD EQ:X^2-X×SQRT(X)+X-1=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_3_LEFT:_X=1
+K05 | a typed product, CAS 059's factor rule (063-examples:40) | STU RAD EQ:(SQRT(X)+2)×(X×SQRT(X)+SQRT(X)+1)=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_3_LEFT
+K06 | CPLX on: SQRT is an even root, the count off (063-examples:50) | STU RAD CASCPLX EQ:X×SQRT(X)+SQRT(X)+1=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_3_LEFT
+K07 | CPLX on: ABS as at 1.26.0 (063-examples:51) | STU RAD CASCPLX EQ:ABS(X)^3+ABS(X)+1=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_3_LEFT
+K08 | CPLX on: a LN kernel's pure power, CAS 062 (063-examples:52) | STU RAD CASCPLX EQ:LN(X)^3=2 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_2_LEFT:_X=EXP(2^(1÷3))
+K09 | CPLX on: LOG, the real pair beside the complex t (063-examples:53) | STU RAD CASCPLX EQ:LOG(X)^4=3 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_2_LEFT:_X=ALOG(-3^(1÷4));_X=ALOG(3^(1÷4))
