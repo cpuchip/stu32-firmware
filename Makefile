@@ -368,6 +368,7 @@ test: all
 	./build/vectors tests/repin-v1-26-0-soroban.txt    # (the Casimir 1.26.0 repin: CAS 061, an exponential with no root above 0 NO SOLUTION; CAS 062, complex roots on LN, LOG and SQRT lines under CPLX, on the principal branch; without the bit as at 1.25.0)
 	./build/vectors tests/repin-v1-27-0-soroban.txt    # (the Casimir 1.27.0 repin: CAS 063, a root or ABS line with no root at or above 0 NO SOLUTION; under CPLX an odd root's complex t counted left)
 	./build/vectors tests/repin-v1-28-0-soroban.txt    # (the Casimir 1.28.0 repin: CAS 064, u beside a root or ABS of u read as one polynomial; under CPLX the complex roots of s^p = c counted left, and one on the end of the branch gives its X)
+	./build/vectors tests/repin-v1-29-0-soroban.txt    # (the Casimir 1.29.0 repin: CAS 065, under CPLX a polynomial factor's complex roots beside an EXP, base power, ALOG or ABS, or over a divisor with a constant)
 	python3 work/matrix-screen-evidence/oracle.py --check tests/matrix-screen-soroban.txt    # (T371: the M lines are the fractions oracle's)
 	./build/vectors tests/matrix-screen-soroban.txt    # (T371, the matrix screen: work/matrix-screen-build.md)
 	./build/vectors tests/lines-fit-soroban.txt    # (T415: screen_lines_fit, X Y Z T as the frame fits them, for the web calc; abacus #26772)
