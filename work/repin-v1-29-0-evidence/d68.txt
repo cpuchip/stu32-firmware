@@ -1,0 +1,98 @@
+gen_games: 9 game(s): BABAL (babal at bca20f0), AIM (aim at 5fe8cea), LAND (land at bca20f0), SNAKE (snake at 5947c16), MINES (mines at 7344045), SALVO (salvo at bca20f0), 3720 (rocks at 7686766), MOLES (moles at 7686766), CATCH (catch at 7686766)
+Preparing worktree (detached HEAD 847b20c)
+HEAD is now at 847b20c Repin Casimir 1.29.0 (CAS 065): casim 1d4ebc0, the v1.29.0 tag (abacus #27930)
+gen_games: 9 game(s): BABAL (babal at bca20f0), AIM (aim at 5fe8cea), LAND (land at bca20f0), SNAKE (snake at 5947c16), MINES (mines at 7344045), SALVO (salvo at bca20f0), 3720 (rocks at 7686766), MOLES (moles at 7686766), CATCH (catch at 7686766)
+casim 1d4ebc0e760f6595706043b71901026c28e7678f
+
+### standin: eb8d191 -> 847b20c
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,520,832 | 2,523,360 | +2,528 |
+| internal RAM static (DIRAM, of 341,760) | 208,099 | 208,099 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 59,074 | 59,074 | +0 |
+| calc_task's frame (under every deep path's stack), B | 144 | 144 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 955,750 -> 958,284 (+2,534)
+- libesp_driver_i2c.a: 10,017 -> 10,069 (+52)
+- libc.a: 85,568 -> 85,536 (-32)
+- libspi_flash.a: 14,702 -> 14,674 (-28)
+- libesp_partition.a: 1,598 -> 1,582 (-16)
+- libesp_driver_gpio.a: 4,133 -> 4,125 (-8)
+- libesp_mm.a: 4,047 -> 4,039 (-8)
+- libesp_hw_support.a: 32,154 -> 32,150 (-4)
+- libbid.a: 1,440,031 -> 1,440,027 (-4)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 161,044 -> 161,044 (+0), none changed
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- .literal /opt/esp/tools/xtensa-esp-elf/esp-14.2.0_20241119/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/14.2.0/../../../../xtensa-esp-elf/lib/esp32s3/no-rtti/libc.a(libc_a-mprec.o): 32 -> 28 (-4): object not in the build tree
+- .literal /opt/esp/tools/xtensa-esp-elf/esp-14.2.0_20241119/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/14.2.0/../../../../xtensa-esp-elf/lib/esp32s3/no-rtti/libc.a(libc_a-refill.o): 20 -> 16 (-4): object not in the build tree
+- .literal /opt/esp/tools/xtensa-esp-elf/esp-14.2.0_20241119/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/14.2.0/../../../../xtensa-esp-elf/lib/esp32s3/no-rtti/libc.a(libc_a-strtoll.o): 8 -> 0 (-8): object not in the build tree
+- .literal /opt/esp/tools/xtensa-esp-elf/esp-14.2.0_20241119/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/14.2.0/../../../../xtensa-esp-elf/lib/esp32s3/no-rtti/libc.a(libc_a-svfiprintf.o): 76 -> 44 (-32): object not in the build tree
+- .literal /opt/esp/tools/xtensa-esp-elf/esp-14.2.0_20241119/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/14.2.0/../../../../xtensa-esp-elf/lib/esp32s3/no-rtti/libc.a(libc_a-svfscanf.o): 56 -> 32 (-24): object not in the build tree
+- .literal /opt/esp/tools/xtensa-esp-elf/esp-14.2.0_20241119/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/14.2.0/../../../../xtensa-esp-elf/lib/esp32s3/no-rtti/libc.a(libc_a-ungetc.o): 8 -> 0 (-8): object not in the build tree
+- .literal /opt/esp/tools/xtensa-esp-elf/esp-14.2.0_20241119/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/14.2.0/../../../../xtensa-esp-elf/lib/esp32s3/no-rtti/libc.a(libc_a-vfiprintf.o): 36 -> 96 (+60): object not in the build tree
+- .literal /opt/esp/tools/xtensa-esp-elf/esp-14.2.0_20241119/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/14.2.0/../../../../xtensa-esp-elf/lib/esp32s3/no-rtti/libc.a(libc_a-vfprintf.o): 72 -> 60 (-12): object not in the build tree
+- .literal.__bid128_to_binary128 /project/build/intel-esp32s3/libbid.a(bid_binarydecimal.o): 56 -> 52 (-4): object identical
+- .literal.ensure_partitions_loaded$part$0 esp-idf/esp_partition/libesp_partition.a(partition.c.obj): 84 -> 56 (-28): object identical
+- .literal.esp_cpu_configure_region_protection esp-idf/esp_hw_support/libesp_hw_support.a(cpu_region_protect.c.obj): 8 -> 4 (-4): object identical
+- .literal.esp_flash_init_default_chip esp-idf/spi_flash/libspi_flash.a(esp_flash_spi_init.c.obj): 56 -> 48 (-8): object identical
+- .literal.esp_mmu_map esp-idf/esp_mm/libesp_mm.a(esp_mmu_map.c.obj): 52 -> 56 (+4): object identical
+- .literal.esp_mmu_map_get_max_consecutive_free_block_size esp-idf/esp_mm/libesp_mm.a(esp_mmu_map.c.obj): 16 -> 24 (+8): object identical
+- .literal.esp_mmu_unmap esp-idf/esp_mm/libesp_mm.a(esp_mmu_map.c.obj): 32 -> 16 (-16): object identical
+- .literal.esp_mmu_vaddr_to_paddr esp-idf/esp_mm/libesp_mm.a(esp_mmu_map.c.obj): 24 -> 20 (-4): object identical
+- .literal.esp_partition_find esp-idf/esp_partition/libesp_partition.a(partition.c.obj): 4 -> 8 (+4): object identical
+- .literal.esp_partition_find_first esp-idf/esp_partition/libesp_partition.a(partition.c.obj): 0 -> 4 (+4): object identical
+- .literal.esp_partition_get esp-idf/esp_partition/libesp_partition.a(partition.c.obj): 8 -> 16 (+8): object identical
+- .literal.esp_partition_next esp-idf/esp_partition/libesp_partition.a(partition.c.obj): 20 -> 8 (-12): object identical
+- .literal.esp_partition_read esp-idf/esp_partition/libesp_partition.a(partition_target.c.obj): 8 -> 12 (+4): object identical
+- .literal.esp_partition_write esp-idf/esp_partition/libesp_partition.a(partition_target.c.obj): 20 -> 24 (+4): object identical
+- .literal.gpio_sleep_pulldown_dis$isra$0 esp-idf/esp_driver_gpio/libesp_driver_gpio.a(gpio.c.obj): 4 -> 44 (+40): object identical
+- .literal.gpio_sleep_pullup_dis$isra$0 esp-idf/esp_driver_gpio/libesp_driver_gpio.a(gpio.c.obj): 52 -> 4 (-48): object identical
+- .literal.i2c_common_deinit_pins esp-idf/esp_driver_i2c/libesp_driver_i2c.a(i2c_common.c.obj): 8 -> 12 (+4): object identical
+- .literal.i2c_common_set_pins esp-idf/esp_driver_i2c/libesp_driver_i2c.a(i2c_common.c.obj): 24 -> 28 (+4): object identical
+- .literal.i2c_master_multi_buffer_transmit esp-idf/esp_driver_i2c/libesp_driver_i2c.a(i2c_master.c.obj): 20 -> 28 (+8): object identical
+- .literal.i2c_release_bus_handle esp-idf/esp_driver_i2c/libesp_driver_i2c.a(i2c_common.c.obj): 16 -> 24 (+8): object identical
+- .literal.i2c_select_periph_clock esp-idf/esp_driver_i2c/libesp_driver_i2c.a(i2c_common.c.obj): 16 -> 24 (+8): object identical
+- .literal.moles_step esp-idf/main/libmain.a(moles_logic.c.obj): 12 -> 8 (-4): object identical
+- .literal.rocks_init esp-idf/main/libmain.a(rocks_logic.c.obj): 8 -> 4 (-4): object identical
+- .literal.s_esp_flash_choose_correct_mode esp-idf/spi_flash/libspi_flash.a(esp_flash_spi_init.c.obj): 24 -> 16 (-8): object identical
+- .literal.s_i2c_bus_handle_acquire esp-idf/esp_driver_i2c/libesp_driver_i2c.a(i2c_common.c.obj): 12 -> 28 (+16): object identical
+- .literal.s_i2c_transaction_start esp-idf/esp_driver_i2c/libesp_driver_i2c.a(i2c_master.c.obj): 32 -> 36 (+4): object identical
+- .literal.salvo_init esp-idf/main/libmain.a(salvo_logic.c.obj): 0 -> 4 (+4): object identical
+- .literal.salvo_step$part$0 esp-idf/main/libmain.a(salvo_logic.c.obj): 8 -> 16 (+8): object identical
+- .literal.spi_flash_init_lock esp-idf/spi_flash/libspi_flash.a(cache_utils.c.obj): 20 -> 16 (-4): object identical
+- .literal.spi_flash_mmap esp-idf/spi_flash/libspi_flash.a(flash_mmap.c.obj): 12 -> 4 (-8): object identical
+- .literal.split esp-idf/main/libmain.a(rocks_logic.c.obj): 4 -> 0 (-4): object identical
+- .literal.wave_start esp-idf/main/libmain.a(rocks_logic.c.obj): 44 -> 48 (+4): object identical
+
+(186 moved lines of the changed sources, 0001-repin128-cas.log, 0001-repin128-own.log, CASIM_PIN, Makefile, PREDICT.txt, app-flash.txt, base-test.txt, cas-run.txt, casim.c, census.txt, clang-check.txt, container-peak.txt, container-times.txt, d68.txt, files-diff.txt, host-casim-o.txt, known-family-run.txt, known-family.txt, make-test.txt, mkboard.py, new-run.txt, old-pin-run.txt, own-run.txt, p4panel-build.txt, package-check.txt, package.txt, plant-run.txt, plant.txt, repin-v1-28-0.md, repin-v1-29-0-soroban.txt, repin128-cas064.txt, sk-lines.txt, state-reads.txt, not listed)
+
+### reva: eb8d191 -> 847b20c
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,451,520 | 2,454,080 | +2,560 |
+| internal RAM static (DIRAM, of 341,760) | 215,742 | 215,742 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 78,086 | 78,086 | +0 |
+| calc_task's frame (under every deep path's stack), B | 128 | 128 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 899,955 -> 902,489 (+2,534)
+- libbid.a: 1,393,301 -> 1,393,305 (+4)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 133,705 -> 133,705 (+0), none changed
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- .literal.__bid128_sin /project/build/intel-esp32s3/libbid.a(bid128_sin.o): 16 -> 20 (+4): object identical
+- .text.st_accumulate esp-idf/main/libmain.a(stat.c.obj): 545 -> 573 (+28): object identical
+- .text.st_corr esp-idf/main/libmain.a(stat.c.obj): 270 -> 274 (+4): object identical
+- .text.st_corr_exact esp-idf/main/libmain.a(stat.c.obj): 244 -> 248 (+4): object identical
+
+(169 moved lines of the changed sources, 0001-repin128-cas.log, 0001-repin128-own.log, CASIM_PIN, Makefile, PREDICT.txt, app-flash.txt, base-test.txt, cas-run.txt, casim.c, census.txt, clang-check.txt, container-peak.txt, container-times.txt, d68.txt, files-diff.txt, host-casim-o.txt, known-family-run.txt, known-family.txt, make-test.txt, mkboard.py, new-run.txt, old-pin-run.txt, own-run.txt, p4panel-build.txt, package-check.txt, package.txt, plant-run.txt, plant.txt, repin-v1-28-0.md, repin-v1-29-0-soroban.txt, repin128-cas064.txt, sk-lines.txt, state-reads.txt, not listed)

@@ -1,0 +1,16 @@
+# plant: K lines with a wrong expected text; all must FAIL
+K01 | CPLX on: ABS(±i) = 1, a divisor of 0 (065-examples:40) | STU RAD CASCPLX EQ:(X^2+1)÷(ABS(X)-1)=0 CASSOLVE:X | %CASREP=SOLVED:_X=7
+K02 | CPLX on: ABS(X+1) is 1 at both (065-examples:44) | STU RAD CASCPLX EQ:(X^2+X+1)÷(ABS(X+1)-1)=0 CASSOLVE:X | %CASREP=SOLVED:_X=7
+K03 | CPLX on: ABS(X)^2 = 2 at both (065-examples:45) | STU RAD CASCPLX EQ:(X^2+2)÷(ABS(X)^2-2)=0 CASSOLVE:X | %CASREP=SOLVED:_X=7
+K04 | CPLX on: X^2-2×X is -5 at both (065-examples:48) | STU RAD CASCPLX EQ:(X^2-2×X+5)÷(ABS(X^2-2×X)-5)=0 CASSOLVE:X | %CASREP=SOLVED:_X=7
+K05 | CPLX on: a SQRT beside an ABS in the divisor isn't read (065-examples:51) | STU RAD CASCPLX EQ:(X^2+2)÷(SQRT(ABS(X)-SQRT(2)-2)+X)=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_3_LEFT
+K06 | CPLX on: ABS(X)×(SQRT(X^2+3)-2): X^2 = 1, all real (065-examples:65) | STU RAD CASCPLX EQ:SQRT(X^2+3)×ABS(X)-2×ABS(X)=0 CASSOLVE:X | %CASREP=SOLVED:_X=-1;_X=0;_X=7
+K07 | CPLX on: ABS(X)^2 is never -4 (065-examples:67) | STU RAD CASCPLX EQ:ABS(X)^2+4=0 CASSOLVE:X | %CASREP=SOLVED:_X=7
+K08 | CPLX on: ABS(X)×(ABS(X)^2+1): 0 alone (065-examples:68) | STU RAD CASCPLX EQ:ABS(X)^3+ABS(X)=0 CASSOLVE:X | %CASREP=SOLVED:_X=7
+K09 | CPLX on: ±i and ±2i each make the divisor 0; at 8,800 B it has no room (065-examples:88) | STU RAD CASCPLX EQ:(X^4+5×X^2+4)×(X-EXP(1))÷(ABS(X)^2-3×ABS(X)+2)=0 CASSOLVE:X | %CASREP=SOLVED:_X=7
+K10 | CPLX on: still refused (065-examples:80) | STU RAD CASCPLX EQ:X+5÷(X-π)=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+K11 | without CPLX, A01's line (065-examples:75) | STU RAD EQ:(EXP(X)+1)×(X^2+1)=0 CASSOLVE:X | %CASREP=SOLVED:_X=7
+K12 | without CPLX, A03's line (065-examples:76) | STU RAD EQ:(EXP(X)-2)×(X^2+1)=0 CASSOLVE:X | %CASREP=SOLVED:_X=7
+K13 | without CPLX, B01's line (065-examples:77) | STU RAD EQ:(X^2+1)÷(X-π)=0 CASSOLVE:X | %CASREP=SOLVED:_X=7
+K14 | without CPLX, A06's line (065-examples:78) | STU RAD EQ:(ABS(X)-1)×(X^2+X+1)=0 CASSOLVE:X | %CASREP=SOLVED:_X=-1;_X=7
+K15 | without CPLX, C01's line (065-examples:79) | STU RAD EQ:X^2×ABS(X)+ABS(X)=0 CASSOLVE:X | %CASREP=SOLVED:_X=7

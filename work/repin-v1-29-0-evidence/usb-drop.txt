@@ -1,0 +1,14 @@
+# the drop
+2026-12-22T22:14:49+00:00 kernel: usb usb5-port2: disabled by hub (EMI?), re-enabling...
+2026-12-22T22:14:49+00:00 kernel: usb 5-2: USB disconnect, device number 2
+2026-12-22T22:14:49+00:00 kernel: usb 5-2: new full-speed USB device number 13 using xhci_hcd
+2026-12-22T22:14:49+00:00 kernel: usb 5-2: device descriptor read/64, error -71
+2026-12-22T22:14:49+00:00 kernel: usb 5-2: device descriptor read/64, error -71
+2026-12-22T22:14:53+00:00 kernel: usb usb5-port2: attempt power cycle
+2026-12-22T22:15:01+00:00 kernel: usb usb5-port2: unable to enumerate USB device
+# the one try at the port, off 22:18:01Z and on 22:18:06Z (usb5-port2's disable, 1 then 0)
+2026-12-22T22:18:06+00:00 kernel: usb 5-2: new full-speed USB device number 17 using xhci_hcd
+2026-12-22T22:18:06+00:00 kernel: usb 5-2: device descriptor read/64, error -71
+2026-12-22T22:18:06+00:00 kernel: usb 5-2: device descriptor read/64, error -71
+2026-12-22T22:18:10+00:00 kernel: usb usb5-port2: attempt power cycle
+2026-12-22T22:18:18+00:00 kernel: usb usb5-port2: unable to enumerate USB device

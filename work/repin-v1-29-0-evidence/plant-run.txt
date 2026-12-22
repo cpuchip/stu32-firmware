@@ -1,0 +1,17 @@
+FAIL K01: expected %CASREP=SOLVED:_X=7, got NO_SOLUTION
+FAIL K02: expected %CASREP=SOLVED:_X=7, got NO_SOLUTION
+FAIL K03: expected %CASREP=SOLVED:_X=7, got NO_SOLUTION
+FAIL K04: expected %CASREP=SOLVED:_X=7, got NO_SOLUTION
+FAIL K05: expected %CASREP=PARTIAL,_DEGREE_3_LEFT, got PARTIAL,_DEGREE_2_LEFT
+FAIL K06: expected %CASREP=SOLVED:_X=-1;_X=0;_X=7, got SOLVED:_X=-1;_X=0;_X=1
+FAIL K07: expected %CASREP=SOLVED:_X=7, got NO_SOLUTION
+FAIL K08: expected %CASREP=SOLVED:_X=7, got SOLVED:_X=0
+FAIL K09: expected %CASREP=SOLVED:_X=7, got SOLVED:_X=EXP(1)
+FAIL K10: 1 operation(s) returned an error
+FAIL K10: expected %CASREP=NO_SOLUTION, got none
+FAIL K11: expected %CASREP=SOLVED:_X=7, got NO_SOLUTION
+FAIL K12: expected %CASREP=SOLVED:_X=7, got SOLVED:_X=LN(2)
+FAIL K13: expected %CASREP=SOLVED:_X=7, got NO_SOLUTION
+FAIL K14: expected %CASREP=SOLVED:_X=-1;_X=7, got SOLVED:_X=-1;_X=1
+FAIL K15: expected %CASREP=SOLVED:_X=7, got SOLVED:_X=0
+<scratch>/repin129/plant.txt: 0/15 vectors, 0/15 expectations

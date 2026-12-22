@@ -1,0 +1,230 @@
+>>> K11, without CPLX, A01's line, unmoved: (EXP(X)+1)×(X^2+1)=0
+state: X=254 stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=157679 stack-free=27620
+boot: boots=153 reason=USB new=0 wake=none pins=0x0 ver=0.115 core=847b20c id=ac740c17
+flash: io=QIO chip=16MB header=DIO/16MB
+pins: casim=1d4ebc0e760f6595706043b71901026c28e7678f games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=- off=0
+app: -
+rows: 0 top=0 next=0 dropped=0 x=0 y=0
+eqn: - | note=- | rep=- | row=- | drawn=-
+ui: show=0 -
+reva: soc=-1 vbat=0 uV ulp-edges=21 chg_n=1 pgood_n=0
+reva: set radix=. off=10 vol=4 h24=0
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4037f3ea
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x16d0
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xe24
+load:0x403cb700,len:0x316c
+entry 0x403c893c
+I (26) boot: ESP-IDF v5.4.2 2nd stage bootloader
+I (27) boot: compile time Dec 22 2026 22:08:02
+I (27) boot: Multicore bootloader
+I (27) boot: chip revision: v0.2
+I (27) boot: efuse block revision: v1.4
+I (27) qio_mode: Enabling default flash chip QIO
+I (28) boot.esp32s3: Boot SPI Speed : 80MHz
+I (28) boot.esp32s3: SPI Mode       : QIO
+I (28) boot.esp32s3: SPI Flash Size : 16MB
+I (28) boot: Enabling RNG early entropy source...
+I (28) boot: Partition Table:
+I (28) boot: ## Label            Usage          Type ST Offset   Length
+I (29) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (29) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (30) boot:  2 factory          factory app      00 00 00010000 00700000
+I (30) boot:  3 abstate          Unknown data     01 40 00710000 00080000
+I (30) boot:  4 abapps           Unknown data     01 41 00790000 00012000
+I (31) boot: End of partition table
+I (31) esp_image: segment 0: paddr=00010020 vaddr=3c100020 size=13cc1ch (1297436) map
+I (224) esp_image: segment 1: paddr=0014cc44 vaddr=3fc9b200 size=033d4h ( 13268) load
+I (227) esp_image: segment 2: paddr=00150020 vaddr=42000020 size=fc6a0h (1033888) map
+I (380) esp_image: segment 3: paddr=0024c6c8 vaddr=3fc9e5d4 size=079dch ( 31196) load
+I (386) esp_image: segment 4: paddr=002540ac vaddr=40378000 size=13108h ( 78088) load
+I (401) esp_image: segment 5: paddr=002671bc vaddr=50001000 size=00004h (     4) load
+I (402) esp_image: segment 6: paddr=002671c8 vaddr=600fe000 size=00054h (    84) load
+I (411) boot: Loaded app from partition at offset 0x10000
+I (411) boot: Disabling RNG early entropy source...
+I (412) octal_psram: ECC is enabled
+I (412) octal_psram: vendor id    : 0x0d (AP)
+I (413) octal_psram: dev id       : 0x02 (generation 3)
+I (413) octal_psram: density      : 0x03 (64 Mbit)
+I (413) octal_psram: good-die     : 0x01 (Pass)
+I (413) octal_psram: Latency      : 0x01 (Fixed)
+I (413) octal_psram: VCC          : 0x01 (3V)
+I (414) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (414) octal_psram: BurstType    : 0x00 ( Wrap)
+I (414) octal_psram: BurstLen     : 0x03 (1024 Byte)
+I (414) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (415) octal_psram: DriveStrength: 0x00 (1/1)
+I (415) MSPI Timing: PSRAM timing tuning index: 4
+I (416) esp_psram: Found 8MB PSRAM device
+I (416) esp_psram: Speed: 80MHz
+I (416) cpu_start: Multicore app
+I (834) esp_psram: SPI SRAM memory test OK
+I (846) cpu_start: Pro cpu start user code
+I (846) cpu_start: cpu freq: 240000000 Hz
+I (846) app_init: Application information:
+I (846) app_init: Project name:     abacus_reva
+I (846) app_init: App version:      1
+I (846) app_init: Compile time:     Dec 22 2026 22:07:44
+I (846) app_init: ELF file SHA256:  f959b7938...
+I (846) app_init: ESP-IDF:          v5.4.2
+I (847) efuse_init: Min chip rev:     v0.0
+I (847) efuse_init: Max chip rev:     v0.99 
+I (847) efuse_init: Chip rev:         v0.2
+I (847) heap_init: Initializing. RAM available for dynamic allocation:
+I (847) heap_init: At 3FCBCBB8 len 0002CB58 (178 KiB): RAM
+I (847) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (848) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (848) heap_init: At 600FE054 len 00001F94 (7 KiB): RTCRAM
+I (848) esp_psram: Adding pool of 7588K of PSRAM memory to heap allocator
+I (849) spi_flash: detected chip: generic
+I (849) spi_flash: flash io: qio
+I (849) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (849) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (850) main_task: Started on CPU0
+I (851) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (851) main_task: Calling app_main()
+W (858) i2c.master: Please check pull-up resistances whether be connected properly. Otherwise unexpected behavior would happen. For more detailed information, please read docs
+gauge: version 0x0012
+load: 842 bytes ok
+I (886) pm: Frequency switching config: CPU_MAX: 240, APB_MAX: 80, APB_MIN: 40, Light sleep: ENABLED
+I (887) sleep: Code start at 0x42000020, total 1033888, data start at 0x3c000000, total 33554432 Bytes
+reva: heap internal 162135 (largest block 65536), PSRAM 6435960
+I (889) main_task: Returned from app_main()
+boot: boots=154 reason=USB new=1 wake=none pins=0x0 ver=0.115 core=847b20c id=3630eb26
+REVA READY
+talk.py: PASS line 10: reset (boots 153 -> 154, new boot seen)
+talk.py: PASS line 11: expect-since-reset 'load: 842 bytes ok'
+talk.py: PASS line 12: expect-since-reset 'core=847b20c'
+state: X=254 stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=157679 stack-free=27956
+boot: boots=154 reason=USB new=1 wake=none pins=0x0 ver=0.115 core=847b20c id=3630eb26
+flash: io=QIO chip=16MB header=DIO/16MB
+pins: casim=1d4ebc0e760f6595706043b71901026c28e7678f games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=- off=0
+app: -
+rows: 0 top=0 next=0 dropped=0 x=0 y=0
+eqn: - | note=- | rep=- | row=- | drawn=-
+ui: show=0 -
+reva: soc=-1 vbat=0 uV ulp-edges=3 chg_n=1 pgood_n=0
+reva: set radix=. off=10 vol=4 h24=0
+state: X=0 stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=157679 stack-free=24468
+boot: boots=154 reason=USB new=0 wake=none pins=0x0 ver=0.115 core=847b20c id=3630eb26
+flash: io=QIO chip=16MB header=DIO/16MB
+pins: casim=1d4ebc0e760f6595706043b71901026c28e7678f games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=▲ off=0
+app: -
+rows: 0 top=0 next=0 dropped=0 x=0 y=0
+eqn: (EXP(X)+1)×(X^2+1)=0 | note=- | rep=NO SOLUTION | row=NO SOLUTION | drawn=-
+ui: show=0 -
+reva: soc=-1 vbat=0 uV ulp-edges=31 chg_n=1 pgood_n=0
+reva: set radix=. off=10 vol=4 h24=0
+talk.py: PASS line 94: expect 'rep=NO SOLUTION'
+>>> A01, CPLX on: 1.28.0's known wrong family (1.28.0: NO SOLUTION): (EXP(X)+1)×(X^2+1)=0
+state: X=0 stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg=- heap=157679 stack-free=24468
+boot: boots=154 reason=USB new=0 wake=none pins=0x0 ver=0.115 core=847b20c id=3630eb26
+flash: io=QIO chip=16MB header=DIO/16MB
+pins: casim=1d4ebc0e760f6595706043b71901026c28e7678f games=8f8e9e8 babal=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 aim=5fe8ceaceedd3d4aac5513f1c7e713b45aa24509 land=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 snake=5947c16d6b96928b5511129a6024c2ea570d152e mines=7344045c918f2818963ab5946aca3f3d3fad644f salvo=bca20f0ef5161e63d287921f7cfed26a72dfd4e9 rocks=7686766a1e99a7c4555071d28b6189fb144a9bfd moles=7686766a1e99a7c4555071d28b6189fb144a9bfd catch=7686766a1e99a7c4555071d28b6189fb144a9bfd
+ui: clock=--:--  view=- soft1=▲ off=0
+app: -
+rows: 0 top=0 next=0 dropped=0 x=0 y=0
+eqn: (EXP(X)+1)×(X^2+1)=0 | note=- | rep=NO SOLUTION | row=NO SOLUTION | drawn=-
+ui: show=0 -
+reva: soc=-1 vbat=0 uV ulp-edges=31 chg_n=1 pgood_n=0
+reva: set radix=. off=10 vol=4 h24=0
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40005d6c
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x16d0
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xe24
+load:0x403cb700,len:0x316c
+entry 0x403c893c
+I (26) boot: ESP-IDF v5.4.2 2nd stage bootloader
+I (27) boot: compile time Dec 22 2026 22:08:02
+I (27) boot: Multicore bootloader
+I (27) boot: chip revision: v0.2
+I (27) boot: efuse block revision: v1.4
+I (27) qio_mode: Enabling default flash chip QIO
+I (28) boot.esp32s3: Boot SPI Speed : 80MHz
+I (28) boot.esp32s3: SPI Mode       : QIO
+I (28) boot.esp32s3: SPI Flash Size : 16MB
+I (28) boot: Enabling RNG early entropy source...
+I (28) boot: Partition Table:
+I (28) boot: ## Label            Usage          Type ST Offset   Length
+I (29) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (29) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (30) boot:  2 factory          factory app      00 00 00010000 00700000
+I (30) boot:  3 abstate          Unknown data     01 40 00710000 00080000
+I (30) boot:  4 abapps           Unknown data     01 41 00790000 00012000
+I (31) boot: End of partition table
+I (31) esp_image: segment 0: paddr=00010020 vaddr=3c100020 size=13cc1ch (1297436) map
+I (224) esp_image: segment 1: paddr=0014cc44 vaddr=3fc9b200 size=033d4h ( 13268) load
+I (227) esp_image: segment 2: paddr=00150020 vaddr=42000020 size=fc6a0h (1033888) map
+talk.py: port lost (device reports readiness to read but returned no data (device disconnected or multiple access on port?)); opening /dev/serial/by-id/usb-Espressif_USB_JTAG_serial_debug_unit_44:B1:76:C5:14:78-if00 again
+talk.py: send 'X' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'X' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'X' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'X' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'X' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'X' failed (write failed: [Errno 5] Input/output error)
+talk.py: FAIL line 96: reset (boots 154 -> None, new boot not seen)
+talk.py: FAIL line 97: expect-since-reset 'load: 842 bytes ok'
+talk.py: FAIL line 98: expect-since-reset 'core=847b20c'
+talk.py: send 'K42' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K42' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K36' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K18' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K2' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K42' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K30' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K43' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K30' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K5' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K13' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K10' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K13' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K33' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K13' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K21' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K2' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K13' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K33' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K1' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K46' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K37' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K1' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K34' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K2' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K13' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K33' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K9' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K38' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K46' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K37' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K1' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K3' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K43' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K18' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K4' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K5' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K5' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K3' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K5' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K5' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K5' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K5' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K5' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K0' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'K33' failed (write failed: [Errno 5] Input/output error)
+talk.py: send 'X' failed (write failed: [Errno 5] Input/output error)
+talk.py: FAIL line 194: expect 'rep=SOLVED: X=-0i1; X=0i1'
+>>> A06, CPLX on: beside ABS (1.28.0: SOLVED: X=-1; X=1): (ABS(X)-1)×(X^2+X+1)=0
+talk.py: send 'X' failed (write failed: [Errno 5] Input/output error)

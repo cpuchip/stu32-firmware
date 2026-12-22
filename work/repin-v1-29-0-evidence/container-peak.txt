@@ -1,0 +1,2 @@
+host peaks (summed RSS of the run's session, MiB, about every 5 s): census 21:50:43Z 459.4, gates 398.9, board 45.8
+container peaks (soroban-repin-*, summed MiB): gates 22:04:20Z 1509.4 (D68), board steps 47.2

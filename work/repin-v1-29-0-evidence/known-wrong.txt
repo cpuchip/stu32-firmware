@@ -1,0 +1,14 @@
+# What the firmware's keys print with CPLX on for casim's known wrong families in its 1.29.0 notes (F), and for a line I
+# found while checking 065-examples.txt by hand (N). Expectations of what is printed, NOT of what is right. Not in make test.
+# F01, F02: a real root lost over a divisor that sums a LN or SQRT of a number below 0 (X=-2; X=-SQRT(3)).
+# F03: EVERY X, where X=i gives 1 = -1. F04: X=-i and X=i solve it. N01: X=-3 solves it: (ABS(X)-3)×(SQRT(X)-2)=0.
+# ID | description | keys | expected
+F01 | | STU RAD CASCPLX EQ:(X+2)÷(LN(X)-2)=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+F02 | | STU RAD CASCPLX EQ:(X^2-3)÷(SQRT(X)-3)=0 CASSOLVE:X | %CASREP=SOLVED:_X=SQRT(3)
+F03 | | STU RAD CASCPLX EQ:ABS(X)^2=X^2 CASSOLVE:X | %CASREP=EVERY_X
+F04 | | STU RAD CASCPLX EQ:ABS(X^2+1)=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+N01 | 065-examples:66 | STU RAD CASCPLX EQ:SQRT(X)×ABS(X)-2×ABS(X)-3×SQRT(X)+6=0 CASSOLVE:X | %CASREP=SOLVED:_X=3;_X=4
+N02 | N01's line typed as a product, right | STU RAD CASCPLX EQ:(ABS(X)-3)×(SQRT(X)-2)=0 CASSOLVE:X | %CASREP=SOLVED:_X=-3;_X=3;_X=4
+N03 | X=-3 and 0 and 3 solve it: what is printed is a guess | STU RAD CASCPLX EQ:SQRT(X)×ABS(X)-3×SQRT(X)=0 CASSOLVE:X | %CASREP=SOLVED:_X=0;_X=3
+N04 | no ABS: X=-3 and 0 solve it; a guess | STU RAD CASCPLX EQ:SQRT(X)×X+3×SQRT(X)=0 CASSOLVE:X | %CASREP=SOLVED:_X=-3;_X=0
+N05 | without CPLX, N01's line, right | STU RAD EQ:SQRT(X)×ABS(X)-2×ABS(X)-3×SQRT(X)+6=0 CASSOLVE:X | %CASREP=SOLVED:_X=3;_X=4

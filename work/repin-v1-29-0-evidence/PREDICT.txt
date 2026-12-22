@@ -1,0 +1,57 @@
+Casimir 1.29.0 repin: the prediction, written 21:44:13Z 2026-12-22, before any build or test at 1d4ebc0.
+
+The source change (git diff v1.28.0 v1.29.0 -- src): casim.c 207 lines (CAS 065) and casim.h's version text. The bit
+alone now turns complex roots on, for every factor; without the bit nothing is read differently.
+
+The firmware's existing CPLX lines (every tests/ line with CASCPLX and an EXP, ABS, ALOG, base power, LN, LOG, SQRT,
+root or divisor read):
+- 1.26.0 K04, K09 (an EXP kernel alone) and 1.27.0 K07 (ABS(X)^3+ABS(X)+1) stay: the exponentials and ABS stay real,
+  and no factor comes out (K07's part without ABS is the number 1).
+- 1.28.0 K09 stays (its parts (X-1)^2+1 and (X-1)^2 share nothing), and K10 stays refused.
+- No existing line has a polynomial factor beside an EXP, base power, ALOG or ABS, or a divisor, with CPLX on.
+- The LN, LOG, SQRT and root lines had the bit's reading already. The golden corpus is unchanged in the range.
+PREDICTION: the census moves no vector line, only the known noise (GAMES_PINS_ID, golden-v1.img's times, the pin and paths).
+
+The new file (tests/repin-v1-29-0-soroban.txt, 53 lines): what 4c615f1 prints for the 38 that move:
+A01: NO SOLUTION
+A02: NO SOLUTION
+A03: SOLVED: X=LN(2)
+A04: SOLVED: X=2
+A05: SOLVED: X=1
+A06: SOLVED: X=-1; X=1
+A07: SOLVED: X=0; X=2^(1÷3)
+A08: NO SOLUTION
+A09: NO SOLUTION
+A10: NO SOLUTION
+A11: NO SOLUTION
+A12: NO SOLUTION
+A13: SOLVED: X=2
+A14: SOLVED: X=EXP(1)
+A15: SOLVED: X=EXP(1)
+A16: SOLVED: X=-3; X=3; X=4
+A17: SOLVED: X=-3; X=3
+A18: SOLVED: X=-2; X=0; X=2
+A19: NO SOLUTION
+B01: NO SOLUTION
+B02: NO SOLUTION
+B03: NO SOLUTION
+B04: PARTIAL, DEGREE 2 LEFT
+B05: PARTIAL, DEGREE 2 LEFT
+B06: NO SOLUTION
+B07: NO SOLUTION
+B08: SOLVED: X=-1; X=1
+B09: NO SOLUTION
+C01: SOLVED: X=0
+C02: SOLVED: X=-1; X=3
+C03: SOLVED: X=-1; X=1
+C04: SOLVED: X=0; X=2^(1÷3)
+C05: SOLVED: X=0
+C06: SOLVED: X=0
+C07: SOLVED: X=1-SQRT(2); X=1+SQRT(2)
+W01: NO SOLUTION
+W02: NO SOLUTION
+W03: SOLVED: X=0
+K01-K15: the same on both pins.
+
+known-wrong.txt (not in make test): F01-F04 as the notes say; N01 as 065-examples:66 says, though X=-3 solves it.
+N03 and N04 are guesses. Each on both pins, as the notes date the families before 1.29.0.
