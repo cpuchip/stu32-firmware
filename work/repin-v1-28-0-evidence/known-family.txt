@@ -1,0 +1,9 @@
+# The known wrong family under CPLX in casim's corrected 1.28.0 notes (casim 914bd85): what the firmware's keys print at
+# 4c615f1. X=-i and X=i solve F01-F04, so with CPLX on these answers are wrong or incomplete. Not in make test.
+# ID | description | keys | expected
+F01 | | STU RAD CASCPLX EQ:(EXP(X)+1)×(X^2+1)=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+F02 | the same shape summed | STU RAD CASCPLX EQ:X^2×EXP(X)+EXP(X)=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+F03 | a divisor holding π | STU RAD CASCPLX EQ:(X^2+1)÷(X-π)=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+F04 | beside a real root | STU RAD CASCPLX EQ:(EXP(X)-2)×(X^2+1)=0 CASSOLVE:X | %CASREP=SOLVED:_X=LN(2)
+F05 | without the bit, right | STU RAD EQ:(EXP(X)+1)×(X^2+1)=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+F06 | without the bit, right | STU RAD EQ:(EXP(X)-2)×(X^2+1)=0 CASSOLVE:X | %CASREP=SOLVED:_X=LN(2)

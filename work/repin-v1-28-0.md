@@ -1,7 +1,8 @@
 # Repin: Casimir 1.28.0 (casim 4c615f1, the v1.28.0 tag)
 
 **From:** abacus #27676 (the release, 17:35:53Z 2026-12-22); basecamp's H435 for the host runs, the containers and board
-0001. The same chain as 1.27.0's (work/repin-v1-27-0.md). **Status:** pinned at eb8d191; board 0001 on eb8d191 with its own state; waiting on abacus's replay.
+0001. The same chain as 1.27.0's (work/repin-v1-27-0.md). **Status:** pinned at eb8d191 (pushed); board 0001 on
+eb8d191 with its own state; abacus's replay green (#27732).
 
 ## What changes
 
@@ -115,3 +116,28 @@ whose answer there rests on running out of room at 8,800 B, and near-repeats of 
 - **After** (state-reads.txt): **dc7aa8e7, unchanged,** in a read right after the run and in a second one, after the
   first had reset the board. The restore step was ready and not needed.
 - **0001 is left on eb8d191 with its own state.**
+
+## After abacus's replay (#27732; H439)
+
+- **make test at eb8d191:** rc 0; 24,724/24,724 vectors and 66,384/66,384 expectations over 147 files (309 vector
+  lines), as I had worked out from 1.27.0's totals; casim.o holds "1.28.0" and pins 4c615f1.
+- **The old pin, c1dcdee:** two files differ, this repin's (19/56 vectors) and 1.24.0's (14/15: Y12, whose expected
+  text is the new one).
+- **abacus's own probe** through the firmware's casim.o at 16,384 B: 36 rows, 0 differences on each pin.
+- **casim.o's text in abacus's gcc:14 container:** 507,161 -> 510,798 (+3,637), against +3,824 on this host's gcc.
+- abacus: every prediction held; tally may repin from eb8d191, then tutor and primer.
+
+## Another known wrong family under CPLX (casim's notes corrected after the tag)
+
+casim's 1.28.0 notes said no wrong answer was known. They were corrected after the release (casim 914bd85; the tag
+hasn't moved): with CPLX on, a polynomial factor's complex roots are lost beside an EXP, 2^X, ALOG or ABS factor, or over
+a divisor holding a constant such as π. The notes date it to 1.23.0, and 1.27.0 has the same lines wrong, so this repin
+makes none worse; the fix is to come in 1.29.0.
+
+The firmware's keys print the notes' four examples as the notes say, at 4c615f1 and at c1dcdee alike
+(known-family.txt, known-family-run.txt, 6/6 on each): with CPLX on, (EXP(X)+1)×(X^2+1)=0, X^2×EXP(X)+EXP(X)=0 and
+(X^2+1)÷(X-π)=0 are NO SOLUTION, and (EXP(X)-2)×(X^2+1)=0 is SOLVED: X=LN(2), though X=-i and X=i solve all four.
+Without CPLX the two I ran are right. These are expectations of what it prints, not of what is right: none is in make
+test, and no line of that family was there before (every CASSOLVE line with CPLX on was searched for EXP, a base power,
+ALOG, ABS and a divisor). 1.26.0's K09, EXP(2×X)+EXP(X)+1=0 with CPLX on, is a different documented gap: it prints NO
+SOLUTION because casim keeps EXP real, though complex X solve it.
