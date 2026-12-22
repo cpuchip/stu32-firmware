@@ -1,0 +1,66 @@
+# The Casimir 1.28.0 repin (CASIM_PIN 4c615f1, the v1.28.0 tag 5fb355c; abacus #27676). CAS 064: a root kernel of u other
+# than X (t = SQRT(u), u^(p÷q), a negative power of u) or an ABS kernel (t = ABS(u), u = X too, without the complex bit
+# only) beside u's whole powers is read as one polynomial in t, u a polynomial in X over Q. Under the complex bit the
+# complex roots of s^p = c on the principal branch are counted left, where 1.27.0 printed NO SOLUTION or a SOLVED that
+# missed them (its known wrong family), and one on the end of the branch, where u is a negative real, gives its X.
+# No text, form or status is new. Expected texts are casim's at the pin (work/064-examples.txt by line, and
+# work/release-1.28.0.md for W01, W02 and C03), each checked by hand here (work/repin-v1-28-0.md). The calculator's
+# arena is 16,384 B. The census (make -i test on the new pin before this file) moved 1.24.0's Y12 only.
+# On c1dcdee A01-A14, W01, W02, C02, C03, D01-D12 and E01-E07 fail; C01 and K01-K18 are as at 1.27.0 and pass on both pins.
+# ID | description | keys | expected
+A01 | SQRT(X-1), t^3+t^2+1 (064-examples:15) | STU RAD EQ:SQRT(X-1)^3+SQRT(X-1)^2+1=0 CASSOLVE:X | %CASREP=NO_SOLUTION %CASROW=NO_SOLUTION
+A02 | u in both, t^3+t^2+2 (064-examples:16) | STU RAD EQ:(X-1)×SQRT(X-1)+X+1=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+A03 | u = 2×X+1, t^3+t^2+2 (064-examples:17) | STU RAD EQ:(2×X+1)^(3÷2)+2×X+3=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+A04 | u = X^2+1, t^3+t^2+1 (064-examples:18) | STU RAD EQ:SQRT(X^2+1)^3+X^2+2=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+A05 | ABS(X-1) beside its square (064-examples:19) | STU RAD EQ:ABS(X-1)^3+(X-1)^2+1=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+A06 | ABS(2×X+1), 4×X^2+4×X+1 its square (064-examples:20) | STU RAD EQ:ABS(2×X+1)^3+4×X^2+4×X+2=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+A07 | ABS(X) beside X^2 (064-examples:21) | STU RAD EQ:ABS(X)^3+X^2+1=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+A08 | a cube root, t^3-t^2+1, least for t ≥ 0 near 0.85 (064-examples:22) | STU RAD EQ:(X+1)^(2÷3)-X-2=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+A09 | negative powers, t = (X-1)^(-1÷2) (064-examples:23) | STU RAD EQ:SQRT(X-1)^(-3)+(X-1)^(-1)+1=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+A10 | negative powers of ABS (064-examples:24) | STU RAD EQ:ABS(X-1)^(-3)+(X-1)^(-2)+1=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+A11 | t^3+4t^2+7, at 16,384 B (064-examples:25; at 8,800 B it has no room and is PARTIAL) | STU RAD EQ:ABS(X-1)^3+4×(X^2-2×X+1)+7=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+A12 | ABS(u)^3 = 7: u is 7^(1÷3) or its negative (064-examples:32) | STU RAD EQ:(4×X^2+4×X+1)×ABS(2×X+1)-7=0 CASSOLVE:X | %CASREP=SOLVED:_X=-7^(1÷3)÷2-1÷2;_X=7^(1÷3)÷2-1÷2
+A13 | t^3-t^2-2 has a root near 1.70, not found exactly (064-examples:33) | STU RAD EQ:ABS(X-1)^3-(X-1)^2-2=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_3_LEFT
+A14 | t^3+t-1 has a root near 0.68 (064-examples:34) | STU RAD EQ:(X+1)^(1÷3)+X=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_3_LEFT
+W01 | weaker than 1.27.0's NO SOLUTION, never wrong: t^3+2t^2+3t-2 has a root near 0.48, and SQRT(X^2+1) ≥ 1 isn't counted (the notes) | STU RAD EQ:(X^2+1)×SQRT(X^2+1)+2×(X^2+1)+3×SQRT(X^2+1)-2=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_3_LEFT
+W02 | the same line with CPLX on (the notes) | STU RAD CASCPLX EQ:(X^2+1)×SQRT(X^2+1)+2×(X^2+1)+3×SQRT(X^2+1)-2=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_3_LEFT
+C01 | CPLX on: A01's line, nothing new counted (064-examples:59) | STU RAD CASCPLX EQ:SQRT(X-1)^3+SQRT(X-1)^2+1=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_3_LEFT
+C02 | CPLX on: A04's line, three t left (064-examples:60) | STU RAD CASCPLX EQ:SQRT(X^2+1)^3+X^2+2=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_3_LEFT
+C03 | CPLX on: t^2-t+1 in t = SQRT(X^3) (the notes) | STU RAD CASCPLX EQ:X^3-SQRT(X^3)+1=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_2_LEFT
+D01 | CPLX on: s^3 = -9, two s at ±60°, inside SQRT's ±90° (064-examples:69) | STU RAD CASCPLX EQ:X^(3÷2)+9=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_2_LEFT
+D02 | the same typed with SQRT (064-examples:70) | STU RAD CASCPLX EQ:SQRT(X)^3+9=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_2_LEFT
+D03 | a negative power (064-examples:71) | STU RAD CASCPLX EQ:X^(-3÷2)+9=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_2_LEFT
+D04 | two negative powers (064-examples:72) | STU RAD CASCPLX EQ:X^(-2)+9×X^(-1÷2)=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_2_LEFT
+D05 | a negative and a positive power (064-examples:73) | STU RAD CASCPLX EQ:X^(-1)+9×X^(1÷2)=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_2_LEFT
+D06 | s^4 = -16, two s at ±45°, inside the cube root's ±60° (064-examples:74) | STU RAD CASCPLX EQ:X^(4÷3)+16=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_2_LEFT
+D07 | s^5 = 32: X=4 and two s at ±72° (064-examples:75) | STU RAD CASCPLX EQ:X^(5÷2)=32 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_2_LEFT:_X=4
+D08 | s^5 = -32: ±36° (064-examples:76) | STU RAD CASCPLX EQ:X^(5÷2)+32=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_2_LEFT
+D09 | s^7 = -1 on the cube root's branch: ±180°÷7 (064-examples:77) | STU RAD CASCPLX EQ:X^(7÷3)+1=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_2_LEFT
+D10 | u = X-1 (064-examples:78) | STU RAD CASCPLX EQ:(X-1)^(3÷2)+9=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_2_LEFT
+D11 | beside t = 0 (064-examples:80) | STU RAD CASCPLX EQ:X^5+X^(5÷2)=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_2_LEFT:_X=0
+D12 | beside t = 0 and 1 (064-examples:81) | STU RAD CASCPLX EQ:X^(5÷2)-X^5=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_2_LEFT:_X=0;_X=1
+E01 | CPLX on: the branch's end, X^(-1÷3)×(3×X+4) (064-examples:99) | STU RAD CASCPLX EQ:3×X^(2÷3)+4×X^(-1÷3)=0 CASSOLVE:X | %CASREP=SOLVED:_X=-4÷3
+E02 | X^(-2÷3)×(X+2) (064-examples:100) | STU RAD CASCPLX EQ:X^(1÷3)+2×X^(-2÷3)=0 CASSOLVE:X | %CASREP=SOLVED:_X=-2
+E03 | X^2 = 1, both now (064-examples:101) | STU RAD CASCPLX EQ:X^(4÷3)-X^(-2÷3)=0 CASSOLVE:X | %CASREP=SOLVED:_X=-1;_X=1
+E04 | a fourth root (064-examples:102) | STU RAD CASCPLX EQ:X^(3÷4)+16×X^(-1÷4)=0 CASSOLVE:X | %CASREP=SOLVED:_X=-16
+E05 | u = X-1 (064-examples:103) | STU RAD CASCPLX EQ:3×(X-1)^(2÷3)+4×(X-1)^(-1÷3)=0 CASSOLVE:X | %CASREP=SOLVED:_X=-1÷3
+E06 | X^3 = -1: X=-1 at the end, the pair inside (064-examples:104) | STU RAD CASCPLX EQ:X^(5÷4)+X^(-7÷4)=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_2_LEFT:_X=-1
+E07 | X^2 = -1: the pair, none at the end (064-examples:105) | STU RAD CASCPLX EQ:X^(2÷3)+X^(-4÷3)=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_2_LEFT
+K01 | an odd power of u beside ABS(u) isn't read (064-examples:42) | STU RAD EQ:ABS(X-1)^3+X+1=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_3_LEFT
+K02 | the same with u = X (064-examples:43) | STU RAD EQ:ABS(X)^3+X+1=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_6_LEFT
+K03 | a root found there: 8+2=10 (064-examples:44) | STU RAD EQ:ABS(X)^3+X-10=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_3_LEFT:_X=2
+K04 | X beside a root of X^2+1: no polynomial in u (064-examples:46) | STU RAD EQ:SQRT(X^2+1)^3+X+2=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_6_LEFT
+K05 | A(X)×P(t), as before (064-examples:47) | STU RAD EQ:(X-2)×SQRT(X-1)+X-2=0 CASSOLVE:X | %CASREP=SOLVED:_X=2
+K06 | A(X)×P(t) with ABS (064-examples:48) | STU RAD EQ:X×ABS(X-1)-X=0 CASSOLVE:X | %CASREP=SOLVED:_X=0;_X=2
+K07 | t(t^3+4t+2): t = 0 found (064-examples:49) | STU RAD EQ:(X^2-2×X+1)+4×(X-1)+2×SQRT(X-1)=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_3_LEFT:_X=1
+K08 | a typed product, its factors solved apart (064-examples:110) | STU RAD EQ:(X^2+1)×(SQRT(X-1)^3+SQRT(X-1)^2+1)=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_3_LEFT
+K09 | CPLX on: ABS beside its square isn't read (064-examples:52) | STU RAD CASCPLX EQ:ABS(X-1)^3+(X-1)^2+1=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_6_LEFT
+K10 | CPLX on: X^2×ABS(X) refused (064-examples:51) | STU RAD CASCPLX EQ:(X^2)×ABS(X)+7=0 CASSOLVE:X | ERR %ERR=CAS_NOT_POLY
+K11 | CPLX on: s = ±2i at ±90°, outside the cube root's ±60° (064-examples:82) | STU RAD CASCPLX EQ:X^(2÷3)+4=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+K12 | CPLX on: s^5 = 32 on the cube root's branch, ±72° outside (064-examples:83) | STU RAD CASCPLX EQ:X^(5÷3)=32 CASSOLVE:X | %CASREP=SOLVED:_X=8
+K13 | CPLX on: s^3 = 2, ±120° outside (064-examples:84) | STU RAD CASCPLX EQ:X^(3÷2)=2 CASSOLVE:X | %CASREP=SOLVED:_X=2^(2÷3)
+K14 | CPLX on: two t, both real (064-examples:85) | STU RAD CASCPLX EQ:X^(4÷3)-5×X^(2÷3)+4=0 CASSOLVE:X | %CASREP=SOLVED:_X=1;_X=8
+K15 | without CPLX, D01's line (064-examples:86) | STU RAD EQ:X^(3÷2)+9=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+K16 | without CPLX, D07's line (064-examples:87) | STU RAD EQ:X^(5÷2)=32 CASSOLVE:X | %CASREP=SOLVED:_X=4
+K17 | without CPLX, E01's line (064-examples:106) | STU RAD EQ:3×X^(2÷3)+4×X^(-1÷3)=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+K18 | without CPLX, E03's line (064-examples:107) | STU RAD EQ:X^(4÷3)-X^(-2÷3)=0 CASSOLVE:X | %CASREP=SOLVED:_X=1

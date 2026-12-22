@@ -17,7 +17,7 @@ Y08 | ABS under a quartic (059-examples:23; 1.23.1: PARTIAL, DEGREE 8 LEFT, the 
 Y09 | ABS of a shift (059-examples:24): ABS(X-1)<=ABS(X)+1<X^2+2 | STU EQ:ABS(X-1)=X^4+X^2+2 CASSOLVE:X | %CASREP=NO_SOLUTION
 Y10 | its steps are BAD_ARG, as every CAS 057 line's: UNSUPPORTED, the report still open (1.23.0's Z03) | STU EQ:SQRT(X)=X^2+1 CASSOLVE:X CASSTEPS | ERR %ERRMSG=UNSUPPORTED %STEPSON=0 %CASREP=NO_SOLUTION
 Y11 | a real root not found exactly stays PARTIAL (059-examples:35): SQRT(X)=X^2-1 has one near 1.49 | STU EQ:SQRT(X)=X^2-1 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_4_LEFT %CASROW=PARTIAL,_DEGREE_4_LEFT
-Y12 | real roots that are all extraneous stay PARTIAL too, the safe direction (059-examples:36) | STU EQ:SQRT(X+6)=3×X-X^2 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_4_LEFT
+Y12 | real roots that are all extraneous (059-examples:38 at 4c615f1). Amended by the Casimir 1.28.0 repin (CAS 064, work/repin-v1-28-0.md): X = t^2-6 in t = SQRT(X+6) gives t^4-15×t^2+t+54, which has no root at or above 0, so NO SOLUTION, where 1.24.0 to 1.27.0 printed PARTIAL, DEGREE 4 LEFT | STU EQ:SQRT(X+6)=3×X-X^2 CASSOLVE:X | %CASREP=NO_SOLUTION
 Y13 | a product's factors solved apart stays PARTIAL, though Y01's factor has no root (059-examples:41) | STU EQ:(SQRT(X)-X^2-1)×(X+5)=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_4_LEFT
 Y14 | the same with a root found: X=2 on a row of its own (059-examples:40) | STU EQ:(SQRT(X)-X^2-1)×(X-2)=0 CASSOLVE:X SST | %CASREP=PARTIAL,_DEGREE_4_LEFT:_X=2 %CASROW=X=2
 Y15 | not a root line: a plain quartic with no real root (059-examples:47). Amended by the Casimir 1.25.0 repin (CAS 060, work/repin-v1-25-0.md): NO REAL ROOTS now | STU EQ:X^4+X+1 CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON
