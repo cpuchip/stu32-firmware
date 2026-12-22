@@ -1,0 +1,26 @@
+Casimir 1.28.0 repin: the prediction, written 17:38:12Z 2026-12-22, before any build or test at 4c615f1.
+
+The source change (git diff c1dcdee 4c615f1 -- src): casim.c 173 lines (CAS 064) and casim.h's version text.
+- Without the complex bit: a root kernel of u other than X, or an ABS kernel, beside u's whole powers is read in base u.
+- Under the bit: the complex s of s^n = t whose angle is a principal root's are counted left; one on the closed end of
+  the range gives its real X.
+
+The firmware's existing CASSOLVE lines (every one with SQRT, ABS or ^( in its text read):
+- MOVES: repin-v1-24-0 Y12, SQRT(X+6)=3×X-X^2: PARTIAL, DEGREE 4 LEFT -> NO SOLUTION. X = t^2-6 gives
+  t^4-15t^2+t+54, least for t >= 0 near t = 2.72 at about 0.48 (casim's 059-examples row moved the same way).
+- Stay: Y11, Y13, Y14, Y02 (u = X; their 059 rows are unchanged); Z01 (SOLVED by the tower first); 1.26.0's B01-B12 and
+  K08 and 1.27.0's whole file (062- and 063-examples.txt aren't in the diff); Z13 (SQRT(X)=-2 under the bit: n = 1, no
+  other root). No line of the known CPLX family is in make test.
+- The golden corpus is unchanged in the range, so tbook doesn't move.
+PREDICTION: the census moves one vector line, Y12, and its file's count, nothing else (but the known noise:
+GAMES_PINS_ID, golden-v1.img's times, the pin and its paths).
+
+The new file (tests/repin-v1-28-0-soroban.txt): what c1dcdee prints for its lines, predicted before the old-pin run:
+- A01-A03, A09: PARTIAL, DEGREE 3 LEFT (squared, a cubic in u, u of degree 1). A04: PARTIAL, DEGREE 6 LEFT (u = X^2+1).
+- A05-A07, A10, A11, A13: PARTIAL, DEGREE 6 LEFT (both signs of ABS). A12: the same, or NOT_POLYNOMIAL: a guess.
+- A08, A14 (cube roots): NOT_POLYNOMIAL.
+- W01: NO SOLUTION (the notes: 1.28.0 is weaker here). W02: PARTIAL, DEGREE 6 LEFT.
+- C01: as now. C02, C03: PARTIAL, DEGREE 6 LEFT.
+- D01-D06, D08-D10: NO SOLUTION. D07: SOLVED: X=4. D11: SOLVED: X=0. D12: SOLVED: X=0; X=1.
+- E01, E02, E04, E05, E06, E07: NO SOLUTION. E03: SOLVED: X=1.
+- Every K line: the same as at 4c615f1.

@@ -1,0 +1,2 @@
+host peaks (summed RSS of the run's session, MiB, about every 5 s): census 17:46:07Z 719.8 (one sample, as the new pin's build started; the next highest is 459.8), gates 17:56:13Z 432.6
+container peaks (soroban-repin-*, summed MiB): gates 18:01:41Z 1691.6 (the P4 build), board steps 18:03:35Z 21.4 (the four state reads not sampled)

@@ -1,0 +1,7 @@
+old (c1dcdee):
+   text	   data	    bss	    dec	    hex	filename
+ 539414	   1832	      0	 541246	  8423e	r128-old/build/casim.o
+new (4c615f1):
+   text	   data	    bss	    dec	    hex	filename
+ 543238	   1832	      0	 545070	  8512e	r128-new/build/casim.o
+1.28.0
