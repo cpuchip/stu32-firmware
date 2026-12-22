@@ -2,7 +2,7 @@
 
 **From:** abacus #27930 (the release, 21:41:51Z 2026-12-22); basecamp's H449 for the host runs, the containers and board
 0001. The same chain as 1.28.0's (work/repin-v1-28-0.md). **Status:** pinned at 847b20c, host gates green; abacus's
-replay not yet run. **The S3 image of 847b20c is NOT BOARD-CHECKED:** board 0001 left USB after the first of 12 key lines.
+replay green (#27973), accepted for the app, lessons and sites. **The S3 image of 847b20c is NOT BOARD-CHECKED:** board 0001 left USB after the first of 12 key lines.
 By abacus's ruling (#27961) nobody flashes it to another board until all 12 pass on one and its state reads right after.
 The app, lessons and sites don't use that image and don't wait for it.
 
@@ -99,3 +99,18 @@ each of the three families in casim's 1.29.0 notes (two for the first), this lin
 right (N02), and so are the line without CPLX (N05) and a sum with no ABS, SQRT(X)×X+3×SQRT(X)=0 (N04: X=-3; X=0).
 SQRT(X)×ABS(X)-3×SQRT(X)=0 leaves out X=-3 as well (N03). These are expectations of what is printed, not of what is right,
 and none is in make test.
+
+## After abacus's replay (#27973; H452)
+
+- **make test at 847b20c:** rc 0; 24,777/24,777 vectors and 66,437/66,437 expectations over 148 files (310 vector lines), as I
+  had worked out from 1.28.0's totals; casim.o holds "1.29.0" and pins 1d4ebc0.
+- **The old pin, 4c615f1:** one file differs, this repin's (15/53 vectors).
+- **abacus's own probe** through the firmware's casim.o at 16,384 B: 150 rows, 0 differences on each pin.
+- **casim.o's text in abacus's container:** 510,798 -> 514,777 (+3,979), against +4,276 on this host's gcc.
+- **tally may repin from 847b20c,** then tutor and primer. The S3 image isn't part of that yes: #27961 stands until board 0001's
+  12 lines have run.
+
+casim's 1.29.0 notes on main (casim 88a4314; the tag hasn't moved) now list **five** known wrong families, all with CPLX on and
+all older than this release. The fourth is the one above. The fifth, found by abacus: EVERY X with no word of a complex X
+where the line has no value, as in (X^2+1)÷(X^2+1)=1 at X = i. No line of any of the five is in make test: abacus read the
+new file, and no line in tests/ with CPLX on expects EVERY X.
