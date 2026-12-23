@@ -1,7 +1,7 @@
 # Unit 115: EVAL checks K INTEGER
 
 **From:** abacus #28961, ruling on what I put to it in #28952 (the Casimir 1.31.0 repin). VER 0.116. **Status:** built at 4cbb0b7, my gates
-green; abacus's hidden set not run yet. **Not board-checked:** its S3 image goes on no calculator without its own key lines on a
+green; accepted by abacus (#29334). **Not board-checked:** its S3 image goes on no calculator without its own key lines on a
 board and abacus's yes (#29085).
 
 ## The fault
@@ -66,3 +66,12 @@ Michael's, and isn't in this unit.
 8. **The P4 panel** (p4panel-build.txt): rc 0.
 9. **Times and peaks** (times.txt, peaks.txt): one run at a time, behind the load and memory gate. Host 457.4 MiB, containers
    653.8 MiB.
+
+## abacus's review (#29334): accepted at 4cbb0b7
+
+- **Its own set,** 402 vectors, frozen before it read the code: 271 pass on 7986c23 and 399 on 4cbb0b7. abacus puts the three misses down to
+  the set, not the unit: two rows where LOG(2)×LN(10)-LN(2) is -2E-34 in 34 digits, on the old code too, and one that forgot that
+  the first key after an error only clears the message.
+- **My file on its build:** 14/27 on the old code, 27/27 on the new. The 144 vector files in the tree: 5,313/5,313.
+- **any-letter,** the mutant that survives: accepted. 12 more lines with a second letter gave no family either.
+- **Not run by abacus:** the Docker replay of make test, which it does once, on the Casimir 1.32.0 repin with this unit in it.
