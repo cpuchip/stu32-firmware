@@ -6708,13 +6708,26 @@ static int cas_cond_holds(ab_calc *c, const char *row)
     return r < 0 ? OPS[k].lt : r == 0 ? OPS[k].eq : OPS[k].gt;
 }
 
+/* Unit 115 (abacus #28961): whether the report's row "K INTEGER" (CAS 066; the letter is the row's) stops EVAL on the
+   answer ans: ans holds that letter, and its stored value isn't a real whole number. An answer without the letter
+   doesn't read the row, and any other row is false. */
+static bool cas_int_fails(const ab_calc *c, const char *row, const char *ans)
+{
+    int v[27];
+    if (row[0] < 'A' || row[0] > 'Z' || strcmp(row + 1, " INTEGER") != 0) return false;
+    for (int i = eqn_vars(ans, false, false, AB_MODEL_STU, v) - 1; i >= 0; i--)
+        if (v[i] == row[0] - 'A') return c->var[v[i]].kind != AB_REAL || !abn_is_integer(&c->var[v[i]].re);
+    return false;
+}
+
 /* A key while the report shows (048 rule 5, abacus #5267): down and up step among the rows, wrapping, as a linear
    solution's view (35s p.7-7); C or backspace leaves. Any other key leaves and then acts (false).
    On an answer row (`X=…`; its (MULT k) not part of it), since unit 094 (decision 98, work/094-report-enter.md):
    - ENTER copies the answer's right side into X, as COPY does a selected row (093): 088's rule, a plain decimal a
      number, else an expression; the rows aren't read; the stack lifted as RCL's, and the report closes;
    - EVAL is what ENTER was (048, the 038 repin): the rows checked at the stored letters, the first that fails giving
-     CONDITION FAILS with the cursor on it (the view stays), else the right side's value through the core's own
+     CONDITION FAILS with the cursor on it (the view stays; since unit 115 K INTEGER is one, for an answer with K), else
+     the right side's value through the core's own
      evaluation (STU's parse, the angle mode) into X, and the report closes.
    Either on the status, a note or a condition row (no `=`) does nothing. */
 static bool casrep_key(ab_calc *c, ab_op op, abn_status *st)
@@ -6760,7 +6773,7 @@ static bool casrep_key(ab_calc *c, ab_op op, abn_status *st)
                                                    rows hold, so a row that fails at the stored values places nothing:
                                                    CONDITION FAILS, the cursor on that row (the view stays) */
             char cond[AB_EQN_LEN];
-            if (ab_cas_row(c, k, cond, sizeof cond) && cas_cond_holds(c, cond) == 0) {
+            if (ab_cas_row(c, k, cond, sizeof cond) && (cas_cond_holds(c, cond) == 0 || cas_int_fails(c, cond, eq + 1))) {
                 c->cas_row = (int8_t)k;
                 *st = ABN_CAS_CONDITION;
                 return true;

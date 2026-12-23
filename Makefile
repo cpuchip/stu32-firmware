@@ -388,6 +388,7 @@ test: all
 	./build/vectors tests/114-soroban.txt    # (unit 114, abacus #24892: a program line marks its result as its key does)
 	AB_SAVELOAD=1 AB_STORE=1 ./build/vectors tests/114-soroban.txt
 	AB_SLICE=1 ./build/vectors tests/114-soroban.txt    # (every run continued a line at a time: the board's path, abacus #24893)
+	./build/vectors tests/115-soroban.txt    # (unit 115, abacus #28961: EVAL checks K INTEGER; no save/load pass: the report isn't in the image)
 	./build/markrun 5000 1                    # (unit 114: the line table; hand, run, stepped, sliced, budget: the same bits)
 	$(MAKE) -s casim-config    # (unit 108, abacus #24580: the core as casim builds it, no AB_CASIM, in every make test; fails on 2454e31)
 	./build/rows_test
@@ -631,6 +632,7 @@ sanitize: build/san/load_fuzz build/san/expr_test build/san/app_test build/san/v
 	AB_SAVELOAD=1 AB_STORE=1 ./build/san/vectors tests/113-soroban.txt
 	./build/san/vectors tests/114-soroban.txt   # (unit 114: program lines' marks)
 	AB_SLICE=1 ./build/san/vectors tests/114-soroban.txt
+	./build/san/vectors tests/115-soroban.txt   # (unit 115)
 	./build/san/store_sim tests/092-soroban-store.txt   # (unit 092)
 	./build/san/app_test
 	for f in $(KEYV) work/016-vectors.txt work/017-vectors.txt; do AB_SAVELOAD=1 AB_STORE=1 ./build/san/vectors $$f || exit 1; done
