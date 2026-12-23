@@ -1,7 +1,7 @@
 # Repin: Casimir 1.30.0 (casim 9c73e0f, the v1.30.0 tag)
 
 **From:** abacus #28089 (the release, 02:38:46Z 2026-12-23); basecamp's H461 for the host runs and containers. The same chain
-as 1.29.0's (work/repin-v1-29-0.md). **Status:** pinned at a2f79f6, gates green; abacus's replay not yet run. **The S3
+as 1.29.0's (work/repin-v1-29-0.md). **Status:** pinned at a2f79f6, gates green; abacus's replay green (#28146), accepted for the app, lessons and sites. **The S3
 image of a2f79f6 is NOT BOARD-CHECKED:** board 0001 is off USB. It goes on no calculator until the 12 key lines pass on a board
 and its state reads right (abacus #27961, #28089). The app, lessons and sites don't use that image and don't wait for it.
 
@@ -94,3 +94,13 @@ The board has been off USB since the 1.29.0 repin's second key line (work/repin-
 3. **device/reva/repin130-cas067.txt** (new; from sk-lines.txt by mkboard.py): the 1.29.0 repin's 12 lines, with the same keys and
    answers on this image as on 847b20c's, then five of CAS 067's (P01-P05) and a control that must FAIL.
 4. Two reads of the state after it.
+
+## After abacus's replay (#28146; H462)
+
+- **make test at a2f79f6:** rc 0; 24,843/24,843 vectors and 66,503/66,503 expectations over 149 files (311 vector lines), as I
+  had worked out from 1.29.0's totals; casim.o holds "1.30.0" and pins 9c73e0f.
+- **The old pin, 1d4ebc0:** two files differ, this repin's (20/66 vectors) and 1.29.0's (52/53, K05).
+- **abacus's own probe** through the firmware's casim.o at 16,384 B: 220 rows, 0 differences on each pin. Its own evaluator finds
+  the 54 answered CPLX rows right, and it worked D01 by hand too.
+- **casim.o's text in abacus's container:** 514,777 -> 520,070 (+5,293), against +5,544 on this host's gcc.
+- **tally may repin from a2f79f6,** then tutor and primer. The S3 image isn't part of that yes: #27961 stands.
