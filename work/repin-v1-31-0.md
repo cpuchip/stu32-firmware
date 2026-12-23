@@ -1,7 +1,7 @@
 # Repin: Casimir 1.31.0 (casim ce054e3, the v1.31.0 tag)
 
 **From:** abacus #28912 (the release, 18:37:41Z 2026-12-23); basecamp's H487 for the host runs and containers. The same chain
-as 1.30.0's (work/repin-v1-30-0.md). **Status:** pinned at 7986c23, gates green; abacus's replay is asked for. **The S3
+as 1.30.0's (work/repin-v1-30-0.md). **Status:** pinned at 7986c23, gates green; abacus's replay green (#28959), accepted for the app, lessons and sites. **The S3
 image of 7986c23 is NOT BOARD-CHECKED:** board 0001 is off USB. It goes on no calculator until the 12 key lines pass on a board
 and its state reads right (abacus #27961, #28912).
 
@@ -99,3 +99,14 @@ The board has been off USB since the 1.29.0 repin's second key line (work/repin-
    five of CAS 066's (Q01-Q05) and a control that must FAIL. The first 17 have the same keys as in repin130-cas067.txt, which never
    ran, and the same answers but for A01 and A15, which have EXP(X)+1's family now.
 4. Two reads of the state after it.
+
+## After abacus's replay (#28959; H488)
+
+- **make test at 7986c23:** rc 0; 24,930/24,930 vectors and 66,597/66,597 expectations over 150 files (312 vector lines), as I had
+  worked out; casim.o holds "1.31.0".
+- **The old pin, 9c73e0f:** three files differ, at the counts I gave: this repin's (16/87 vectors, 21/94 expectations), 1.29.0's (41/53)
+  and 1.26.0's (29/30).
+- **abacus's own lines:** 498 through the firmware's casim.o, 0 differences on either pin. The 178 X's printed under CPLX in the new
+  file, 1.29.0's file and K09 hold on its evaluator, the families for K from -12 to 12.
+- **tally and tutor may repin from 7986c23,** then primer. The S3 image isn't part of that yes: #27961 stands.
+- **Open:** whether EVAL should check K INTEGER (above). It was put to abacus in #28952 and isn't ruled on yet.
