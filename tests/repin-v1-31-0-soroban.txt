@@ -1,0 +1,100 @@
+# The Casimir 1.31.0 repin (CASIM_PIN ce054e3, the v1.31.0 tag 4b82fe5; abacus #28912). CAS 066 and its three fixes, with
+# CPLX on only: an EXP, ALOG or b^X equation gives all its complex answers, as families with a whole number K, and a last
+# row K INTEGER, which isn't an X (A); a typed condition holds for every K, or the line is refused (B); EXP(q×LN(X)) is
+# read as X^q (C); a root, LN or LOG of X inside an EXP or ABS is refused (D); a complex X past π beside a root of an EXP is
+# counted left (E). S: the report's rows, ENTER, EVAL and STEPS on a family. Without CPLX nothing moves (K10-K15).
+# A row with K stands for infinitely many X. EVAL uses the stored K, so with a K that isn't whole its number is no answer,
+# and nothing says so (abacus #28912): no line here has such a K.
+# Expected texts are casim's at the pin (work/066*-examples.txt by line, or work/release-1.31.0.md); each was checked by hand
+# or by count here (work/repin-v1-31-0.md). The calculator's arena is 16,384 B.
+# Some shapes still list real answers only, unsaid (an exponent not of degree 1, an EXP inside another function, an ABS that
+# isn't 0; the notes have the table). No line here is one of those. That is why some of 066-examples' lines aren't here.
+# On 9c73e0f the A, B, C, D and E lines fail, and S02-S12; S01 and K01-K15 are as at 1.30.0 and pass on both pins.
+# ID | description | keys | expected
+A01 | CPLX on: t = 1: the real answer is K = 0 (066-examples:9) | STU RAD CASCPLX EQ:EXP(X)=1 CASSOLVE:X | %CASREP=SOLVED:_X=2×K×π×0i1;_K_INTEGER
+A02 | CPLX on: the notes' first line (066-examples:10) | STU RAD CASCPLX EQ:EXP(X)=2 CASSOLVE:X | %CASREP=SOLVED:_X=LN(2)+2×K×π×0i1;_K_INTEGER
+A03 | CPLX on: t below 0: π in the angle (066-examples:12) | STU RAD CASCPLX EQ:EXP(X)=-2 CASSOLVE:X | %CASREP=SOLVED:_X=LN(2)+(π+2×K×π)×0i1;_K_INTEGER
+A04 | CPLX on: 1.30.0's NO SOLUTION was false (066-examples:13) | STU RAD CASCPLX EQ:EXP(X)=-1 CASSOLVE:X | %CASREP=SOLVED:_X=(π+2×K×π)×0i1;_K_INTEGER
+A05 | CPLX on: an exponent a×X+b: the step is π (066-examples:15) | STU RAD CASCPLX EQ:EXP(2×X+1)=3 CASSOLVE:X | %CASREP=SOLVED:_X=LN(3)÷2-1÷2+K×π×0i1;_K_INTEGER
+A06 | CPLX on: a base power: the step is 2π÷LN(2) (066-examples:16) | STU RAD CASCPLX EQ:2^X=8 CASSOLVE:X | %CASREP=SOLVED:_X=3+2×K×π÷LN(2)×0i1;_K_INTEGER
+A07 | CPLX on: ALOG (066-examples:17) | STU RAD CASCPLX EQ:ALOG(X)=100 CASSOLVE:X | %CASREP=SOLVED:_X=2+2×K×π÷LN(10)×0i1;_K_INTEGER
+A08 | CPLX on: a base power below 0 (066-examples:18) | STU RAD CASCPLX EQ:2^X=-8 CASSOLVE:X | %CASREP=SOLVED:_X=3+(2×K×π÷LN(2)+π÷LN(2))×0i1;_K_INTEGER
+A09 | CPLX on: a base below 1 (066-examples:19) | STU RAD CASCPLX EQ:(1÷2)^X=8 CASSOLVE:X | %CASREP=SOLVED:_X=-3+2×K×π÷LN(2)×0i1;_K_INTEGER
+A10 | CPLX on: the exponent -X (066-examples:20) | STU RAD CASCPLX EQ:EXP(-X)=-1 CASSOLVE:X | %CASREP=SOLVED:_X=(π+2×K×π)×0i1;_K_INTEGER
+A11 | CPLX on: the step has no π (066-examples:21) | STU RAD CASCPLX EQ:EXP(π×X)=-1 CASSOLVE:X | %CASREP=SOLVED:_X=(2×K+1)×0i1;_K_INTEGER
+A12 | CPLX on: solved for K, so the letter is N (066-examples:23) | STU RAD CASCPLX EQ:EXP(K)=2 CASSOLVE:K | %CASREP=SOLVED:_K=LN(2)+2×N×π×0i1;_N_INTEGER
+A13 | CPLX on: a quadratic in EXP(X): two families (066-examples:29) | STU RAD CASCPLX EQ:EXP(2×X)-3×EXP(X)+2=0 CASSOLVE:X | %CASREP=SOLVED:_X=2×K×π×0i1;_X=LN(2)+2×K×π×0i1;_K_INTEGER
+A14 | CPLX on: a complex t: LN(1-2i) kept (066-examples:31) | STU RAD CASCPLX EQ:EXP(2×X)-2×EXP(X)+5=0 CASSOLVE:X | %CASREP=SOLVED:_X=LN(1-2×0i1)+2×K×π×0i1;_X=LN(1+2×0i1)+2×K×π×0i1;_K_INTEGER
+A15 | CPLX on: the same in EXP(-X) (066-examples:33) | STU RAD CASCPLX EQ:EXP(-2×X)-2×EXP(-X)+5=0 CASSOLVE:X | %CASREP=SOLVED:_X=-LN(1+2×0i1)+2×K×π×0i1;_X=-LN(1-2×0i1)+2×K×π×0i1;_K_INTEGER
+A16 | CPLX on: the longest rows here (066-examples:34) | STU RAD CASCPLX EQ:ALOG(2×X)-2×ALOG(X)+3=0 CASSOLVE:X | %CASREP=SOLVED:_X=LN(1-SQRT(2)×0i1)÷LN(10)+2×K×π÷LN(10)×0i1;_X=LN(1+SQRT(2)×0i1)÷LN(10)+2×K×π÷LN(10)×0i1;_K_INTEGER
+A17 | CPLX on: in DEG: the angle stays in radians (066-examples:75) | STU DEG CASCPLX EQ:EXP(X)^2+2×EXP(X)+3=0 CASSOLVE:X | %CASREP=SOLVED:_X=LN(-1-SQRT(2)×0i1)+2×K×π×0i1;_X=LN(-1+SQRT(2)×0i1)+2×K×π×0i1;_K_INTEGER
+A18 | CPLX on: beside a real root (066-examples:42) | STU RAD CASCPLX EQ:(EXP(X)-2)×(X-1)=0 CASSOLVE:X | %CASREP=SOLVED:_X=LN(2)+2×K×π×0i1;_X=1;_K_INTEGER
+A19 | CPLX on: X=0 is inside the family, one row (066-examples:46) | STU RAD CASCPLX EQ:(EXP(X)-1)×X=0 CASSOLVE:X | %CASREP=SOLVED:_X=2×K×π×0i1;_K_INTEGER
+A20 | CPLX on: two families (066-examples:49) | STU RAD CASCPLX EQ:(EXP(X)-1)×(EXP(2×X)+1)=0 CASSOLVE:X | %CASREP=SOLVED:_X=2×K×π×0i1;_X=(π÷2+K×π)×0i1;_K_INTEGER
+A21 | CPLX on: two families that share X=0 (066-examples:50) | STU RAD CASCPLX EQ:(EXP(2×X)-1)×(EXP(3×X)-1)=0 CASSOLVE:X | %CASREP=SOLVED:_X=2×K×π÷3×0i1;_X=K×π×0i1;_K_INTEGER
+A22 | CPLX on: two bases (066-examples:52) | STU RAD CASCPLX EQ:(2^X-1)×(EXP(X)-1)=0 CASSOLVE:X | %CASREP=SOLVED:_X=2×K×π×0i1;_X=2×K×π÷LN(2)×0i1;_K_INTEGER
+A23 | CPLX on: beside LN (066-examples:55) | STU RAD CASCPLX EQ:(EXP(X)-2)×(LN(X)-1)=0 CASSOLVE:X | %CASREP=SOLVED:_X=LN(2)+2×K×π×0i1;_X=EXP(1);_K_INTEGER
+A24 | CPLX on: among four real roots, by real part (066-examples:56) | STU RAD CASCPLX EQ:(EXP(X)-2)×(X^4-10×X^2+1)=0 CASSOLVE:X | %CASREP=SOLVED:_X=-SQRT(2)-SQRT(3);_X=SQRT(2)-SQRT(3);_X=-SQRT(2)+SQRT(3);_X=LN(2)+2×K×π×0i1;_X=SQRT(2)+SQRT(3);_K_INTEGER
+A25 | CPLX on: K INTEGER on a PARTIAL line (066-examples:57) | STU RAD CASCPLX EQ:(EXP(X)-2)×(X^4+1)=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_4_LEFT:_X=LN(2)+2×K×π×0i1;_K_INTEGER
+A26 | CPLX on: LN(X) has a value at every X of the family (066-examples:58) | STU RAD CASCPLX EQ:(EXP(X)+1)×LN(X)=0 CASSOLVE:X | %CASREP=SOLVED:_X=(π+2×K×π)×0i1;_X=1;_K_INTEGER
+A27 | CPLX on: beside SQRT (066-examples:104) | STU RAD CASCPLX EQ:(EXP(X)-2)×SQRT(X)=0 CASSOLVE:X | %CASREP=SOLVED:_X=0;_X=LN(2)+2×K×π×0i1;_K_INTEGER
+B01 | CPLX on: X is never 0 there (066-examples:65) | STU RAD CASCPLX EQ:(EXP(X)-2)÷X=0 CASSOLVE:X | %CASREP=SOLVED:_X=LN(2)+2×K×π×0i1;_K_INTEGER
+B02 | CPLX on: refused: the divisor is 0 at K=0 (066-examples:66) | STU RAD CASCPLX EQ:(EXP(X)-1)÷X=0 CASSOLVE:X | ERR %ERR=CAS_NOT_POLY
+B03 | CPLX on: the divisor is 0 at no K (066-examples:68) | STU RAD CASCPLX EQ:(EXP(X)-1)÷(X^2-X-2)=0 CASSOLVE:X | %CASREP=SOLVED:_X=2×K×π×0i1;_K_INTEGER
+B04 | CPLX on: the same with a base power (066-examples:69) | STU RAD CASCPLX EQ:(2^X-8)÷(X^2+2)=0 CASSOLVE:X | %CASREP=SOLVED:_X=3+2×K×π÷LN(2)×0i1;_K_INTEGER
+B05 | CPLX on: refused: LN(0) at K=0 (066-examples:70) | STU RAD CASCPLX EQ:(EXP(X)-1)×LN(X)=0 CASSOLVE:X | ERR %ERR=CAS_NOT_POLY
+B06 | CPLX on: refused: 0÷0 at every other X (066-examples:71) | STU RAD CASCPLX EQ:(EXP(2×X)-1)÷(EXP(X)-1)=0 CASSOLVE:X | ERR %ERR=CAS_NOT_POLY
+B07 | CPLX on: EXP(2πi) is 1 (066-examples:73) | STU RAD CASCPLX EQ:(X^2+4)÷(EXP(π×X)-1)=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+B08 | CPLX on: the same in DEG (066-examples:74) | STU DEG CASCPLX EQ:(X^2+4)÷(EXP(π×X)-1)=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+B09 | CPLX on: a base power that is 1 at ±i (066-examples:77) | STU RAD CASCPLX EQ:(X^2+1)÷(2^(2×π×X÷LN(2))-1)=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+B10 | CPLX on: and one that isn't (066-examples:78) | STU RAD CASCPLX EQ:(X^2+1)÷(2^(2×π×X)-1)=0 CASSOLVE:X | %CASREP=SOLVED:_X=-0i1;_X=0i1
+B11 | CPLX on: weaker: refused, as it isn't decided for every K (066-examples:80) | STU RAD CASCPLX EQ:(2^X-π)÷(EXP(X)-1)=0 CASSOLVE:X | ERR %ERR=CAS_NOT_POLY
+B12 | CPLX on: weaker: refused, and X=-1 is lost (066-examples:82) | STU RAD CASCPLX EQ:(EXP(X+1)-1)÷(LN(X)-1)=0 CASSOLVE:X | ERR %ERR=CAS_NOT_POLY
+C01 | CPLX on: read as X^2 (066-examples:108) | STU RAD CASCPLX EQ:EXP(2×LN(X))=4 CASSOLVE:X | %CASREP=SOLVED:_X=-2;_X=2
+C02 | CPLX on: the same with ALOG and LOG (066-examples:111) | STU RAD CASCPLX EQ:ALOG(2×LOG(X))=4 CASSOLVE:X | %CASREP=SOLVED:_X=-2;_X=2
+C03 | CPLX on: read as X^3 (066-examples:123) | STU RAD CASCPLX EQ:EXP(3×LN(X))=8 CASSOLVE:X | %CASREP=SOLVED:_X=2;_X=-1-SQRT(3)×0i1;_X=-1+SQRT(3)×0i1
+C04 | CPLX on: the inside first: SQRT(X^2) (066c-examples:13) | STU RAD CASCPLX EQ:SQRT(EXP(2×LN(X)))=3 CASSOLVE:X | %CASREP=SOLVED:_X=-3;_X=3
+C05 | CPLX on: SQRT((X-1)^2) is 1-X here (066c-examples:9) | STU RAD CASCPLX EQ:SQRT(EXP(2×LN(X-1)))=X CASSOLVE:X | %CASREP=SOLVED:_X=1÷2
+C06 | CPLX on: at i it is SQRT(-1) = i, at -i too (066c-examples:10) | STU RAD CASCPLX EQ:SQRT(EXP(-2×LN(X)))=X CASSOLVE:X | %CASREP=SOLVED:_X=1;_X=0i1
+C07 | CPLX on: SQRT(X) = 1±2i (066-examples:116) | STU RAD CASCPLX EQ:EXP(LN(X)÷2)^2-2×EXP(LN(X)÷2)+5=0 CASSOLVE:X | %CASREP=SOLVED:_X=-3-4×0i1;_X=-3+4×0i1
+C08 | CPLX on: refused: 1.30.0 let a false X=-1 through (the notes) | STU RAD CASCPLX EQ:(X+1)÷LN(EXP(2×LN(X)))=0 CASSOLVE:X | ERR %ERR=CAS_NOT_POLY
+D01 | CPLX on: refused: X=-4×π^2 solves it too (the notes) | STU RAD CASCPLX EQ:EXP(SQRT(X))=1 CASSOLVE:X | ERR %ERR=CAS_NOT_POLY
+D02 | CPLX on: refused: X=-4 solves it too (066b-examples:7) | STU RAD CASCPLX EQ:ABS(SQRT(X))=2 CASSOLVE:X | ERR %ERR=CAS_NOT_POLY
+D03 | CPLX on: refused: two X below 0 solve it too (066b-examples:8) | STU RAD CASCPLX EQ:ABS(LN(X))=4 CASSOLVE:X | ERR %ERR=CAS_NOT_POLY
+D04 | CPLX on: refused: X=-EXP(1) solves it too (066c-examples:24) | STU RAD CASCPLX EQ:LN(EXP(2×LN(X)))=2 CASSOLVE:X | ERR %ERR=CAS_NOT_POLY
+D05 | CPLX on: refused: X^2 = πi solves it (066-examples:93) | STU RAD CASCPLX EQ:EXP(X^2)=-1 CASSOLVE:X | ERR %ERR=CAS_NOT_POLY
+D06 | CPLX on: weaker: refused, a right real answer lost (066-examples:117) | STU RAD CASCPLX EQ:EXP(SQRT(X))=2 CASSOLVE:X | ERR %ERR=CAS_NOT_POLY
+D07 | CPLX on: weaker: the same with LN (the notes) | STU RAD CASCPLX EQ:2^LN(X)=2 CASSOLVE:X | ERR %ERR=CAS_NOT_POLY
+D08 | CPLX on: weaker: the same with ABS (066b-examples:17) | STU RAD CASCPLX EQ:ABS(SQRT(X^2+1))=2 CASSOLVE:X | ERR %ERR=CAS_NOT_POLY
+D09 | CPLX on: weaker: LN in an ABS (the notes) | STU RAD CASCPLX EQ:ABS(LN(X)-1)=1 CASSOLVE:X | ERR %ERR=CAS_NOT_POLY
+D10 | CPLX on: weaker: refused, though it is never 0 (066-examples:96) | STU RAD CASCPLX EQ:SQRT(EXP(X))+1=0 CASSOLVE:X | ERR %ERR=CAS_NOT_POLY
+E01 | CPLX on: 1.30.0 printed two false X past π (066d-examples:16) | STU RAD CASCPLX EQ:X^2×EXP(X÷2)+40×SQRT(EXP(X))=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_2_LEFT
+E02 | CPLX on: weaker: the same two are right here, and counted left (066d-examples:19) | STU RAD CASCPLX EQ:(X^2+40)×SQRT(EXP(X))=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_2_LEFT
+E03 | CPLX on: nothing merged: both printed (066d-examples:22) | STU RAD CASCPLX EQ:(X^2+40)÷LN(EXP(X)+1)=0 CASSOLVE:X | %CASREP=SOLVED:_X=-2×SQRT(10)×0i1;_X=2×SQRT(10)×0i1
+S01 | CPLX on: the status row alone | STU RAD CASCPLX EQ:EXP(X)=2 CASSOLVE:X | %CASROW=SOLVED
+S02 | CPLX on: the family's row, whole on X's line | STU RAD CASCPLX EQ:EXP(X)=2 CASSOLVE:X SST | %CASROW=X=LN(2)+2×K×π×0i1
+S03 | CPLX on: K INTEGER is the last row: BST from the status | STU RAD CASCPLX EQ:EXP(X)=2 CASSOLVE:X BST | %CASROW=K_INTEGER
+S04 | CPLX on: three rows, so three SST are back on the status | STU RAD CASCPLX EQ:EXP(X)=2 CASSOLVE:X SST SST SST | %CASROW=SOLVED
+S05 | CPLX on: ENTER on K INTEGER does nothing: X as it was, the report open | STU RAD CASCPLX 7 ENTER EQ:EXP(X)=2 CASSOLVE:X BST ENTER | X=7 %CASROW=K_INTEGER
+S06 | CPLX on: EVAL on K INTEGER does nothing | STU RAD CASCPLX 7 ENTER EQ:EXP(X)=2 CASSOLVE:X BST CASEVAL | X=7 %CASROW=K_INTEGER
+S07 | CPLX on: ENTER on the family copies it, K and all | STU RAD CASCPLX EQ:EXP(X)=2 CASSOLVE:X SST ENTER | %XEXPR=LN(2)+2×K×π×0i1 %CASREP=none
+S08 | CPLX on: EVAL with K stored as 0: the real answer | STU RAD CASCPLX 0 STO:K CLX EQ:EXP(X)=2 CASSOLVE:X SST CASEVAL | X^0.6931471805599453094172321214581766i0 %CASREP=none
+S09 | CPLX on: EVAL with K stored as 1: the next X up, LN(2)+2πi | STU RAD CASCPLX 1 STO:K CLX EQ:EXP(X)=2 CASSOLVE:X SST CASEVAL | X^0.6931471805599453094172321214581766i6.283185307179586476925286766559006 %CASREP=none
+S10 | CPLX on: STEPS on the family: UNSUPPORTED, the report still open | STU RAD CASCPLX EQ:EXP(X)=2 CASSOLVE:X CASSTEPS | ERR %ERRMSG=UNSUPPORTED %STEPSON=0 %CASREP=SOLVED:_X=LN(2)+2×K×π×0i1;_K_INTEGER
+S11 | CPLX on: solved for K, the last row is N INTEGER | STU RAD CASCPLX EQ:EXP(K)=2 CASSOLVE:K BST | %CASROW=N_INTEGER
+S12 | CPLX on: K INTEGER follows the rows of a PARTIAL line | STU RAD CASCPLX EQ:(EXP(X)-2)×(X^4+1)=0 CASSOLVE:X BST | %CASROW=K_INTEGER
+K01 | CPLX on: never 0 (066-examples:106) | STU RAD CASCPLX EQ:EXP(X)=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+K02 | CPLX on: no family, so no K row (066-examples:45) | STU RAD CASCPLX EQ:EXP(X)×(X^2+1)=0 CASSOLVE:X | %CASREP=SOLVED:_X=-0i1;_X=0i1
+K03 | CPLX on: a divisor EXP(X) is never 0 (066d-examples:21) | STU RAD CASCPLX EQ:(X^2+40)÷EXP(X)=0 CASSOLVE:X | %CASREP=SOLVED:_X=-2×SQRT(10)×0i1;_X=2×SQRT(10)×0i1
+K04 | CPLX on: ABS(u)=0 stays (066b-examples:21) | STU RAD CASCPLX EQ:ABS(SQRT(X)-1)=0 CASSOLVE:X | %CASREP=SOLVED:_X=1
+K05 | CPLX on: never below 0 (066b-examples:23) | STU RAD CASCPLX EQ:ABS(SQRT(X))=-1 CASSOLVE:X | %CASREP=NO_SOLUTION
+K06 | CPLX on: what C04 is read as (066c-examples:14) | STU RAD CASCPLX EQ:SQRT(X^2)=3 CASSOLVE:X | %CASREP=SOLVED:_X=-3;_X=3
+K07 | CPLX on: an EXP is never 0 (066-examples:114) | STU RAD CASCPLX EQ:EXP(SQRT(X))×(X-4)=0 CASSOLVE:X | %CASREP=SOLVED:_X=4
+K08 | CPLX on: SQRT(X) = 2 (066-examples:124) | STU RAD CASCPLX EQ:EXP(LN(X)÷2)=2 CASSOLVE:X | %CASREP=SOLVED:_X=4
+K09 | CPLX on: SQRT(X) is never -2 (066-examples:112) | STU RAD CASCPLX EQ:EXP(LN(X)÷2)=-2 CASSOLVE:X | %CASREP=NO_SOLUTION
+K10 | without CPLX, A02's line (066-examples:11) | STU RAD EQ:EXP(X)=2 CASSOLVE:X | %CASREP=SOLVED:_X=LN(2)
+K11 | without CPLX, A04's line (066-examples:14) | STU RAD EQ:EXP(X)=-1 CASSOLVE:X | %CASREP=NO_SOLUTION
+K12 | without CPLX, D02's line (066b-examples:30) | STU RAD EQ:ABS(SQRT(X))=2 CASSOLVE:X | %CASREP=SOLVED:_X=4
+K13 | without CPLX, D06's line (066-examples:118) | STU RAD EQ:EXP(SQRT(X))=2 CASSOLVE:X | %CASREP=SOLVED:_X=LN(2)^2
+K14 | without CPLX, B11's line (066-examples:81) | STU RAD EQ:(2^X-π)÷(EXP(X)-1)=0 CASSOLVE:X | %CASREP=SOLVED:_X=LN(π)÷LN(2)
+K15 | without CPLX, C04's line (066c-examples:39) | STU RAD EQ:SQRT(EXP(2×LN(X)))=3 CASSOLVE:X | %CASREP=SOLVED:_X=3

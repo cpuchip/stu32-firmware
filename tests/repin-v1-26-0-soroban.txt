@@ -6,9 +6,8 @@
 # pin (work/061-examples.txt and work/062-examples.txt, cited by line), each checked by hand here
 # (work/repin-v1-26-0.md). The calculator's arena is 16,384 B, so 061's rows that name --arena 16384 run as written.
 # The census (make -i test on the new pin before this file) moved only 1.25.0's K05 and 1.24.0's Y02, each amended.
-# A01-A07 and B01-B12 fail on c0d12c8; K01-K11 are as at 1.25.0 and pass on both pins.
-# NOT A RIGHT ANSWER: K09. X=2πi÷3 solves it, and casim says NO SOLUTION, as an EXP's complex X aren't searched (casim's 1.30.0
-# notes, "Still wrong under the complex bit"). The line holds what casim prints, to show a change. Don't copy it.
+# A01-A07 and B01-B12 fail on c0d12c8; K01-K11 are as at 1.25.0 and pass on both pins (K09 moved
+# at 1.31.0: until then NO SOLUTION, which was false).
 # ID | description | keys | expected
 A01 | t^3+t+1, its one real root near -0.68 (061-examples:16) | STU RAD EQ:EXP(3×X)+EXP(X)+1=0 CASSOLVE:X | %CASREP=NO_SOLUTION %CASROW=NO_SOLUTION
 A02 | degree 5 (061-examples:17) | STU RAD EQ:EXP(5×X)+EXP(3×X)+2×EXP(X)+3=0 CASSOLVE:X | %CASREP=NO_SOLUTION
@@ -37,6 +36,6 @@ K05 | a kernel t = LN(X) is not 061's (061-examples:36) | STU RAD EQ:LN(X)^3+LN(
 K06 | CPLX off: B01's line as at 1.25.0 (062-examples:61) | STU RAD EQ:LN(X^2+1)=LN(X) CASSOLVE:X | %CASREP=NO_SOLUTION
 K07 | CPLX off: B10's line, the real root only (062-examples:62) | STU RAD EQ:LN(X)=LN(X^2-2) CASSOLVE:X | %CASREP=SOLVED:_X=2
 K08 | CPLX on: a SQRT equal to a negative number (062-examples:33) | STU RAD CASCPLX EQ:SQRT(X^2+X+4)=-1 CASSOLVE:X | %CASREP=NO_SOLUTION
-K09 | CPLX on: an exponential stays real (062-examples:66) | STU RAD CASCPLX EQ:EXP(2×X)+EXP(X)+1=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+K09 | CPLX on: an exponential stays real (062-examples:66). Amended by the Casimir 1.31.0 repin (CAS 066, work/repin-v1-31-0.md); until then NO SOLUTION | STU RAD CASCPLX EQ:EXP(2×X)+EXP(X)+1=0 CASSOLVE:X | %CASREP=SOLVED:_X=(-2×π÷3+2×K×π)×0i1;_X=(2×π÷3+2×K×π)×0i1;_K_INTEGER
 K10 | CPLX on: real roots only, as before (062-examples:31) | STU RAD CASCPLX EQ:LOG(X)+LOG(X+3)=1 CASSOLVE:X | %CASREP=SOLVED:_X=2
 K11 | (t+1)^3, a triple root at -1: NO SOLUTION at 1.25.0 too, as casim notes (061-examples:25, its header lines 10-12) | STU RAD EQ:EXP(3×X)+3×EXP(2×X)+3×EXP(X)+1=0 CASSOLVE:X | %CASREP=NO_SOLUTION

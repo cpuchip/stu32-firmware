@@ -6,7 +6,7 @@
 # but D01's, which is worked by hand; each was checked by hand here (work/repin-v1-30-0.md). The calculator's arena is 16,384 B.
 # With CPLX on casim still leaves out, unsaid, the complex X of an EXP, ALOG or b^X, and of an ABS that isn't 0 (abacus #28089),
 # and a real X below 0 where a root, LN or LOG of X is inside an ABS or EXP (#28104). No line here has such an X. That is
-# why some of 067-examples' lines aren't here.
+# why some of 067-examples' lines aren't here. (1.31.0 gives an EXP's complex X and refuses #28104's lines; no line here moved.)
 # On 1d4ebc0 the A, B, C, D, E and W lines fail, but for C03 and E09; those two and K01-K18 are as at 1.29.0 and pass on both
 # pins.
 # ID | description | keys | expected
