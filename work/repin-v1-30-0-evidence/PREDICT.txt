@@ -1,0 +1,62 @@
+Casimir 1.30.0 repin: the prediction, written 02:41:26Z 2026-12-23, before any build or test at 9c73e0f.
+
+The source change (git diff v1.29.0 v1.30.0 -- src): casim.c (CAS 067) and casim.h's version text. All under the complex bit.
+
+The firmware's existing CPLX lines (every tests/ line with CASCPLX and an EXP, ABS, ALOG, base power, LN, LOG, SQRT,
+root or divisor read; none of them expects EVERY X):
+PREDICTION: the census moves ONE vector line, tests/repin-v1-29-0-soroban.txt K05, (X^2+2)÷(SQRT(ABS(X)-SQRT(2)-2)+X)=0:
+PARTIAL, DEGREE 2 LEFT -> SOLVED: X=SQRT(2)×0i1. By hand: ABS(X) is SQRT(2) at both roots, so the SQRT is SQRT(-2) =
+SQRT(2)i, and the divisor is 2×SQRT(2)i at X=SQRT(2)i and 0 at X=-SQRT(2)i. The new text is right.
+Nothing else moves but the known noise (GAMES_PINS_ID, golden-v1.img's times, the pin and paths).
+
+The new file (tests/repin-v1-30-0-soroban.txt, 66 lines): what 1d4ebc0 prints for the 48 that move (E10, B06 are guesses at a row's
+form; D01 is my own line, worked by hand, never run on casim):
+A01: NO SOLUTION
+A02: NO SOLUTION
+A03: NO SOLUTION
+A04: SOLVED: X=1
+A05: SOLVED: X=-SQRT(2)+SQRT(3); X=SQRT(2)+SQRT(3)
+A06: NO SOLUTION
+A07: NO SOLUTION
+A08: SOLVED: X=SQRT(2)
+A09: NO SOLUTION
+A10: NO SOLUTION
+A11: NO SOLUTION
+A12: SOLVED: X=SQRT(3)
+A13: NO SOLUTION
+B01: EVERY X
+B02: EVERY X
+B03: EVERY X; X≠0; ABS(X)>0
+B04: EVERY X
+B05: EVERY X
+B06: EVERY X; -X×(LN(2)-LN(10)×LOG(2))+1>0
+C01: NO SOLUTION
+C02: NO SOLUTION
+C03: NO SOLUTION
+C04: NO SOLUTION
+C05: NO SOLUTION
+C06: NO SOLUTION
+C07: NO SOLUTION
+C08: NO SOLUTION
+C09: NO SOLUTION
+C10: SOLVED: X=-2×0i1; X=2×0i1
+C11: NO SOLUTION
+C12: NO SOLUTION
+C13: NO SOLUTION
+D01: SOLVED: X=0; X=2
+E01: EVERY X
+E02: EVERY X
+E03: EVERY X
+E04: EVERY X; X≠0
+E05: EVERY X
+E06: EVERY X
+E07: EVERY X; X≠-1; X≠1
+E08: EVERY X; X≠1
+E09: EVERY X
+E10: EVERY X; LN(X^2+1)-1≠0
+E11: EVERY X
+E12: EVERY X
+W01: NO SOLUTION
+W02: EVERY X
+W03: EVERY X
+K01-K18: the same on both pins.

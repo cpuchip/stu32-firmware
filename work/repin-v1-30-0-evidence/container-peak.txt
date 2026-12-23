@@ -1,0 +1,2 @@
+host peaks (summed RSS of the run's session, MiB, every 3 s or so): census 408.8, gates 399.3
+container peak (soroban-repin-*, summed MiB, --memory=2g): 845.4

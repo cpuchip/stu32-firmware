@@ -1,0 +1,6 @@
+9c73e0f:
+<scratch>/repin130/known-wrong.txt: 10/10 vectors, 10/10 expectations
+1d4ebc0 (1.29.0):
+FAIL N01: expected %CASREP=SOLVED:_X=-0i1;_X=0i1, got NO_SOLUTION
+FAIL N03: expected %CASREP=SOLVED:_X=-3;_X=0;_X=3, got SOLVED:_X=0;_X=3
+<scratch>/repin130/known-wrong.txt: 8/10 vectors, 8/10 expectations

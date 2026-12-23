@@ -1,0 +1,4 @@
+FAIL B05: expected %CASREP=EVERY_X, got EVERY_X;_(X^2+1)×(X^2+4)>0
+FAIL C03: expected %CASREP=NO_SOLUTION, got SOLVED:_X=-0i1;_X=0i1
+FAIL E09: expected %CASREP=EVERY_X, got EVERY_X;_EXP(X)+1≠0
+<scratch>/repin130/oldcheck.txt: 45/48 vectors, 45/48 expectations

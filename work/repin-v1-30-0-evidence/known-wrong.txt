@@ -1,0 +1,13 @@
+# What the firmware's keys print with CPLX on for casim's still-wrong kinds in its 1.30.0 notes, and for two rows of
+# 067-examples.txt that leave out X's (N; #28092). Expectations of what is printed, NOT of what is right. Not in make test.
+# ID | description | keys | expected
+F01 | X=πi solves it | STU RAD CASCPLX EQ:EXP(X)=-1 CASSOLVE:X | %CASREP=NO_SOLUTION
+F02 | X=i solves it | STU RAD CASCPLX EQ:EXP(X^2+1)=1 CASSOLVE:X | %CASREP=NO_SOLUTION
+F03 | leaves out LN(2)+2πki | STU RAD CASCPLX EQ:EXP(X)=2 CASSOLVE:X | %CASREP=SOLVED:_X=LN(2)
+F04 | leaves out 3i | STU RAD CASCPLX EQ:ABS(X)=3 CASSOLVE:X | %CASREP=SOLVED:_X=-3;_X=3
+F05 | X=i÷SQRT(2) solves it | STU RAD CASCPLX EQ:ABS(X^2+1)=1÷2 CASSOLVE:X | %CASREP=NO_SOLUTION
+N01 | leaves out X^2 = -1+i and -1-i (1.29.0: NO SOLUTION) | STU RAD CASCPLX EQ:ABS(X^2+1)+(X^2+1)^2=0 CASSOLVE:X | %CASREP=SOLVED:_X=-0i1;_X=0i1
+N02 | leaves out X^2 = -1-4π^2 | STU RAD CASCPLX EQ:EXP(SQRT(X^2+1))-1=0 CASSOLVE:X | %CASREP=SOLVED:_X=-0i1;_X=0i1
+N03 | leaves out 3i, but has X=-3 now (1.29.0: X=0; X=3) | STU RAD CASCPLX EQ:SQRT(X)×ABS(X)-3×SQRT(X)=0 CASSOLVE:X | %CASREP=SOLVED:_X=-3;_X=0;_X=3
+N04 | leaves out -4 (#28104) | STU RAD CASCPLX EQ:ABS(SQRT(X))=2 CASSOLVE:X | %CASREP=SOLVED:_X=4
+N05 | X=-π^2 solves it (#28104) | STU RAD CASCPLX EQ:EXP(SQRT(X))=-1 CASSOLVE:X | %CASREP=NO_SOLUTION

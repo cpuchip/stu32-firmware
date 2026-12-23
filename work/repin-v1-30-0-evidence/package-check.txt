@@ -1,0 +1,11 @@
+abacus_reva-a2f79f6.bin: OK
+abacus_reva-bench-a2f79f6.bin: OK
+bootloader.bin: OK
+partition-table.bin: OK
+abacus_reva.bin: OK
+flash_args: OK
+talk.py: OK
+bringup.txt: OK
+speed.txt: OK
+sdkconfig: OK
+FLASH.md: OK

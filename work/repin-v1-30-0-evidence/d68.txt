@@ -1,0 +1,90 @@
+gen_games: 9 game(s): BABAL (babal at bca20f0), AIM (aim at 5fe8cea), LAND (land at bca20f0), SNAKE (snake at 5947c16), MINES (mines at 7344045), SALVO (salvo at bca20f0), 3720 (rocks at 7686766), MOLES (moles at 7686766), CATCH (catch at 7686766)
+Preparing worktree (detached HEAD a2f79f6)
+HEAD is now at a2f79f6 Repin Casimir 1.30.0 (CAS 067): casim 9c73e0f, the v1.30.0 tag (abacus #28089)
+gen_games: 9 game(s): BABAL (babal at bca20f0), AIM (aim at 5fe8cea), LAND (land at bca20f0), SNAKE (snake at 5947c16), MINES (mines at 7344045), SALVO (salvo at bca20f0), 3720 (rocks at 7686766), MOLES (moles at 7686766), CATCH (catch at 7686766)
+casim 9c73e0fcf656c5e671d28d6aba25a4eb09161689
+
+### standin: 847b20c -> a2f79f6
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,523,360 | 2,526,432 | +3,072 |
+| internal RAM static (DIRAM, of 341,760) | 208,099 | 208,099 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 59,074 | 59,074 | +0 |
+| calc_task's frame (under every deep path's stack), B | 144 | 144 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 958,284 -> 961,274 (+2,990)
+- libesp_driver_i2c.a: 10,069 -> 10,153 (+84)
+- libesp_mm.a: 4,039 -> 4,023 (-16)
+- libesp_partition.a: 1,582 -> 1,594 (+12)
+- libesp_driver_gpio.a: 4,125 -> 4,117 (-8)
+- libhal.a: 16,738 -> 16,730 (-8)
+- libc.a: 85,536 -> 85,532 (-4)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 161,044 -> 161,044 (+0), none changed
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- .literal /opt/esp/tools/xtensa-esp-elf/esp-14.2.0_20241119/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/14.2.0/../../../../xtensa-esp-elf/lib/esp32s3/no-rtti/libc.a(libc_a-locale.o): 16 -> 12 (-4): object not in the build tree
+- .literal.clk_hal_lp_slow_get_freq_hz esp-idf/hal/libhal.a(clk_tree_hal.c.obj): 24 -> 20 (-4): object identical
+- .literal.ensure_partitions_loaded$part$0 esp-idf/esp_partition/libesp_partition.a(partition.c.obj): 56 -> 80 (+24): object identical
+- .literal.esp_mmu_map esp-idf/esp_mm/libesp_mm.a(esp_mmu_map.c.obj): 56 -> 48 (-8): object identical
+- .literal.esp_mmu_map_get_max_consecutive_free_block_size esp-idf/esp_mm/libesp_mm.a(esp_mmu_map.c.obj): 24 -> 16 (-8): object identical
+- .literal.esp_partition_find esp-idf/esp_partition/libesp_partition.a(partition.c.obj): 8 -> 4 (-4): object identical
+- .literal.esp_partition_find_first esp-idf/esp_partition/libesp_partition.a(partition.c.obj): 4 -> 0 (-4): object identical
+- .literal.esp_partition_get esp-idf/esp_partition/libesp_partition.a(partition.c.obj): 16 -> 8 (-8): object identical
+- .literal.esp_partition_next esp-idf/esp_partition/libesp_partition.a(partition.c.obj): 8 -> 20 (+12): object identical
+- .literal.esp_partition_read esp-idf/esp_partition/libesp_partition.a(partition_target.c.obj): 12 -> 8 (-4): object identical
+- .literal.esp_partition_write esp-idf/esp_partition/libesp_partition.a(partition_target.c.obj): 24 -> 20 (-4): object identical
+- .literal.gpio_sleep_pulldown_dis$isra$0 esp-idf/esp_driver_gpio/libesp_driver_gpio.a(gpio.c.obj): 44 -> 36 (-8): object identical
+- .literal.i2c_acquire_bus_handle esp-idf/esp_driver_i2c/libesp_driver_i2c.a(i2c_common.c.obj): 16 -> 32 (+16): object identical
+- .literal.i2c_common_deinit_pins esp-idf/esp_driver_i2c/libesp_driver_i2c.a(i2c_common.c.obj): 12 -> 8 (-4): object identical
+- .literal.i2c_common_set_pins esp-idf/esp_driver_i2c/libesp_driver_i2c.a(i2c_common.c.obj): 28 -> 32 (+4): object identical
+- .literal.i2c_hal_master_init esp-idf/hal/libhal.a(i2c_hal.c.obj): 16 -> 12 (-4): object identical
+- .literal.i2c_master_bus_add_device esp-idf/esp_driver_i2c/libesp_driver_i2c.a(i2c_master.c.obj): 32 -> 40 (+8): object identical
+- .literal.i2c_master_bus_rm_device esp-idf/esp_driver_i2c/libesp_driver_i2c.a(i2c_master.c.obj): 12 -> 16 (+4): object identical
+- .literal.i2c_master_multi_buffer_transmit esp-idf/esp_driver_i2c/libesp_driver_i2c.a(i2c_master.c.obj): 28 -> 36 (+8): object identical
+- .literal.i2c_master_transmit_receive esp-idf/esp_driver_i2c/libesp_driver_i2c.a(i2c_master.c.obj): 8 -> 32 (+24): object identical
+- .literal.i2c_new_master_bus esp-idf/esp_driver_i2c/libesp_driver_i2c.a(i2c_master.c.obj): 104 -> 128 (+24): object identical
+- .literal.i2c_release_bus_handle esp-idf/esp_driver_i2c/libesp_driver_i2c.a(i2c_common.c.obj): 24 -> 40 (+16): object identical
+- .literal.mines_init esp-idf/main/libmain.a(mines_logic.c.obj): 8 -> 12 (+4): object identical
+- .literal.s_i2c_asynchronous_transaction esp-idf/esp_driver_i2c/libesp_driver_i2c.a(i2c_master.c.obj): 24 -> 28 (+4): object identical
+- .literal.s_i2c_bus_handle_acquire esp-idf/esp_driver_i2c/libesp_driver_i2c.a(i2c_common.c.obj): 28 -> 8 (-20): object identical
+- .literal.salvo_init esp-idf/main/libmain.a(salvo_logic.c.obj): 4 -> 0 (-4): object identical
+- .literal.salvo_step$part$0 esp-idf/main/libmain.a(salvo_logic.c.obj): 16 -> 20 (+4): object identical
+
+(188 moved lines of the changed sources, 0001-repin129-cas.log, 0001-repin129-own.log, CASIM_PIN, Makefile, PREDICT.txt, app-flash.txt, base-test.txt, cas-run.txt, casim.c, census.txt, clang-check.txt, container-peak.txt, container-times.txt, d68.txt, files-diff.txt, host-casim-o.txt, known-wrong-run.txt, known-wrong.txt, make-test.txt, mkboard.py, new-run.txt, old-pin-run.txt, own-run.txt, p4panel-build.txt, package-check.txt, package.txt, plant-run.txt, plant.txt, repin-v1-26-0-soroban.txt, repin-v1-29-0-soroban.txt, repin-v1-29-0.md, repin-v1-30-0-soroban.txt, repin129-cas065.txt, sk-lines.txt, state-reads.txt, usb-drop.txt, not listed)
+
+### reva: 847b20c -> a2f79f6
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,454,080 | 2,457,152 | +3,072 |
+| internal RAM static (DIRAM, of 341,760) | 215,742 | 215,742 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 78,086 | 78,086 | +0 |
+| calc_task's frame (under every deep path's stack), B | 128 | 128 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 902,489 -> 905,511 (+3,022)
+- libulp.a: 398 -> 406 (+8)
+- libesp_hw_support.a: 40,225 -> 40,229 (+4)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 133,705 -> 133,705 (+0), none changed
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- .literal.__bid128_sin /project/build/intel-esp32s3/libbid.a(bid128_sin.o): 20 -> 32 (+12): object identical
+- .literal.__bid128_tan /project/build/intel-esp32s3/libbid.a(bid128_tan.o): 24 -> 12 (-12): object identical
+- .literal.draw_text_width esp-idf/main/libmain.a(draw.c.obj): 4 -> 0 (-4): object identical
+- .literal.esp_clk_tree_src_get_freq_hz esp-idf/esp_hw_support/libesp_hw_support.a(esp_clk_tree.c.obj): 40 -> 44 (+4): object identical
+- .literal.rnum esp-idf/main/libmain.a(state.c.obj): 28 -> 32 (+4): object identical
+- .literal.strip_zeros esp-idf/main/libmain.a(abn_intel.c.obj): 20 -> 16 (-4): object identical
+- .literal.ulp_riscv_config_and_run esp-idf/ulp/libulp.a(ulp_riscv.c.obj): 36 -> 40 (+4): object identical
+- .literal.ulp_riscv_load_binary esp-idf/ulp/libulp.a(ulp_riscv.c.obj): 4 -> 8 (+4): object identical
+- .text.rnum esp-idf/main/libmain.a(state.c.obj): 626 -> 634 (+8): object identical
+- .text.rval_text$constprop$0 esp-idf/main/libmain.a(state.c.obj): 471 -> 475 (+4): object identical
+
+(197 moved lines of the changed sources, 0001-repin129-cas.log, 0001-repin129-own.log, CASIM_PIN, Makefile, PREDICT.txt, app-flash.txt, base-test.txt, cas-run.txt, casim.c, census.txt, clang-check.txt, container-peak.txt, container-times.txt, d68.txt, files-diff.txt, host-casim-o.txt, known-wrong-run.txt, known-wrong.txt, make-test.txt, mkboard.py, new-run.txt, old-pin-run.txt, own-run.txt, p4panel-build.txt, package-check.txt, package.txt, plant-run.txt, plant.txt, repin-v1-26-0-soroban.txt, repin-v1-29-0-soroban.txt, repin-v1-29-0.md, repin-v1-30-0-soroban.txt, repin129-cas065.txt, sk-lines.txt, state-reads.txt, usb-drop.txt, not listed)

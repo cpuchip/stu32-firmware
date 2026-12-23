@@ -5,6 +5,7 @@
 replay green (#27973), accepted for the app, lessons and sites. **The S3 image of 847b20c is NOT BOARD-CHECKED:** board 0001 left USB after the first of 12 key lines.
 By abacus's ruling (#27961) nobody flashes it to another board until all 12 pass on one and its state reads right after.
 The app, lessons and sites don't use that image and don't wait for it.
+**Since then:** Casimir 1.30.0 is pinned at a2f79f6 (work/repin-v1-30-0.md), and the 12 lines run once, on that image (abacus #28089).
 
 ## What changes
 
