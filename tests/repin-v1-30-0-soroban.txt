@@ -1,0 +1,78 @@
+# The Casimir 1.30.0 repin (CASIM_PIN 9c73e0f, the v1.30.0 tag 61c2d5d; abacus #28089). CAS 067, with CPLX on only: a real
+# root stays over a divisor whose LN, LOG or SQRT is of a number below 0 (A); EVERY X is refused where casim can't show it
+# for every complex X (B, W02, W03); ABS(u)=0 has u's complex roots (C); a real root of a sum holding a SQRT and an ABS
+# stays (D); EVERY X names the complex X where the line has no value (E). These were 1.29.0's five known wrong families.
+# No form or status is new. Expected texts are casim's at the pin (work/067-examples.txt by line, or work/release-1.30.0.md),
+# but D01's, which is worked by hand; each was checked by hand here (work/repin-v1-30-0.md). The calculator's arena is 16,384 B.
+# With CPLX on casim still leaves out, unsaid, the complex X of an EXP, ALOG or b^X, and of an ABS that isn't 0 (abacus #28089),
+# and a real X below 0 where a root, LN or LOG of X is inside an ABS or EXP (#28104). No line here has such an X. That is
+# why some of 067-examples' lines aren't here.
+# On 1d4ebc0 the A, B, C, D, E and W lines fail, but for C03 and E09; those two and K01-K18 are as at 1.29.0 and pass on both
+# pins.
+# ID | description | keys | expected
+A01 | CPLX on: LN(-3) is LN(3)+πi, so the divisor is not 0 at X=-3 (067-examples:11) | STU RAD CASCPLX EQ:(X+3)÷(LN(X)-2)=0 CASSOLVE:X | %CASREP=SOLVED:_X=-3
+A02 | CPLX on: LOG (067-examples:13) | STU RAD CASCPLX EQ:(X+3)÷(LOG(X)-1)=0 CASSOLVE:X | %CASREP=SOLVED:_X=-3
+A03 | CPLX on: SQRT(-1)-2 (067-examples:14) | STU RAD CASCPLX EQ:(X+1)÷(SQRT(X)-2)=0 CASSOLVE:X | %CASREP=SOLVED:_X=-1
+A04 | CPLX on: beside a root above 0 (067-examples:15) | STU RAD CASCPLX EQ:(X^2-1)÷(LN(X)+3)=0 CASSOLVE:X | %CASREP=SOLVED:_X=-1;_X=1
+A05 | CPLX on: four real roots, two below 0 (067-examples:16) | STU RAD CASCPLX EQ:(X^4-10×X^2+1)÷(SQRT(X)-3)=0 CASSOLVE:X | %CASREP=SOLVED:_X=-SQRT(2)-SQRT(3);_X=SQRT(2)-SQRT(3);_X=-SQRT(2)+SQRT(3);_X=SQRT(2)+SQRT(3)
+A06 | CPLX on: 2i×2-1 (067-examples:17) | STU RAD CASCPLX EQ:(X+4)÷(SQRT(X)×SQRT(-X)-1)=0 CASSOLVE:X | %CASREP=SOLVED:_X=-4
+A07 | CPLX on: LN squared (067-examples:19) | STU RAD CASCPLX EQ:(X+3)÷(LN(X)^2+1)=0 CASSOLVE:X | %CASREP=SOLVED:_X=-3
+A08 | CPLX on: X=-SQRT(2) (067-examples:20) | STU RAD CASCPLX EQ:(X^2-2)÷(LN(X)-1)=0 CASSOLVE:X | %CASREP=SOLVED:_X=-SQRT(2);_X=SQRT(2)
+A09 | CPLX on: X=-2 has no value, X=-5 has (067-examples:22) | STU RAD CASCPLX EQ:((X+2)×(X+5))÷(1÷(X+2)+LN(X))=0 CASSOLVE:X | %CASREP=SOLVED:_X=-5
+A10 | CPLX on: the divisor is 5: LOG(2)×LN(10) is LN(2) (067-examples:25) | STU RAD CASCPLX EQ:(X+3)÷(5+LN(X)×(LOG(2)×LN(10)-LN(2)))=0 CASSOLVE:X | %CASREP=SOLVED:_X=-3
+A11 | CPLX on: at X=-1 the divisor is -i-i (067-examples:28) | STU RAD CASCPLX EQ:(X+1)÷(X^(3÷2)-SQRT(X))=0 CASSOLVE:X | %CASREP=SOLVED:_X=-1
+A12 | CPLX on: the notes' line, 1.29.0's known wrong family a (the notes) | STU RAD CASCPLX EQ:(X^2-3)÷(SQRT(X)-3)=0 CASSOLVE:X | %CASREP=SOLVED:_X=-SQRT(3);_X=SQRT(3)
+A13 | CPLX on: LN(-X) at a root above 0 (the notes) | STU RAD CASCPLX EQ:(X-2)÷(LN(-X)-2)=0 CASSOLVE:X | %CASREP=SOLVED:_X=2
+B01 | CPLX on: refused: at X=i it says 1 = -1 (067-examples:72) | STU RAD CASCPLX EQ:ABS(X)^2=X^2 CASSOLVE:X | ERR %ERR=CAS_NOT_POLY
+B02 | CPLX on: refused: false at X=i (067-examples:73) | STU RAD CASCPLX EQ:SQRT(X^2)=ABS(X) CASSOLVE:X | ERR %ERR=CAS_NOT_POLY
+B03 | CPLX on: refused: false at X=i (067-examples:75) | STU RAD CASCPLX EQ:LN(X^2)=2×LN(ABS(X)) CASSOLVE:X | ERR %ERR=CAS_NOT_POLY
+B04 | CPLX on: refused: false at X=2πi (067-examples:77) | STU RAD CASCPLX EQ:LN(EXP(X))=X CASSOLVE:X | ERR %ERR=CAS_NOT_POLY
+B05 | CPLX on: refused: false at X=-3i (067-examples:78) | STU RAD CASCPLX EQ:LN(X^2+1)+LN(X^2+4)=LN((X^2+1)×(X^2+4)) CASSOLVE:X | ERR %ERR=CAS_NOT_POLY
+B06 | CPLX on: refused: the row is 1>0, which X=i meets (067-examples:130) | STU RAD CASCPLX EQ:ABS(X)^2+LN((LOG(2)×LN(10)-LN(2))×X+1)=X^2+LN((LOG(2)×LN(10)-LN(2))×X+1) CASSOLVE:X | ERR %ERR=CAS_NOT_POLY
+C01 | CPLX on: ABS(u) is 0 where u is (067-examples:34) | STU RAD CASCPLX EQ:ABS(X^2+1)=0 CASSOLVE:X | %CASREP=SOLVED:_X=-0i1;_X=0i1
+C02 | CPLX on: the same (067-examples:36) | STU RAD CASCPLX EQ:ABS(X^2+X+1)=0 CASSOLVE:X | %CASREP=SOLVED:_X=(-1-SQRT(3)×0i1)÷2;_X=(-1+SQRT(3)×0i1)÷2
+C03 | CPLX on: inside a power (067-examples:37) | STU RAD CASCPLX EQ:ABS(X^2+1)^2=0 CASSOLVE:X | %CASREP=SOLVED:_X=-0i1;_X=0i1
+C04 | CPLX on: inside a root (067-examples:38) | STU RAD CASCPLX EQ:SQRT(ABS(X^2+1))=0 CASSOLVE:X | %CASREP=SOLVED:_X=-0i1;_X=0i1
+C05 | CPLX on: inside an EXP, whose argument is real here, so 0 is all (067-examples:39) | STU RAD CASCPLX EQ:EXP(ABS(X^2+1))-1=0 CASSOLVE:X | %CASREP=SOLVED:_X=-0i1;_X=0i1
+C06 | CPLX on: a sum of two: the roots they share (067-examples:40) | STU RAD CASCPLX EQ:ABS(X^2+1)+ABS(X^4-1)=0 CASSOLVE:X | %CASREP=SOLVED:_X=-0i1;_X=0i1
+C07 | CPLX on: nested (067-examples:45) | STU RAD CASCPLX EQ:ABS(ABS(X^2+1))=0 CASSOLVE:X | %CASREP=SOLVED:_X=-0i1;_X=0i1
+C08 | CPLX on: inside a LN (067-examples:46) | STU RAD CASCPLX EQ:LN(ABS(X^2+1)+1)=0 CASSOLVE:X | %CASREP=SOLVED:_X=-0i1;_X=0i1
+C09 | CPLX on: around a root (067-examples:47) | STU RAD CASCPLX EQ:ABS(SQRT(X^2+1))=0 CASSOLVE:X | %CASREP=SOLVED:_X=-0i1;_X=0i1
+C10 | CPLX on: beside a polynomial (067-examples:49) | STU RAD CASCPLX EQ:ABS(X^2+1)×(X^2+4)=0 CASSOLVE:X | %CASREP=SOLVED:_X=-0i1;_X=0i1;_X=-2×0i1;_X=2×0i1
+C11 | CPLX on: beside EXP, never 0 (the notes) | STU RAD CASCPLX EQ:ABS(X^2+1)×EXP(X)=0 CASSOLVE:X | %CASREP=SOLVED:_X=-0i1;_X=0i1
+C12 | CPLX on: four complex roots, counted left (the notes) | STU RAD CASCPLX EQ:ABS(X^4+1)=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_4_LEFT
+C13 | CPLX on: X^2 = -π: no text for its pair, counted left (067-examples:51) | STU RAD CASCPLX EQ:ABS(X^2+π)^2+ABS(X^2+π)=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_2_LEFT
+D01 | CPLX on: SQRT(X)×(ABS(X)+X^2-6), worked by hand: -2, 0 and 2 are all of it (by hand) | STU RAD CASCPLX EQ:SQRT(X)×ABS(X)+X^2×SQRT(X)-6×SQRT(X)=0 CASSOLVE:X | %CASREP=SOLVED:_X=-2;_X=0;_X=2
+E01 | CPLX on: no value at X=±i, a row now (067-examples:96) | STU RAD CASCPLX EQ:(X^2+1)÷(X^2+1)=1 CASSOLVE:X | %CASREP=EVERY_X;_X^2+1≠0
+E02 | CPLX on: a quotient (067-examples:97) | STU RAD CASCPLX EQ:(X^4-1)÷(X^2+1)=X^2-1 CASSOLVE:X | %CASREP=EVERY_X;_X^2+1≠0
+E03 | CPLX on: LN(0) at X=±i (067-examples:99) | STU RAD CASCPLX EQ:LN(X^2+1)=LN(1+X^2) CASSOLVE:X | %CASREP=EVERY_X;_X^2+1≠0
+E04 | CPLX on: LN is 0 at X=0, and has no value at ±i (067-examples:102) | STU RAD CASCPLX EQ:1÷LN(X^2+1)^2=LN(X^2+1)^(-2) CASSOLVE:X | %CASREP=EVERY_X;_X≠0;_X^2+1≠0
+E05 | CPLX on: LN is 0 where X^4 = -1 (067-examples:114) | STU RAD CASCPLX EQ:1÷LN(X^4+2)=1÷LN(X^4+2) CASSOLVE:X | %CASREP=EVERY_X;_X^4+1≠0;_X^4+2≠0
+E06 | CPLX on: a root of the same u (067-examples:108) | STU RAD CASCPLX EQ:SQRT(X^2+1)÷(X^2+1)=1÷SQRT(X^2+1) CASSOLVE:X | %CASREP=EVERY_X;_X^2+1≠0
+E07 | CPLX on: ±i beside ±1 (067-examples:109) | STU RAD CASCPLX EQ:X÷(X^4-1)=X÷(X^4-1) CASSOLVE:X | %CASREP=EVERY_X;_X^4-1≠0
+E08 | CPLX on: each factor its own row (067-examples:110) | STU RAD CASCPLX EQ:X÷((X^2+1)×(X-1))=X÷((X^2+1)×(X-1)) CASSOLVE:X | %CASREP=EVERY_X;_X≠1;_X^2+1≠0
+E09 | CPLX on: EXP(X) = -1 at πi (067-examples:117) | STU RAD CASCPLX EQ:1÷(EXP(X)+1)=1÷(EXP(X)+1) CASSOLVE:X | %CASREP=EVERY_X;_EXP(X)+1≠0
+E10 | CPLX on: a divisor holding LN (067-examples:115) | STU RAD CASCPLX EQ:1÷(LN(X^2+1)-1)=1÷(LN(X^2+1)-1) CASSOLVE:X | %CASREP=EVERY_X;_LN(X^2+1)-1≠0;_X^2+1≠0
+E11 | CPLX on: a power below 0 (067-examples:106) | STU RAD CASCPLX EQ:(EXP(X)×(X^2+1))^(-2)=(EXP(X)×(X^2+1))^(-2) CASSOLVE:X | %CASREP=EVERY_X;_X^2+1≠0
+E12 | CPLX on: the same, rational (067-examples:119) | STU RAD CASCPLX EQ:(X^2+1)^(-2)=1÷(X^2+1)^2 CASSOLVE:X | %CASREP=EVERY_X;_X^2+1≠0
+W01 | CPLX on: weaker, never wrong: the divisor is always 0, which isn't shown (067-examples:23) | STU RAD CASCPLX EQ:(X+2)÷(LOG(X)×LN(10)-LN(X))=0 CASSOLVE:X | %CASREP=PARTIAL,_DEGREE_1_LEFT
+W02 | CPLX on: weaker: true, and refused for its ABS (067-examples:80) | STU RAD CASCPLX EQ:ABS(X-1)=ABS(1-X) CASSOLVE:X | ERR %ERR=CAS_NOT_POLY
+W03 | CPLX on: weaker: true but at ±i, and refused for its LN in an exponent (067-examples:107) | STU RAD CASCPLX EQ:EXP(LN(X^2+1))=X^2+1 CASSOLVE:X | ERR %ERR=CAS_NOT_POLY
+K01 | CPLX on: ABS(3i) is 3, a divisor of 0 (067-examples:18) | STU RAD CASCPLX EQ:(X+9)÷(ABS(SQRT(X))-3)=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+K02 | CPLX on: X=-2 has no value (067-examples:21) | STU RAD CASCPLX EQ:(X+2)÷(1÷(X+2)+LN(X))=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+K03 | CPLX on: LN(-1)^2 is -π^2 (067-examples:24) | STU RAD CASCPLX EQ:(X+1)÷(LN(X)^2+π^2)=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+K04 | CPLX on: at X=-1 the divisor is -i+i (067-examples:27) | STU RAD CASCPLX EQ:(X+1)÷(X^(3÷2)+SQRT(X))=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+K05 | CPLX on: never 0 (067-examples:43) | STU RAD CASCPLX EQ:ABS(X^2+1)+1=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+K06 | CPLX on: real roots (067-examples:44) | STU RAD CASCPLX EQ:ABS(X^2-4)=0 CASSOLVE:X | %CASREP=SOLVED:_X=-2;_X=2
+K07 | CPLX on: never 0 (067-examples:50) | STU RAD CASCPLX EQ:ABS(X^2+1)^(-1)=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+K08 | CPLX on: ABS(X) is never -4 (067-examples:65) | STU RAD CASCPLX EQ:SQRT(X)×ABS(X)+4×SQRT(X)=0 CASSOLVE:X | %CASREP=SOLVED:_X=0
+K09 | CPLX on: true at every complex X (067-examples:83) | STU RAD CASCPLX EQ:EXP(X)×EXP(-X)=1 CASSOLVE:X | %CASREP=EVERY_X
+K10 | CPLX on: true at every complex X (067-examples:85) | STU RAD CASCPLX EQ:SQRT(X^2+4)^2=X^2+4 CASSOLVE:X | %CASREP=EVERY_X
+K11 | CPLX on: both zeros real: the rows as they were (067-examples:111) | STU RAD CASCPLX EQ:X÷(X^2-1)=X÷(X^2-1) CASSOLVE:X | %CASREP=EVERY_X;_X≠-1;_X≠1
+K12 | CPLX on: a row 1.29.0 printed whole (067-examples:113) | STU RAD CASCPLX EQ:X÷(X^2+X+1)=X÷(X^2+X+1) CASSOLVE:X | %CASREP=EVERY_X;_X+X^2+1≠0
+K13 | CPLX on: EXP is never 0 (067-examples:118) | STU RAD CASCPLX EQ:1÷EXP(X)=EXP(-X) CASSOLVE:X | %CASREP=EVERY_X
+K14 | CPLX on: u^0 is read as 1 (067-examples:134) | STU RAD CASCPLX EQ:(X^2+1)^0=1 CASSOLVE:X | %CASREP=EVERY_X
+K15 | without CPLX, A01's line (067-examples:12) | STU RAD EQ:(X+3)÷(LN(X)-2)=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+K16 | without CPLX, C01's line (067-examples:35) | STU RAD EQ:ABS(X^2+1)=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+K17 | without CPLX, B02's line (067-examples:74) | STU RAD EQ:SQRT(X^2)=ABS(X) CASSOLVE:X | %CASREP=EVERY_X
+K18 | without CPLX, E01's line: X is real (the notes) | STU RAD EQ:(X^2+1)÷(X^2+1)=1 CASSOLVE:X | %CASREP=EVERY_X

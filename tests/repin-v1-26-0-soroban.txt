@@ -7,6 +7,8 @@
 # (work/repin-v1-26-0.md). The calculator's arena is 16,384 B, so 061's rows that name --arena 16384 run as written.
 # The census (make -i test on the new pin before this file) moved only 1.25.0's K05 and 1.24.0's Y02, each amended.
 # A01-A07 and B01-B12 fail on c0d12c8; K01-K11 are as at 1.25.0 and pass on both pins.
+# NOT A RIGHT ANSWER: K09. X=2πi÷3 solves it, and casim says NO SOLUTION, as an EXP's complex X aren't searched (casim's 1.30.0
+# notes, "Still wrong under the complex bit"). The line holds what casim prints, to show a change. Don't copy it.
 # ID | description | keys | expected
 A01 | t^3+t+1, its one real root near -0.68 (061-examples:16) | STU RAD EQ:EXP(3×X)+EXP(X)+1=0 CASSOLVE:X | %CASREP=NO_SOLUTION %CASROW=NO_SOLUTION
 A02 | degree 5 (061-examples:17) | STU RAD EQ:EXP(5×X)+EXP(3×X)+2×EXP(X)+3=0 CASSOLVE:X | %CASREP=NO_SOLUTION
