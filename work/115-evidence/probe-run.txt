@@ -1,0 +1,19 @@
+FAIL P1: expected %CASREP=?, got SOLVED:_X=LN(R);_R>0
+FAIL P2: expected %CASREP=?, got SOLVED:_X=LN(A);_A>0
+FAIL P3: 1 operation(s) returned an error
+FAIL P3: expected %CASREP=?, got none
+FAIL P4: 1 operation(s) returned an error
+FAIL P4: expected %CASREP=?, got none
+FAIL P5: 1 operation(s) returned an error
+FAIL P5: expected %CASREP=?, got none
+FAIL P6: expected %CASREP=?, got SOLVED:_X=LN(2);_R≠0
+FAIL P7: expected %CASREP=?, got SOLVED:_X=R+LN(2)
+FAIL P8: expected %CASREP=?, got SOLVED:_X=LN(2)÷R;_R≠0
+FAIL P9: expected %CASREP=?, got SOLVED:_X=LN(2×R);_R>0
+FAIL P10: expected %CASREP=?, got SOLVED:_X=LN(R)÷LN(2);_R>0
+FAIL P11: expected %CASREP=?, got SOLVED:_X=LN(R^2);_R≠0
+FAIL P12: expected %CASREP=?, got NO_SOLUTION
+FAIL P13: 1 operation(s) returned an error
+FAIL P13: expected %CASREP=?, got none
+FAIL P14: expected %CASREP=?, got SOLVED:_X=LN(2);_R≠0
+<scratch>/u115/probe.txt: 0/14 vectors, 0/14 expectations

@@ -1,0 +1,52 @@
+gen_games: 9 game(s): BABAL (babal at bca20f0), AIM (aim at 5fe8cea), LAND (land at bca20f0), SNAKE (snake at 5947c16), MINES (mines at 7344045), SALVO (salvo at bca20f0), 3720 (rocks at 7686766), MOLES (moles at 7686766), CATCH (catch at 7686766)
+Preparing worktree (detached HEAD 4cbb0b7)
+HEAD is now at 4cbb0b7 Unit 115: EVAL checks K INTEGER (abacus #28961), VER 0.116
+gen_games: 9 game(s): BABAL (babal at bca20f0), AIM (aim at 5fe8cea), LAND (land at bca20f0), SNAKE (snake at 5947c16), MINES (mines at 7344045), SALVO (salvo at bca20f0), 3720 (rocks at 7686766), MOLES (moles at 7686766), CATCH (catch at 7686766)
+casim ce054e3a2b9699c9a21bbfa5483faeed52a63b34
+
+### standin: 7986c23 -> 4cbb0b7
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,531,664 | 2,531,728 | +64 |
+| internal RAM static (DIRAM, of 341,760) | 208,099 | 208,099 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 59,074 | 59,074 | +0 |
+| calc_task's frame (under every deep path's stack), B | 144 | 144 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 966,611 -> 966,675 (+64)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 161,044 -> 161,044 (+0), none changed
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- .literal.ab_rows_num esp-idf/main/libmain.a(rows.c.obj): 0 -> 4 (+4): object identical
+
+(3 moved lines of the changed sources, 0001-repin131-cas.log, 0001-repin131-own.log, 1-status.png, 10-long-copied.png, 115-eval-integer-row.md, 115-soroban.txt, 2-family.png, 3-k-integer.png, 4-two-families.png, 5-long-row.png, 6-long-all.png, 7-partial.png, 8-n-integer.png, 9-copied.png, Makefile, PREDICT.txt, app-flash.txt, base-test.txt, calc.c, cas-run.txt, census.txt, clang-check.txt, container-peak.txt, container-times.txt, count-check.py, count-check.txt, d68.txt, files-diff.txt, frames.c, frames.txt, host-casim-o.txt, known-wrong-run.txt, known-wrong.txt, make-test.txt, mkboard.py, mksk.sh, new-run.txt, old-pin-run.txt, old-texts-run.txt, old-texts.txt, own-run.txt, p4panel-build.txt, package-check.txt, package.txt, plant-run.txt, plant.txt, repin-v1-29-0.md, repin-v1-30-0.md, repin-v1-31-0.md, repin130-cas067.txt, repin131-cas066.txt, sk-lines.txt, state-reads.txt, version.h, not listed)
+
+### reva: 7986c23 -> 4cbb0b7
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,462,512 | 2,462,560 | +48 |
+| internal RAM static (DIRAM, of 341,760) | 215,742 | 215,742 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 78,086 | 78,086 | +0 |
+| calc_task's frame (under every deep path's stack), B | 128 | 128 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 910,804 -> 910,860 (+56)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 133,705 -> 133,705 (+0), none changed
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- .literal.ab_state_load esp-idf/main/libmain.a(state.c.obj): 132 -> 124 (-8): object identical
+- .literal.parse esp-idf/main/libmain.a(state.c.obj): 160 -> 168 (+8): object identical
+- .literal.screen_graph_texts esp-idf/main/libmain.a(screen.c.obj): 52 -> 48 (-4): object identical
+- .literal.screen_pad_legend esp-idf/main/libmain.a(screen.c.obj): 4 -> 8 (+4): object identical
+- .literal.screen_textbook_more esp-idf/main/libmain.a(screen.c.obj): 20 -> 24 (+4): object identical
+- .literal.screen_wheel esp-idf/main/libmain.a(screen.c.obj): 16 -> 12 (-4): object identical
+
+(3 moved lines of the changed sources, 0001-repin131-cas.log, 0001-repin131-own.log, 1-status.png, 10-long-copied.png, 115-eval-integer-row.md, 115-soroban.txt, 2-family.png, 3-k-integer.png, 4-two-families.png, 5-long-row.png, 6-long-all.png, 7-partial.png, 8-n-integer.png, 9-copied.png, Makefile, PREDICT.txt, app-flash.txt, base-test.txt, calc.c, cas-run.txt, census.txt, clang-check.txt, container-peak.txt, container-times.txt, count-check.py, count-check.txt, d68.txt, files-diff.txt, frames.c, frames.txt, host-casim-o.txt, known-wrong-run.txt, known-wrong.txt, make-test.txt, mkboard.py, mksk.sh, new-run.txt, old-pin-run.txt, old-texts-run.txt, old-texts.txt, own-run.txt, p4panel-build.txt, package-check.txt, package.txt, plant-run.txt, plant.txt, repin-v1-29-0.md, repin-v1-30-0.md, repin-v1-31-0.md, repin130-cas067.txt, repin131-cas066.txt, sk-lines.txt, state-reads.txt, version.h, not listed)

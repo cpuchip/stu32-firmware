@@ -1,6 +1,8 @@
 # Unit 115: EVAL checks K INTEGER
 
-**From:** abacus #28961, ruling on what I put to it in #28952 (the Casimir 1.31.0 repin). VER 0.116.
+**From:** abacus #28961, ruling on what I put to it in #28952 (the Casimir 1.31.0 repin). VER 0.116. **Status:** built at 4cbb0b7, my gates
+green; abacus's hidden set not run yet. **Not board-checked:** its S3 image goes on no calculator without its own key lines on a
+board and abacus's yes (#29085).
 
 ## The fault
 
@@ -28,3 +30,39 @@ reads all rows in order.
 
 **HELP's EVAL entry** ("its rows checked first") is true for K INTEGER now. HELP's CPLX entry is out of date; new text there is
 Michael's, and isn't in this unit.
+
+## Results (115-evidence/; basecamp's H496, 2026-12-23)
+
+1. **The tests before the code** (old-115.txt, the file on 1b97e69): exactly the 13 rows tagged "new:" fail, 14 of 27 pass.
+2. **With the change** (new-115.txt): 27/27 vectors, 69/69 expectations.
+3. **make test** (make-test.txt): rc 0, 0 FAIL lines; 24,984/24,984 vectors and 66,735/66,735 expectations over 151 files (314 vector
+   lines). 1.31.0's were 24,930 and 66,597; the new file runs twice, once under the sanitizers. **make sanitize:** rc 0, clean.
+4. **Mutants** (mutants.py, mutants.txt): 10, of which **9 turn the file red.**
+
+   | mutant | red |
+   |---|---|
+   | answer-unread: the row checked whatever the answer holds | J01, N03 |
+   | only-K: an N row isn't read | N01 |
+   | kind-unread: only the real part is looked at | I11, I12, I13 |
+   | whole-unread: any real number passes | 10 rows |
+   | complex-passes | I11 |
+   | negative-fails | I03 |
+   | letter-K-store: K's store read for N's row | N01, N02 |
+   | substring: LN's N read as the letter | N03 |
+   | call-dropped | all 13 "new:" rows |
+   | **any-letter: another letter in the answer read in place of the row's** | **none: survives** |
+
+   **any-letter needs an answer with another letter in a report that has K INTEGER,** and I found no equation that gives one:
+   14 tried (probe.txt, probe-run.txt), and Casimir 1.31.0 answers each without a family or refuses it. So the line that compares the letter
+   is right by reading, not by a test. If a later Casimir prints such a report, a row for it belongs here.
+
+   The first run (mutants-run1.txt) can't be used for two of its nine: call-dropped didn't compile, and the script ran the build before
+   it; and any-answer was the any-letter above under a name that claimed more. The script now deletes the old build first and stops
+   at one that fails.
+5. **make clang-check** (clang-check.txt): rc 0, 81 files, 0 failing, the control refused.
+6. **Sizes,** `scripts/resources.py static 7986c23 4cbb0b7` (d68.txt): **flash +64 B on the stand-in, +48 B on Rev A.** Internal RAM, IRAM
+   and calc_task's frame +0 on both, no internal-RAM symbol changed.
+7. **The package** (package.txt, package-check.txt): rc 0, SHA256SUMS 11 of 11 OK; abacus_reva-4cbb0b7.bin is 2,528,096 B.
+8. **The P4 panel** (p4panel-build.txt): rc 0.
+9. **Times and peaks** (times.txt, peaks.txt): one run at a time, behind the load and memory gate. Host 457.4 MiB, containers
+   653.8 MiB.

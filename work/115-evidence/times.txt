@@ -1,0 +1,35 @@
+gate 22:15:03Z: load 21.27, available 36 GiB
+old-build start 22:15:03Z
+old-build rc=0 end 22:15:26Z
+gate 22:15:27Z: load 18.18, available 36 GiB
+old-115 start 22:15:27Z
+old-115 rc=1 end 22:15:27Z
+gate 22:15:27Z: load 18.18, available 36 GiB
+new-build start 22:15:27Z
+new-build rc=0 end 22:15:51Z
+gate 22:15:51Z: load 15.92, available 36 GiB
+new-115 start 22:15:51Z
+new-115 rc=0 end 22:15:51Z
+gate 22:15:51Z: load 15.92, available 36 GiB
+mutants start 22:15:51Z
+mutants rc=0 end 22:17:29Z
+gate 22:17:29Z: load 16.61, available 35 GiB
+make-test start 22:17:29Z
+make-test rc=0 end 22:26:08Z
+gate 22:26:08Z: load 14.42, available 35 GiB
+sanitize start 22:26:08Z
+sanitize rc=0 end 22:27:25Z
+host-done
+gate 22:30:13Z: load 15.91, available 37 GiB
+clang-check start 22:30:13Z
+clang-check rc=0 end 22:30:41Z
+gate 22:30:41Z: load 14.13, available 37 GiB
+d68 start 22:30:41Z
+d68 rc=0 end 22:33:11Z
+gate 22:33:26Z: load 23.46, available 37 GiB
+package start 22:33:26Z
+package rc=0 end 22:35:28Z
+gate 22:35:28Z: load 21.29, available 34 GiB
+p4panel start 22:35:28Z
+p4panel rc=0 end 22:36:40Z
+cont-done

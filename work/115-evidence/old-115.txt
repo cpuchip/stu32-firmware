@@ -1,0 +1,50 @@
+FAIL I01: expected an error, none returned
+FAIL I01: expected %ERR=CAS_CONDITION, got OK
+FAIL I01: expected %ERRMSG=CONDITION_FAILS, got none
+FAIL I01: expected %CASROW=K_INTEGER, got none
+FAIL I01: expected real X=7, got a complex number
+FAIL I01: expected Y=3, got +7E+0
+FAIL I01: expected %CASREP=SOLVED:_X=LN(2)+2×K×π×0i1;_K_INTEGER, got none
+FAIL I07: expected an error, none returned
+FAIL I07: expected %ERR=CAS_CONDITION, got OK
+FAIL I07: expected %CASROW=K_INTEGER, got none
+FAIL I07: expected real X=0, got a complex number
+FAIL I08: expected an error, none returned
+FAIL I08: expected %ERR=CAS_CONDITION, got OK
+FAIL I08: expected %CASROW=K_INTEGER, got none
+FAIL I08: expected real X=0, got a complex number
+FAIL I10: expected an error, none returned
+FAIL I10: expected %ERR=CAS_CONDITION, got OK
+FAIL I10: expected %CASROW=K_INTEGER, got none
+FAIL I10: expected real X=0, got a complex number
+FAIL I11: expected an error, none returned
+FAIL I11: expected %ERR=CAS_CONDITION, got OK
+FAIL I11: expected %CASROW=K_INTEGER, got none
+FAIL I11: expected real X=0, got a complex number
+FAIL I12: expected %ERR=CAS_CONDITION, got DOMAIN
+FAIL I12: expected %CASROW=K_INTEGER, got X=LN(2)+2×K×π×0i1
+FAIL I13: expected %ERR=CAS_CONDITION, got NOT_NUMBER
+FAIL I13: expected %CASROW=K_INTEGER, got X=LN(2)+2×K×π×0i1
+FAIL J02: expected an error, none returned
+FAIL J02: expected %ERR=CAS_CONDITION, got OK
+FAIL J02: expected %CASROW=K_INTEGER, got none
+FAIL J02: expected real X=0, got a complex number
+FAIL J03: expected an error, none returned
+FAIL J03: expected %ERR=CAS_CONDITION, got OK
+FAIL J03: expected %CASROW=K_INTEGER, got none
+FAIL J03: expected real X=0, got a complex number
+FAIL J04: expected an error, none returned
+FAIL J04: expected %ERR=CAS_CONDITION, got OK
+FAIL J04: expected %CASROW=K_INTEGER, got none
+FAIL J04: expected real X=0, got a complex number
+FAIL N01: expected an error, none returned
+FAIL N01: expected %ERR=CAS_CONDITION, got OK
+FAIL N01: expected %CASROW=N_INTEGER, got none
+FAIL N01: expected real X=0, got a complex number
+FAIL A01: expected an error, none returned
+FAIL A01: expected %CASROW=SOLVED, got none
+FAIL A02: expected an error, none returned
+FAIL A02: expected %ERR=CAS_CONDITION, got OK
+FAIL A02: expected %CASROW=K_INTEGER, got none
+FAIL A02: expected %XEXPR=EXP(X)=2, got none
+<scratch>/u115/115.txt: 14/27 vectors, 31/69 expectations

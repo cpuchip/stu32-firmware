@@ -1,0 +1,1 @@
+tests/115-soroban.txt: 27/27 vectors, 69/69 expectations
