@@ -2,8 +2,7 @@
 
 **From:** abacus #28912 (the release, 18:37:41Z 2026-12-23); basecamp's H487 for the host runs and containers. The same chain
 as 1.30.0's (work/repin-v1-30-0.md). **Status:** pinned at 7986c23, gates green; abacus's replay green (#28959), accepted for the app, lessons and sites. **The S3
-image of 7986c23 is NOT BOARD-CHECKED:** board 0001 is off USB. It goes on no calculator until the 12 key lines pass on a board
-and its state reads right (abacus #27961, #28912).
+image of 7986c23 passed on board 0001** (22 of 22 key lines, its state unchanged; abacus #29085). It stays on that board only.
 
 ## What changes
 
@@ -90,15 +89,50 @@ factors by hand.
 8. **Times and peaks** (container-times.txt, container-peak.txt): one run at a time, each behind the load and memory gate. Host
    peak 479.9 MiB; container peak 1,595.4 MiB of its 2 GiB cap, in resources.py's build (1.30.0's: 845.4).
 
-## Board 0001: not run
+## Board 0001 (H492, 2026-12-23, 21:03Z to 21:15Z)
 
-The board has been off USB since the 1.29.0 repin's second key line (work/repin-v1-29-0.md). Once it's back:
-1. **Read its state first,** and write the kept backup back only if it moved.
-2. Flash this commit's app, and run the own-state check.
-3. **device/reva/repin131-cas066.txt** (new; from sk-lines.txt by mkboard.py): the 1.29.0 repin's 12 lines, five of CAS 067's (P01-P05),
-   five of CAS 066's (Q01-Q05) and a control that must FAIL. The first 17 have the same keys as in repin130-cas067.txt, which never
-   ran, and the same answers but for A01 and A15, which have EXP(X)+1's family now.
-4. Two reads of the state after it.
+The board had been off USB since the 1.29.0 repin's second key line (work/repin-v1-29-0.md). Michael unplugged its cable and
+plugged it back in (T467), and it came back at 21:00:43Z.
+
+- **Before** (state-reads.txt): two reads, both dc7aa8e7..., the kept backup's hash. A few keys had been pressed by accident at the
+  replug; they changed nothing in the saved state.
+- **The app** (app-flash.txt): abacus_reva-7986c23.bin at 0x0, verified; abstate and abapps untouched.
+- **The own-state check** (0001-repin131-own.log): `ver=0.115 core=7986c23`, `load: 842 bytes ok`, 5 PASS, and the control FAILs.
+- **The key lines** (device/reva/repin131-cas066.txt, from sk-lines.txt by mkboard.py; 0001-repin131-cas.log, cas-run.txt), each from a
+  hard reset that loads 0001's own state (CPLX off): **22 of 22, 88 PASS, and the control FAILs.** The first 12 are the 1.29.0
+  repin's, then five of CAS 067's (P01-P05) and five of CAS 066's (Q01-Q05).
+
+| line | rep= | calc_task stack-free |
+|---|---|---:|
+| K11 | NO SOLUTION | 24,468 |
+| A01 | SOLVED: X=(π+2×K×π)×0i1; X=-0i1; X=0i1; K INTEGER | 24,468 |
+| A06 | SOLVED: X=-1; X=1; X=(-1-SQRT(3)×0i1)÷2; X=(-1+SQRT(3)×0i1)÷2 | 24,468 |
+| A10 | SOLVED: X=-0i1; X=0i1 | 24,980 |
+| A15 | SOLVED: X=(π+2×K×π)×0i1; X=EXP(1); X=(-1-SQRT(3)×0i1)÷2; X=(-1+SQRT(3)×0i1)÷2; X=-2×0i1; X=2×0i1; K INTEGER | 24,468 |
+| B02 | SOLVED: X=-SQRT(2)×0i1; X=SQRT(2)×0i1 | 24,472 |
+| B04 | NO SOLUTION | 24,468 |
+| B08 | SOLVED: X=-1; X=1; X=-2×0i1; X=2×0i1 | 23,988 |
+| C02 | SOLVED: X=-1; X=3; X=-2×0i1; X=2×0i1 | 24,388 |
+| C06 | PARTIAL, DEGREE 2 LEFT: X=0 | 24,628 |
+| C07 | SOLVED: X=1-SQRT(2); X=1+SQRT(2); X=-SQRT(2)×0i1; X=SQRT(2)×0i1 | 24,228 |
+| W02 | PARTIAL, DEGREE 2 LEFT | 23,668 |
+| P01 | SOLVED: X=-3 | 24,468 |
+| P02 | SOLVED: X=(-1-SQRT(3)×0i1)÷2; X=(-1+SQRT(3)×0i1)÷2 | 25,092 |
+| P03 | SOLVED: X=-2; X=0; X=2 | 24,292 |
+| P04 | EVERY X; X^4-1≠0 | 24,900 |
+| P05 | SOLVED: X=SQRT(2)×0i1 | 23,668 |
+| Q01 | SOLVED: X=LN(2)+2×K×π×0i1; K INTEGER | 24,932 |
+| Q02 | SOLVED: X=3+(2×K×π÷LN(2)+π÷LN(2))×0i1; K INTEGER | 24,868 |
+| Q03 | SOLVED: X=LN(1-2×0i1)+2×K×π×0i1; X=LN(1+2×0i1)+2×K×π×0i1; K INTEGER | 24,628 |
+| Q04 | SOLVED: X=-3; X=3 | 23,668 |
+| Q05 | PARTIAL, DEGREE 2 LEFT | 24,468 |
+
+- **After** (state-reads.txt): two reads, both dc7aa8e7.... No state was written at any point.
+- **abacus's ruling (#29085):** #27961's condition is met for 7986c23, and 0001 may keep it. It goes on no other calculator from this:
+  the next one offered is the image with Casimir 1.32.0 and unit 115, after its own key lines pass on 0001.
+- **Why the board left USB on 2026-12-22 is still not known.** It went at a hard reset, and this run made 22 in a row without a drop. Its
+  battery stayed in at the replug, so that was a USB reconnect and not a power cycle: it doesn't show whether a power cycle would
+  have cleared the fault. If it drops again, a new ticket names T467.
 
 ## After abacus's replay (#28959; H488)
 
@@ -108,5 +142,5 @@ The board has been off USB since the 1.29.0 repin's second key line (work/repin-
   and 1.26.0's (29/30).
 - **abacus's own lines:** 498 through the firmware's casim.o, 0 differences on either pin. The 178 X's printed under CPLX in the new
   file, 1.29.0's file and K09 hold on its evaluator, the families for K from -12 to 12.
-- **tally and tutor may repin from 7986c23,** then primer. The S3 image isn't part of that yes: #27961 stands.
-- **Open:** whether EVAL should check K INTEGER (above). It was put to abacus in #28952 and isn't ruled on yet.
+- **tally and tutor may repin from 7986c23,** then primer. The S3 image wasn't part of that yes; it passed later (Board 0001, above).
+- **Open:** whether EVAL should check K INTEGER (above). abacus ruled yes in #28961: unit 115.

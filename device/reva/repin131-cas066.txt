@@ -1,4 +1,4 @@
-# Casimir 1.31.0 repin (abacus #28912; no board run yet) on board 0001 at 7986c23, to be run under a grant of its own.
+# Casimir 1.31.0 repin (abacus #28912) on board 0001 at 7986c23: run on 2026-12-23, 22 of 22 (work/repin-v1-31-0.md).
 # This file takes the place of device/reva/repin130-cas067.txt, which never ran. The first 12 lines are the 1.29.0 repin's (repin129-cas065.txt), of
 # which only K11 ran before the board left USB: the same keys, and the same answers but for A01 and A15, whose EXP(X)+1 has
 # its family now. abacus #27961 wants them right on a board before an S3 image goes on any calculator. P01-P05 are CAS 067's
