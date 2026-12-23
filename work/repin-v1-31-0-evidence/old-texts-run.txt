@@ -1,0 +1,5 @@
+FAIL C05: 1 operation(s) returned an error
+FAIL C05: expected %CASREP=NO_SOLUTION, got none
+FAIL C06: 1 operation(s) returned an error
+FAIL C06: expected %CASREP=SOLVED:_X=1, got none
+<scratch>/repin131/oldcheck.txt: 58/60 vectors, 58/60 expectations

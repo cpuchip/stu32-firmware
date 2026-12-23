@@ -1,0 +1,88 @@
+Casimir 1.31.0 repin: the prediction, written 18:40:52Z 2026-12-23, before any build or test at ce054e3.
+
+The source change (git diff v1.30.0 v1.31.0 -- src): casim.c (CAS 066 and three fixes after it) and casim.h's version text.
+All under the complex bit.
+
+PREDICTION, THE CENSUS: 14 existing vector lines move, all with CPLX on.
+- tests/repin-v1-26-0-soroban.txt K09: NO SOLUTION -> two families and K INTEGER (062-examples:66 at ce054e3).
+- tests/repin-v1-29-0-soroban.txt A01-A05, A07, A11-A15 and B09: 065-examples' rows at ce054e3 (A07 stays PARTIAL, its X=0 a
+  family; B09 is SOLVED: X=-0i1; X=0i1).
+- tests/repin-v1-29-0-soroban.txt W01, (X^2+π^2)÷(EXP(X)+1)=0: PARTIAL -> NO SOLUTION, by hand: the roots are ±πi, where EXP is -1.
+Not moved, though they hold an EXP: 1.29.0's A18 (an ABS beside the EXP: real answers only; I had listed it among the ones to
+move on 2026-12-23), W02 ((X^2+1)÷(ABS(EXP(X))-1)=0: |EXP(±i)| is SQRT(COS(1)^2+SIN(1)^2), which I think casim doesn't show
+to be 1: the one I'm least sure of), A08-A10, A19; 1.26.0's K04; 1.30.0's B04, C05, C11, E09, E11, W03, K09, K13.
+Nothing else moves but the known noise (GAMES_PINS_ID, golden-v1.img's times, the pin and paths).
+
+THE NEW FILE (87 lines): 87/87 on the new pin; on 9c73e0f the 71 below fail and the other 16 pass (S01 and K01-K15).
+What 9c73e0f prints for them (from casim's notes and diffs where they say; else my own reading):
+A01: SOLVED: X=0
+A02: SOLVED: X=LN(2)
+A03: NO SOLUTION
+A04: NO SOLUTION
+A05: SOLVED: X=LN(3)÷2-1÷2
+A06: SOLVED: X=3
+A07: SOLVED: X=2
+A08: NO SOLUTION
+A09: SOLVED: X=-3
+A10: NO SOLUTION
+A11: NO SOLUTION
+A12: SOLVED: K=LN(2)
+A13: SOLVED: X=0; X=LN(2)
+A14: NO SOLUTION
+A15: NO SOLUTION
+A16: NO SOLUTION
+A17: NO SOLUTION
+A18: SOLVED: X=LN(2); X=1
+A19: SOLVED: X=0
+A20: SOLVED: X=0
+A21: SOLVED: X=0
+A22: SOLVED: X=0
+A23: SOLVED: X=LN(2); X=EXP(1)
+A24: SOLVED: X=-SQRT(2)-SQRT(3); X=SQRT(2)-SQRT(3); X=-SQRT(2)+SQRT(3); X=LN(2); X=SQRT(2)+SQRT(3)
+A25: PARTIAL, DEGREE 4 LEFT: X=LN(2)
+A26: SOLVED: X=1
+A27: SOLVED: X=0; X=LN(2)
+B01: SOLVED: X=LN(2)
+B02: NO SOLUTION
+B03: SOLVED: X=0
+B04: SOLVED: X=3
+B05: SOLVED: X=1
+B06: NO SOLUTION
+B07: PARTIAL, DEGREE 2 LEFT
+B08: PARTIAL, DEGREE 2 LEFT
+B09: PARTIAL, DEGREE 2 LEFT
+B10: PARTIAL, DEGREE 2 LEFT
+B11: SOLVED: X=LN(π)÷LN(2)
+B12: SOLVED: X=-1
+C01: SOLVED: X=2
+C02: SOLVED: X=2
+C03: SOLVED: X=2
+C04: SOLVED: X=3
+C05: NO SOLUTION
+C06: SOLVED: X=1
+C07: NO SOLUTION
+C08: SOLVED: X=-1
+D01: SOLVED: X=0
+D02: SOLVED: X=4
+D03: SOLVED: X=EXP(-4); X=EXP(4)
+D04: SOLVED: X=EXP(1)
+D05: NO SOLUTION
+D06: SOLVED: X=LN(2)^2
+D07: SOLVED: X=EXP(1)
+D08: SOLVED: X=-SQRT(3); X=SQRT(3)
+D09: SOLVED: X=1; X=EXP(2)
+D10: NO SOLUTION
+E01: SOLVED: X=-2×SQRT(10)×0i1; X=2×SQRT(10)×0i1
+E02: SOLVED: X=-2×SQRT(10)×0i1; X=2×SQRT(10)×0i1
+E03: PARTIAL, DEGREE 2 LEFT
+S02: %CASROW=X=LN(2)
+S03: %CASROW=X=LN(2)
+S04: %CASROW=X=LN(2)
+S05: CASREP=none
+S06: CASREP=none
+S07: XEXPR=LN(2)
+S08: a real LN(2)
+S09: a real LN(2)
+S10: report X=LN(2)
+S11: %CASROW=K=LN(2)
+S12: %CASROW=X=LN(2)

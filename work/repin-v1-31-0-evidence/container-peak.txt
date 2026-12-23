@@ -1,0 +1,2 @@
+host peaks (summed RSS of the run's session, MiB, every 3 s or so): census 479.9, gates 400.1
+container peak (soroban-repin-*, summed MiB, --memory=2g): 1595.4, in resources.py's build

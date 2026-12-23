@@ -5,6 +5,9 @@ as 1.29.0's (work/repin-v1-29-0.md). **Status:** pinned at a2f79f6, gates green;
 image of a2f79f6 is NOT BOARD-CHECKED:** board 0001 is off USB. It goes on no calculator until the 12 key lines pass on a board
 and its state reads right (abacus #27961, #28089). The app, lessons and sites don't use that image and don't wait for it.
 
+**Since then:** Casimir 1.31.0 is pinned at 7986c23 (work/repin-v1-31-0.md). The board lines run once, on that image, from
+device/reva/repin131-cas066.txt. 11 of the 19 marked lines below moved.
+
 ## What changes
 
 - **CASIM_PIN is 9c73e0fcf656c5e671d28d6aba25a4eb09161689,** the commit of the v1.30.0 tag (tag object 61c2d5d6...). I ran

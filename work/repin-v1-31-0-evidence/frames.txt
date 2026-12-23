@@ -1,0 +1,58 @@
+1-status: st 0, SOLVED: X=LN(2)+2×K×π×0i1; K INTEGER
+   rows: [SOLVED] [X=LN(2)+2×K×π×0i1] [K INTEGER]
+   T 2:
+   Z 2:
+   Y 2:
+   X 2:SOLVED
+2-family: st 0, SOLVED: X=LN(2)+2×K×π×0i1; K INTEGER
+   rows: [SOLVED] [X=LN(2)+2×K×π×0i1] [K INTEGER]
+   T 2:
+   Z 2:
+   Y 2:SOLVED
+   X 2:X=LN(2)+2×K×π×0i1
+3-k-integer: st 0, SOLVED: X=LN(2)+2×K×π×0i1; K INTEGER
+   rows: [SOLVED] [X=LN(2)+2×K×π×0i1] [K INTEGER]
+   T 2:
+   Z 2:SOLVED
+   Y 2:X=LN(2)+2×K×π×0i1
+   X 2:K INTEGER
+4-two-families: st 0, SOLVED: X=(-2×π÷3+2×K×π)×0i1; X=(2×π÷3+2×K×π)×0i1; K INTEGER
+   rows: [SOLVED] [X=(-2×π÷3+2×K×π)×0i1] [X=(2×π÷3+2×K×π)×0i1] [K INTEGER]
+   T 2:SOLVED
+   Z 2:X=(-2×π÷3+2×K×π)×0i1
+   Y 2:X=(2×π÷3+2×K×π)×0i1
+   X 2:K INTEGER
+5-long-row: st 0, SOLVED: X=LN(1-SQRT(2)×0i1)÷LN(10)+2×K×π÷LN(10)×0i1; X=LN(1+SQRT(2)×0i1)÷LN(10)+2×K×π÷LN(10)×0i1; K INTEGER
+   rows: [SOLVED] [X=LN(1-SQRT(2)×0i1)÷LN(10)+2×K×π÷LN(10)×0i1] [X=LN(1+SQRT(2)×0i1)÷LN(10)+2×K×π÷LN(10)×0i1] [K INTEGER]
+   T 2:
+   Z 2:
+   Y 2:SOLVED
+   X 2:X=LN(1-SQRT(2)×0i1)÷LN(10)+2×K…
+6-long-all: st 0, SOLVED: X=LN(1-SQRT(2)×0i1)÷LN(10)+2×K×π÷LN(10)×0i1; X=LN(1+SQRT(2)×0i1)÷LN(10)+2×K×π÷LN(10)×0i1; K INTEGER
+   rows: [SOLVED] [X=LN(1-SQRT(2)×0i1)÷LN(10)+2×K×π÷LN(10)×0i1] [X=LN(1+SQRT(2)×0i1)÷LN(10)+2×K×π÷LN(10)×0i1] [K INTEGER]
+   T 2:SOLVED
+   Z 2:X=LN(1-SQRT(2)×0i1)÷LN(10)+2×K…
+   Y 2:X=LN(1+SQRT(2)×0i1)÷LN(10)+2×K…
+   X 2:K INTEGER
+7-partial: st 0, PARTIAL, DEGREE 4 LEFT: X=LN(2)+2×K×π×0i1; K INTEGER
+   rows: [PARTIAL, DEGREE 4 LEFT] [X=LN(2)+2×K×π×0i1] [K INTEGER]
+   T 2:
+   Z 2:PARTIAL, DEGREE 4 LEFT
+   Y 2:X=LN(2)+2×K×π×0i1
+   X 2:K INTEGER
+8-n-integer: st 0, SOLVED: K=LN(2)+2×N×π×0i1; N INTEGER
+   rows: [SOLVED] [K=LN(2)+2×N×π×0i1] [N INTEGER]
+   T 2:
+   Z 2:SOLVED
+   Y 2:K=LN(2)+2×N×π×0i1
+   X 2:N INTEGER
+9-copied: st 0, -
+   T 0:
+   Z 0:
+   Y 0:
+   X 3:'LN(2)+2×K×π×0i1'
+10-long-copied: st 0, -
+   T 0:
+   Z 0:
+   Y 0:
+   X 2:'LN(1-SQRT(2)×0i1)÷LN(10)+2×K×…

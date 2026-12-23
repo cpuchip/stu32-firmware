@@ -1,0 +1,92 @@
+FAIL A01: expected %CASREP=SOLVED:_X=2×K×π×0i1;_K_INTEGER, got SOLVED:_X=0
+FAIL A02: expected %CASREP=SOLVED:_X=LN(2)+2×K×π×0i1;_K_INTEGER, got SOLVED:_X=LN(2)
+FAIL A03: expected %CASREP=SOLVED:_X=LN(2)+(π+2×K×π)×0i1;_K_INTEGER, got NO_SOLUTION
+FAIL A04: expected %CASREP=SOLVED:_X=(π+2×K×π)×0i1;_K_INTEGER, got NO_SOLUTION
+FAIL A05: expected %CASREP=SOLVED:_X=LN(3)÷2-1÷2+K×π×0i1;_K_INTEGER, got SOLVED:_X=LN(3)÷2-1÷2
+FAIL A06: expected %CASREP=SOLVED:_X=3+2×K×π÷LN(2)×0i1;_K_INTEGER, got SOLVED:_X=3
+FAIL A07: expected %CASREP=SOLVED:_X=2+2×K×π÷LN(10)×0i1;_K_INTEGER, got SOLVED:_X=2
+FAIL A08: expected %CASREP=SOLVED:_X=3+(2×K×π÷LN(2)+π÷LN(2))×0i1;_K_INTEGER, got NO_SOLUTION
+FAIL A09: expected %CASREP=SOLVED:_X=-3+2×K×π÷LN(2)×0i1;_K_INTEGER, got SOLVED:_X=-3
+FAIL A10: expected %CASREP=SOLVED:_X=(π+2×K×π)×0i1;_K_INTEGER, got NO_SOLUTION
+FAIL A11: expected %CASREP=SOLVED:_X=(2×K+1)×0i1;_K_INTEGER, got NO_SOLUTION
+FAIL A12: expected %CASREP=SOLVED:_K=LN(2)+2×N×π×0i1;_N_INTEGER, got SOLVED:_K=LN(2)
+FAIL A13: expected %CASREP=SOLVED:_X=2×K×π×0i1;_X=LN(2)+2×K×π×0i1;_K_INTEGER, got SOLVED:_X=0;_X=LN(2)
+FAIL A14: expected %CASREP=SOLVED:_X=LN(1-2×0i1)+2×K×π×0i1;_X=LN(1+2×0i1)+2×K×π×0i1;_K_INTEGER, got NO_SOLUTION
+FAIL A15: expected %CASREP=SOLVED:_X=-LN(1+2×0i1)+2×K×π×0i1;_X=-LN(1-2×0i1)+2×K×π×0i1;_K_INTEGER, got NO_SOLUTION
+FAIL A16: expected %CASREP=SOLVED:_X=LN(1-SQRT(2)×0i1)÷LN(10)+2×K×π÷LN(10)×0i1;_X=LN(1+SQRT(2)×0i1)÷LN(10)+2×K×π÷LN(10)×0i1;_K_INTEGER, got NO_SOLUTION
+FAIL A17: expected %CASREP=SOLVED:_X=LN(-1-SQRT(2)×0i1)+2×K×π×0i1;_X=LN(-1+SQRT(2)×0i1)+2×K×π×0i1;_K_INTEGER, got NO_SOLUTION
+FAIL A18: expected %CASREP=SOLVED:_X=LN(2)+2×K×π×0i1;_X=1;_K_INTEGER, got SOLVED:_X=LN(2);_X=1
+FAIL A19: expected %CASREP=SOLVED:_X=2×K×π×0i1;_K_INTEGER, got SOLVED:_X=0
+FAIL A20: expected %CASREP=SOLVED:_X=2×K×π×0i1;_X=(π÷2+K×π)×0i1;_K_INTEGER, got SOLVED:_X=0
+FAIL A21: expected %CASREP=SOLVED:_X=2×K×π÷3×0i1;_X=K×π×0i1;_K_INTEGER, got SOLVED:_X=0
+FAIL A22: expected %CASREP=SOLVED:_X=2×K×π×0i1;_X=2×K×π÷LN(2)×0i1;_K_INTEGER, got SOLVED:_X=0
+FAIL A23: expected %CASREP=SOLVED:_X=LN(2)+2×K×π×0i1;_X=EXP(1);_K_INTEGER, got SOLVED:_X=LN(2);_X=EXP(1)
+FAIL A24: expected %CASREP=SOLVED:_X=-SQRT(2)-SQRT(3);_X=SQRT(2)-SQRT(3);_X=-SQRT(2)+SQRT(3);_X=LN(2)+2×K×π×0i1;_X=SQRT(2)+SQRT(3);_K_INTEGER, got SOLVED:_X=-SQRT(2)-SQRT(3);_X=SQRT(2)-SQRT(3);_X=-SQRT(2)+SQRT(3);_X=LN(2);_X=SQRT(2)+SQRT(3)
+FAIL A25: expected %CASREP=PARTIAL,_DEGREE_4_LEFT:_X=LN(2)+2×K×π×0i1;_K_INTEGER, got PARTIAL,_DEGREE_4_LEFT:_X=LN(2)
+FAIL A26: expected %CASREP=SOLVED:_X=(π+2×K×π)×0i1;_X=1;_K_INTEGER, got SOLVED:_X=1
+FAIL A27: expected %CASREP=SOLVED:_X=0;_X=LN(2)+2×K×π×0i1;_K_INTEGER, got SOLVED:_X=0;_X=LN(2)
+FAIL B01: expected %CASREP=SOLVED:_X=LN(2)+2×K×π×0i1;_K_INTEGER, got SOLVED:_X=LN(2)
+FAIL B02: expected an error, none returned
+FAIL B02: expected %ERR=CAS_NOT_POLY, got OK
+FAIL B03: expected %CASREP=SOLVED:_X=2×K×π×0i1;_K_INTEGER, got SOLVED:_X=0
+FAIL B04: expected %CASREP=SOLVED:_X=3+2×K×π÷LN(2)×0i1;_K_INTEGER, got SOLVED:_X=3
+FAIL B05: expected an error, none returned
+FAIL B05: expected %ERR=CAS_NOT_POLY, got OK
+FAIL B06: expected an error, none returned
+FAIL B06: expected %ERR=CAS_NOT_POLY, got OK
+FAIL B07: expected %CASREP=NO_SOLUTION, got PARTIAL,_DEGREE_2_LEFT
+FAIL B08: expected %CASREP=NO_SOLUTION, got PARTIAL,_DEGREE_2_LEFT
+FAIL B09: expected %CASREP=NO_SOLUTION, got PARTIAL,_DEGREE_2_LEFT
+FAIL B10: expected %CASREP=SOLVED:_X=-0i1;_X=0i1, got PARTIAL,_DEGREE_2_LEFT
+FAIL B11: expected an error, none returned
+FAIL B11: expected %ERR=CAS_NOT_POLY, got OK
+FAIL B12: expected an error, none returned
+FAIL B12: expected %ERR=CAS_NOT_POLY, got OK
+FAIL C01: expected %CASREP=SOLVED:_X=-2;_X=2, got SOLVED:_X=2
+FAIL C02: expected %CASREP=SOLVED:_X=-2;_X=2, got SOLVED:_X=2
+FAIL C03: expected %CASREP=SOLVED:_X=2;_X=-1-SQRT(3)×0i1;_X=-1+SQRT(3)×0i1, got SOLVED:_X=2
+FAIL C04: expected %CASREP=SOLVED:_X=-3;_X=3, got SOLVED:_X=3
+FAIL C05: 1 operation(s) returned an error
+FAIL C05: expected %CASREP=SOLVED:_X=1÷2, got none
+FAIL C06: 1 operation(s) returned an error
+FAIL C06: expected %CASREP=SOLVED:_X=1;_X=0i1, got none
+FAIL C07: expected %CASREP=SOLVED:_X=-3-4×0i1;_X=-3+4×0i1, got NO_SOLUTION
+FAIL C08: expected an error, none returned
+FAIL C08: expected %ERR=CAS_NOT_POLY, got OK
+FAIL D01: expected an error, none returned
+FAIL D01: expected %ERR=CAS_NOT_POLY, got OK
+FAIL D02: expected an error, none returned
+FAIL D02: expected %ERR=CAS_NOT_POLY, got OK
+FAIL D03: expected an error, none returned
+FAIL D03: expected %ERR=CAS_NOT_POLY, got OK
+FAIL D04: expected an error, none returned
+FAIL D04: expected %ERR=CAS_NOT_POLY, got OK
+FAIL D05: expected an error, none returned
+FAIL D05: expected %ERR=CAS_NOT_POLY, got OK
+FAIL D06: expected an error, none returned
+FAIL D06: expected %ERR=CAS_NOT_POLY, got OK
+FAIL D07: expected an error, none returned
+FAIL D07: expected %ERR=CAS_NOT_POLY, got OK
+FAIL D08: expected an error, none returned
+FAIL D08: expected %ERR=CAS_NOT_POLY, got OK
+FAIL D09: expected an error, none returned
+FAIL D09: expected %ERR=CAS_NOT_POLY, got OK
+FAIL D10: expected an error, none returned
+FAIL D10: expected %ERR=CAS_NOT_POLY, got OK
+FAIL E01: expected %CASREP=PARTIAL,_DEGREE_2_LEFT, got SOLVED:_X=-2×SQRT(10)×0i1;_X=2×SQRT(10)×0i1
+FAIL E02: expected %CASREP=PARTIAL,_DEGREE_2_LEFT, got SOLVED:_X=-2×SQRT(10)×0i1;_X=2×SQRT(10)×0i1
+FAIL E03: expected %CASREP=SOLVED:_X=-2×SQRT(10)×0i1;_X=2×SQRT(10)×0i1, got PARTIAL,_DEGREE_2_LEFT
+FAIL S02: expected %CASROW=X=LN(2)+2×K×π×0i1, got X=LN(2)
+FAIL S03: expected %CASROW=K_INTEGER, got X=LN(2)
+FAIL S04: expected %CASROW=SOLVED, got X=LN(2)
+FAIL S05: expected real X=7, got a complex number
+FAIL S05: expected %CASROW=K_INTEGER, got none
+FAIL S06: expected X=7, got +6931471805599453094172321214581766E-34
+FAIL S06: expected %CASROW=K_INTEGER, got none
+FAIL S07: expected %XEXPR=LN(2)+2×K×π×0i1, got LN(2)
+FAIL S08: expected X^0.6931471805599453094172321214581766i0, got real +6931471805599453094172321214581766E-34i+0E-6176
+FAIL S09: expected X^0.6931471805599453094172321214581766i6.283185307179586476925286766559006, got real +6931471805599453094172321214581766E-34i+0E-6176
+FAIL S10: expected %CASREP=SOLVED:_X=LN(2)+2×K×π×0i1;_K_INTEGER, got SOLVED:_X=LN(2)
+FAIL S11: expected %CASROW=N_INTEGER, got K=LN(2)
+FAIL S12: expected %CASROW=K_INTEGER, got X=LN(2)
+<scratch>/repin131/repin-v1-31-0-soroban.txt: 16/87 vectors, 21/94 expectations

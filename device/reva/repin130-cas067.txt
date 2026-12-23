@@ -1,3 +1,4 @@
+# NEVER RUN, and not to be: device/reva/repin131-cas066.txt has these lines for Casimir 1.31.0's image, with A01's and A15's new answers.
 # Casimir 1.30.0 repin (abacus #28089; no board run yet) on board 0001 at a2f79f6, no grant yet. The first 12 lines are the 1.29.0
 # repin's (repin129-cas065.txt), of which only K11 ran before the board left USB; abacus #28089 lets them run once, on this
 # image. P01-P05 are CAS 067's. In calc_task on Rev A, without WIPE. Each line starts from a hard reset, which loads the

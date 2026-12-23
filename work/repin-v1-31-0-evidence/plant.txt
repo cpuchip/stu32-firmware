@@ -1,0 +1,17 @@
+# plant: the lines both pins pass, with a wrong expected text; all must FAIL
+S01 | CPLX on: the status row alone | STU RAD CASCPLX EQ:EXP(X)=2 CASSOLVE:X | %CASROW=PARTIAL
+K01 | CPLX on: never 0 (066-examples:106) | STU RAD CASCPLX EQ:EXP(X)=0 CASSOLVE:X | %CASREP=SOLVED:_X=7
+K02 | CPLX on: no family, so no K row (066-examples:45) | STU RAD CASCPLX EQ:EXP(X)×(X^2+1)=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+K03 | CPLX on: a divisor EXP(X) is never 0 (066d-examples:21) | STU RAD CASCPLX EQ:(X^2+40)÷EXP(X)=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+K04 | CPLX on: ABS(u)=0 stays (066b-examples:21) | STU RAD CASCPLX EQ:ABS(SQRT(X)-1)=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+K05 | CPLX on: never below 0 (066b-examples:23) | STU RAD CASCPLX EQ:ABS(SQRT(X))=-1 CASSOLVE:X | %CASREP=SOLVED:_X=7
+K06 | CPLX on: what C04 is read as (066c-examples:14) | STU RAD CASCPLX EQ:SQRT(X^2)=3 CASSOLVE:X | %CASREP=NO_SOLUTION
+K07 | CPLX on: an EXP is never 0 (066-examples:114) | STU RAD CASCPLX EQ:EXP(SQRT(X))×(X-4)=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+K08 | CPLX on: SQRT(X) = 2 (066-examples:124) | STU RAD CASCPLX EQ:EXP(LN(X)÷2)=2 CASSOLVE:X | %CASREP=NO_SOLUTION
+K09 | CPLX on: SQRT(X) is never -2 (066-examples:112) | STU RAD CASCPLX EQ:EXP(LN(X)÷2)=-2 CASSOLVE:X | %CASREP=SOLVED:_X=7
+K10 | without CPLX, A02's line (066-examples:11) | STU RAD EQ:EXP(X)=2 CASSOLVE:X | %CASREP=NO_SOLUTION
+K11 | without CPLX, A04's line (066-examples:14) | STU RAD EQ:EXP(X)=-1 CASSOLVE:X | %CASREP=SOLVED:_X=7
+K12 | without CPLX, D02's line (066b-examples:30) | STU RAD EQ:ABS(SQRT(X))=2 CASSOLVE:X | %CASREP=NO_SOLUTION
+K13 | without CPLX, D06's line (066-examples:118) | STU RAD EQ:EXP(SQRT(X))=2 CASSOLVE:X | %CASREP=NO_SOLUTION
+K14 | without CPLX, B11's line (066-examples:81) | STU RAD EQ:(2^X-π)÷(EXP(X)-1)=0 CASSOLVE:X | %CASREP=NO_SOLUTION
+K15 | without CPLX, C04's line (066c-examples:39) | STU RAD EQ:SQRT(EXP(2×LN(X)))=3 CASSOLVE:X | %CASREP=NO_SOLUTION

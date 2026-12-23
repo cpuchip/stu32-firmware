@@ -1,0 +1,65 @@
+A01              residual 7.3e-16  zeros in the box   3.000  printed 3 X, 3 with multiplicity  ok
+A02              residual 1.5e-15  zeros in the box   3.000  printed 3 X, 3 with multiplicity  ok
+A03              residual 1.7e-15  zeros in the box   4.000  printed 4 X, 4 with multiplicity  ok
+A04              residual 8.6e-16  zeros in the box   4.000  printed 4 X, 4 with multiplicity  ok
+A05              residual 2.2e-15  zeros in the box   7.000  printed 7 X, 7 with multiplicity  ok
+A06              residual 1.0e-14  zeros in the box   3.000  printed 3 X, 3 with multiplicity  ok
+A07              residual 8.5e-14  zeros in the box   9.000  printed 9 X, 9 with multiplicity  ok
+A08              residual 1.9e-14  zeros in the box   2.000  printed 2 X, 2 with multiplicity  ok
+A09              residual 1.0e-14  zeros in the box   3.000  printed 3 X, 3 with multiplicity  ok
+A10              residual 8.6e-16  zeros in the box   4.000  printed 4 X, 4 with multiplicity  ok
+A11              residual 8.6e-16  zeros in the box  12.000  printed 12 X, 12 with multiplicity  ok
+A13              residual 1.5e-15  zeros in the box   6.000  printed 6 X, 6 with multiplicity  ok
+A14              residual 1.6e-14  zeros in the box   7.000  printed 7 X, 7 with multiplicity  ok
+A15              residual 1.6e-14  zeros in the box   7.000  printed 7 X, 7 with multiplicity  ok
+A16              residual 5.1e-15  zeros in the box  18.000  printed 18 X, 18 with multiplicity  ok
+A17              residual 6.0e-15  zeros in the box   8.000  printed 8 X, 8 with multiplicity  ok
+A18              residual 2.8e-14  zeros in the box   4.000  printed 4 X, 4 with multiplicity  ok
+A19              residual 1.4e-14  zeros in the box   4.000  printed 3 X, 4 with multiplicity  ok
+A20              residual 1.5e-15  zeros in the box  11.000  printed 11 X, 11 with multiplicity  ok
+A21              residual 1.5e-15  zeros in the box  18.000  printed 15 X, 18 with multiplicity  ok
+A22              residual 1.3e-15  zeros in the box   6.000  printed 5 X, 6 with multiplicity  ok
+A24              residual 1.9e-10  zeros in the box   7.000  printed 7 X, 7 with multiplicity  ok
+K09x(1.26.0)     residual 3.2e-15  zeros in the box   8.000  printed 8 X, 8 with multiplicity  ok
+1.29.0 A01       residual 4.1e-13  zeros in the box   6.000  printed 6 X, 6 with multiplicity  ok
+1.29.0 A03       residual 5.2e-13  zeros in the box   5.000  printed 5 X, 5 with multiplicity  ok
+1.29.0 A04       residual 2.2e-12  zeros in the box   5.000  printed 5 X, 5 with multiplicity  ok
+1.29.0 A05       residual 4.8e-13  zeros in the box  11.000  printed 11 X, 11 with multiplicity  ok
+1.29.0 A11       residual 1.0e-13  zeros in the box  10.000  printed 10 X, 10 with multiplicity  ok
+1.29.0 A12       residual 9.1e-13  zeros in the box  10.000  printed 10 X, 10 with multiplicity  ok
+1.29.0 A13       residual 2.2e-12  zeros in the box   5.000  printed 5 X, 5 with multiplicity  ok
+1.29.0 A07 rows  residual 4.9e-12  zeros in the box   6.000  printed 6 X, 6 with multiplicity  ok
+A23 at e: 0+0j want 0 ok
+A23 at LN2+2πi: 7.15646e-16-4.13404e-16j want 0 ok
+A26 at 1: 0+0j want 0 ok
+A26 at -πi: -1.92367e-16-1.40189e-16j want 0 ok
+A27 at 0: -0+0j want 0 ok
+B03 divisor zeros 2,-1: exp there -1: 6.38906+0j want 6.38905609893065 ok
+B07 divisor at 2i: 0-2.44929e-16j want 0 ok
+B09 divisor at i: 0-2.44929e-16j want 0 ok
+B10 divisor at i (-1.3496680839969828-0.9368736473153031j)
+W01 divisor at πi: 0+1.22465e-16j want 0 ok
+C01 at -2: 4-9.79717e-16j want 4 ok
+C02 at -2: 4-9.79717e-16j want 4 ok
+C01 at 2: 4+0j want 4 ok
+C02 at 2: 4+0j want 4 ok
+C03: 8+0j want 8 ok
+C03: 8-5.14599e-15j want 8 ok
+C03: 8+5.14599e-15j want 8 ok
+C04: 3-3.67394e-16j want 3 ok
+C04: 3+0j want 3 ok
+C05 at 1/2: 0.5-6.12323e-17j want 0.5 ok
+C06 at 1: 1-0j want 1 ok
+C06 at i, -i 1j exact EXP(-+πi)=-1, SQRT = i: i solves, -i not
+C07: 0-8.88178e-16j want 0 ok
+C07: 0+8.88178e-16j want 0 ok
+C08 divisor at -1: EXP(2πi)=1, LN(1): 0+0j want 0 ok
+D01 X=-4π²: 1-2.44929e-16j want 1 ok
+D02 X=-4: 2 want 2 ok
+D03 X=-EXP(SQRT(16-π²)): 4 want 4 ok
+D04 X=-e: LN(e²): 2+0j want 2 ok
+D05 X²=πi: -1+1.22465e-16j want -1 ok
+E01 at 2√10i (79.98288583034608+1.654682522366599j) (not 0: false X)
+E02: -7.10391e-15-1.46965e-16j want 0 ok
+E03 divisor (0.6929332305536007+0.020685006578586282j)
+BAD: 0
