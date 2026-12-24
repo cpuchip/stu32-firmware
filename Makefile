@@ -372,6 +372,7 @@ test: all
 	./build/vectors tests/repin-v1-30-0-soroban.txt    # (the Casimir 1.30.0 repin: CAS 067, under CPLX: a real root over a divisor with a LN, LOG or SQRT of a number below 0, ABS(u)=0's complex roots, and EVERY X only where it's shown for complex X, with a row where the line has no value)
 	./build/vectors tests/repin-v1-31-0-soroban.txt    # (the Casimir 1.31.0 repin: CAS 066, under CPLX: an EXP, ALOG or b^X equation's complex answers as families with K, the K INTEGER row under ENTER, EVAL and STEPS, and the lines refused or counted left)
 	./build/vectors tests/repin-v1-32-0-soroban.txt    # (the Casimir 1.32.0 repin: CAS 069: answers lost, and false X's under CPLX, where a divisor holds a root or ABS plus something; the found answer under the report's keys)
+	./build/vectors tests/repin-v1-33-0-soroban.txt    # (the Casimir 1.33.0 repin: CAS 070: with CPLX off, no roots that aren't real where the number under the root is below 0 and holds π; an odd power's real root with its minus outside, and EVAL on it)
 	python3 work/matrix-screen-evidence/oracle.py --check tests/matrix-screen-soroban.txt    # (T371: the M lines are the fractions oracle's)
 	./build/vectors tests/matrix-screen-soroban.txt    # (T371, the matrix screen: work/matrix-screen-build.md)
 	./build/vectors tests/lines-fit-soroban.txt    # (T415: screen_lines_fit, X Y Z T as the frame fits them, for the web calc; abacus #26772)

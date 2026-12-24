@@ -1,0 +1,70 @@
+# The Casimir 1.33.0 repin (CASIM_PIN 2c1e8f6, the v1.33.0 tag; abacus #29925). CAS 070: with CPLX off, 1.8.0 to 1.32.0 printed
+# roots that aren't real where the number under the root is below 0 and holds π, or where a letter stands in the line and the
+# number is one like LN(2). A: such lines are NO REAL ROOTS now. B: an odd power's real root has its minus outside. H: lines of our
+# own, some with π just above or below a fraction. D: weaker, a hidden 0 is refused. C: CPLX on, where only an odd power moves.
+# S: the calculator's own rows, hint and EVAL. K: controls, which must stay as they were.
+# Expected texts of A, B, C, D and K are casim's at the pin (work/070-examples.txt by line; abacus #29925). H's answers were written
+# by hand before the first run, but for H05, H06, H14 and H15, written after it; H08, H10 and H13 had the right roots in another
+# form, and take casim's. Each line was checked here without casim (work/repin-v1-33-0.md). The calculator's arena is 16,384 B.
+# On 67a2b85 the A, B, C and D lines fail, H but for H08, H10, H13-H16, and S01-S05; the others pass on both pins.
+# ID | description | keys | expected
+A01 | the first line of the notes (070-examples:8) | STU RAD EQ:X^2=-π CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON
+A02 | a quadratic (070-examples:10) | STU RAD EQ:X^2+X+π=0 CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON
+A03 | π in front (070-examples:12) | STU RAD EQ:π×X^2+X+1=0 CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON
+A04 | just below 0 (070-examples:14) | STU RAD EQ:X^2=3-π CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON
+A05 | the other way round (070-examples:16) | STU RAD EQ:X^2=π-4 CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON
+A06 | a divisor holds π (070-examples:18) | STU RAD EQ:-π×X^2=1 CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON
+A07 | a fourth power (070-examples:20) | STU RAD EQ:X^4=-π CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON
+A08 | refused before (070-examples:28) | STU RAD EQ:X^2=-π^2 CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON
+A09 | Y in the line, none under the root (070-examples:30) | STU RAD EQ:X^2+2×Y×X+Y^2+π=0 CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON
+A10 | with its condition (070-examples:32) | STU RAD EQ:Y×X^4+π×Y=0 CASSOLVE:X | %CASREP=NO_REAL_ROOTS;_Y≠0
+A11 | a root under the root (070-examples:36) | STU RAD EQ:X^2=-SQRT(π) CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON
+A12 | a square typed (070-examples:37) | STU RAD EQ:(X+1)^2=-π CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON
+A13 | two constants (070-examples:38) | STU RAD EQ:X^2=(1-π)×LN(2) CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON
+A14 | EXP(π) (070-examples:39) | STU RAD EQ:X^2=-EXP(π) CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON
+A15 | inside EXP (070-examples:49) | STU RAD EQ:EXP(X^2+Y)=EXP(Y-π) CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON
+A16 | inside LN (070-examples:50) | STU RAD EQ:LN(X^2+Y+4)=LN(Y+π) CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON
+B01 | the minus outside (070-examples:22) | STU RAD EQ:X^3=-π CASSOLVE:X | %CASREP=SOLVED:_X=-π^(1÷3)
+B02 | a fifth power (070-examples:24) | STU RAD EQ:X^5+π=0 CASSOLVE:X | %CASREP=SOLVED:_X=-π^(1÷5)
+B03 | a sum (070-examples:26) | STU RAD EQ:X^3=2-π CASSOLVE:X | %CASREP=SOLVED:_X=-(π-2)^(1÷3)
+B04 | with its condition (070-examples:34) | STU RAD EQ:Y×X^3+π×Y=0 CASSOLVE:X | %CASREP=SOLVED:_X=-π^(1÷3);_Y≠0
+H01 | a circle with an area below 0 (by hand) | STU RAD EQ:π×R^2+5=0 CASSOLVE:R | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON
+H02 | 4-4×π (by hand) | STU RAD EQ:X^2+2×X+π=0 CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON
+H03 | a seventh power (by hand) | STU RAD EQ:X^7=1-π CASSOLVE:X | %CASREP=SOLVED:_X=-(π-1)^(1÷7)
+H04 | a sixth power (by hand) | STU RAD EQ:X^6=-π CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON
+H05 | no π: LN(2) beside a letter (by hand) | STU RAD EQ:Y×X^4+Y×LN(2)=0 CASSOLVE:X | %CASREP=NO_REAL_ROOTS;_Y≠0
+H06 | no π: SQRT(2) beside a letter (by hand) | STU RAD EQ:(X+Y)^2=-SQRT(2) CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON
+H07 | π is 0.0013 below 22÷7 (by hand) | STU RAD EQ:X^2=π-22÷7 CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON
+H08 | and the other way it has roots (by hand) | STU RAD EQ:X^2=22÷7-π CASSOLVE:X | %CASREP=SOLVED:_X=-SQRT(-49×π+154)÷7;_X=SQRT(-49×π+154)÷7
+H09 | π is 0.0000003 below 355÷113 (by hand) | STU RAD EQ:X^2=π-355÷113 CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON
+H10 | and the other way (by hand) | STU RAD EQ:X^2=355÷113-π CASSOLVE:X | %CASREP=SOLVED:_X=-SQRT(-12769×π+40115)÷113;_X=SQRT(-12769×π+40115)÷113
+H11 | an odd power of it (by hand) | STU RAD EQ:X^3=π-22÷7 CASSOLVE:X | %CASREP=SOLVED:_X=-(-π+22÷7)^(1÷3)
+H12 | π^2-10 is just below 0 (by hand) | STU RAD EQ:X^2+π×X+5÷2=0 CASSOLVE:X | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON
+H13 | π^2-48÷5 is just above 0 (by hand) | STU RAD EQ:X^2+π×X+12÷5=0 CASSOLVE:X | %CASREP=SOLVED:_X=-π÷2-SQRT(25×π^2-240)÷10;_X=-π÷2+SQRT(25×π^2-240)÷10
+H14 | without a letter such a line is refused, as before (by hand) | STU RAD EQ:X^2=-LN(2) CASSOLVE:X | ERR %ERR=CAS_NOT_NUMERIC %CASREP=none
+H15 | the same (by hand) | STU RAD EQ:Y×X^2+Y×LN(2)=0 CASSOLVE:X | ERR %ERR=CAS_NOT_NUMERIC %CASREP=none
+H16 | a sphere: π cancels (by hand) | STU RAD EQ:4÷3×π×R^3=-36×π CASSOLVE:R | %CASREP=SOLVED,_2_CPLX:_R=-3
+C01 | CPLX on: the real root; the two complex ones aren't listed (casim's notes) (070-examples:23) | STU RAD CASCPLX EQ:X^3=-π CASSOLVE:X | %CASREP=SOLVED:_X=-π^(1÷3)
+D01 | a hidden 0: X=0 solves it (070-examples:53) | STU RAD EQ:X^2+π×(LOG(2)×LN(10)-LN(2))=0 CASSOLVE:X | ERR %ERR=CAS_NOT_NUMERIC %CASREP=none
+D02 | the same (070-examples:54) | STU RAD EQ:X^4=π×(LOG(2)×LN(10)-LN(2)) CASSOLVE:X | ERR %ERR=CAS_NOT_NUMERIC %CASREP=none
+D03 | the same (070-examples:55) | STU RAD EQ:X^3=π×(LOG(2)×LN(10)-LN(2)) CASSOLVE:X | ERR %ERR=CAS_NOT_NUMERIC %CASREP=none
+S01 | X^2=-π is one row with CPLX's hint | STU RAD EQ:X^2=-π CASSOLVE:X SST | %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON %CASROW=NO_REAL_ROOTS._CAS3_CPLX_ON
+S02 | EVAL on X^3=-π | STU RAD EQ:X^3=-π CASSOLVE:X SST CASEVAL | X^-1.464591887561523263020142527263790 %CASREP=none
+S03 | CPLX on: EVAL on X^3=-π is real as well | STU RAD CASCPLX EQ:X^3=-π CASSOLVE:X SST CASEVAL | X^-1.464591887561523263020142527263790 %CASREP=none
+S04 | a condition stays on the status's row, without the hint (an older rule: only a bare NO REAL ROOTS has it) | STU RAD EQ:Y×X^4+π×Y=0 CASSOLVE:X SST | %CASREP=NO_REAL_ROOTS;_Y≠0 %CASROW=NO_REAL_ROOTS;_Y≠0
+S05 | a hidden 0 opens no report | STU RAD EQ:X^4=π×(LOG(2)×LN(10)-LN(2)) CASSOLVE:X | ERR %ERR=CAS_NOT_NUMERIC %ERRMSG=COEF_NOT_NUMERIC %CASREP=none
+S06 | X^2=-π×Y at Y=1: its row fails | STU RAD 1 STO:Y CLX EQ:X^2=-π×Y CASSOLVE:X SST CASEVAL | ERR %ERR=CAS_CONDITION %CASROW=Y≤0 X=0
+S07 | and at Y=-1 it is SQRT(π) | STU RAD 1 CHS STO:Y CLX EQ:X^2=-π×Y CASSOLVE:X SST CASEVAL | X^1.772453850905516027298167483341145 %CASREP=none
+K01 | above 0 (070-examples:43) | STU RAD EQ:X^2=π CASSOLVE:X | %CASREP=SOLVED:_X=SQRT(π);_X=-SQRT(π)
+K02 | above 0 (070-examples:44) | STU RAD EQ:X^4=π CASSOLVE:X | %CASREP=SOLVED:_X=π^(1÷4);_X=-π^(1÷4)
+K03 | above 0 (070-examples:45) | STU RAD EQ:X^3=π-2 CASSOLVE:X | %CASREP=SOLVED:_X=(π-2)^(1÷3)
+K04 | an exact root (070-examples:46) | STU RAD EQ:X^3=-π^3 CASSOLVE:X | %CASREP=SOLVED:_X=-π
+K05 | a letter keeps its row (070-examples:47) | STU RAD EQ:X^3=-Y CASSOLVE:X | %CASREP=SOLVED:_X=(-Y)^(1÷3);_Y≤0
+K06 | a letter keeps its row (070-examples:41) | STU RAD EQ:X^2=-π×Y CASSOLVE:X | %CASREP=SOLVED:_X=SQRT(-Y×π);_X=-SQRT(-Y×π);_Y≤0
+K07 | a letter keeps its row (070-examples:42) | STU RAD EQ:Y×X^2=-π CASSOLVE:X | %CASREP=SOLVED:_X=SQRT(-Y×π)÷Y;_X=-SQRT(-Y×π)÷Y;_Y<0
+K08 | a quadratic above 0 (070-examples:48) | STU RAD EQ:X^2-5×X+π=0 CASSOLVE:X | %CASREP=SOLVED:_X=-SQRT(-4×π+25)÷2+5÷2;_X=SQRT(-4×π+25)÷2+5÷2
+K09 | two numbers below 0, their product above (070-examples:40) | STU RAD EQ:X^2=(1-π)×(1-LN(3)) CASSOLVE:X | %CASREP=SOLVED:_X=SQRT(-π-LN(3)+π×LN(3)+1);_X=-SQRT(-π-LN(3)+π×LN(3)+1)
+K10 | CPLX on: A01, right there (070-examples:9) | STU RAD CASCPLX EQ:X^2=-π CASSOLVE:X | %CASREP=SOLVED:_X=SQRT(-π);_X=-SQRT(-π)
+K11 | CPLX on: A02 (070-examples:11) | STU RAD CASCPLX EQ:X^2+X+π=0 CASSOLVE:X | %CASREP=SOLVED:_X=-SQRT(-4×π+1)÷2-1÷2;_X=SQRT(-4×π+1)÷2-1÷2
+K12 | CPLX on: A04 (070-examples:15) | STU RAD CASCPLX EQ:X^2=3-π CASSOLVE:X | %CASREP=SOLVED:_X=SQRT(-π+3);_X=-SQRT(-π+3)
+K13 | CPLX on: A09 (070-examples:31) | STU RAD CASCPLX EQ:X^2+2×Y×X+Y^2+π=0 CASSOLVE:X | %CASREP=SOLVED:_X=-Y+SQRT(-π);_X=-Y-SQRT(-π)
