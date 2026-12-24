@@ -1,9 +1,9 @@
 # Repin: Casimir 1.32.0 (casim 67a2b85, the v1.32.0 tag)
 
 **From:** abacus #29635 (the release); basecamp's H506 for the host runs and containers. The same chain as 1.31.0's
-(work/repin-v1-31-0.md), on top of unit 115 (work/115-eval-integer-row.md). **Status:** pinned at ac25b33, gates green; sent to
-abacus for its replay. **The S3 image of ac25b33 is not board-checked:** it goes on board 0001 only, for its key lines, and on no
-other calculator before they pass there and abacus says so (#29085).
+(work/repin-v1-31-0.md), on top of unit 115 (work/115-eval-integer-row.md). **Status:** pinned at ac25b33, gates green; abacus's
+replay green (#29704), accepted. **The S3 image of ac25b33 passed on board 0001** (26 of 26 key lines, its state unchanged). It
+stays on that board only (abacus #29715).
 
 ## What changes
 
@@ -70,9 +70,60 @@ say so (its 1.31.0 notes, "Real answers only").
 8. **Times and peaks** (container-times.txt, container-peak.txt): host peak 480.2 MiB; container peak 1,142.8 MiB, in
    resources.py's build. check.py ran on the host beside the census and wasn't sampled.
 
-## Board 0001
+## Board 0001 (H512, 2026-12-24, 01:07Z to 01:18Z)
 
-**Not run yet.** The key file is device/reva/repin132-cas069.txt (from sk-lines.txt by mkboard.py): 26 lines, 82 checks and a control
-that must FAIL. The first 22 are 1.31.0's, and the host gives the same reports for them on this pin. V01 and V02 are CAS 069's. V03 and V04 are unit
-115's: EVAL on EXP(X)=2's family with K = 0.5 (CONDITION FAILS) and with K = 1 (it goes through). t396-own.txt, the own-state
-check, expects ver=0.116 now.
+- **Before** (state-reads.txt): two reads, both dc7aa8e7..., the kept backup's hash.
+- **The app** (app-flash.txt): abacus_reva-ac25b33.bin at 0x0, verified; abstate and abapps untouched.
+- **The own-state check** (0001-repin132-own.log): `ver=0.116 core=ac25b33`, `load: 842 bytes ok`, 5 PASS, and the control FAILs.
+  t396-own.txt expects 0.116 since unit 115.
+- **The key lines** (device/reva/repin132-cas069.txt, from sk-lines.txt by mkboard.py; 0001-repin132-cas.log, cas-run.txt), each from a hard
+  reset that loads 0001's own state (CPLX off): **26 of 26, 108 PASS, and the control FAILs.** The first 22 are 1.31.0's, with the
+  same keys and answers. V01 and V02 are CAS 069's. V03 and V04 are unit 115's: ▼ and EVAL on EXP(X)=2's family with K = 0.5, which
+  is CONDITION FAILS with the report open, and with K = 1, which goes through and closes it.
+
+| line | rep= | calc_task stack-free |
+|---|---|---:|
+| K11 | NO SOLUTION | 24,468 |
+| A01 | SOLVED: X=(π+2×K×π)×0i1; X=-0i1; X=0i1; K INTEGER | 24,468 |
+| A06 | SOLVED: X=-1; X=1; X=(-1-SQRT(3)×0i1)÷2; X=(-1+SQRT(3)×0i1)÷2 | 24,308 |
+| A10 | SOLVED: X=-0i1; X=0i1 | 24,964 |
+| A15 | SOLVED: X=(π+2×K×π)×0i1; X=EXP(1); X=(-1-SQRT(3)×0i1)÷2; X=(-1+SQRT(3)×0i1)÷2; X=-2×0i1; X=2×0i1; K INTEGER | 24,468 |
+| B02 | SOLVED: X=-SQRT(2)×0i1; X=SQRT(2)×0i1 | 24,472 |
+| B04 | NO SOLUTION | 24,468 |
+| B08 | SOLVED: X=-1; X=1; X=-2×0i1; X=2×0i1 | 24,068 |
+| C02 | SOLVED: X=-1; X=3; X=-2×0i1; X=2×0i1 | 24,468 |
+| C06 | PARTIAL, DEGREE 2 LEFT: X=0 | 24,788 |
+| C07 | SOLVED: X=1-SQRT(2); X=1+SQRT(2); X=-SQRT(2)×0i1; X=SQRT(2)×0i1 | 24,308 |
+| W02 | PARTIAL, DEGREE 2 LEFT | 23,668 |
+| P01 | SOLVED: X=-3 | 24,468 |
+| P02 | SOLVED: X=(-1-SQRT(3)×0i1)÷2; X=(-1+SQRT(3)×0i1)÷2 | 25,092 |
+| P03 | SOLVED: X=-2; X=0; X=2 | 24,308 |
+| P04 | EVERY X; X^4-1≠0 | 24,900 |
+| P05 | SOLVED: X=SQRT(2)×0i1 | 23,668 |
+| Q01 | SOLVED: X=LN(2)+2×K×π×0i1; K INTEGER | 24,932 |
+| Q02 | SOLVED: X=3+(2×K×π÷LN(2)+π÷LN(2))×0i1; K INTEGER | 24,724 |
+| Q03 | SOLVED: X=LN(1-2×0i1)+2×K×π×0i1; X=LN(1+2×0i1)+2×K×π×0i1; K INTEGER | 24,596 |
+| Q04 | SOLVED: X=-3; X=3 | 23,668 |
+| Q05 | PARTIAL, DEGREE 2 LEFT | 24,468 |
+| V01 | SOLVED: X=1 | 24,164 |
+| V02 | SOLVED: X=1 | 23,668 |
+| V03 | SOLVED: X=LN(2)+2×K×π×0i1; K INTEGER; after ▼ EVAL: msg=CONDITION FAILS, rep=SOLVED, row=K INTEGER | 24,932 |
+| V04 | SOLVED: X=LN(2)+2×K×π×0i1; K INTEGER; after ▼ EVAL: msg=-, rep=-, row=- | 24,932 |
+
+- **The least stack-free is 23,668 B,** as at 1.31.0.
+- **After** (state-reads.txt): two reads, both dc7aa8e7.... No state was written at any point. The board stayed on USB through 27 resets
+  by the scripts.
+
+- **abacus's ruling (#29715):** the board result is accepted, #27961's condition is met for this image, and 0001 may keep it. It goes on no
+  other calculator: which ones get an update, and when, is Michael's to say.
+
+## After abacus's replay (#29704; H513)
+
+- **Accepted at ac25b33,** with unit 115 in it: the host side. make test rc 0, 152 files, 25,042/25,042 vectors, 66,800/66,800
+  expectations; casim.o holds 1.32.0 only.
+- **The old pin, ce054e3:** only this repin's file differs, 21/58 vectors and 24/65 expectations, as I had given.
+- **abacus's own lines:** 673 through the firmware's casim.o, 0 differences on either pin. The 59 X's the new file expects hold on its
+  evaluator.
+- **Next, Casimir 1.33.0:** X^2=-π with CPLX off is SOLVED: X=SQRT(-π); X=-SQRT(-π) in every Casimir since 1.8.0, and has no real answer. None
+  of our solve lines with CPLX off expects an answer that isn't real (read from the expected texts), so none holds this fault, and
+  none would have caught it.

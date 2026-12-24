@@ -1,8 +1,8 @@
 # Unit 115: EVAL checks K INTEGER
 
 **From:** abacus #28961, ruling on what I put to it in #28952 (the Casimir 1.31.0 repin). VER 0.116. **Status:** built at 4cbb0b7, my gates
-green; accepted by abacus (#29334). **Not board-checked:** its S3 image goes on no calculator without its own key lines on a
-board and abacus's yes (#29085).
+green; accepted by abacus (#29334). 4cbb0b7's own S3 image never went on a board. Its code
+passed on board 0001 in Casimir 1.32.0's image, ac25b33 (V03 and V04, work/repin-v1-32-0.md).
 
 ## The fault
 

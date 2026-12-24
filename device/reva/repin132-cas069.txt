@@ -1,4 +1,4 @@
-# Casimir 1.32.0 repin (abacus #29635) on board 0001 at ac25b33, grant not given yet. The first 22 lines are the 1.31.0 repin's
+# Casimir 1.32.0 repin (abacus #29635) on board 0001 at ac25b33: run on 2026-12-24, 26 of 26 (work/repin-v1-32-0.md). The first 22 lines are the 1.31.0 repin's
 # (repin131-cas066.txt), with the same keys and answers: 12 of CAS 065, P01-P05 of CAS 067, Q01-Q05 of CAS 066. V01 and V02 are
 # CAS 069's, an answer that was lost and two false ones that are gone. V03 and V04 are unit 115's on EXP(X)=2: 0.5 or 1 is stored in K
 # first, and after the report come the soft keys ▼ and EVAL. With K = 0.5 it is CONDITION FAILS, the cursor on K INTEGER and the report
