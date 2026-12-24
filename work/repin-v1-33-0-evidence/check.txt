@@ -1,0 +1,54 @@
+A01      NO REAL ROOTS                                                printed 0, checked at 1; found besides: none  ok
+A02      NO REAL ROOTS                                                printed 0, checked at 1; found besides: none  ok
+A03      NO REAL ROOTS                                                printed 0, checked at 1; found besides: none  ok
+A04      NO REAL ROOTS                                                printed 0, checked at 1; found besides: none  ok
+A05      NO REAL ROOTS                                                printed 0, checked at 1; found besides: none  ok
+A06      NO REAL ROOTS                                                printed 0, checked at 1; found besides: none  ok
+A07      NO REAL ROOTS                                                printed 0, checked at 1; found besides: none  ok
+A08      NO REAL ROOTS                                                printed 0, checked at 1; found besides: none  ok
+A09      NO REAL ROOTS                                                printed 0, checked at 5; found besides: none  ok
+A10      NO REAL ROOTS; Y≠0                                           printed 0, checked at 5; found besides: none  ok
+A11      NO REAL ROOTS                                                printed 0, checked at 1; found besides: none  ok
+A12      NO REAL ROOTS                                                printed 0, checked at 1; found besides: none  ok
+A13      NO REAL ROOTS                                                printed 0, checked at 1; found besides: none  ok
+A14      NO REAL ROOTS                                                printed 0, checked at 1; found besides: none  ok
+A15      NO REAL ROOTS                                                printed 0, checked at 5; found besides: none  ok
+A16      NO REAL ROOTS                                                printed 0, checked at 5; found besides: none  ok
+B01      SOLVED: X=-π^(1÷3)                                           printed 1, checked at 1; found besides: none  ok
+B02      SOLVED: X=-π^(1÷5)                                           printed 1, checked at 1; found besides: none  ok
+B03      SOLVED: X=-(π-2)^(1÷3)                                       printed 1, checked at 1; found besides: none  ok
+B04      SOLVED: X=-π^(1÷3); Y≠0                                      printed 1, checked at 5; found besides: none  ok
+H01      NO REAL ROOTS                                                printed 0, checked at 1; found besides: none  ok
+H02      NO REAL ROOTS                                                printed 0, checked at 1; found besides: none  ok
+H03      SOLVED: X=-(π-1)^(1÷7)                                       printed 1, checked at 1; found besides: none  ok
+H04      NO REAL ROOTS                                                printed 0, checked at 1; found besides: none  ok
+H05      NO REAL ROOTS; Y≠0                                           printed 0, checked at 5; found besides: none  ok
+H06      NO REAL ROOTS                                                printed 0, checked at 5; found besides: none  ok
+H07      NO REAL ROOTS                                                printed 0, checked at 1; found besides: none  ok
+H08      SOLVED: X=-SQRT(-49×π+154)÷7; X=SQRT(-49×π+154)÷7            printed 2, checked at 1; found besides: none  ok
+H09      NO REAL ROOTS                                                printed 0, checked at 1; found besides: none  ok
+H10      SOLVED: X=-SQRT(-12769×π+40115)÷113; X=SQRT(-12769×π+40115)÷113 printed 2, checked at 1; found besides: none  ok
+H11      SOLVED: X=-(-π+22÷7)^(1÷3)                                   printed 1, checked at 1; found besides: none  ok
+H12      NO REAL ROOTS                                                printed 0, checked at 1; found besides: none  ok
+H13      SOLVED: X=-π÷2-SQRT(25×π^2-240)÷10; X=-π÷2+SQRT(25×π^2-240)÷10 printed 2, checked at 1; found besides: none  ok
+H14      NOT_NUMERIC                                                  printed 0, checked at 1; found besides: none  ok
+H15      NOT_NUMERIC                                                  printed 0, checked at 5; found besides: none  ok
+H16      SOLVED, 2 CPLX: R=-3                                         printed 1, checked at 1; found besides: none  ok
+C01 CPLX SOLVED: X=-π^(1÷3)                                           printed 1, checked at 1; found besides: 0.732296-1.26837j, 0.732296+1.26837j  ok
+D01      NOT_NUMERIC                                                  printed 0, checked at 1; found besides: -2.95488e-23  ok
+D02      NOT_NUMERIC                                                  printed 0, checked at 1; found besides: -2.95488e-23  ok
+D03      NOT_NUMERIC                                                  printed 0, checked at 1; found besides: -2.68834e-28  ok
+K01      SOLVED: X=SQRT(π); X=-SQRT(π)                                printed 2, checked at 1; found besides: none  ok
+K02      SOLVED: X=π^(1÷4); X=-π^(1÷4)                                printed 2, checked at 1; found besides: none  ok
+K03      SOLVED: X=(π-2)^(1÷3)                                        printed 1, checked at 1; found besides: none  ok
+K04      SOLVED: X=-π                                                 printed 1, checked at 1; found besides: none  ok
+K05      SOLVED: X=(-Y)^(1÷3); Y≤0                                    printed 1, checked at 2; found besides: none  ok
+K06      SOLVED: X=SQRT(-Y×π); X=-SQRT(-Y×π); Y≤0                     printed 2, checked at 2; found besides: none  ok
+K07      SOLVED: X=SQRT(-Y×π)÷Y; X=-SQRT(-Y×π)÷Y; Y<0                 printed 2, checked at 2; found besides: none  ok
+K08      SOLVED: X=-SQRT(-4×π+25)÷2+5÷2; X=SQRT(-4×π+25)÷2+5÷2        printed 2, checked at 1; found besides: none  ok
+K09      SOLVED: X=SQRT(-π-LN(3)+π×LN(3)+1); X=-SQRT(-π-LN(3)+π×LN(3)+1) printed 2, checked at 1; found besides: none  ok
+K10 CPLX SOLVED: X=SQRT(-π); X=-SQRT(-π)                              printed 2, checked at 1; found besides: none  ok
+K11 CPLX SOLVED: X=-SQRT(-4×π+1)÷2-1÷2; X=SQRT(-4×π+1)÷2-1÷2          printed 2, checked at 1; found besides: none  ok
+K12 CPLX SOLVED: X=SQRT(-π+3); X=-SQRT(-π+3)                          printed 2, checked at 1; found besides: none  ok
+K13 CPLX SOLVED: X=-Y+SQRT(-π); X=-Y-SQRT(-π)                         printed 2, checked at 5; found besides: none  ok
+lines: 53 bad: 0

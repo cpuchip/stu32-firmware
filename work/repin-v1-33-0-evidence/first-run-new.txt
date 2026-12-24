@@ -1,0 +1,9 @@
+FAIL H05: 1 operation(s) returned an error
+FAIL H05: expected %CASREP=NO_REAL_ROOTS;_Y≠0, got none
+FAIL H06: 1 operation(s) returned an error
+FAIL H06: expected %CASREP=NO_REAL_ROOTS;_Y≠0, got none
+FAIL H08: expected %CASREP=SOLVED:_X=SQRT(-π+22÷7);_X=-SQRT(-π+22÷7), got SOLVED:_X=-SQRT(-49×π+154)÷7;_X=SQRT(-49×π+154)÷7
+FAIL H10: expected %CASREP=SOLVED:_X=SQRT(-π+355÷113);_X=-SQRT(-π+355÷113), got SOLVED:_X=-SQRT(-12769×π+40115)÷113;_X=SQRT(-12769×π+40115)÷113
+FAIL H13: expected %CASREP=SOLVED:_X=-SQRT(π^2-48÷5)÷2-π÷2;_X=SQRT(π^2-48÷5)÷2-π÷2, got SOLVED:_X=-π÷2-SQRT(25×π^2-240)÷10;_X=-π÷2+SQRT(25×π^2-240)÷10
+FAIL S05: expected %ERRMSG=COEF_NOT_NUMERIC, got none
+<scratch>/repin133/repin-v1-33-0-soroban.txt: 52/58 vectors, 64/70 expectations

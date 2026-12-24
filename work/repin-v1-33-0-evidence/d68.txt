@@ -1,0 +1,51 @@
+Preparing worktree (detached HEAD 507c1bf)
+HEAD is now at 507c1bf Casimir 1.32.0 on board 0001: 26 of 26 key lines pass at ac25b33, its saved state unchanged; abacus's replay green (#29704, #29715)
+gen_games: 9 game(s): BABAL (babal at bca20f0), AIM (aim at 5fe8cea), LAND (land at bca20f0), SNAKE (snake at 5947c16), MINES (mines at 7344045), SALVO (salvo at bca20f0), 3720 (rocks at 7686766), MOLES (moles at 7686766), CATCH (catch at 7686766)
+casim 67a2b85335365bf52c23ca3e215bb1c4f5c5aecf
+Preparing worktree (detached HEAD bd64ad8)
+HEAD is now at bd64ad8 Repin Casimir 1.33.0 (CAS 070): casim 2c1e8f6, the v1.33.0 tag (abacus #29925)
+gen_games: 9 game(s): BABAL (babal at bca20f0), AIM (aim at 5fe8cea), LAND (land at bca20f0), SNAKE (snake at 5947c16), MINES (mines at 7344045), SALVO (salvo at bca20f0), 3720 (rocks at 7686766), MOLES (moles at 7686766), CATCH (catch at 7686766)
+casim 2c1e8f6321125c0b077fcc534bedd20aec1ebc4e
+
+### standin: 507c1bf -> bd64ad8
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,533,472 | 2,533,632 | +160 |
+| internal RAM static (DIRAM, of 341,760) | 208,099 | 208,099 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 59,074 | 59,074 | +0 |
+| calc_task's frame (under every deep path's stack), B | 144 | 144 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 968,441 -> 968,603 (+162)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 161,044 -> 161,044 (+0), none changed
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- none
+
+(71 moved lines of the changed sources, CASIM_PIN, Makefile, casim.c, repin-v1-33-0-soroban.txt, not listed)
+
+### reva: 507c1bf -> bd64ad8
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,464,336 | 2,464,480 | +144 |
+| internal RAM static (DIRAM, of 341,760) | 215,742 | 215,742 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 78,086 | 78,086 | +0 |
+| calc_task's frame (under every deep path's stack), B | 128 | 128 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 912,634 -> 912,792 (+158)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 133,705 -> 133,705 (+0), none changed
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- .literal.i2c_master_multi_buffer_transmit esp-idf/esp_driver_i2c/libesp_driver_i2c.a(i2c_master.c.obj): 20 -> 24 (+4): object identical
+- .literal.i2c_master_transmit_receive esp-idf/esp_driver_i2c/libesp_driver_i2c.a(i2c_master.c.obj): 12 -> 8 (-4): object identical
+
+(72 moved lines of the changed sources, CASIM_PIN, Makefile, casim.c, repin-v1-33-0-soroban.txt, not listed)

@@ -1,0 +1,14 @@
+Casimir 1.33.0 repin: the prediction, written 03:25:06Z 2026-12-24, before any build or test at 2c1e8f6.
+
+The source change (git diff v1.32.0 v1.33.0 -- src): casim.c (CAS 070: lq_none, lq_nroot, and their callers lq_pow and lq_quad)
+and casim.h's version text. Solve only.
+
+PREDICTION, THE CENSUS: no existing vector line moves.
+- The change is reached only where a quadratic or a pure power has a letter or π in it. Of our solve lines with CPLX off, those
+  with π are 048 P05 (refused before the solver), 1.29.0's K13 (its quadratic is X^2+1, a number under the root) and 1.31.0's K14
+  (2^X=π). None has π under a root.
+- Lines with letters (048's, repin-v180's, 1.23.0's) have the letter under the root, which keeps its row as before.
+- With CPLX on only an odd power of a constant with π moves, and we have none.
+Nothing else moves but the known noise (GAMES_PINS_ID, golden-v1.img's times, the pin and paths).
+So none of our lines would have caught this fault either. The new file's predictions are in oldpin-pred-first.txt and its own H
+lines' expected texts were written by hand, before its first run.

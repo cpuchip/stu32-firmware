@@ -1,0 +1,34 @@
+A01      SOLVED: X=SQRT(-π); X=-SQRT(-π)                              printed 2, checked at 1; found besides: none  BAD: not real
+A02      SOLVED: X=-SQRT(-4×π+1)÷2-1÷2; X=SQRT(-4×π+1)÷2-1÷2          printed 2, checked at 1; found besides: none  BAD: not real
+A03      SOLVED: X=-(SQRT(-4×π+1)+1)÷2÷π; X=(SQRT(-4×π+1)-1)÷2÷π      printed 2, checked at 1; found besides: none  BAD: not real
+A04      SOLVED: X=SQRT(-π+3); X=-SQRT(-π+3)                          printed 2, checked at 1; found besides: none  BAD: not real
+A05      SOLVED: X=SQRT(π-4); X=-SQRT(π-4)                            printed 2, checked at 1; found besides: none  BAD: not real
+A06      SOLVED: X=SQRT(-π)÷π; X=-SQRT(-π)÷π                          printed 2, checked at 1; found besides: none  BAD: not real
+A07      SOLVED: X=(-π)^(1÷4); X=-(-π)^(1÷4)                          printed 2, checked at 1; found besides: none  BAD: not real
+A09      SOLVED: X=-Y+SQRT(-π); X=-Y-SQRT(-π)                         printed 2, checked at 5; found besides: none  BAD: not real
+A10      SOLVED: X=(-π)^(1÷4); X=-(-π)^(1÷4); Y≠0                     printed 2, checked at 5; found besides: none  BAD: not real
+A11      SOLVED: X=SQRT(-SQRT(π)); X=-SQRT(-SQRT(π))                  printed 2, checked at 1; found besides: none  BAD: not real
+A12      SOLVED: X=SQRT(-π)-1; X=-SQRT(-π)-1                          printed 2, checked at 1; found besides: none  BAD: not real
+A13      SOLVED: X=SQRT(LN(2)-π×LN(2)); X=-SQRT(LN(2)-π×LN(2))        printed 2, checked at 1; found besides: none  BAD: not real
+A14      SOLVED: X=SQRT(-EXP(π)); X=-SQRT(-EXP(π))                    printed 2, checked at 1; found besides: none  BAD: not real
+A15      SOLVED: X=SQRT(-π); X=-SQRT(-π)                              printed 2, checked at 5; found besides: none  BAD: not real
+A16      SOLVED: X=SQRT(π-4); X=-SQRT(π-4); Y+π>0                     printed 2, checked at 5; found besides: none  BAD: not real
+B01      SOLVED: X=(-π)^(1÷3)                                         printed 1, checked at 1; found besides: -1.46459  BAD: missing, not real
+B02      SOLVED: X=(-π)^(1÷5)                                         printed 1, checked at 1; found besides: -1.25727  BAD: missing, not real
+B03      SOLVED: X=(-π+2)^(1÷3)                                       printed 1, checked at 1; found besides: -1.04513  BAD: missing, not real
+B04      SOLVED: X=(-π)^(1÷3); Y≠0                                    printed 1, checked at 5; found besides: -1.46459, -1.46459, -1.46459, -1.46459, -1.46459  BAD: missing, not real
+H01      SOLVED: R=SQRT(-5×π)÷π; R=-SQRT(-5×π)÷π                      printed 2, checked at 1; found besides: none  BAD: not real
+H02      SOLVED: X=SQRT(-π+1)-1; X=-SQRT(-π+1)-1                      printed 2, checked at 1; found besides: none  BAD: not real
+H03      SOLVED: X=(-π+1)^(1÷7)                                       printed 1, checked at 1; found besides: -1.11493  BAD: missing, not real
+H04      SOLVED: X=(-π)^(1÷6); X=-(-π)^(1÷6)                          printed 2, checked at 1; found besides: none  BAD: not real
+H05      SOLVED: X=(-LN(2))^(1÷4); X=-(-LN(2))^(1÷4); Y≠0             printed 2, checked at 5; found besides: none  BAD: not real
+H06      SOLVED: X=-Y+SQRT(-SQRT(2)); X=-Y-SQRT(-SQRT(2))             printed 2, checked at 5; found besides: none  BAD: not real
+H07      SOLVED: X=-SQRT(49×π-154)÷7; X=SQRT(49×π-154)÷7              printed 2, checked at 1; found besides: none  BAD: not real
+H09      SOLVED: X=-SQRT(12769×π-40115)÷113; X=SQRT(12769×π-40115)÷113 printed 2, checked at 1; found besides: none  BAD: not real
+H11      SOLVED: X=(π-22÷7)^(1÷3)                                     printed 1, checked at 1; found besides: -0.108136  BAD: missing, not real
+H12      SOLVED: X=-π÷2-SQRT(π^2-10)÷2; X=-π÷2+SQRT(π^2-10)÷2         printed 2, checked at 1; found besides: none  BAD: not real
+C01 CPLX SOLVED: X=(-π)^(1÷3)                                         printed 1, checked at 1; found besides: -1.46459, 0.732296-1.26837j  BAD: a real one missing
+D01      SOLVED: X=SQRT(π×LN(2)-π×LN(10)×LOG(2)); X=-SQRT(π×LN(2)-π×LN(10)×LOG(2)) printed 2, checked at 1; found besides: none  ok
+D02      SOLVED: X=(-π×(LN(2)-LN(10)×LOG(2)))^(1÷4); X=-(-π×(LN(2)-LN(10)×LOG(2)))^(1÷4) printed 2, checked at 1; found besides: none  ok
+D03      SOLVED: X=(-π×(LN(2)-LN(10)×LOG(2)))^(1÷3)                   printed 1, checked at 1; found besides: none  ok
+lines: 33 bad: 30

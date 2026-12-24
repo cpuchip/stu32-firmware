@@ -1,0 +1,7 @@
+old (67a2b85):
+   text	   data	    bss	    dec	    hex	filename
+ 564953	   1832	      0	 566785	  8a601	<old worktree>/build/casim.o
+new (2c1e8f6):
+   text	   data	    bss	    dec	    hex	filename
+ 565312	   1832	      0	 567144	  8a768	<new worktree>/build/casim.o
+1.33.0

@@ -1,0 +1,3 @@
+host peaks (summed RSS of the run's session, MiB, every 3 s or so): census 459.2, gates 400.6
+container peak (soroban-repin-*, summed MiB; cap 2g, 3g for resources.py): 971.3
+check.py and its control, by time -v, with nothing else of mine running: 18,336 KB and 16,876 KB

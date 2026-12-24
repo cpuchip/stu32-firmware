@@ -1,0 +1,56 @@
+FAIL A01: expected %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON, got SOLVED:_X=SQRT(-π);_X=-SQRT(-π)
+FAIL A02: expected %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON, got SOLVED:_X=-SQRT(-4×π+1)÷2-1÷2;_X=SQRT(-4×π+1)÷2-1÷2
+FAIL A03: expected %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON, got SOLVED:_X=-(SQRT(-4×π+1)+1)÷2÷π;_X=(SQRT(-4×π+1)-1)÷2÷π
+FAIL A04: expected %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON, got SOLVED:_X=SQRT(-π+3);_X=-SQRT(-π+3)
+FAIL A05: expected %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON, got SOLVED:_X=SQRT(π-4);_X=-SQRT(π-4)
+FAIL A06: expected %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON, got SOLVED:_X=SQRT(-π)÷π;_X=-SQRT(-π)÷π
+FAIL A07: expected %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON, got SOLVED:_X=(-π)^(1÷4);_X=-(-π)^(1÷4)
+FAIL A08: 1 operation(s) returned an error
+FAIL A08: expected %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON, got none
+FAIL A09: expected %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON, got SOLVED:_X=-Y+SQRT(-π);_X=-Y-SQRT(-π)
+FAIL A10: expected %CASREP=NO_REAL_ROOTS;_Y≠0, got SOLVED:_X=(-π)^(1÷4);_X=-(-π)^(1÷4);_Y≠0
+FAIL A11: expected %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON, got SOLVED:_X=SQRT(-SQRT(π));_X=-SQRT(-SQRT(π))
+FAIL A12: expected %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON, got SOLVED:_X=SQRT(-π)-1;_X=-SQRT(-π)-1
+FAIL A13: expected %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON, got SOLVED:_X=SQRT(LN(2)-π×LN(2));_X=-SQRT(LN(2)-π×LN(2))
+FAIL A14: expected %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON, got SOLVED:_X=SQRT(-EXP(π));_X=-SQRT(-EXP(π))
+FAIL A15: expected %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON, got SOLVED:_X=SQRT(-π);_X=-SQRT(-π)
+FAIL A16: expected %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON, got SOLVED:_X=SQRT(π-4);_X=-SQRT(π-4);_Y+π>0
+FAIL B01: expected %CASREP=SOLVED:_X=-π^(1÷3), got SOLVED:_X=(-π)^(1÷3)
+FAIL B02: expected %CASREP=SOLVED:_X=-π^(1÷5), got SOLVED:_X=(-π)^(1÷5)
+FAIL B03: expected %CASREP=SOLVED:_X=-(π-2)^(1÷3), got SOLVED:_X=(-π+2)^(1÷3)
+FAIL B04: expected %CASREP=SOLVED:_X=-π^(1÷3);_Y≠0, got SOLVED:_X=(-π)^(1÷3);_Y≠0
+FAIL H01: expected %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON, got SOLVED:_R=SQRT(-5×π)÷π;_R=-SQRT(-5×π)÷π
+FAIL H02: expected %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON, got SOLVED:_X=SQRT(-π+1)-1;_X=-SQRT(-π+1)-1
+FAIL H03: expected %CASREP=SOLVED:_X=-(π-1)^(1÷7), got SOLVED:_X=(-π+1)^(1÷7)
+FAIL H04: expected %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON, got SOLVED:_X=(-π)^(1÷6);_X=-(-π)^(1÷6)
+FAIL H05: expected %CASREP=NO_REAL_ROOTS;_Y≠0, got SOLVED:_X=(-LN(2))^(1÷4);_X=-(-LN(2))^(1÷4);_Y≠0
+FAIL H06: expected %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON, got SOLVED:_X=-Y+SQRT(-SQRT(2));_X=-Y-SQRT(-SQRT(2))
+FAIL H07: expected %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON, got SOLVED:_X=-SQRT(49×π-154)÷7;_X=SQRT(49×π-154)÷7
+FAIL H09: expected %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON, got SOLVED:_X=-SQRT(12769×π-40115)÷113;_X=SQRT(12769×π-40115)÷113
+FAIL H11: expected %CASREP=SOLVED:_X=-(-π+22÷7)^(1÷3), got SOLVED:_X=(π-22÷7)^(1÷3)
+FAIL H12: expected %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON, got SOLVED:_X=-π÷2-SQRT(π^2-10)÷2;_X=-π÷2+SQRT(π^2-10)÷2
+FAIL C01: expected %CASREP=SOLVED:_X=-π^(1÷3), got SOLVED:_X=(-π)^(1÷3)
+FAIL D01: expected an error, none returned
+FAIL D01: expected %ERR=CAS_NOT_NUMERIC, got OK
+FAIL D01: expected %CASREP=none, got SOLVED:_X=SQRT(π×LN(2)-π×LN(10)×LOG(2));_X=-SQRT(π×LN(2)-π×LN(10)×LOG(2))
+FAIL D02: expected an error, none returned
+FAIL D02: expected %ERR=CAS_NOT_NUMERIC, got OK
+FAIL D02: expected %CASREP=none, got SOLVED:_X=(-π×(LN(2)-LN(10)×LOG(2)))^(1÷4);_X=-(-π×(LN(2)-LN(10)×LOG(2)))^(1÷4)
+FAIL D03: expected an error, none returned
+FAIL D03: expected %ERR=CAS_NOT_NUMERIC, got OK
+FAIL D03: expected %CASREP=none, got SOLVED:_X=(-π×(LN(2)-LN(10)×LOG(2)))^(1÷3)
+FAIL S01: expected %CASREP=NO_REAL_ROOTS._CAS3_CPLX_ON, got SOLVED:_X=SQRT(-π);_X=-SQRT(-π)
+FAIL S01: expected %CASROW=NO_REAL_ROOTS._CAS3_CPLX_ON, got X=SQRT(-π)
+FAIL S02: 1 operation(s) returned an error
+FAIL S02: expected X^-1.464591887561523263020142527263790, got +0E-6176
+FAIL S02: expected %CASREP=none, got SOLVED:_X=(-π)^(1÷3)
+FAIL S03: 1 operation(s) returned an error
+FAIL S03: expected X^-1.464591887561523263020142527263790, got +0E-6176
+FAIL S03: expected %CASREP=none, got SOLVED:_X=(-π)^(1÷3)
+FAIL S04: expected %CASREP=NO_REAL_ROOTS;_Y≠0, got SOLVED:_X=(-π)^(1÷4);_X=-(-π)^(1÷4);_Y≠0
+FAIL S04: expected %CASROW=NO_REAL_ROOTS;_Y≠0, got X=(-π)^(1÷4)
+FAIL S05: expected an error, none returned
+FAIL S05: expected %ERR=CAS_NOT_NUMERIC, got OK
+FAIL S05: expected %ERRMSG=COEF_NOT_NUMERIC, got none
+FAIL S05: expected %CASREP=none, got SOLVED:_X=(-π×(LN(2)-LN(10)×LOG(2)))^(1÷4);_X=-(-π×(LN(2)-LN(10)×LOG(2)))^(1÷4)
+<scratch>/repin133/repin-v1-33-0-soroban.txt: 21/60 vectors, 26/74 expectations

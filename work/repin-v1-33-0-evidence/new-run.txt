@@ -1,0 +1,1 @@
+<scratch>/repin133/repin-v1-33-0-soroban.txt: 60/60 vectors, 74/74 expectations

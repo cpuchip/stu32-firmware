@@ -1,0 +1,33 @@
+A01 | the first line of the notes (070-examples:8) | STU RAD EQ:X^2=-π CASSOLVE:X | %CASREP=SOLVED:_X=SQRT(-π);_X=-SQRT(-π)
+A02 | a quadratic (070-examples:10) | STU RAD EQ:X^2+X+π=0 CASSOLVE:X | %CASREP=SOLVED:_X=-SQRT(-4×π+1)÷2-1÷2;_X=SQRT(-4×π+1)÷2-1÷2
+A03 | π in front (070-examples:12) | STU RAD EQ:π×X^2+X+1=0 CASSOLVE:X | %CASREP=SOLVED:_X=-(SQRT(-4×π+1)+1)÷2÷π;_X=(SQRT(-4×π+1)-1)÷2÷π
+A04 | just below 0 (070-examples:14) | STU RAD EQ:X^2=3-π CASSOLVE:X | %CASREP=SOLVED:_X=SQRT(-π+3);_X=-SQRT(-π+3)
+A05 | the other way round (070-examples:16) | STU RAD EQ:X^2=π-4 CASSOLVE:X | %CASREP=SOLVED:_X=SQRT(π-4);_X=-SQRT(π-4)
+A06 | a divisor holds π (070-examples:18) | STU RAD EQ:-π×X^2=1 CASSOLVE:X | %CASREP=SOLVED:_X=SQRT(-π)÷π;_X=-SQRT(-π)÷π
+A07 | a fourth power (070-examples:20) | STU RAD EQ:X^4=-π CASSOLVE:X | %CASREP=SOLVED:_X=(-π)^(1÷4);_X=-(-π)^(1÷4)
+A09 | Y in the line, none under the root (070-examples:30) | STU RAD EQ:X^2+2×Y×X+Y^2+π=0 CASSOLVE:X | %CASREP=SOLVED:_X=-Y+SQRT(-π);_X=-Y-SQRT(-π)
+A10 | with its condition (070-examples:32) | STU RAD EQ:Y×X^4+π×Y=0 CASSOLVE:X | %CASREP=SOLVED:_X=(-π)^(1÷4);_X=-(-π)^(1÷4);_Y≠0
+A11 | a root under the root (070-examples:36) | STU RAD EQ:X^2=-SQRT(π) CASSOLVE:X | %CASREP=SOLVED:_X=SQRT(-SQRT(π));_X=-SQRT(-SQRT(π))
+A12 | a square typed (070-examples:37) | STU RAD EQ:(X+1)^2=-π CASSOLVE:X | %CASREP=SOLVED:_X=SQRT(-π)-1;_X=-SQRT(-π)-1
+A13 | two constants (070-examples:38) | STU RAD EQ:X^2=(1-π)×LN(2) CASSOLVE:X | %CASREP=SOLVED:_X=SQRT(LN(2)-π×LN(2));_X=-SQRT(LN(2)-π×LN(2))
+A14 | EXP(π) (070-examples:39) | STU RAD EQ:X^2=-EXP(π) CASSOLVE:X | %CASREP=SOLVED:_X=SQRT(-EXP(π));_X=-SQRT(-EXP(π))
+A15 | inside EXP (070-examples:49) | STU RAD EQ:EXP(X^2+Y)=EXP(Y-π) CASSOLVE:X | %CASREP=SOLVED:_X=SQRT(-π);_X=-SQRT(-π)
+A16 | inside LN (070-examples:50) | STU RAD EQ:LN(X^2+Y+4)=LN(Y+π) CASSOLVE:X | %CASREP=SOLVED:_X=SQRT(π-4);_X=-SQRT(π-4);_Y+π>0
+B01 | the minus outside (070-examples:22) | STU RAD EQ:X^3=-π CASSOLVE:X | %CASREP=SOLVED:_X=(-π)^(1÷3)
+B02 | a fifth power (070-examples:24) | STU RAD EQ:X^5+π=0 CASSOLVE:X | %CASREP=SOLVED:_X=(-π)^(1÷5)
+B03 | a sum (070-examples:26) | STU RAD EQ:X^3=2-π CASSOLVE:X | %CASREP=SOLVED:_X=(-π+2)^(1÷3)
+B04 | with its condition (070-examples:34) | STU RAD EQ:Y×X^3+π×Y=0 CASSOLVE:X | %CASREP=SOLVED:_X=(-π)^(1÷3);_Y≠0
+H01 | a circle with an area below 0 (by hand) | STU RAD EQ:π×R^2+5=0 CASSOLVE:R | %CASREP=SOLVED:_R=SQRT(-5×π)÷π;_R=-SQRT(-5×π)÷π
+H02 | 4-4×π (by hand) | STU RAD EQ:X^2+2×X+π=0 CASSOLVE:X | %CASREP=SOLVED:_X=SQRT(-π+1)-1;_X=-SQRT(-π+1)-1
+H03 | a seventh power (by hand) | STU RAD EQ:X^7=1-π CASSOLVE:X | %CASREP=SOLVED:_X=(-π+1)^(1÷7)
+H04 | a sixth power (by hand) | STU RAD EQ:X^6=-π CASSOLVE:X | %CASREP=SOLVED:_X=(-π)^(1÷6);_X=-(-π)^(1÷6)
+H05 | no π: LN(2) beside a letter (by hand) | STU RAD EQ:Y×X^4+Y×LN(2)=0 CASSOLVE:X | %CASREP=SOLVED:_X=(-LN(2))^(1÷4);_X=-(-LN(2))^(1÷4);_Y≠0
+H06 | no π: SQRT(2) beside a letter (by hand) | STU RAD EQ:(X+Y)^2=-SQRT(2) CASSOLVE:X | %CASREP=SOLVED:_X=-Y+SQRT(-SQRT(2));_X=-Y-SQRT(-SQRT(2))
+H07 | π is 0.0013 below 22÷7 (by hand) | STU RAD EQ:X^2=π-22÷7 CASSOLVE:X | %CASREP=SOLVED:_X=-SQRT(49×π-154)÷7;_X=SQRT(49×π-154)÷7
+H09 | π is 0.0000003 below 355÷113 (by hand) | STU RAD EQ:X^2=π-355÷113 CASSOLVE:X | %CASREP=SOLVED:_X=-SQRT(12769×π-40115)÷113;_X=SQRT(12769×π-40115)÷113
+H11 | an odd power of it (by hand) | STU RAD EQ:X^3=π-22÷7 CASSOLVE:X | %CASREP=SOLVED:_X=(π-22÷7)^(1÷3)
+H12 | π^2-10 is just below 0 (by hand) | STU RAD EQ:X^2+π×X+5÷2=0 CASSOLVE:X | %CASREP=SOLVED:_X=-π÷2-SQRT(π^2-10)÷2;_X=-π÷2+SQRT(π^2-10)÷2
+C01 | CPLX on: the real root; the two complex ones aren't listed (casim's notes) (070-examples:23) | STU RAD CASCPLX EQ:X^3=-π CASSOLVE:X | %CASREP=SOLVED:_X=(-π)^(1÷3)
+D01 | a hidden 0: X=0 solves it (070-examples:53) | STU RAD EQ:X^2+π×(LOG(2)×LN(10)-LN(2))=0 CASSOLVE:X | %CASREP=SOLVED:_X=SQRT(π×LN(2)-π×LN(10)×LOG(2));_X=-SQRT(π×LN(2)-π×LN(10)×LOG(2))
+D02 | the same (070-examples:54) | STU RAD EQ:X^4=π×(LOG(2)×LN(10)-LN(2)) CASSOLVE:X | %CASREP=SOLVED:_X=(-π×(LN(2)-LN(10)×LOG(2)))^(1÷4);_X=-(-π×(LN(2)-LN(10)×LOG(2)))^(1÷4)
+D03 | the same (070-examples:55) | STU RAD EQ:X^3=π×(LOG(2)×LN(10)-LN(2)) CASSOLVE:X | %CASREP=SOLVED:_X=(-π×(LN(2)-LN(10)×LOG(2)))^(1÷3)
