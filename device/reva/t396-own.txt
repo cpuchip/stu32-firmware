@@ -5,9 +5,10 @@
 # state after 30 s without a key (APP_QUIET_MS). So the state check after any key script is a restore step, whatever the
 # timing: read; if it isn't the before-read's hash, state.sh write the before-read back and read twice more, each equal
 # to it (the Casimir 1.25.0 repin, work/repin-v1-25-0.md, ran exactly that on 0001).
+# Unit 115 made the version 0.116; until then the line below read ver=0.115.
 reset 30
 expect-since-reset load: 842 bytes ok 10
-expect-since-reset ver=0.115 10
+expect-since-reset ver=0.116 10
 sleep 2
 send X
 expect state: X=254 stop=NONE lines=0 5

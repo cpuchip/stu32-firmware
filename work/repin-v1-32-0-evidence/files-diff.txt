@@ -1,0 +1,82 @@
+8c8
+< casim ce054e3a2b9699c9a21bbfa5483faeed52a63b34
+---
+> casim 67a2b85335365bf52c23ca3e215bb1c4f5c5aecf
+55c55
+< cc -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror -DAB_CASIM -Ibuild/casim -Icore -Ifirmware -Ibuild/games -DVER_CASIM='"ce054e3"' -DVER_GAMES='"8f8e9e8"' -o build/app_test core/calc.c core/fmt.c core/fn.c core/bigint.c core/const.c core/xnum.c core/stat.c core/frac.c core/base.c core/cplx.c core/hp.c core/sbig.c core/arena.c core/eqn.c core/lin.c core/state.c core/msg.c core/list.c core/rows.c firmware/screen.c firmware/font5x7.c firmware/draw.c firmware/tbook.c firmware/app.c firmware/apps.c firmware/keymap.c firmware/keys.c firmware/power.c firmware/settings.c firmware/piezo.c firmware/help.c firmware/help_text.c build/games-o/babal/games/babal/core/chacha20.o build/games-o/babal/games/babal/core/fake_input.o build/games-o/babal/games/babal/core/input_jump.o build/games-o/babal/games/babal/core/input_steer.o build/games-o/babal/games/babal/core/level.o build/games-o/babal/games/babal/core/maths.o build/games-o/babal/games/babal/core/player.o build/games-o/babal/games/babal/core/player_event.o build/games-o/babal/games/babal/core/points_counter.o build/games-o/babal/games/babal/core/row.o build/games-o/babal/games/babal/core/row_generator.o build/games-o/babal/games/babal/core/skill.o build/games-o/babal/games/babal/core/slab.o build/games-o/babal/games/babal/core/time_tracker.o build/games-o/babal/games/babal/core/timeval.o build/games-o/babal/games/babal/core/vec3.o build/games-o/babal/games/babal/app/babal_app.o build/games-o/babal/games/babal/app/render.o build/games-o/aim/games/aim/aim_logic.o build/games-o/aim/games/aim/aim_app.o build/games-o/land/games/land/land_logic.o build/games-o/land/games/land/land_app.o build/games-o/snake/games/snake/snake_logic.o build/games-o/snake/games/snake/snake_app.o build/games-o/mines/games/mines/mines_logic.o build/games-o/mines/games/mines/mines_app.o build/games-o/salvo/games/salvo/salvo_logic.o build/games-o/salvo/games/salvo/salvo_app.o build/games-o/rocks/games/3720/rocks_logic.o build/games-o/rocks/games/3720/rocks_app.o build/games-o/moles/games/moles/moles_logic.o build/games-o/moles/games/moles/moles_app.o build/games-o/catch/games/catch/catch_logic.o build/games-o/catch/games/catch/catch_app.o tests/app_test.c build/abn_intel.o build/casim.o build/intel/libbid.a -lm
+---
+> cc -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror -DAB_CASIM -Ibuild/casim -Icore -Ifirmware -Ibuild/games -DVER_CASIM='"67a2b85"' -DVER_GAMES='"8f8e9e8"' -o build/app_test core/calc.c core/fmt.c core/fn.c core/bigint.c core/const.c core/xnum.c core/stat.c core/frac.c core/base.c core/cplx.c core/hp.c core/sbig.c core/arena.c core/eqn.c core/lin.c core/state.c core/msg.c core/list.c core/rows.c firmware/screen.c firmware/font5x7.c firmware/draw.c firmware/tbook.c firmware/app.c firmware/apps.c firmware/keymap.c firmware/keys.c firmware/power.c firmware/settings.c firmware/piezo.c firmware/help.c firmware/help_text.c build/games-o/babal/games/babal/core/chacha20.o build/games-o/babal/games/babal/core/fake_input.o build/games-o/babal/games/babal/core/input_jump.o build/games-o/babal/games/babal/core/input_steer.o build/games-o/babal/games/babal/core/level.o build/games-o/babal/games/babal/core/maths.o build/games-o/babal/games/babal/core/player.o build/games-o/babal/games/babal/core/player_event.o build/games-o/babal/games/babal/core/points_counter.o build/games-o/babal/games/babal/core/row.o build/games-o/babal/games/babal/core/row_generator.o build/games-o/babal/games/babal/core/skill.o build/games-o/babal/games/babal/core/slab.o build/games-o/babal/games/babal/core/time_tracker.o build/games-o/babal/games/babal/core/timeval.o build/games-o/babal/games/babal/core/vec3.o build/games-o/babal/games/babal/app/babal_app.o build/games-o/babal/games/babal/app/render.o build/games-o/aim/games/aim/aim_logic.o build/games-o/aim/games/aim/aim_app.o build/games-o/land/games/land/land_logic.o build/games-o/land/games/land/land_app.o build/games-o/snake/games/snake/snake_logic.o build/games-o/snake/games/snake/snake_app.o build/games-o/mines/games/mines/mines_logic.o build/games-o/mines/games/mines/mines_app.o build/games-o/salvo/games/salvo/salvo_logic.o build/games-o/salvo/games/salvo/salvo_app.o build/games-o/rocks/games/3720/rocks_logic.o build/games-o/rocks/games/3720/rocks_app.o build/games-o/moles/games/moles/moles_logic.o build/games-o/moles/games/moles/moles_app.o build/games-o/catch/games/catch/catch_logic.o build/games-o/catch/games/catch/catch_app.o tests/app_test.c build/abn_intel.o build/casim.o build/intel/libbid.a -lm
+58c58
+< cc -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror -DAB_CASIM -Ibuild/casim -Icore -Ifirmware -Ibuild/games -DVER_CASIM='"ce054e3"' -DVER_GAMES='"8f8e9e8"' -Wl,--wrap=help_lines -o build/help_test core/calc.c core/fmt.c core/fn.c core/bigint.c core/const.c core/xnum.c core/stat.c core/frac.c core/base.c core/cplx.c core/hp.c core/sbig.c core/arena.c core/eqn.c core/lin.c core/state.c core/msg.c core/list.c core/rows.c firmware/screen.c firmware/font5x7.c firmware/draw.c firmware/tbook.c firmware/app.c firmware/apps.c firmware/keymap.c firmware/keys.c firmware/power.c firmware/settings.c firmware/piezo.c firmware/help.c firmware/help_text.c build/games-o/babal/games/babal/core/chacha20.o build/games-o/babal/games/babal/core/fake_input.o build/games-o/babal/games/babal/core/input_jump.o build/games-o/babal/games/babal/core/input_steer.o build/games-o/babal/games/babal/core/level.o build/games-o/babal/games/babal/core/maths.o build/games-o/babal/games/babal/core/player.o build/games-o/babal/games/babal/core/player_event.o build/games-o/babal/games/babal/core/points_counter.o build/games-o/babal/games/babal/core/row.o build/games-o/babal/games/babal/core/row_generator.o build/games-o/babal/games/babal/core/skill.o build/games-o/babal/games/babal/core/slab.o build/games-o/babal/games/babal/core/time_tracker.o build/games-o/babal/games/babal/core/timeval.o build/games-o/babal/games/babal/core/vec3.o build/games-o/babal/games/babal/app/babal_app.o build/games-o/babal/games/babal/app/render.o build/games-o/aim/games/aim/aim_logic.o build/games-o/aim/games/aim/aim_app.o build/games-o/land/games/land/land_logic.o build/games-o/land/games/land/land_app.o build/games-o/snake/games/snake/snake_logic.o build/games-o/snake/games/snake/snake_app.o build/games-o/mines/games/mines/mines_logic.o build/games-o/mines/games/mines/mines_app.o build/games-o/salvo/games/salvo/salvo_logic.o build/games-o/salvo/games/salvo/salvo_app.o build/games-o/rocks/games/3720/rocks_logic.o build/games-o/rocks/games/3720/rocks_app.o build/games-o/moles/games/moles/moles_logic.o build/games-o/moles/games/moles/moles_app.o build/games-o/catch/games/catch/catch_logic.o build/games-o/catch/games/catch/catch_app.o tests/help_test.c build/abn_intel.o build/casim.o build/intel/libbid.a -lm
+---
+> cc -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror -DAB_CASIM -Ibuild/casim -Icore -Ifirmware -Ibuild/games -DVER_CASIM='"67a2b85"' -DVER_GAMES='"8f8e9e8"' -Wl,--wrap=help_lines -o build/help_test core/calc.c core/fmt.c core/fn.c core/bigint.c core/const.c core/xnum.c core/stat.c core/frac.c core/base.c core/cplx.c core/hp.c core/sbig.c core/arena.c core/eqn.c core/lin.c core/state.c core/msg.c core/list.c core/rows.c firmware/screen.c firmware/font5x7.c firmware/draw.c firmware/tbook.c firmware/app.c firmware/apps.c firmware/keymap.c firmware/keys.c firmware/power.c firmware/settings.c firmware/piezo.c firmware/help.c firmware/help_text.c build/games-o/babal/games/babal/core/chacha20.o build/games-o/babal/games/babal/core/fake_input.o build/games-o/babal/games/babal/core/input_jump.o build/games-o/babal/games/babal/core/input_steer.o build/games-o/babal/games/babal/core/level.o build/games-o/babal/games/babal/core/maths.o build/games-o/babal/games/babal/core/player.o build/games-o/babal/games/babal/core/player_event.o build/games-o/babal/games/babal/core/points_counter.o build/games-o/babal/games/babal/core/row.o build/games-o/babal/games/babal/core/row_generator.o build/games-o/babal/games/babal/core/skill.o build/games-o/babal/games/babal/core/slab.o build/games-o/babal/games/babal/core/time_tracker.o build/games-o/babal/games/babal/core/timeval.o build/games-o/babal/games/babal/core/vec3.o build/games-o/babal/games/babal/app/babal_app.o build/games-o/babal/games/babal/app/render.o build/games-o/aim/games/aim/aim_logic.o build/games-o/aim/games/aim/aim_app.o build/games-o/land/games/land/land_logic.o build/games-o/land/games/land/land_app.o build/games-o/snake/games/snake/snake_logic.o build/games-o/snake/games/snake/snake_app.o build/games-o/mines/games/mines/mines_logic.o build/games-o/mines/games/mines/mines_app.o build/games-o/salvo/games/salvo/salvo_logic.o build/games-o/salvo/games/salvo/salvo_app.o build/games-o/rocks/games/3720/rocks_logic.o build/games-o/rocks/games/3720/rocks_app.o build/games-o/moles/games/moles/moles_logic.o build/games-o/moles/games/moles/moles_app.o build/games-o/catch/games/catch/catch_logic.o build/games-o/catch/games/catch/catch_app.o tests/help_test.c build/abn_intel.o build/casim.o build/intel/libbid.a -lm
+513c513
+<   ok: GAMES_PINS_ID ca1ce13, the list's digest by sha256sum; GAMES_PINS both pins
+---
+>   ok: GAMES_PINS_ID a24a0d6, the list's digest by sha256sum; GAMES_PINS both pins
+690c690
+<   [ok] diff_test, 0.4 s
+---
+>   [ok] diff_test, 0.5 s
+748c748
+<   [ok] prog_fuzz 1 1000, 0.1 s
+---
+>   [ok] prog_fuzz 1 1000, 0.0 s
+750c750
+<   [ok] veckey_fuzz 1 3000, 0.1 s
+---
+>   [ok] veckey_fuzz 1 3000, 0.2 s
+761c761
+< tests/golden-v1.img: 833 bytes; load 31 us, save 16 us
+---
+> tests/golden-v1.img: 833 bytes; load 36 us, save 21 us
+768c768
+<   [ok] work/012-vectors.txt + slices of 7, 0.1 s
+---
+>   [ok] work/012-vectors.txt + slices of 7, 0.2 s
+774c774
+< DEVICE PASS: 42/42 steps passed, 3 skipped, 1.5 s
+---
+> DEVICE PASS: 42/42 steps passed, 3 skipped, 1.7 s
+776c776
+< make[1]: Entering directory '<old worktree>'
+---
+> make[1]: Entering directory '<new worktree>'
+779c779
+< cc -std=c11 -O1 -g -Wall -Wextra -Wpedantic -Werror -Wno-format-truncation -DAB_CASIM -Ibuild/casim -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -Icore -Ifirmware -Ibuild/games -DVER_CASIM='"ce054e3"' -DVER_GAMES='"8f8e9e8"' -o build/san/app_test core/calc.c core/fmt.c core/fn.c core/bigint.c core/const.c core/xnum.c core/stat.c core/frac.c core/base.c core/cplx.c core/hp.c core/sbig.c core/arena.c core/eqn.c core/lin.c core/state.c core/msg.c core/list.c core/rows.c firmware/screen.c firmware/font5x7.c firmware/draw.c firmware/tbook.c firmware/app.c firmware/apps.c firmware/keymap.c firmware/keys.c firmware/power.c firmware/settings.c firmware/piezo.c firmware/help.c firmware/help_text.c build/games-o/babal/games/babal/core/chacha20.o build/games-o/babal/games/babal/core/fake_input.o build/games-o/babal/games/babal/core/input_jump.o build/games-o/babal/games/babal/core/input_steer.o build/games-o/babal/games/babal/core/level.o build/games-o/babal/games/babal/core/maths.o build/games-o/babal/games/babal/core/player.o build/games-o/babal/games/babal/core/player_event.o build/games-o/babal/games/babal/core/points_counter.o build/games-o/babal/games/babal/core/row.o build/games-o/babal/games/babal/core/row_generator.o build/games-o/babal/games/babal/core/skill.o build/games-o/babal/games/babal/core/slab.o build/games-o/babal/games/babal/core/time_tracker.o build/games-o/babal/games/babal/core/timeval.o build/games-o/babal/games/babal/core/vec3.o build/games-o/babal/games/babal/app/babal_app.o build/games-o/babal/games/babal/app/render.o build/games-o/aim/games/aim/aim_logic.o build/games-o/aim/games/aim/aim_app.o build/games-o/land/games/land/land_logic.o build/games-o/land/games/land/land_app.o build/games-o/snake/games/snake/snake_logic.o build/games-o/snake/games/snake/snake_app.o build/games-o/mines/games/mines/mines_logic.o build/games-o/mines/games/mines/mines_app.o build/games-o/salvo/games/salvo/salvo_logic.o build/games-o/salvo/games/salvo/salvo_app.o build/games-o/rocks/games/3720/rocks_logic.o build/games-o/rocks/games/3720/rocks_app.o build/games-o/moles/games/moles/moles_logic.o build/games-o/moles/games/moles/moles_app.o build/games-o/catch/games/catch/catch_logic.o build/games-o/catch/games/catch/catch_app.o tests/app_test.c build/abn_intel.o build/casim.o build/intel/libbid.a -lm
+---
+> cc -std=c11 -O1 -g -Wall -Wextra -Wpedantic -Werror -Wno-format-truncation -DAB_CASIM -Ibuild/casim -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -Icore -Ifirmware -Ibuild/games -DVER_CASIM='"67a2b85"' -DVER_GAMES='"8f8e9e8"' -o build/san/app_test core/calc.c core/fmt.c core/fn.c core/bigint.c core/const.c core/xnum.c core/stat.c core/frac.c core/base.c core/cplx.c core/hp.c core/sbig.c core/arena.c core/eqn.c core/lin.c core/state.c core/msg.c core/list.c core/rows.c firmware/screen.c firmware/font5x7.c firmware/draw.c firmware/tbook.c firmware/app.c firmware/apps.c firmware/keymap.c firmware/keys.c firmware/power.c firmware/settings.c firmware/piezo.c firmware/help.c firmware/help_text.c build/games-o/babal/games/babal/core/chacha20.o build/games-o/babal/games/babal/core/fake_input.o build/games-o/babal/games/babal/core/input_jump.o build/games-o/babal/games/babal/core/input_steer.o build/games-o/babal/games/babal/core/level.o build/games-o/babal/games/babal/core/maths.o build/games-o/babal/games/babal/core/player.o build/games-o/babal/games/babal/core/player_event.o build/games-o/babal/games/babal/core/points_counter.o build/games-o/babal/games/babal/core/row.o build/games-o/babal/games/babal/core/row_generator.o build/games-o/babal/games/babal/core/skill.o build/games-o/babal/games/babal/core/slab.o build/games-o/babal/games/babal/core/time_tracker.o build/games-o/babal/games/babal/core/timeval.o build/games-o/babal/games/babal/core/vec3.o build/games-o/babal/games/babal/app/babal_app.o build/games-o/babal/games/babal/app/render.o build/games-o/aim/games/aim/aim_logic.o build/games-o/aim/games/aim/aim_app.o build/games-o/land/games/land/land_logic.o build/games-o/land/games/land/land_app.o build/games-o/snake/games/snake/snake_logic.o build/games-o/snake/games/snake/snake_app.o build/games-o/mines/games/mines/mines_logic.o build/games-o/mines/games/mines/mines_app.o build/games-o/salvo/games/salvo/salvo_logic.o build/games-o/salvo/games/salvo/salvo_app.o build/games-o/rocks/games/3720/rocks_logic.o build/games-o/rocks/games/3720/rocks_app.o build/games-o/moles/games/moles/moles_logic.o build/games-o/moles/games/moles/moles_app.o build/games-o/catch/games/catch/catch_logic.o build/games-o/catch/games/catch/catch_app.o tests/app_test.c build/abn_intel.o build/casim.o build/intel/libbid.a -lm
+965c965
+< make[1]: Leaving directory '<old worktree>'
+---
+> make[1]: Leaving directory '<new worktree>'
+967,968c967,968
+< 	User time (seconds): 460.81
+< 	System time (seconds): 30.13
+---
+> 	User time (seconds): 492.25
+> 	System time (seconds): 32.12
+970c970
+< 	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:56.88
+---
+> 	Elapsed (wall clock) time (h:mm:ss or m:ss): 8:30.75
+975c975
+< 	Maximum resident set size (kbytes): 473236
+---
+> 	Maximum resident set size (kbytes): 469972
+977,980c977,980
+< 	Major (requiring I/O) page faults: 21
+< 	Minor (reclaiming a frame) page faults: 8794236
+< 	Voluntary context switches: 24546
+< 	Involuntary context switches: 23620
+---
+> 	Major (requiring I/O) page faults: 17
+> 	Minor (reclaiming a frame) page faults: 8800280
+> 	Voluntary context switches: 24495
+> 	Involuntary context switches: 43408
+982,983c982,983
+< 	File system inputs: 288
+< 	File system outputs: 1232672
+---
+> 	File system inputs: 48
+> 	File system outputs: 1233024

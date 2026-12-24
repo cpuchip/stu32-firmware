@@ -1,0 +1,11 @@
+Casimir 1.32.0 repin: the prediction, written 00:37:27Z 2026-12-24, before any build or test at 67a2b85.
+
+The source change (git diff v1.31.0 v1.32.0 -- src): casim.c (CAS 069) and casim.h's version text. Solve only.
+
+PREDICTION, THE CENSUS: no existing vector line moves.
+- 228 of our solve lines with a root, ABS, LN, LOG or fractional power are rows of casim's example files too; of those rows only
+  067-examples:64 changed its text from v1.31.0 to v1.32.0, and that is at 8,800 B, not the calculator's 16,384.
+- The other 31 I read: none has a root or ABS plus something in a divisor whose conjugate is 0 at an answer. 1.29.0's W02
+  ((X^2+1)÷(ABS(EXP(X))-1)=0, PARTIAL) is the one I'm least sure of.
+Nothing else moves but the known noise (GAMES_PINS_ID, golden-v1.img's times, the pin and paths).
+The new file's predictions are in oldpin-pred.txt, written before its first run.

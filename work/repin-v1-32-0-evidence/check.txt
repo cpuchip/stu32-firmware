@@ -1,0 +1,54 @@
+A01      SOLVED: X=1                                  printed 1 solve it: True; found besides: none  ok
+A02 CPLX SOLVED: X=1                                  printed 1 solve it: True; found besides: none  ok
+A03      SOLVED: X=1                                  printed 1 solve it: True; found besides: none  ok
+A04 CPLX SOLVED: X=1                                  printed 1 solve it: True; found besides: none  ok
+A05      SOLVED: X=2-SQRT(5); X=1                     printed 2 solve it: True; found besides: none  ok
+A06 CPLX SOLVED: X=2-SQRT(5); X=1                     printed 2 solve it: True; found besides: none  ok
+A07      SOLVED: X=9                                  printed 1 solve it: True; found besides: none  ok
+A08      SOLVED: X=-1; X=5                            printed 2 solve it: True; found besides: none  ok
+A09      SOLVED: X=4                                  printed 1 solve it: True; found besides: none  ok
+A10      SOLVED: X=1                                  printed 1 solve it: True; found besides: none  ok
+A11      PARTIAL, DEGREE 3 LEFT: X=1                  printed 1 solve it: True; found besides: none  ok
+A12      SOLVED: X=1; X=5                             printed 2 solve it: True; found besides: none  ok
+A13      SOLVED: X=1                                  printed 1 solve it: True; found besides: none  ok
+A14      SOLVED: X=1                                  printed 1 solve it: True; found besides: none  ok
+A15      SOLVED: X=-1; X=1                            printed 2 solve it: True; found besides: none  ok
+A16      SOLVED: X=1                                  printed 1 solve it: True; found besides: none  ok
+A17      SOLVED: X=1                                  printed 1 solve it: True; found besides: none  ok
+A18      SOLVED: X=1                                  printed 1 solve it: True; found besides: none  ok
+A19      SOLVED: X=1                                  printed 1 solve it: True; found besides: none  ok
+A20 CPLX SOLVED: X=1                                  printed 1 solve it: True; found besides: none  ok
+A21      SOLVED: X=4                                  printed 1 solve it: True; found besides: none  ok
+B01 CPLX SOLVED: X=1                                  printed 1 solve it: True; found besides: none  ok
+B02 CPLX SOLVED: X=-3; X=3                            printed 2 solve it: True; found besides: none  ok
+B03 CPLX NO SOLUTION                                  printed 0 solve it: True; found besides: none  ok
+B04 CPLX SOLVED: X=-5÷2; X=-0i1; X=0i1                printed 3 solve it: True; found besides: none  ok
+C01      NO SOLUTION                                  printed 0 solve it: True; found besides: none  ok
+C02      NO SOLUTION                                  printed 0 solve it: True; found besides: none  ok
+C03      SOLVED: X=1                                  printed 1 solve it: True; found besides: none  ok
+C04      NO SOLUTION                                  printed 0 solve it: True; found besides: none  ok
+C05      NO SOLUTION                                  printed 0 solve it: True; found besides: none  ok
+C06      SOLVED: X=1                                  printed 1 solve it: True; found besides: none  ok
+C07      NO SOLUTION                                  printed 0 solve it: True; found besides: none  ok
+C08      SOLVED: X=(1+SQRT(13))÷2                     printed 1 solve it: True; found besides: none  ok
+D01      UNDECIDED                                    printed 0 solve it: True; found besides: 1, 1.58496  ok
+D02 CPLX UNDECIDED                                    printed 0 solve it: True; found besides: 1, 1.58496  ok
+D03      UNDECIDED                                    printed 0 solve it: True; found besides: 0  ok
+D04 CPLX PARTIAL, DEGREE 4 LEFT: X=3                  printed 1 solve it: True; found besides: none  ok
+E01      SOLVED: X=SQRT(2)                            printed 1 solve it: True; found besides: none  ok
+E02      SOLVED: X=1; X=SQRT(7)                       printed 2 solve it: True; found besides: none  ok
+K01      SOLVED: X=-6; X=5                            printed 2 solve it: True; found besides: none  ok
+K02 CPLX SOLVED: X=-6; X=5                            printed 2 solve it: True; found besides: none  ok
+K03      SOLVED: X=-4; X=5                            printed 2 solve it: True; found besides: none  ok
+K04      SOLVED: X=-4; X=5                            printed 2 solve it: True; found besides: none  ok
+K05      SOLVED: X=-4; X=5                            printed 2 solve it: True; found besides: none  ok
+K06      SOLVED: X=-1; X=0; X=1; X=2                  printed 4 solve it: True; found besides: none  ok
+K07      NO SOLUTION                                  printed 0 solve it: True; found besides: none  ok
+K08      NO SOLUTION                                  printed 0 solve it: True; found besides: none  ok
+K09      SOLVED: X=1                                  printed 1 solve it: True; found besides: none  ok
+K10      NO SOLUTION                                  printed 0 solve it: True; found besides: none  ok
+K11      SOLVED: X=3                                  printed 1 solve it: True; found besides: none  ok
+K12      NO SOLUTION                                  printed 0 solve it: True; found besides: none  ok
+K13      SOLVED: X=-4                                 printed 1 solve it: True; found besides: none  ok
+K14      SOLVED: X=(1-SQRT(13))÷2                     printed 1 solve it: True; found besides: none  ok
+bad: 0

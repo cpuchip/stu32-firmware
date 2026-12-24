@@ -1,0 +1,79 @@
+Preparing worktree (detached HEAD 8163110)
+HEAD is now at 8163110 Unit 115 record: accepted by abacus at 4cbb0b7 (#29334)
+gen_games: 9 game(s): BABAL (babal at bca20f0), AIM (aim at 5fe8cea), LAND (land at bca20f0), SNAKE (snake at 5947c16), MINES (mines at 7344045), SALVO (salvo at bca20f0), 3720 (rocks at 7686766), MOLES (moles at 7686766), CATCH (catch at 7686766)
+casim ce054e3a2b9699c9a21bbfa5483faeed52a63b34
+Preparing worktree (detached HEAD ac25b33)
+HEAD is now at ac25b33 Repin Casimir 1.32.0 (CAS 069): casim 67a2b85, the v1.32.0 tag (abacus #29635)
+gen_games: 9 game(s): BABAL (babal at bca20f0), AIM (aim at 5fe8cea), LAND (land at bca20f0), SNAKE (snake at 5947c16), MINES (mines at 7344045), SALVO (salvo at bca20f0), 3720 (rocks at 7686766), MOLES (moles at 7686766), CATCH (catch at 7686766)
+casim 67a2b85335365bf52c23ca3e215bb1c4f5c5aecf
+
+### standin: 8163110 -> ac25b33
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,531,728 | 2,533,472 | +1,744 |
+| internal RAM static (DIRAM, of 341,760) | 208,099 | 208,099 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 59,074 | 59,074 | +0 |
+| calc_task's frame (under every deep path's stack), B | 144 | 144 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 966,675 -> 968,441 (+1,766)
+- libesp_driver_i2c.a: 10,105 -> 10,085 (-20)
+- libc.a: 85,500 -> 85,516 (+16)
+- libesp_lcd.a: 9,205 -> 9,201 (-4)
+- libesp_mm.a: 4,019 -> 4,015 (-4)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 161,044 -> 161,044 (+0), none changed
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- .literal /opt/esp/tools/xtensa-esp-elf/esp-14.2.0_20241119/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/14.2.0/../../../../xtensa-esp-elf/lib/esp32s3/no-rtti/libc.a(libc_a-findfp.o): 68 -> 72 (+4): object not in the build tree
+- .literal /opt/esp/tools/xtensa-esp-elf/esp-14.2.0_20241119/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/14.2.0/../../../../xtensa-esp-elf/lib/esp32s3/no-rtti/libc.a(libc_a-fvwrite.o): 16 -> 20 (+4): object not in the build tree
+- .literal /opt/esp/tools/xtensa-esp-elf/esp-14.2.0_20241119/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/14.2.0/../../../../xtensa-esp-elf/lib/esp32s3/no-rtti/libc.a(libc_a-gdtoa-gethex.o): 20 -> 16 (-4): object not in the build tree
+- .literal /opt/esp/tools/xtensa-esp-elf/esp-14.2.0_20241119/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/14.2.0/../../../../xtensa-esp-elf/lib/esp32s3/no-rtti/libc.a(libc_a-locale.o): 12 -> 16 (+4): object not in the build tree
+- .literal /opt/esp/tools/xtensa-esp-elf/esp-14.2.0_20241119/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/14.2.0/../../../../xtensa-esp-elf/lib/esp32s3/no-rtti/libc.a(libc_a-mprec.o): 32 -> 40 (+8): object not in the build tree
+- .literal.aim_round_key esp-idf/main/libmain.a(aim_logic.c.obj): 0 -> 4 (+4): object identical
+- .literal.aim_solve esp-idf/main/libmain.a(aim_logic.c.obj): 4 -> 8 (+4): object identical
+- .literal.esp_lcd_rgb_panel_register_event_callbacks esp-idf/esp_lcd/libesp_lcd.a(esp_lcd_panel_rgb.c.obj): 56 -> 52 (-4): object identical
+- .literal.esp_mmu_map_init esp-idf/esp_mm/libesp_mm.a(esp_mmu_map.c.obj): 84 -> 80 (-4): object identical
+- .literal.i2c_master_multi_buffer_transmit esp-idf/esp_driver_i2c/libesp_driver_i2c.a(i2c_master.c.obj): 24 -> 20 (-4): object identical
+- .literal.land_make_terrain esp-idf/main/libmain.a(land_logic.c.obj): 40 -> 36 (-4): object identical
+- .literal.land_ship_init esp-idf/main/libmain.a(land_logic.c.obj): 8 -> 4 (-4): object identical
+- .literal.s_i2c_asynchronous_transaction esp-idf/esp_driver_i2c/libesp_driver_i2c.a(i2c_master.c.obj): 28 -> 24 (-4): object identical
+- .literal.s_i2c_hw_fsm_reset$isra$0 esp-idf/esp_driver_i2c/libesp_driver_i2c.a(i2c_master.c.obj): 36 -> 32 (-4): object identical
+- .literal.s_i2c_send_commands esp-idf/esp_driver_i2c/libesp_driver_i2c.a(i2c_master.c.obj): 28 -> 20 (-8): object identical
+- .literal.s_i2c_start_end_command esp-idf/esp_driver_i2c/libesp_driver_i2c.a(i2c_master.c.obj): 28 -> 36 (+8): object identical
+- .literal.s_i2c_transaction_start esp-idf/esp_driver_i2c/libesp_driver_i2c.a(i2c_master.c.obj): 52 -> 40 (-12): object identical
+- .literal.s_i2c_write_command esp-idf/esp_driver_i2c/libesp_driver_i2c.a(i2c_master.c.obj): 16 -> 20 (+4): object identical
+
+(126 moved lines of the changed sources, CASIM_PIN, Makefile, casim.c, repin-v1-32-0-soroban.txt, not listed)
+
+### reva: 8163110 -> ac25b33
+
+| resource | before | after | change |
+|---|---|---|---|
+| flash (the app's .bin) | 2,462,560 | 2,464,336 | +1,776 |
+| internal RAM static (DIRAM, of 341,760) | 215,742 | 215,742 | +0 |
+| IRAM code (the 16 KB block + DIRAM's .text and .vectors) | 78,086 | 78,086 | +0 |
+| calc_task's frame (under every deep path's stack), B | 128 | 128 | +0 |
+
+Libraries that changed (all memory types):
+
+- libmain.a: 910,860 -> 912,634 (+1,774)
+- libulp.a: 414 -> 406 (-8)
+- libesp_driver_i2c.a: 10,124 -> 10,132 (+8)
+- libhal.a: 20,432 -> 20,436 (+4)
+
+Internal-RAM symbols (nm, 0x3FC88000-0x3FD00000): 133,705 -> 133,705 (+0), none changed
+
+Loaded sections that moved outside the sources these commits change (the section and its relocations compared in the two builds' objects):
+
+- .literal.__bid128_cos /project/build/intel-esp32s3/libbid.a(bid128_cos.o): 68 -> 76 (+8): object identical
+- .literal.__bid128_sin /project/build/intel-esp32s3/libbid.a(bid128_sin.o): 24 -> 16 (-8): object identical
+- .literal.i2c_hal_master_trans_start esp-idf/hal/libhal.a(i2c_hal.c.obj): 0 -> 4 (+4): object identical
+- .literal.i2c_master_transmit_receive esp-idf/esp_driver_i2c/libesp_driver_i2c.a(i2c_master.c.obj): 8 -> 12 (+4): object identical
+- .literal.s_i2c_asynchronous_transaction esp-idf/esp_driver_i2c/libesp_driver_i2c.a(i2c_master.c.obj): 24 -> 28 (+4): object identical
+- .literal.ulp_riscv_load_binary esp-idf/ulp/libulp.a(ulp_riscv.c.obj): 16 -> 8 (-8): object identical
+
+(127 moved lines of the changed sources, CASIM_PIN, Makefile, casim.c, repin-v1-32-0-soroban.txt, not listed)

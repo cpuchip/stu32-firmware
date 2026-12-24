@@ -1,0 +1,29 @@
+A01      NO SOLUTION                                  printed 0 solve it: True; found besides: 1  BAD
+A02 CPLX NO SOLUTION                                  printed 0 solve it: True; found besides: 1  BAD
+A03      NO SOLUTION                                  printed 0 solve it: True; found besides: 1  BAD
+A04 CPLX NO SOLUTION                                  printed 0 solve it: True; found besides: 1  BAD
+A05      SOLVED: X=2-SQRT(5)                          printed 1 solve it: True; found besides: 1  BAD
+A06 CPLX SOLVED: X=2-SQRT(5)                          printed 1 solve it: True; found besides: 1  BAD
+A07      NO SOLUTION                                  printed 0 solve it: True; found besides: 9  BAD
+A08      NO SOLUTION                                  printed 0 solve it: True; found besides: -1, 5  BAD
+A09      NO SOLUTION                                  printed 0 solve it: True; found besides: 4  BAD
+A10      NO SOLUTION                                  printed 0 solve it: True; found besides: 1  BAD
+A12      SOLVED: X=5                                  printed 1 solve it: True; found besides: 1  BAD
+A13      NO SOLUTION                                  printed 0 solve it: True; found besides: 1  BAD
+A14      NO SOLUTION                                  printed 0 solve it: True; found besides: 1  BAD
+A15      NO SOLUTION                                  printed 0 solve it: True; found besides: -1, 1  BAD
+A16      NO SOLUTION                                  printed 0 solve it: True; found besides: 1  BAD
+A17      NO SOLUTION                                  printed 0 solve it: True; found besides: 1  BAD
+A18      NO SOLUTION                                  printed 0 solve it: True; found besides: 1  BAD
+A19      NO SOLUTION                                  printed 0 solve it: True; found besides: 1  BAD
+A20 CPLX NO SOLUTION                                  printed 0 solve it: True; found besides: 1  BAD
+A21      NO SOLUTION                                  printed 0 solve it: True; found besides: 4  BAD
+B01 CPLX SOLVED: X=0; X=1; X=2                        printed 3 solve it: False; found besides: none  BAD
+B02 CPLX SOLVED: X=-3; X=0; X=3                       printed 3 solve it: False; found besides: none  BAD
+B03 CPLX SOLVED: X=1                                  printed 1 solve it: False; found besides: none  BAD
+C06      NO SOLUTION                                  printed 0 solve it: True; found besides: 1  BAD
+C08      NO SOLUTION                                  printed 0 solve it: True; found besides: 2.30278  BAD
+D01      SOLVED: X=1                                  printed 1 solve it: True; found besides: 1.58496  BAD
+D03      NO SOLUTION                                  printed 0 solve it: True; found besides: 0  BAD
+D04 CPLX SOLVED: X=3                                  printed 1 solve it: True; found besides: none  ok
+bad: 27
