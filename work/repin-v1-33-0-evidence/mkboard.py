@@ -31,6 +31,7 @@ for b in sys.stdin.read().split('== ')[1:]:
         for k in more[0][len(keys[0]):].split(): print(f"send K{k}\nsleep 0.25")
         m, r, w = after[0]
         xv = re.findall(r'^X after: (.*)$', rest, re.M); assert len(xv) == 1, id_
-        x = format(Decimal(xv[0]), 'f'); x = x.rstrip('0') if '.' in x and x[-1] == '0' else x + ' stop=NONE'    # a last 0 may not be shown
-        print(f"sleep 1\nsend X\nexpect state: X={x} 10\nexpect msg={m} heap= 10\nexpect rep={r} | row={w} | 10")
+        x = format(Decimal(xv[0]), 'f'); x = x.rstrip('0') if '.' in x else x    # as the board prints it
+        # X and msg are on one state: line, and an expect uses its line up: one expect for both
+        print(f"sleep 1\nsend X\nexpect state: X={x} stop=NONE lines=0 prgm=0 running=0 shift=0 prompt=- msg={m} heap= 10\nexpect rep={r} | row={w} | 10")
 print("say CONTROL (must FAIL): an answer no key asked for\nsend X\nexpect rep=SOLVED: X=7 3")
